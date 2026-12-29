@@ -4,7 +4,7 @@
 > Codex, Cline, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.0` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 tools + 3 Agent Swarm prompts + 5 live `chronovm://` resources** (including 4 zero-signup tools).
+> **15 tools + 3 Agent Swarm prompts + 10 live `chronovm://` resources** (including 4 zero-signup read-only tools with MCP 2025-03-26 annotations).
 
 ---
 
@@ -32,7 +32,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 ### 1.2 Add your API key for full live KVM microVMs & swarms
 
-Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio) (or try the browser playground at [chronovm.com/#playground](https://chronovm.com/#playground)), mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
+Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — or launch [Pro ($149/mo w/ $150 credit)](https://chronovm.com/studio?tab=billing&mode=register&plan=pro) directly — mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
 
 ```json
 {
@@ -103,8 +103,13 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 
 - `chronovm://docs/agent-swarms` (`text/markdown`) — 10–100 parallel coding agent swarms architecture
 - `chronovm://docs/claude-code-swarms` (`text/markdown`) — Claude Code, LangGraph & OpenAI Agents multi-framework guide
+- `chronovm://docs/temporal-swarms` (`text/markdown`) — Crash-safe durable agent swarms with Temporal & Idempotent Outbox
+- `chronovm://docs/cursor-windsurf-swarms` (`text/markdown`) — Drop-in MCP configs for Cursor, Windsurf Cascade & OpenCode
+- `chronovm://docs/rl-eval-swarms` (`text/markdown`) — SWE-bench, RLVR & GRPO Best-of-N parallel rollout swarms
+- `chronovm://docs/migrate` (`text/markdown`) — 5-Minute Migration Guide from E2B, Daytona, Modal & Agent37 to ChronoVM
 - `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 benchmarks
-- `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & fuzz results
+- `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & 159/159 fuzz results
+- `chronovm://docs/security` (`text/markdown`) — Candid CISO Security Whitepaper (Split-TCB, 26 PG16 FORCE RLS tables)
 - `chronovm://pricing` (`application/json`) — Live Free / Pro / Scale plan schema & checkout API
 
 ---

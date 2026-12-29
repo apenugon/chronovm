@@ -20,7 +20,7 @@
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**                         | No                                            | **ChronoVM**    |
 | Hourly cost            | **`$0.015/hr`** (4 vCPU + 8 GiB, list)                | **`$0.0504/vCPU-hr`**                         | **ChronoVM**    |
 | Container ecosystem    | KVM-only (no Sysbox)                                  | **Sysbox containers**, Docker-compatible      | **Daytona**     |
-| Maturity               | New (2026 PoC)                                        | More established                              | **Daytona**     |
+| Maturity               | New (2026 production launch)                          | More established                              | **Daytona**     |
 
 ---
 
@@ -150,9 +150,9 @@ runs 4-vCPU / 8 GiB for 720 hours/month, ChronoVM costs `$10.80` vs Daytona's
 
 Where ChronoVM **loses** to Daytona today:
 
-1. **Container ecosystem.** Daytona's Sysbox containers are Docker-compatible.
-   ChronoVM is KVM-only; you can't run Docker images directly.
-2. **Maturity.** Daytona is more established; ChronoVM is a 2026 PoC.
+1. **Container ecosystem.** Daytona's Sysbox containers run Docker daemons natively.
+   ChronoVM imports OCI/Docker images into KVM + ChronoFS microVMs rather than running Docker-in-Docker directly.
+2. **Maturity.** Daytona has been in market longer; ChronoVM is a new 2026 production launch.
 3. **Footprint.** Sysbox containers are lighter than KVM microVMs. If you don't
    need hardware isolation, Daytona is leaner.
 4. **Community.** Daytona's community is larger; more examples, more integrations.
@@ -170,8 +170,11 @@ Where ChronoVM **wins**:
 
 ---
 
-## 9. Links
+## 9. Next Steps & Links
 
+- **5-Minute Migration Guide (Daytona -> ChronoVM):** [/docs/migrate](/docs/migrate)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)

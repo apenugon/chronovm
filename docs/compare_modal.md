@@ -174,8 +174,11 @@ Where ChronoVM **wins**:
 
 ---
 
-## 9. Links
+## 9. Next Steps & Links
 
+- **5-Minute Migration Guide (Modal -> ChronoVM):** [/docs/migrate](/docs/migrate)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)

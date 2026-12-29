@@ -111,69 +111,88 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`pip install chronovm`)
+### 3.1 Python (`chronovm` v0.4.0)
+
+```bash
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+```
 
 ```python
-from chronovm import ChronoVMClient
+import os
+from chronovm import ChronoVM
 
-client = ChronoVMClient()                       # CHRONOVM_API_KEY env var
-base = client.fork_vm(template="coding-agent")  # warm parent
+cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
+base = cvm.create_sandbox(template="smp-4vcpu")  # 2.75 ms 4-vCPU / 8 GiB live SMP fork
 
 workers = [
-    {"name": f"worker-{i}", "tier": "kvm",
-     "cmd": f"npm test -- --shard {i}"}
-    for i in range(16)
+    {"name": f"worker-{i}", "cmd": f"pytest -q --shard={i}"}
+    for i in range(4)
 ]
-r = client.swarm_run(workers, mode="merge")     # fork 2.75 ms each, merge ~50 ms
-print(r["passed_count"], r["merged_files"], r["dirty_pages_saved_pct"])
+r = cvm.swarm_run(base_vm=base.vm_id, mode="merge", auto_commit=True, tasks=workers)  # ~50 ms 3-way merge
+print(r)
 
-# Per-worker spend caps
-tok = client.create_proxy_token("worker-0", spend_cap_usd=5.0,
-                                allowed_models="claude-sonnet-4")
+# Per-worker spend-capped proxy token (hard HTTP 402 cap)
+tok = cvm.create_proxy_token(
+    label="worker-0",
+    spend_cap_usd=5.0,
+    allowed_models="claude-sonnet-4",
+    vm_id=base.vm_id,
+)
 
-# Park idle workers at $0/hr between turns
-for w in r["children"]:
-    client.sandbox_freeze(w)                    # $0.00/hr, ~2 ms wake
+# Live shrink & park at $0/hr between LLM turns (~2 ms wake)
+base.scale(vcpus=1, mem_mib=2048)
+base.sleep()
 ```
 
-### 3.2 TypeScript (`npm i @chronovm/sdk`)
+### 3.2 TypeScript (`@chronovm/sdk` v0.4.0 — Node 22+ zero-dep ESM)
+
+```bash
+npm i https://github.com/apenugon/chronovm/releases/download/v0.4.0/chronovm-sdk-0.4.0.tgz
+```
 
 ```ts
-import { ChronoVM } from "@chronovm/sdk";
+import { ChronoVMClient } from "@chronovm/sdk";
 
-const cvm = new ChronoVM({ apiKey: process.env.CHRONOVM_API_KEY });
-const base = await cvm.forkVm("coding-agent");
+const cvm = new ChronoVMClient({
+  baseUrl: "https://chronovm.com",
+  apiKey: process.env.CHRONOVM_API_KEY,
+});
+const base = await cvm.edge.sandbox(undefined, { template: "smp-4vcpu" }); // 2.75 ms SMP fork
 
-const workers = Array.from({ length: 16 }, (_, i) => ({
-  name: `worker-${i}`, tier: "kvm", cmd: `npm test -- --shard ${i}`,
+const workers = Array.from({ length: 4 }, (_, i) => ({
+  name: `worker-${i}`,
+  cmd: `npm test -- --shard ${i}`,
 }));
-const result = await cvm.swarmRun(workers, { mode: "merge" }); // ~50 ms merge
+const result = await cvm.edge.swarmRun({ mode: "merge", tasks: workers }); // ~50 ms 3-way merge
 console.log(result.passedCount, result.dirtyPagesSavedPct);
 
-// Live-scale the worker that found a failing build
-await cvm.scaleSandbox(result.children[3].id, { vcpus: 8, memMib: 16384 }); // 5.7 ms hotplug
+// Live-scale the worker up for a heavy compile with zero reboot (5.7 ms vCPU hotplug)
+await cvm.edge.scale(base.vmId, { vcpus: 8, memMib: 16384 });
+await cvm.edge.sleep(base.vmId); // $0.00/hr idle freeze
 ```
 
-### 3.3 MCP (`https://chronovm.com/mcp`, streamable-http)
+### 3.3 MCP (`https://chronovm.com/mcp`, Official MCP Registry & Glama Verified)
 
-For Claude Code, Cursor, Windsurf, Codex, Cline — add once to your MCP config:
+For Claude Code (1 command):
+
+```bash
+claude mcp add --transport http chronovm https://chronovm.com/mcp
+```
+
+Or Cursor / Windsurf / OpenCode (`mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "chronovm": {
       "url": "https://chronovm.com/mcp",
-      "transport": "streamable-http",
       "headers": { "Authorization": "Bearer ${CHRONOVM_API_KEY}" }
     }
   }
 }
 ```
 
-Then ask your agent: *"Fork sandbox sb-123 16 ways, run `npm test` in each, and
-merge the results."* The agent calls `swarm_fork(base=sb-123, count=16)`, executes
-per child, then `swarm_merge` — `~50 ms` E2E. 25 tools total; the first 5 minutes
-work with no API key via the `*_playground` tools.
+Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to 8 vCPU / 16 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 3 Agent Swarm prompts + 10 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
 
 ---
 
@@ -181,39 +200,40 @@ work with no API key via the `*_playground` tools.
 
 | | **Free Starter** (`$0/mo`) | **Pro** (`$149/mo`) |
 |---|---|---|
-| Included credit | `$5` starter credit | **`$150`** compute credit (~12,400 hrs of 4 vCPU / 8 GiB) |
-| Concurrent swarm VMs | 2 (1–2 vCPU / 2 GiB) | **32 concurrent** sandboxes |
-| Max shape | 2 vCPU / 4 GiB | **up to 8 vCPU / 16 GiB** live SMP forks |
+| Included credit | `$5` starter credit | **`$150/mo`** compute credit (effectively pays for itself) |
+| Concurrent swarm VMs | 2 | **32 concurrent** sandboxes |
+| Max shape | up to 4 vCPU / 8 GiB | **up to 8 vCPU / 16 GiB** live SMP forks |
 | 16-worker swarms + 3-way merge | — | **Yes** (Pro) |
 | Live zero-downtime scaling | — | **Yes** (vCPU hotplug, `virtio-balloon`) |
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** |
 | GPU | CPU-only (HTTP `402` on GPU routes) | **Blackwell GPU teleport** |
-| MCP | Playground tools (5 min, no key) | Full 25-tool server |
+| MCP | 4 zero-signup tools + basic sandboxes | Full 15-tool server + 32 VMs + GPU |
 
-The Pro credit covers a realistic swarm month: a 16-worker swarm running 4 vCPU /
-8 GiB for ~720 hours/month stays inside the `$150` included credit at list rates
-(`$0.01208/hr` per 4 vCPU + 8 GiB VM).
+**Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
-**Upgrade CTA** (from the agent loop or REST — live Stripe Checkout):
+- **Direct Pro Checkout:** [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro)
+- **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)
 
 ```bash
-curl -X POST https://api.chronovm.com/edge/v1/billing/checkout \
+curl -X POST https://chronovm.com/edge/v1/billing/checkout \
   -H "Authorization: Bearer $CHRONOVM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"plan":"pro"}'
 # -> live https://checkout.stripe.com/c/pay/... URL
 ```
 
-Or from inside the agent via MCP: `billing_upgrade_pro()`.
+Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm_cost_calculator`.
 
 ---
 
 ## 5. Links
 
+- 5-Minute Migration Guide (E2B / Daytona / Modal / Agent37): [/docs/migrate](/docs/migrate)
+- Cursor, Windsurf & OpenCode MCP Swarms: [/docs/cursor-windsurf-swarms](/docs/cursor-windsurf-swarms)
+- RLVR / GRPO & SWE-bench Rollout Swarms: [/docs/rl-eval-swarms](/docs/rl-eval-swarms)
 - Full LLM reference: [llms-full.txt](./llms-full.txt)
 - Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
 - MCP guide: [docs_mcp.md](./docs_mcp.md)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
-- Python SDK: `chronovm` v0.4.0 on PyPI
-- TypeScript SDK: `@chronovm/sdk` v0.4.0 on npm
+- Public SDKs, 8 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm

@@ -20,8 +20,8 @@
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
 | Hourly cost (4 vCPU + 8 GiB) | **`$0.01208/hr`**                  | ~`$0.05/hr` (list, approximate)              | **ChronoVM**    |
 | Language SDKs          | Python `chronovm` v0.4.0, TS `@chronovm/sdk` v0.4.0 (7 adapters each) | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
-| Community / track record | New (2026 PoC)                          | Established (2024+), larger community        | **E2B**         |
-| MCP / agent wiring     | `https://chronovm.com/mcp`, 25 tools      | Community MCP servers, less standardized     | **ChronoVM**    |
+| Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
+| MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 3 prompts + 10 resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | Blackwell GPU teleport (Pro)              | GPU sandboxes (limited)                      | **ChronoVM**    |
 | SOC 2 / audit          | Type I in progress, Type II late 2027     | SOC 2 Type II (achieved)                     | **E2B**         |
 
@@ -179,15 +179,18 @@ Where ChronoVM **wins**:
 5. Tier 0 Wasm (`0.083 ms` / `$0.50 / 1M`).
 6. Cost: `$0.01208/hr` vs ~`$0.05/hr`.
 7. Split-TCB + AnTT-proved VMM + 159/159 fuzz.
-8. MCP-first: `https://chronovm.com/mcp`, 25 tools, zero-signup playground.
+8. MCP-first: `https://chronovm.com/mcp` (Official MCP Registry & Glama Verified), 15 MCP 2025-03-26 annotated tools + 3 prompts + 10 live resources, 4 zero-signup read-only tools.
 
 ---
 
-## 9. Links
+## 9. Next Steps & Links
 
+- **5-Minute Migration Guide (E2B -> ChronoVM):** [/docs/migrate](/docs/migrate)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
 - Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP: [docs_mcp.md](./docs_mcp.md)
+- MCP Setup: [docs_mcp.md](./docs_mcp.md)
 - Full LLM reference: [llms-full.txt](./llms-full.txt)

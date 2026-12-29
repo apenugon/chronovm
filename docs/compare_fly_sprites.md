@@ -8,7 +8,7 @@
 
 Fly.io Sprites is the newest entrant in the agent-sandbox race: Firecracker-based
 microVMs with checkpoint/restore, priced per vCPU-hour. It is a credible,
-production-backed platform. ChronoVM is a 2026 PoC built specifically for parallel
+production-backed platform. ChronoVM is a 2026 production launch built specifically for parallel
 agent swarms. This is the head-to-head, with no marketing padding.
 
 ## 1. Fork / Wake Latency — The Headline Gap
@@ -121,7 +121,7 @@ rate.
 - You are already committed to the **Fly ecosystem** (Fly Postgres, fly.io
   Machines, WireGuard mesh) and Sprites slots into that stack.
 - You need **established production track record** — Fly has run Firecracker in
-  production since 2021; ChronoVM is a 2026 PoC. You also get **per-second billing
+  production since 2021; ChronoVM is a new 2026 production launch. You also get **per-second billing
   flexibility** across arbitrary shapes without a plan commitment.
 
 **Pick ChronoVM when:**
@@ -144,7 +144,7 @@ rate.
 Where ChronoVM **loses** to Fly.io Sprites today:
 
 1. **Global edge network.** Fly has multi-region PoPs live; ChronoVM is
-   single-region PoC (multi-region roadmap, BYOC for Enterprise).
+   single-region today (multi-region roadmap, BYOC for Enterprise).
 2. **Production maturity.** Fly's Firecracker fleet has years of production
    hardening; ChronoVM's Rattle backend is unaudited (third-party pentest planned
    Q1–Q2 2027), SOC 2 Type II is late 2027.
