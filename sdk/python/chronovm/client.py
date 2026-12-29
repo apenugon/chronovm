@@ -476,13 +476,19 @@ class ChronoVMClient:
         base_url: Optional[str] = None,
         *,
         token: Optional[str] = None,
+        api_key: Optional[str] = None,
         timeout: int = _TRACKS_TIMEOUT,
         verify_tls: bool = True,
     ) -> None:
-        self.base_url: str = (
-            base_url or os.environ.get("CHRONOVM_TRACKS_URL", _TRACKS_ROOT)
-        ).rstrip("/")
-        self.token: Optional[str] = token or os.environ.get("CHRONOVM_API_KEY") or None
+        env_url: Optional[str] = (
+            os.environ.get("CHRONOVM_TRACKS_URL")
+            or os.environ.get("CHRONOVM_URL")
+        )
+        default_url: str = "https://chronovm.com" if api_key is not None else _TRACKS_ROOT
+        self.base_url: str = (base_url or env_url or default_url).rstrip("/")
+        self.token: Optional[str] = (
+            token or api_key or os.environ.get("CHRONOVM_API_KEY") or None
+        )
         self._timeout: int = timeout
         self._verify_tls: bool = verify_tls
 
@@ -546,6 +552,13 @@ class ChronoVMClient:
         new_vm_id = str(data.get("vm_id", payload["vm_id"]))
         return TracksSandbox(self, new_vm_id, fork_ms=float(data.get("fork_ms", 0.0) or 0.0),
                              raw=data)
+
+    def create_sandbox(
+        self, *, template: str = "coding-agent", vm_id: Optional[str] = None,
+        **extra: Any,
+    ) -> "TracksSandbox":
+        """Alias for ``fork_vm`` — fork a fresh microVM (~2 ms from checkpoint)."""
+        return self.fork_vm(template=template, vm_id=vm_id, **extra)
 
     def stop_vm(self, vm_id: str) -> Dict[str, Any]:
         """POST /edge/v1/sandboxes/<vm_id>/stop."""
