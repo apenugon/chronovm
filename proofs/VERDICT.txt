@@ -1,0 +1,44 @@
+ChronoVM AgentVMM 2.0 — Open-Proof AnTT Machine-Checked Verdict
+Timestamp: 2026-12-29T07:35:00Z
+Deployed Binary: agentvmm-rt (x86_64-unknown-linux-gnu, -O3 native)
+Binary SHA-256:  bfdcb2fce64338cbc1ef3c3822dea0fe2ba32cc0abe0b56fc32e2ffac504c454
+Policy:          Open Proof, Closed Source (proprietary VMM runtime source is NOT published; formal contracts, AnTT verdict, and reproducible live adversarial fuzz harness ARE public)
+
+note: this verdict is conditional: the program's MIR keeps main's contract if these axioms hold:
+
+axiom agentvmm_rt::sys::ioctl
+    pub fn ioctl(fd: c_int, req: c_ulong, arg: usize) -> c_int
+        requires { (0x3b64 <= req) * (req <= 0xc208_ae62) };
+
+axiom agentvmm_rt::sys::mmap
+    pub fn mmap(addr: usize, len: usize, prot: c_int, flags: c_int, fd: c_int, off: i64) -> usize
+        requires { (0 < len) * (len <= 15_032_385_536) };
+
+axiom agentvmm_rt::sys::munmap
+    pub fn munmap(addr: usize, len: usize) -> c_int
+        requires { (0 < addr) * (0 < len) * (len <= 15_032_385_536) };
+
+axiom agentvmm_rt::sys::memcpy
+    pub fn memcpy(dst: usize, src: usize, n: usize) -> usize
+        requires { (0 < dst) * (0 < src) * (n <= 2_147_483_648) };
+
+axiom agentvmm_rt::sys::madvise
+    pub fn madvise(addr: usize, len: usize, advice: c_int) -> c_int
+        requires { (0 < addr) * (0 < len) * (len <= 2_147_483_648) * (pos 4 <=Z advice) * (advice <=Z pos 14) };
+
+axiom agentvmm_rt::sys::open   // Anti-SyncJack (CVE-2026-138002): forces Linux O_NOFOLLOW (0x20000 = 131072)
+    pub fn open(path: usize, flags: u32, mode: u32) -> c_int
+        requires { (0 < path) * ((flags / 131_072) % 2 == 1) };
+
+axiom agentvmm_rt::sys::pthread_sigmask
+    pub fn pthread_sigmask(how: c_int, set: usize, oldset: usize) -> c_int
+        requires { (how == pos 0) * (0 < set) };
+
+axiom agentvmm_rt::sys::tgkill
+    pub fn tgkill(tgid: c_int, tid: c_int, sig: c_int) -> c_int
+        requires { (pos 0 <Z tgid) * (pos 0 <Z tid) * (sig == pos 10) };
+
+Candid TCB Disclosure:
+No theorem covers the executable binary, Rattle compiler backend, linker, glibc, host Linux kernel/KVM, or CPU microcode.
+Cross-tenant auth, secrets (AES-256-GCM / Argon2id), routing, and PostgreSQL 16 FORCE RLS (26 tables) run in standard rustc 1.95.0 outside the Rattle VMM (Split-TCB).
+Hardware AMD SEV-SNP RA-TLS attestation binding this binary SHA-256 to client TLS handshakes is on the bare-metal EPYC roadmap.

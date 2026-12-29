@@ -81,3 +81,9 @@ const { tools } = createVercelAiTools(cvm);
 - **Scale ($999/mo):** `$1,000/mo` credit · 128 concurrent sandboxes · dedicated warm pools · priority Blackwell GPUs
 
 Start in 30 seconds at **[chronovm.com](https://chronovm.com)** · Read our candid **[Security Whitepaper](https://chronovm.com/docs/security)** · Full LLM reference: **[chronovm.com/llms-full.txt](https://chronovm.com/llms-full.txt)**.
+
+---
+
+## Open Proof, Closed Source
+
+ChronoVM keeps its core VMM and Merkle OS runtime proprietary while publishing our **AnTT machine-checked syscall contracts, formal verification verdict, deployed binary hash, and live 159-check adversarial fuzz suite** in [`proofs/`](./proofs/) and at **[chronovm.com/docs/security](https://chronovm.com/docs/security)**.

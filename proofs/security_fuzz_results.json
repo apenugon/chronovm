@@ -1,0 +1,33 @@
+{
+  "total_checks": 159,
+  "wasm_fuzz_payloads": 125,
+  "crashes_5xx": 0,
+  "categories": {
+    "category1_wasm_fuzzer": {
+      "payloads": 125,
+      "crashes_5xx": 0,
+      "clean_containment": 125,
+      "pass_rate_pct": 100.0
+    },
+    "category2_auth_sqli_fuzzer": {
+      "checks": 19,
+      "crashes_5xx": 0,
+      "pass_rate_pct": 100.0
+    },
+    "category3_gate_outbox_proxy_rls": {
+      "checks": 8,
+      "failures": 0,
+      "pass_rate_pct": 100.0
+    },
+    "category4_microvm_boundary": {
+      "checks": 7,
+      "failures": 0,
+      "pass_rate_pct": 100.0
+    }
+  },
+  "elapsed_ms": 3255.93,
+  "base_url": "http://127.0.0.1:8825",
+  "org_a_id": "org-a-fuzz-1798528214",
+  "org_b_id": "org-b-fuzz-1798528214",
+  "timestamp": 1798528217.7353578
+}

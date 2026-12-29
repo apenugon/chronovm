@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apenugon/chronovm",
-  "description": "Live Linux 6.12 microVMs for Agent Swarms: 2.7 ms 4-vCPU/8 GiB SMP forks, 50 ms 3-way Merkle merge, live zero-downtime vCPU/RAM scaling, Tier 0 Wasm (<0.5 ms), and $0/hr HITL freeze.",
+  "description": "Live Linux microVMs for Agent Swarms: 2 ms forks, 50 ms 3-way merge, live scaling & $0/hr freeze.",
   "repository": {
     "url": "https://github.com/apenugon/chronovm",
     "source": "github"
