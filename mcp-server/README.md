@@ -1,6 +1,8 @@
 # ChronoVM MCP Server
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-apenugon-chronovm-7d86f649/badge.svg)](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
+[![ChronoVM MCP connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 
 Zero-dependency Model Context Protocol server for ChronoVM — live Linux microVMs and Wasm isolates for AI agents.
 
@@ -173,26 +175,21 @@ npx @chronovm/mcp
 CHRONOVM_MCP_URL=https://your-endpoint.example.com/mcp npx @chronovm/mcp
 ```
 
-## Available Tools
+## Available Tools, Prompts & Resources
 
-When connected, ChronoVM exposes tools for:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 tools**, **3 Agent Swarm prompts**, and **5 live `chronovm://` resources**:
 
-- **Sandbox creation**: Spin up live microVMs and Wasm isolates
-- **Fork & snapshot**: Fork running sandboxes with RAM+disk in 2 ms
-- **Swarm coordination**: 3-way merge for multi-agent workflows
-- **Live scaling**: Zero-downtime resource adjustments
-- **HITL freeze**: Pause for human review at $0/hr
+- **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
+- **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live vCPU + `virtio-balloon` RAM), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
+- **Interactive prompts:** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`
+- **Live resources:** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://pricing`
 
-See your MCP client's tool list after initialization.
+## Pro Plan ($149/mo with $150/mo Included Compute Credit)
 
-## Pro Plan Benefits ($149/mo)
-
-- **Higher concurrency**: Run more sandboxes in parallel
-- **Extended limits**: Up to 16 vCPU / 32 GiB per microVM
-- **Priority support**: Faster response times
-- **Advanced metrics**: Detailed performance analytics
-- **Custom domains**: Self-hosted MCP endpoint option
-- **Team seats**: Shared workspace for up to 10 developers
+- **32 concurrent sandboxes** & 16-worker parallel swarms with ~50 ms 3-way Merkle merge
+- **4–8 vCPU / 8–16 GiB live SMP forks** (`2.75 ms`) + live zero-reboot `virtio-balloon` scaling
+- **Blackwell GPU teleport** & `$0/hr` ChronoGate HITL approval freezes
+- **`$0.015/hr`** active 4-vCPU / 8 GiB KVM rate (50% under E2B/Agent37) · Upgrade at [chronovm.com/#pricing](https://chronovm.com/#pricing)
 
 ## Docker
 
@@ -220,11 +217,10 @@ jq . server.json
 ## Links
 
 - **Docs**: https://chronovm.com/docs/mcp
-- **Repository**: https://github.com/apenugon/chronovm
-- **Official MCP Registry**: Published under `com.chronovm/chronovm`
-- **Smithery**: https://smithery.ai/
-- **Glama**: https://glama.ai/
-- **PulseMCP**: Listed in MCP directory
+- **Repository & 6 Swarm Cookbooks**: https://github.com/apenugon/chronovm
+- **Official MCP Registry**: [`io.github.apenugon/chronovm@0.4.0`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- **Glama Verified Connector**: https://glama.ai/mcp/connectors/io.github.apenugon/chronovm
+- **TensorBlock MCP Index**: https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649
 
 ## License
 

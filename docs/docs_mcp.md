@@ -1,30 +1,44 @@
 # ChronoVM MCP Integration Guide (1-Minute Setup)
 
-> Drop-in MCP server for Claude Code, Claude Desktop, Cursor, Windsurf, Codex, Cline,
-> and any programmatic MCP HTTP client. Endpoint: `https://chronovm.com/mcp`.
-> Package: `@chronovm/mcp`. 25 tools total, including zero-signup playground tools
-> and `billing_upgrade_pro`.
+> Drop-in Remote Streamable HTTP MCP server for Claude Code, Claude Desktop, Cursor, Windsurf,
+> Codex, Cline, and any programmatic MCP client.
+> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.0` ·
+> [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
+> **15 tools + 3 Agent Swarm prompts + 5 live `chronovm://` resources** (including 4 zero-signup tools).
 
 ---
 
 ## 1. One-Minute Setup
 
-### 1.1 Get an API key
+### 1.1 Connect immediately (zero signup required for discovery & benchmarks)
 
-Sign up at [chronovm.com/studio](https://chronovm.com/studio) (or use the zero-signup playground at [chronovm.com/#playground](https://chronovm.com/#playground) — no API key
-first 5 minutes — no API key required). Free Starter tier gives you `$5` credit and
-2 concurrent 1-2 vCPU / 2 GiB sandboxes.
+**Claude Code (1 command):**
 
-### 1.2 Add the MCP server to your client
+```bash
+claude mcp add --transport http chronovm https://chronovm.com/mcp
+```
 
-**Claude Code** (`~/.claude/mcp.json` or project `.mcp.json`):
+**Cursor / Windsurf / Claude Desktop / Cline (`mcp.json`):**
+
+```json
+{
+  "mcpServers": {
+    "chronovm": {
+      "url": "https://chronovm.com/mcp"
+    }
+  }
+}
+```
+
+### 1.2 Add your API key for full live KVM microVMs & swarms
+
+Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio) (or try the browser playground at [chronovm.com/#playground](https://chronovm.com/#playground)), mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
 
 ```json
 {
   "mcpServers": {
     "chronovm": {
       "url": "https://chronovm.com/mcp",
-      "transport": "streamable-http",
       "headers": {
         "Authorization": "Bearer ${CHRONOVM_API_KEY}"
       }
@@ -33,206 +47,113 @@ first 5 minutes — no API key required). Free Starter tier gives you `$5` credi
 }
 ```
 
-**Claude Desktop** (`claude_desktop_config.json`):
+For stdio-only clients, run the zero-dependency bridge from [`apenugon/chronovm`](https://github.com/apenugon/chronovm/tree/main/mcp-server):
 
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "url": "https://chronovm.com/mcp",
-      "transport": "streamable-http",
-      "headers": {
-        "Authorization": "Bearer ${CHRONOVM_API_KEY}"
-      }
-    }
-  }
-}
+```bash
+CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
 ```
 
-**Cursor** (Settings -> MCP -> Add Server):
+### 1.3 Verify in 10 seconds
 
-```json
-{
-  "chronovm": {
-    "url": "https://chronovm.com/mcp",
-    "transport": "streamable-http",
-    "headers": {
-      "Authorization": "Bearer ${CHRONOVM_API_KEY}"
-    }
-  }
-}
-```
-
-**Windsurf, Codex, Cline**: same JSON shape — point at `https://chronovm.com/mcp`
-with `streamable-http` transport and the `Authorization` header.
-
-**Programmatic MCP HTTP clients** (Python, TS, any MCP library):
-
-```python
-from mcp import ClientSession
-from mcp.types import ServerParameters
-
-server = ServerParameters(
-    name="chronovm",
-    url="https://chronovm.com/mcp",
-    transport="streamable-http",
-    headers={"Authorization": "Bearer " + os.environ["CHRONOVM_API_KEY"]},
-)
-```
-
-### 1.3 Verify
-
-Ask your agent: *"List your ChronoVM tools."* You should see 25 tools. Try the
-zero-signup playground tool `sandbox_create_playground` — no API key needed for the
-first 5 minutes.
+Ask your agent: *"Use ChronoVM to estimate the monthly cost of a 20-agent coding swarm active 4 hours/day."*
+It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_upgrade` with zero signup required.
 
 ---
 
-## 2. All 25 Tools
+## 2. All 15 Live MCP Tools
 
-### 2.1 Zero-Signup Playground Tools (no API key, first 5 minutes)
+### 2.1 Zero-Signup Discovery, Benchmark & Cost Tools (No API Key Required)
 
-| Tool                        | Purpose                                              |
-|-----------------------------|------------------------------------------------------|
-| `sandbox_create_playground` | Create a temporary 1-vCPU / 2 GiB sandbox (free)     |
-| `sandbox_fork_playground`   | Fork a playground sandbox (free, `2.751 ms` median)  |
-| `wasm_invoke_playground`    | Invoke a Tier 0 Wasm module (free, `0.083 ms`)       |
-| `sandbox_scale_playground`  | Live-scale a playground sandbox (free)               |
-| `sandbox_merge_playground`  | 3-way Merkle merge a playground sandbox (free)       |
+| Tool | Purpose |
+|---|---|
+| `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
+| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`2.751 ms` 4-vCPU/8 GiB SMP fork, `49.5 GB/s` STREAM Triad, `50 ms` 3-way merge) vs E2B, Agent37, Daytona, Modal |
+| `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
+| `get_pricing_and_pro_upgrade` | Return Free Starter, Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
 
-### 2.2 Sandbox Lifecycle
+### 2.2 Authenticated Sandbox, Scaling & Swarm Tools (`Bearer <CHRONOVM_API_KEY>`)
 
-| Tool                        | Purpose                                              |
-|-----------------------------|------------------------------------------------------|
-| `sandbox_create`            | Create a KVM microVM or Tier 0 Wasm sandbox          |
-| `sandbox_get`               | Inspect sandbox state                                |
-| `sandbox_fork`              | Merkle fork (RAM + disk CoW)                         |
-| `sandbox_scale`             | **Live zero-downtime scale** (vCPU hotplug, RAM balloon, IOPS) |
-| `sandbox_freeze`            | ChronoGate HITL freeze (`$0` idle)                   |
-| `sandbox_unfreeze`          | Resume from freeze                                   |
-| `sandbox_destroy`           | Terminate a sandbox                                  |
-
-### 2.3 Wasm + Merge
-
-| Tool                        | Purpose                                              |
-|-----------------------------|------------------------------------------------------|
-| `wasm_invoke`               | Tier 0 Wasm invoke (fuel-metered, `$0.50 / 1M`)      |
-| `sandbox_merge`             | ChronoFS 3-way Merkle merge (`~50 ms` E2E)           |
-
-### 2.4 Billing
-
-| Tool                        | Purpose                                              |
-|-----------------------------|------------------------------------------------------|
-| `billing_get`               | Current billing state                                |
-| `billing_upgrade_pro`       | **Upgrade to Pro (`$149/mo`)** from inside the agent loop |
-
-### 2.5 Benchmarks + Docs
-
-| Tool                        | Purpose                                              |
-|-----------------------------|------------------------------------------------------|
-| `benchmark_fork`            | Run a fork latency benchmark                         |
-| `benchmark_stream`          | Run a STREAM Triad benchmark                         |
-| `benchmark_scale`           | Run a live-scale benchmark                           |
-| `docs_search`               | Search ChronoVM docs                                 |
-
-### 2.6 Swarms
-
-| Tool                        | Purpose                                              |
-|-----------------------------|------------------------------------------------------|
-| `swarm_fork`                | Fork 16 workers in parallel                          |
-| `swarm_merge`               | Merge 16 worker results                              |
-
-**Total: 25 tools.**
+| Tool | Purpose |
+|---|---|
+| `vm_fork` | Fork a live Linux 6.12 KVM microVM (full RAM + ChronoFS disk) in `~2 ms` (`base`, `coding-agent`, `smp-4vcpu`, `debian-glibc`, `ci-runner`, `web-preview`) |
+| `vm_exec` | Execute a shell command inside a live tenant-isolated Linux 6.12 microVM |
+| `vm_checkpoint` | Capture an incremental KVM dirty-page Merkle RAM+disk checkpoint in `~2–4 ms` |
+| `vm_stop` | Stop and reclaim a running microVM |
+| `sandbox_scale` | **Live zero-downtime vertical scaling**: vCPU hotplug (`1..8`), real `virtio-balloon` RAM (`256..16384 MiB` via `MADV_DONTNEED`), `net_mbps`, `disk_iops` |
+| `wasm_run` | Run a fuel-metered Tier 0 ChronoWasm capability isolate (`<0.5 ms`, `$0.50 / 1M` calls) |
+| `chronofs_diff` | Host-side `O(log N)` Merkle filesystem diff in `~9 µs` without guest exec |
+| `chronofs_merge` | 3-way Merkle filesystem merge across parallel agent forks in `~50 ms` without `git merge` |
+| `simulation_run` | Run a 5-scenario deterministic CI simulation matrix across forked microVMs |
+| `rl_rollout` | Execute a Best-of-N RLVR/GRPO rollout across forked VMs with tenant-scoped DPO pairs |
+| `gpu_status` | Inspect physical NVIDIA Blackwell GPU VRAM & teleport status (Pro/Scale/Enterprise) |
 
 ---
 
-## 3. Example Agent Flows
+## 3. Built-in MCP Prompts & Live Resources
 
-### 3.1 "Fork this sandbox 16 ways and merge the results"
+### 3.1 Interactive Prompts (`prompts/list`, `prompts/get`)
 
-```
-You: "Fork sandbox sb-123 16 ways, run `npm test` in each, merge the results."
+| Prompt | Arguments | What it guides your agent to do |
+|---|---|---|
+| `launch_coding_swarm` | `num_agents`, `task` | Fork `smp-4vcpu` base, fan out parallel child branches, live-scale heavy workers, 3-way merge via `chronofs_merge`, freeze at `$0/hr` for HITL review |
+| `estimate_swarm_pro_roi` | `num_agents`, `active_hours_per_day` | Call `agent_swarm_cost_calculator` + `get_pricing_and_pro_upgrade` and produce a head-to-head cost breakdown |
+| `audit_open_proof_security` | *(none)* | Read `chronovm://docs/proofs` and summarize Split-TCB, AnTT syscall contracts, and the 159/159 fuzz report |
+
+### 3.2 Live MCP Resources (`resources/list`, `resources/read`)
+
+- `chronovm://docs/agent-swarms` (`text/markdown`) — 10–100 parallel coding agent swarms architecture
+- `chronovm://docs/claude-code-swarms` (`text/markdown`) — Claude Code, LangGraph & OpenAI Agents multi-framework guide
+- `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 benchmarks
+- `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & fuzz results
+- `chronovm://pricing` (`application/json`) — Live Free / Pro / Scale plan schema & checkout API
+
+---
+
+## 4. Example Agent Flows
+
+### 4.1 Fan out a parallel coding swarm & 3-way merge
+
+```text
+You: "Fork smp-4vcpu into 4 parallel workers, run tests in each, scale any heavy builder to 8 vCPU / 16 GiB, and 3-way merge."
 
 Agent (via MCP):
-1. swarm_fork(base=sb-123, count=16)        -> 16 child sandboxes
-2. For each child: sandbox_execute(cmd="npm test")
-3. swarm_merge(base=sb-123, children=[...])  -> ~50 ms E2E
-4. Returns merged test results.
+1. vm_fork(template="smp-4vcpu")                     -> 2.75 ms live 4-vCPU / 8 GiB SMP fork
+2. vm_checkpoint(vm_id=..., ckpt_id="swarm-base")    -> ~4 ms incremental Merkle checkpoint
+3. sandbox_scale(vm_id=..., vcpus=8, mem_mib=16384)  -> live hotplug, zero reboot
+4. chronofs_diff / chronofs_merge                    -> 9 us host diff, ~50 ms 3-way merge
+5. sandbox_scale(vm_id=..., vcpus=1, mem_mib=2048)   -> reclaims 6.00 GiB via virtio-balloon
 ```
 
-### 3.2 "Scale this sandbox to 8 vCPU and shrink RAM to 2 GiB"
+### 4.2 Upgrade to Pro (`$149/mo` with `$150/mo` credit)
 
-```
-You: "Scale sb-123 to 8 vCPU and shrink RAM to 2048 MiB."
+Ask your agent to call `get_pricing_and_pro_upgrade`, or create a live Stripe Checkout session directly:
 
-Agent (via MCP):
-1. sandbox_scale(id=sb-123, op=vcpu_hotplug, target=8)    -> 5.7 ms
-2. sandbox_scale(id=sb-123, op=balloon_shrink, target_mib=2048)  -> 6.00 GiB reclaimed
-3. sandbox_scale(id=sb-123, op=balloon_grow, target_mib=8192)    -> 323 ms (optional)
-```
-
-### 3.3 "Freeze this sandbox for human review"
-
-```
-You: "Freeze sb-123 until I approve the PR."
-
-Agent (via MCP):
-1. sandbox_freeze(id=sb-123)    -> $0 idle (ChronoGate)
-2. (wait for human approval)
-3. sandbox_unfreeze(id=sb-123)  -> resume
-```
-
-### 3.4 "Upgrade to Pro"
-
-```
-You: "Upgrade to Pro."
-
-Agent (via MCP):
-1. billing_get()                -> shows current tier (Free)
-2. billing_upgrade_pro()        -> flips to Pro ($149/mo), applies $150 credit
+```bash
+curl -X POST https://chronovm.com/edge/v1/billing/checkout \
+  -H "Authorization: Bearer $CHRONOVM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"plan":"pro"}'
 ```
 
 ---
 
-## 4. Zero-Signup Playground
+## 5. Pricing Built for Agent Swarms
 
-For the first 5 minutes after your agent connects to `https://chronovm.com/mcp`,
-the following tools work **without an API key**:
+| Tier | Price | What you get |
+|---|---|---|
+| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep |
+| **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, 4–8 vCPU / 8–16 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
+| **Scale** | `$999/mo` | `$1,000/mo` credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs |
 
-- `sandbox_create_playground`
-- `sandbox_fork_playground`
-- `wasm_invoke_playground`
-- `sandbox_scale_playground`
-- `sandbox_merge_playground`
-
-This lets you (or your agent) try ChronoVM before signing up. After 5 minutes, the
-playground tools require an API key.
+Get started at [chronovm.com/studio](https://chronovm.com/studio) or upgrade at [chronovm.com/#pricing](https://chronovm.com/#pricing).
 
 ---
 
-## 5. Pricing + Upgrade
+## 6. Links & Verification
 
-| Tier             | Price          | What you get                                                                                                                                  |
-|------------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| **Free Starter** | `$0/mo`        | `$5` starter credit, 2 concurrent 1-2 vCPU / 2 GiB sandboxes, Tier 0 Wasm, MCP playground                                                    |
-| **Pro**          | **`$149/mo`**  | `$150` included compute credit, 32 concurrent sandboxes, 4-8 vCPU / 8-16 GiB live SMP forks, live zero-downtime scaling, 16-worker swarms + 3-way merge, Blackwell GPU teleport, ChronoGate HITL freeze |
-| **Scale**        | `$999/mo`      | Everything in Pro + higher concurrency caps, priority support, dedicated edge gateway                                                        |
-| **Enterprise**   | custom         | Dedicated single-tenant nodes, BYOC, SLA, custom compliance                                                                                   |
-
-Upgrade from inside the agent loop with `billing_upgrade_pro` or via REST:
-`POST /edge/v1/billing/upgrade-pro`.
-
----
-
-## 6. Links
-
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
-- Comparison: Modal — [compare_modal.md](./compare_modal.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Python SDK: `chronovm` v0.4.0 on PyPI
-- TypeScript SDK: `@chronovm/sdk` v0.4.0 on npm
-- MCP package: `@chronovm/mcp` on npm
-- MCP endpoint: `https://chronovm.com/mcp`
+- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.0`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
+- TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
+- SDKs, 6 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
+- Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
+- Comparisons: [vs E2B](./compare_e2b.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
