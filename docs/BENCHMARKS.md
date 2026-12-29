@@ -393,11 +393,11 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 | **Pause / Resume** | **`99.91`** (`pause 8.6 ms` · `resume 7.2 ms`) | Kedge `99.88` | **NEW `#1`** |
 | **Fidelity** (`tmpfs + rootfs + live_proc`) | **`99.84`** (`100%` state preserved · `9.0 ms / 7.9 ms`) | Kedge `99.62` | **NEW `#1`** |
 | **Reliability** (`20×` create → exec → destroy) | **`100.0%` (`20/20`) · `63.4 ms` p50** (`64.8 ms` p95) | Floo `100% @ 367 ms` | **NEW `#1` (`5.8×` faster)** |
-| **Filesystem I/O (`fsync`)** | **`93.92`** (`518.0 ms`) · `default`: `1,654 ms` (`82.87`) | Kedge `92.60` | **NEW `#1` on `fsync`** |
+| **Filesystem I/O (`fsync` / `default`)** | **`94.61`** (`fsync 453.7 ms`) · **`86.13`** (`default 1,286.1 ms`, `#2`) | Kedge `92.60` / Amber `82.62` | **NEW `#1` on `fsync` (`+2.01` pts)** · **`#2` on `default`** |
 | **OS Capabilities (`docker-preflight.sh`)** | **`100.00%`** (`60 PASS · 0 WARN · 0 FAIL`) | LithosAI `100.00` | **TIED `#1`** — full cgroups v2, Netfilter, OverlayFS, FUSE, TUN |
 | **CI Capabilities (Docker-in-KVM)** | **`100.00%` (`5/5`) PASS** | LithosAI `100.00` | **TIED `#1`** — `dockerd`, `pull alpine`, `run+42`, `-v`, bridge net |
 | **Snapshot Fanout (`5×`)** | **`99.86`** (`restoreMax 15.0 ms` · `wall 48.2 ms`) | Kedge `99.86` | **TIED `#1`** |
-| **OCI Boot TTI (`ubuntu:24.04`)** | **`98.91`** (`5/5` verified `Ubuntu 24.04.5 LTS` · `66.1 ms` med · `66.6 ms` p95) | Kedge `99.79` / LithosBox `98.87` | **`#2` worldwide** — zero-ext4 ChronoFS + warm OCI Merkle fork |
+| **OCI Boot TTI (`ubuntu:24.04`)** | **`98.93`** (`5/5` verified `Ubuntu 24.04.5 LTS` · `63.2 ms` med · `66.8 ms` p95) | Kedge `99.79` / LithosBox `98.87` | **`#2` worldwide** — zero-ext4 ChronoFS + warm OCI Merkle fork (`4.0 ms` create) |
 | **RootFS Throughput (`512 MiB` `conv=fsync` + cold read)** | **`1.15 GB/s` write (`0.44 s`) · `1.01 GB/s` read (`0.51 s`)** | — | **5.4× faster** via Slot-1 2 MiB THP + coalesced `virtio-blk` |
 | **Persistent Volumes (`512 MiB` `/workspace/vol`)** | **`1.23 GB/s` write (`0.42 s`) · `1.49 GB/s` read (`0.34 s`)** | — | **5.7× faster** — coalesced 1 MiB CoW spill + 2 MiB THP |
 | **Burst TTI (`10×` concurrent)** | **`10/10` (`100%`) · `164.3 ms` p50** (`smp-4vcpu`, `206.8 ms` wall · `177.2 ms` max) | Kedge `99.6` | `100%` reliable concurrent 4-vCPU SMP burst (`0.0%` idle host CPU) |
@@ -416,10 +416,10 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **5-Minute Migration Guide (E2B / Daytona / Modal / Agent37):** [/docs/migrate](/docs/migrate)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
-- MCP guide: [mcp.md](./mcp.md)
-- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
-- Comparison: Daytona — [compare-daytona.md](./compare-daytona.md)
-- Comparison: Modal — [compare-modal.md](./compare-modal.md)
-- Comparison: Agent37 — [compare-agent37.md](./compare-agent37.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
+- Comparison: Modal — [compare_modal.md](./compare_modal.md)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
 - Security whitepaper & 159/159 fuzz report: [/docs/security](/docs/security) · [/docs/proofs](/docs/proofs)
