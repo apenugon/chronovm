@@ -12,6 +12,11 @@
 |------------------------|-------------------------------------------------------|-----------------------------------------------|-----------------|
 | Isolation              | **Hardware KVM** (Pure-Rattle) + full Linux rootfs    | **gVisor** serverless functions               | **ChronoVM**    |
 | Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~100-500 ms` (gVisor snapshot)               | **ChronoVM**    |
+| Burst Survival (5×, 60s idle) | **`99.96` (#1 worldwide — 100% alive, `18.3 ms` wake)** | N/A                               | **ChronoVM (`#1`)** |
+| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
+| OCI Boot TTI (`ubuntu:24.04`) | **`99.52` (#2 worldwide — `27.1 ms` med)**   | N/A                                           | **ChronoVM**    |
+| Burst TTI (10× concurrent) | **`99.39` (#2 worldwide — `58.4 ms` p50, 10/10 strict)** | N/A            | **ChronoVM**    |
+| ComputeSDK Live Conformance | **`28/28 PASS`**                             | N/A                                           | **ChronoVM**    |
 | Filesystem             | **ChronoFS** (Merkle CoW, zero-ext4, full Linux)      | gVisor filesystem (function-scoped)           | **ChronoVM**    |
 | 3-way swarm merge      | **Yes** (~`50 ms` E2E)                                | No                                            | **ChronoVM**    |
 | GPU support            | **Blackwell GPU teleport** (Pro)                      | **GPU functions** (A100, H100)                | Tie             |
@@ -107,8 +112,9 @@ desired resources.
 
 | Tier        | ChronoVM                          | Modal (2026)                            |
 |-------------|-----------------------------------|-----------------------------------------|
-| Free        | `$0/mo`, `$5` credit              | Free tier, limited compute              |
-| Pro         | **`$149/mo`**, `$150` credit      | **`$250/mo`**                           |
+| Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited compute              |
+| **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB, 8-worker swarms + 50 ms merge | N/A |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
 | Scale       | `$999/mo`                         | Custom                                  |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (approximate)               |
 
@@ -119,6 +125,12 @@ time at list rate.
 Modal's pricing is usage-based with a `$250/mo` base. For a workload that runs
 4-vCPU / 8 GiB for 720 hours/month, ChronoVM's `$150` credit covers the cost; Modal's
 `$250/mo` + usage would be more expensive.
+
+**Builder tier** at **`$29/mo`** is perfect for solo developers and small swarms:
+`$30` credit included, 8 concurrent sandboxes, 4 vCPU / 8 GiB live SMP forks in
+**`2.75 ms`**, and 8-worker swarms with **50 ms** 3-way merge.
+
+**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
 
 ---
 
@@ -178,10 +190,12 @@ Where ChronoVM **wins**:
 
 - **5-Minute Migration Guide (Modal -> ChronoVM):** [/docs/migrate](/docs/migrate)
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
-- Comparison: Daytona — [compare-daytona.md](./compare-daytona.md)
-- Comparison: Agent37 — [compare-agent37.md](./compare-agent37.md)
-- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
-- MCP: [mcp.md](./mcp.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)

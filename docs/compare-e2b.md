@@ -15,7 +15,11 @@
 | ComputeSDK Snapshot / Pause-Resume | **`99.93` (`6.9 ms` ckpt / `4.7 ms` restore)** · **`99.91` (`8.6 / 7.2 ms`)** | Slower ext4 snapshot / pause | **ChronoVM (`#1`)** |
 | ComputeSDK File API (`40 KiB → 128 MiB`) | **`100.00 / 100` (`rankScore 200.0`, `128 MiB` in `1.98 s`)** | Slower HTTP upload/download | **ChronoVM (`#1`)** |
 | ComputeSDK Reliability (`20/20`) | **`100%` @ `63.4 ms` p50** | Higher create+exec p50 | **ChronoVM (`#1`)** |
-| OCI Boot TTI (`ubuntu:24.04`) | **`98.91` (`66.1 ms` med, zero-ext4 ChronoFS CAS)** | Pre-built E2B template required | **ChronoVM** |
+| OCI Boot TTI (`ubuntu:24.04`) | **`99.52` (#2 worldwide — `27.1 ms` med, 2.0-4.6 ms create)** | Pre-built E2B template required | **ChronoVM** |
+| Burst Survival (5×, 60s idle) | **`99.96` (#1 worldwide — 100% alive, `18.3 ms` wake, `2.2 ms` destroy)** | N/A | **ChronoVM (`#1`)** |
+| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)** | N/A | **ChronoVM (`#1`)** |
+| Burst TTI (10× concurrent) | **`99.39` (#2 worldwide — `58.4 ms` p50, 10/10 strict)** | N/A | **ChronoVM** |
+| ComputeSDK Live Conformance | **`28/28 PASS`** | N/A | **ChronoVM** |
 | Docker-in-KVM & OS Capabilities | **`5/5` CI (`100%`) · `60/60` OS (`100%`) · Full CRIU** | Limited nested Docker/CRIU | **ChronoVM (`#1`)** |
 | Isolation              | Hardware KVM (Pure-Rattle, AnTT-proved)   | Firecracker microVM (KVM) + ext4             | Tie (both KVM)  |
 | Disk model             | **ChronoFS** (Merkle CoW, zero-ext4)      | ext4 snapshot + copy-on-write                | **ChronoVM**    |
@@ -23,7 +27,7 @@
 | 3-way swarm merge      | **Yes** (~`50 ms` E2E, `9 us` host diff)  | No (manual)                                  | **ChronoVM**    |
 | Idle HITL freeze       | **`$0` idle** (ChronoGate)                | Pay-per-second while paused                  | **ChronoVM**    |
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
-| Pricing & Builder/Pro  | **Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU)** | Pro `$150/mo` + usage | **ChronoVM** |
+| Pricing & Builder/Pro  | **Free Starter `$0/mo` · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU)** | Pro `$150/mo` + usage | **ChronoVM** |
 | Language SDKs          | Python `chronovm` v0.4.0, TS `@chronovm/sdk` v0.4.0, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
 | MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 13 resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
@@ -119,8 +123,9 @@ materially cheaper.
 
 | Tier        | ChronoVM                          | E2B (2026, approximate)              |
 |-------------|-----------------------------------|--------------------------------------|
-| Free        | `$0/mo`, `$5` credit, 2 conc.     | Free tier, limited concurrency       |
-| Pro         | **`$149/mo`**, `$150` credit      | ~`$150/mo`, usage-based              |
+| Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited concurrency       |
+| **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + 50 ms 3-way merge | N/A |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
 | Scale       | `$999/mo`                         | Custom                               |
 | Enterprise  | Custom (BYOC)                     | Custom                               |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (list)                   |
@@ -129,6 +134,12 @@ ChronoVM's Pro tier at `149/mo` is cheaper than E2B's Pro and includes
 **`$150` compute credit** (vs E2B's usage-based billing). For a workload that
 runs 4-vCPU / 8 GiB sandboxes for ~12,400 hours/month, the included credit covers
 the full Pro cost.
+
+**Builder tier** at **`$29/mo`** is perfect for solo developers and small swarms:
+`$30` credit included, 8 concurrent sandboxes, 4 vCPU / 8 GiB live SMP forks in
+**`2.75 ms`**, and 8-worker swarms with **50 ms** 3-way merge.
+
+**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
 
 ---
 
@@ -192,10 +203,12 @@ Where ChronoVM **wins**:
 
 - **5-Minute Migration Guide (E2B -> ChronoVM):** [/docs/migrate](/docs/migrate)
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- Comparison: Agent37 — [compare-agent37.md](./compare-agent37.md)
-- Comparison: Daytona — [compare-daytona.md](./compare-daytona.md)
-- Comparison: Modal — [compare-modal.md](./compare-modal.md)
-- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
-- MCP Setup: [mcp.md](./mcp.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
+- Comparison: Modal — [compare_modal.md](./compare_modal.md)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP Setup: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)

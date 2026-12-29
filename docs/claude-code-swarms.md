@@ -192,23 +192,39 @@ confidence the CoW logic won't corrupt state—AnTT provides that without exposi
 
 | Workload                             | ChronoVM         | Traditional      | Speedup         |
 |--------------------------------------|------------------|------------------|-----------------|
+| **Burst Survival (5x, 60s idle)**    | **99.96** (#1 worldwide) | N/A       | **100% alive, 18.3 ms wake** |
+| **FS-IO [fsync] (durable SQLite)**   | **94.61** (#1 worldwide) | N/A       | **453.7 ms**    |
+| **OCI Boot TTI (ubuntu:24.04)**      | **99.52** (#2 worldwide) | N/A       | **27.1 ms p50** |
+| **Burst TTI (10x concurrent)**       | **99.39** (#2 worldwide) | N/A       | **58.4 ms p50** |
 | 30-agent swarm boot                  | **82 ms**        | 5–15 min         | **100–500×**    |
 | 3-way merge (parallelism 3)          | **213.337 ms**   | 30+ s            | **~150×**       |
 | Fork 1 worker (4 vCPU / 8 GiB)       | **2.751 ms**     | 10–30 s          | **3,600–10,000×** |
 | Live scale 1→8 vCPU                  | **5.7 ms**       | 10–30 s (recreate) | **~2,000×**   |
 | HITL approval pause                  | **$0/hr** idle   | $0.10–0.30/hr    | **100% saved**  |
 
+Full live conformance: **28/28 PASS** — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+
 ---
 
-## 7. Pro Plan: $149/mo + $150/mo Credit
+## 7. Pricing & Plans: Free Starter to Pro
 
-For heterogeneous swarms, Pro is **$149/mo** with $150/mo included compute:
+### Free Starter ($0/mo — No Credit Card)
+- **$5 starter credit**, 2 concurrent sandboxes
+- **1-click GitHub OAuth:** [https://chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- Python SDK: `pip install chronovm`
 
-- **32 concurrent VMs:** 10 Claude, 10 LangGraph, 10 OpenAI, 2 spare.
-- **Up to 8 vCPU / 16 GiB SMP:** Full compilers, GPU training, native tools.
-- **Live dynamic scaling:** Hotplug vCPU/RAM, no reboot.
+### Builder ($29/mo — Solo & Small Swarms)
+- **$30/mo included credit**, 8 concurrent sandboxes
+- 8-worker swarms + 50 ms merge → [https://chronovm.com/builder](https://chronovm.com/builder)
+
+### Pro ($149/mo — Most Popular)
+- **$150/mo included credit**, 32 concurrent sandboxes
+- Up to 8 vCPU / 16 GiB SMP: Full compilers, GPU training, native tools.
+- Live dynamic scaling: Hotplug vCPU/RAM, no reboot.
+- **16-worker swarms** with 50 ms merge.
 - **Blackwell GPU teleport:** Fork CPU sandboxes onto Blackwell GPU nodes on demand.
 - **$0.00/hr HITL freeze:** ChronoGate pauses agents awaiting human approval at zero idle cost.
+- → [https://chronovm.com/pro](https://chronovm.com/pro)
 
 Active KVM compute on Pro is **$0.015/hr** for 4 vCPU / 8 GiB (50% cheaper than Agent37/E2B),
 and **$150/mo** of compute credit is included in the **$149/mo** subscription.

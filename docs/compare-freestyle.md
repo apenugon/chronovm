@@ -33,7 +33,19 @@ fork latency.
 latency). **Blaxel wins** the single-sandbox interactive wake case at `~25 ms`,
 on a shipping product.
 
-## 2. Multi-Branch Merge — 3-Way Merkle vs Git Backplanes
+## 2. Verified Benchmark Rankings (us-east-1, ComputeSDK)
+
+ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-29):
+
+| Benchmark | ChronoVM | Global Rank | Details |
+|-----------|----------|------------|---------|
+| **Burst Survival** (5×, 60s idle) | **99.96** | **#1 worldwide** | 100% alive, `18.3 ms` median wake, `2.2 ms` destroy |
+| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **OCI Boot TTI** (ubuntu:24.04) | **99.52** | **#2 worldwide** | `27.1 ms` median, `2.0–4.6 ms` create |
+| **Burst TTI** (10× concurrent) | **99.39** | **#2 worldwide** | `58.4 ms` p50, `10/10` strict pass |
+| **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
+
+## 3. Multi-Branch Merge — 3-Way Merkle vs Git Backplanes
 
 Both reconcile parallel work through Git: Freestyle's whole model is Git-backed
 preview environments (branch → environment); Blaxel agent state that must be
@@ -103,6 +115,8 @@ approvals at `$0/hr` — a cost structure neither competitor ships.
 |------------------|--------------------------------------------------|-------------------|----------------------|
 | Active compute   | **`$0.015/hr`** 4 vCPU / 8 GB on Pro             | usage-based       | usage-based          |
 | Idle / paused    | **`$0.00/hr`** (ChronoGate freeze)               | billed per env    | standby billing      |
+| Free Starter     | **`$5` credit**, 2 sandboxes, [GitHub OAuth](https://chronovm.com/edge/auth/github/start) | — | — |
+| Builder ($29/mo) | **`$30/mo` credit**, 8 sandboxes, `2.75 ms` forks, 8-worker swarms + `50 ms` merge | — | — |
 | Pro plan         | **`$149/mo`** + **`$150`** credit                 | per-usage / teams | startup + usage tiers |
 | Pro concurrency  | **32 concurrent** sandboxes, 16-worker swarms + 3-way merge, **Blackwell GPU teleport** | per-org limits | per-org limits |
 
@@ -189,13 +203,16 @@ Where ChronoVM **wins**:
 
 ## 10. Links
 
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
+- Python SDK: `pip install chronovm`
 - 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
-- Agent swarms guide: [agent-swarms.md](./agent-swarms.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
-- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
-- MCP guide: [mcp.md](./mcp.md)
-- Comparison: Fly.io Sprites — [compare-fly-sprites.md](./compare-fly-sprites.md)
-- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
+- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Proofs: [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs)
 - MCP endpoint: `https://chronovm.com/mcp`

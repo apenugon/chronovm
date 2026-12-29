@@ -54,6 +54,8 @@ client = ChronoVMClient()
 act = TemporalIdempotentActivity(client)
 ```
 
+Install with `pip install chronovm`; mint a key in 1 click via **GitHub OAuth Free Start** ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start).
+
 `TemporalIdempotentActivity` derives a stable ChronoVM idempotency key from
 `(workflow_id, activity_id)` — e.g. `temporal-exec:wf-1:a-1` — so every method is retry-safe
 by construction. Call it from inside a Temporal activity:
@@ -95,6 +97,8 @@ stored result without touching the VM or the downstream system.
 | 2nd-gen live SMP checkpoint | **4.012 ms** |
 | Child fork from scaled parent | **3.901 ms** |
 | End-to-end 3-way Merkle merge | **~50 ms** (host-side diff: **9 μs**, zero `git merge` conflicts) |
+| Burst Survival score (5×, 60 s idle, AWS us-east-1, verified 2026-12-29) | **#1 worldwide: 99.96** — 100% alive, 18.3 ms median wake, 2.2 ms destroy ([benchmarks](https://chronovm.com/docs/benchmarks)) |
+| FS-IO [fsync] durable SQLite (same run) | **#1 worldwide: 94.61** — 453.7 ms; 28/28 Live Conformance PASS |
 | Live vCPU hotplug 1 ↔ 8 | **5.7 ms**, no reboot |
 | virtio-balloon RAM reclaim (8192 → 2048 MiB) | **6.00 GiB** reclaimed via `madvise(MADV_DONTNEED)` |
 | Tier 0 ChronoWasm validation | **<0.5 ms** per call, **$0.50 / 1M calls** |
@@ -180,10 +184,15 @@ MCP: `https://chronovm.com/mcp` (`io.github.apenugon/chronovm`).
 
 ## Pricing: which plan for your swarm?
 
+Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit card)**: $5 starter credit, 2 concurrent sandboxes. Solo & small swarms fit **Builder ($29/mo, includes $30/mo credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge)**.
+
 | Plan | Price | Concurrent sandboxes | Standout feature |
 |---|---|---|---|
-| **Pro** | **$149/mo** (includes **$150 credit**) | **32** | Blackwell GPU teleport |
+| **Builder** | **$29/mo** (includes **$30 credit**) | **8** | 8-worker swarms + 50 ms merge |
+| **Pro** | **$149/mo** (includes **$150 credit**) — most popular | **32** | Blackwell GPU teleport |
 | **Scale** | **$999/mo** | **128** | Dedicated nodes |
 
+- **Verified 2026 benchmarks:** #1 worldwide Burst Survival (5×, 60 s idle) — **99.96** (100% alive, 18.3 ms median wake) · #1 worldwide FS-IO [fsync] durable SQLite — **94.61** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- 1-click GitHub OAuth Free Start: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)

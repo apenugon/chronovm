@@ -104,9 +104,24 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
   - 32 concurrent sandboxes, `4–8 vCPU / 8–16 GiB` live SMP forks, live zero-reboot `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, `$0/hr` HITL freeze, and Blackwell GPU teleport.
   - Running **16 parallel 4-vCPU workers × 25 PR swarms/day** (2,000 active worker-hrs/mo) consumes only **`$30` of your `$150` included credit** -> **`$149/mo` flat** vs **`$403–$1,600+/mo`** on unshared 4-vCPU cloud sandboxes or larger CI runners (**63–91% cheaper**).
 
+### Free & Builder Tiers for Smaller PR Swarms
+
+**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) | Python SDK: `pip install chronovm`
+
+**Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
+
 ---
 
-## 5. Next Steps
+## 5. Verified Benchmarks & Next Steps
+
+### ComputeSDK Public Benchmark Leadership (2026-12-29, AWS us-east-1)
+
+- **Burst Survival (5x, 60s idle):** 99.96 (#1 worldwide) — 100% alive, 18.3 ms median wake, 2.2 ms destroy
+- **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
+- **OCI Boot TTI (ubuntu:24.04):** 99.52 (#2 worldwide) — 27.1 ms median
+- **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+
+### Next Steps
 
 - **Launch ChronoVM Pro ($149/mo · $150 Credit Included):** [/pro](/pro)
 - **Calculate your exact CI Swarm savings:** [/pricing](/pricing)

@@ -32,6 +32,8 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 ### 1.2 Add your API key for full live KVM microVMs & swarms
 
+**1-click GitHub OAuth (Free Starter, `$0/mo`, `$5` starter credit, no credit card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+
 Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — or launch [Pro ($149/mo w/ $150 credit)](https://chronovm.com/studio?tab=billing&mode=register&plan=pro) directly — mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
 
 ```json
@@ -67,7 +69,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | Tool | Purpose |
 |---|---|
 | `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
-| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`2.751 ms` 4-vCPU/8 GiB SMP fork, `49.5 GB/s` STREAM Triad, `50 ms` 3-way merge) vs E2B, Agent37, Daytona, Modal |
+| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.96` Burst Survival #1, `94.61` FS-IO [fsync] #1, `99.52` OCI Boot TTI #2, `99.39` Burst TTI #2, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
 | `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
 | `get_pricing_and_pro_upgrade` | Return Free Starter, Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
 
@@ -148,12 +150,14 @@ curl -X POST https://chronovm.com/edge/v1/billing/checkout \
 
 | Tier | Price | What you get |
 |---|---|---|
-| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep |
-| **Builder** | **`$29/mo`** | **`$30/mo` included compute credit**, 8 concurrent sandboxes (up to 4 vCPU / 8 GiB SMP), live zero-downtime scaling, 50 ms 3-way swarm merge, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
+| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep, 1-click GitHub OAuth: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) |
+| **Builder** | **`$29/mo`** | **`$30/mo` included compute credit**, 8 concurrent sandboxes (up to 4 vCPU / 8 GiB SMP), 8-worker swarms + 50 ms 3-way merge, live zero-downtime scaling, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, 4–8 vCPU / 8–16 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Scale** | `$999/mo` | `$1,000/mo` credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs |
 
-Get started at [chronovm.com/studio](https://chronovm.com/studio), launch [Builder ($29/mo)](https://chronovm.com/builder), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro).
+Get started at [chronovm.com/studio](https://chronovm.com/studio), 1-click GitHub OAuth Free Start at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start), launch [Builder ($29/mo)](https://chronovm.com/builder), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro).
+
+Python SDK: `pip install chronovm`
 
 ---
 
@@ -163,5 +167,5 @@ Get started at [chronovm.com/studio](https://chronovm.com/studio), launch [Build
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 - TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
 - SDKs, 10 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Guides: [Agent Swarms](./agent-swarms.md) · [Claude & LangGraph Swarms](./claude-code-swarms.md) · [Temporal Swarms](./temporal-swarms.md) · [Benchmarks](./BENCHMARKS.md) · [Full LLM Reference](../llms-full.txt)
-- Comparisons: [vs E2B](./compare-e2b.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md)
+- Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
+- Comparisons: [vs E2B](./compare_e2b.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)

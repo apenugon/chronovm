@@ -30,7 +30,31 @@
 
 ---
 
-## 3. Drop-In TypeScript (`@chronovm/sdk`) for Vercel AI SDK Swarms
+## 3. Verified Benchmark Rankings (us-east-1, ComputeSDK)
+
+ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-29):
+
+| Benchmark | ChronoVM | Global Rank | Details |
+|-----------|----------|------------|---------|
+| **Burst Survival** (5×, 60s idle) | **99.96** | **#1 worldwide** | 100% alive, `18.3 ms` median wake, `2.2 ms` destroy |
+| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **OCI Boot TTI** (ubuntu:24.04) | **99.52** | **#2 worldwide** | `27.1 ms` median, `2.0–4.6 ms` create |
+| **Burst TTI** (10× concurrent) | **99.39** | **#2 worldwide** | `58.4 ms` p50, `10/10` strict pass |
+| **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
+
+---
+
+## 4. Pricing Tiers (Free → Builder → Pro)
+
+| Tier | Price | Credit | Concurrency | Key Features | Link |
+|------|-------|--------|------------|--------------|------|
+| **Free Starter** | `$0/mo` | `$5` | 2 sandboxes, 4 vCPU / 8 GiB, `$0` idle | 1-click [GitHub OAuth](https://chronovm.com/edge/auth/github/start) | |
+| **Builder** | `$29/mo` | `$30/mo` | 8 sandboxes, `2.75 ms` forks | 8-worker swarms + `50 ms` 3-way merge | [chronovm.com/builder](https://chronovm.com/builder) |
+| **Pro** | `$149/mo` | `$150/mo` | 32 sandboxes, 8 vCPU / 16 GiB, 16-worker swarms | Blackwell GPU teleport, `0-downtime` scaling | [chronovm.com/pro](https://chronovm.com/pro) |
+
+---
+
+## 5. Drop-In TypeScript (`@chronovm/sdk`) for Vercel AI SDK Swarms
 
 Already using **Vercel AI SDK** (`ai` v4/v5)? You do not need to lock your agent swarm into single-branch sandboxes. ChronoVM ships first-class `createVercelAiTools(cvm)` in [`@chronovm/sdk`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm):
 
@@ -66,7 +90,7 @@ await cvm.edge.sleep(base.vmId);
 
 ---
 
-## 4. When to Choose Each Platform
+## 6. When to Choose Each Platform
 
 - **Choose Vercel Sandbox** if your entire app lives on Vercel and you only need occasional single-turn code execution without live RAM forks, parallel swarm merges, or GPUs.
 - **Choose Cloudflare Sandboxes** if your workload is tightly coupled to Cloudflare Durable Objects and Workers networking with single-container lifecycles.
@@ -74,10 +98,13 @@ await cvm.edge.sleep(base.vmId);
 
 ---
 
-## 5. Try ChronoVM in 30 Seconds
+## 7. Try ChronoVM in 30 Seconds
 
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - **Zero-signup live 3-way merge playground:** [chronovm.com/#playground](https://chronovm.com/#playground)
+- **Start Builder (`$29/mo` with `$30/mo` included credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Start Pro (`$149/mo` with `$150/mo` included compute credit):** [chronovm.com/pro](https://chronovm.com/pro)
+- **Python SDK:** `pip install chronovm`
 - **5-Minute Migration Guide:** [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **Runnable Vercel AI SDK Swarm Cookbook:** [examples/vercel-ai-swarm](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm)

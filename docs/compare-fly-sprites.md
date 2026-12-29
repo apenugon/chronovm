@@ -29,7 +29,21 @@ For a 16-worker swarm this is the whole game: ChronoVM fans out 16 children in
 
 **Winner: ChronoVM** — ~36–325× faster per worker, and the fork carries live RAM.
 
-## 2. 3-Way Merkle Filesystem Merge vs Manual Git
+## 2. Verified Benchmark Rankings (us-east-1, ComputeSDK)
+
+ChronoVM has verified #1 or #2 worldwide rankings on the ComputeSDK public benchmarks (measured 2026-12-29):
+
+| Benchmark | ChronoVM | Global Rank | Details |
+|-----------|----------|------------|---------|
+| **Burst Survival** (5×, 60s idle) | **99.96** | **#1 worldwide** | 100% alive, `18.3 ms` median wake, `2.2 ms` destroy |
+| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **OCI Boot TTI** (ubuntu:24.04) | **99.52** | **#2 worldwide** | `27.1 ms` median, `2.0–4.6 ms` create |
+| **Burst TTI** (10× concurrent) | **99.39** | **#2 worldwide** | `58.4 ms` p50, `10/10` strict pass |
+| **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
+
+No other platform publishes a comparable multi-dimensional verified benchmark ranking with live conformance.
+
+## 3. 3-Way Merkle Filesystem Merge vs Manual Git
 
 Sprites workers each get their own VM; combining their work means shipping
 diffs/files out and merging with Git (or application code). Conflicts are the
@@ -95,6 +109,8 @@ verification/fuzz posture.
 |------------------------------|------------------------------------------|------------------------------------------|
 | 4-vCPU / 8 GiB KVM, list     | **`$0.01208/hr`** (`$0.0011/vCPU-hr` + `$0.00096/GB-hr`) | **`$0.0385/vCPU-hr`** → `$0.154/hr` at 4 vCPU |
 | Idle / paused                | **`$0.00/hr`** (ChronoGate, auto-sleep)  | billed while paused                      |
+| Free Starter                 | **`$5` credit**, 2 sandboxes, 4 vCPU / 8 GiB, [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) | none |
+| Builder ($29/mo)             | **`$30/mo` credit**, 8 sandboxes, `2.75 ms` forks, 8-worker swarms + `50 ms` merge | none |
 | Pro plan                     | **`$149/mo`** + **`$150`** included credit | usage-based, no included-credit plan   |
 | Pro concurrency              | **32 concurrent** swarm VMs, up to 8 vCPU / 16 GiB, 16-worker swarms + merge, Blackwell GPU teleport | per-org limits |
 
@@ -151,7 +167,7 @@ Where ChronoVM **loses** to Fly.io Sprites today:
 3. **Ecosystem breadth.** Fly ships Postgres, volumes, private networking, and
    WireGuard mesh alongside Sprites; ChronoVM's surface is narrower.
 4. **In-VM workload coverage.** ChronoVM's benchmark harness skipped Node,
-   SQLite, git, Better Auth workloads (see `BENCHMARKS.md` §9).
+   SQLite, git, Better Auth workloads (see `docs_benchmarks.md` §9).
 
 Where ChronoVM **wins**:
 
@@ -165,12 +181,15 @@ Where ChronoVM **wins**:
 
 ## 8. Links
 
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
+- Python SDK: `pip install chronovm`
 - 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
-- Agent swarms guide: [agent-swarms.md](./agent-swarms.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
-- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
-- MCP guide: [mcp.md](./mcp.md)
-- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
-- Comparison: Agent37 — [compare-agent37.md](./compare-agent37.md)
+- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
 - Security whitepaper: [chronovm.com/docs/security](https://chronovm.com/docs/security)

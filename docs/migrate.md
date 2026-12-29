@@ -1,6 +1,8 @@
 # 5-Minute Migration Guide: Moving Agent Swarms from E2B, Daytona, Modal & Agent37 to ChronoVM
 
-Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
+Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.96` Burst Survival, `94.61` FS-IO [fsync], `99.52` OCI Boot TTI, `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
+
+**Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)) → `pip install chronovm` → fork your first sandbox.
 
 ---
 
@@ -12,6 +14,8 @@ pip install chronovm
 
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
 # @computesdk/chronovm — drop-in ComputeSDK provider for ChronoVM
+# Verified AWS us-east-1 benchmarks: 99.96 Burst Survival #1, 94.61 FS-IO #1,
+# 99.52 OCI Boot TTI #2, 99.39 Burst TTI #2 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
 npm i https://github.com/apenugon/chronovm/releases/download/v0.4.1/chronovm-sdk-0.4.1.tgz
@@ -20,7 +24,7 @@ npm i https://github.com/apenugon/chronovm/releases/download/v0.4.1/chronovm-sdk
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
-Get your API key in 1 click via **GitHub OAuth** ($5 starter credit, **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder](https://chronovm.com/builder), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro](https://chronovm.com/pro)).
+Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder](https://chronovm.com/builder), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro](https://chronovm.com/pro)).
 
 ---
 
@@ -158,5 +162,5 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 
 1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground) or `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
 2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
-3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro](https://chronovm.com/pro).
+3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro](https://chronovm.com/pro). · **Free Start (1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).

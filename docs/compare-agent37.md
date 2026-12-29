@@ -14,6 +14,11 @@
 |---------------------------------------------|-----------------------|-------------------------|-------------------------|-----------------|
 | 4-vCPU / 8 GiB fork p50                     | **`2.751 ms`**        | `~1,290 ms` (create)    | `~1,290 ms` (create)    | **ChronoVM** (~470×) |
 | STREAM Triad (4-vCPU / 8 GiB)               | **`49,538.5 MB/s`**   | `31,055 MB/s`           | `30,657 MB/s`           | **ChronoVM** (~1.6×) |
+| Burst Survival (5×, 60s idle)               | **`99.96`** (#1) — 100% alive, `18.3 ms` wake | N/A            | N/A                     | **ChronoVM** |
+| FS-IO [fsync] (durable SQLite)              | **`94.61`** (#1) — `453.7 ms` | N/A            | N/A                     | **ChronoVM** |
+| OCI Boot TTI (`ubuntu:24.04`)               | **`99.52`** (#2) — `27.1 ms` med | N/A            | N/A                     | **ChronoVM** |
+| Burst TTI (10× concurrent)                  | **`99.39`** (#2) — `58.4 ms` p50, 10/10 strict | N/A           | N/A                     | **ChronoVM** |
+| ComputeSDK Live Conformance                 | **`28/28 PASS`**      | N/A                     | N/A                     | **ChronoVM** |
 | HTTPS (GitHub, in-VM)                       | `54.99 ms`            | `34.3 ms` (gVisor)      | `34.3 ms` (gVisor)      | **Agent37**     |
 | HTTPS (api.github.com)                      | `54.43 ms`            | `22.71 ms` (gVisor)     | `22.71 ms` (gVisor)     | **Agent37**     |
 | 3-way disk fork                             | `213.337 ms`          | `30,000 ms`             | n/a                     | **ChronoVM** (~140×) |
@@ -214,15 +219,29 @@ Where ChronoVM **wins**:
 
 ---
 
-## 11. Next Steps & Links
+## 11. Quick Start
+
+| Tier        | ChronoVM                                                   |
+|-------------|------------------------------------------------------------|
+| Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep |
+| **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + 50 ms 3-way merge |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze |
+
+**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
+
+---
+
+## 12. Next Steps & Links
 
 - **5-Minute Migration Guide (Agent37 -> ChronoVM):** [/docs/migrate](/docs/migrate)
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
-- Comparison: Daytona — [compare-daytona.md](./compare-daytona.md)
-- Comparison: Modal — [compare-modal.md](./compare-modal.md)
-- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
-- MCP: [mcp.md](./mcp.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
+- Comparison: Modal — [compare_modal.md](./compare_modal.md)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
 - Benchmark suite: `bench/agent37_comparison_results.json`

@@ -47,11 +47,15 @@ ChronoVM forks a warm microVM (RAM + disk, via Merkle CoW) in **`2.75 ms`** medi
   full memory bandwidth, not a degraded copy.
 - 16 forks ≈ **`44 ms`** of total fork latency, vs `160–480 s` of container boots.
 - **Live AWS `us-east-1` ComputeSDK Verified Numbers (`https://chronovm.com`):**
+  - **Burst Survival (5×, 60 s idle):** **`99.96`** (`#1` worldwide — `100%` alive, `18.3 ms` median wake, `2.2 ms` destroy)
+  - **FS-IO [fsync] (durable SQLite):** **`94.61`** (`#1` worldwide — `453.7 ms`)
+  - **OCI Boot TTI (`ubuntu:24.04`):** **`99.52`** (`#2` worldwide — `27.1 ms` median)
+  - **Burst TTI (10× concurrent):** **`99.39`** (`#2` worldwide — `58.4 ms` p50, `10/10` strict pass)
+  - **Live Conformance:** **`28/28` PASS** ([chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks))
   - **Snapshot (`sandbox-snapshot`):** **`99.93`** (`#1` — `create 2.1 ms`, `ckpt 6.9 ms`, `restore 4.7 ms`)
   - **Filesystem API Throughput (`40 KiB → 128 MiB`):** **`100.00 / 100`** (`#1` — `rankScore 200.0`, `128 MiB` in `1.98 s`, zero-base64 binary HTTP/2)
   - **Pause / Resume (`$0` idle HITL freeze):** **`99.91`** (`#1` — `8.6 ms` pause / `7.2 ms` resume)
   - **Reliability (`20/20`):** **`100%` @ `63.4 ms` p50** (`#1` — `5.8×` faster than prior `#1`)
-  - **OCI Boot TTI (`ubuntu:24.04`):** **`98.91`** (`#2` — `66.1 ms` med via zero-ext4 ChronoFS CAS + warm OCI Merkle fork)
   - **Cross-WAN Blackwell GPU Teleportation (Pro `$149/mo` / Scale `$999/mo`):** **`270.95 ms`** E2E round-trip with cryptographic Merkle root match (`cpu_to_gpu_merkle_root_match: true`)
   - **ComputeSDK Adapter:** `@computesdk/chronovm` ([PR #1609](https://github.com/computesdk/computesdk/pull/1609))
 
@@ -216,9 +220,12 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
 | GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
 | MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |
+| Free start (1-click) | [GitHub OAuth — `https://chronovm.com/edge/auth/github/start`](https://chronovm.com/edge/auth/github/start) | — | — |
 
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
+- **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Python SDK:** `pip install chronovm` (v0.4.0 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)
@@ -240,9 +247,9 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - 5-Minute Migration Guide (E2B / Daytona / Modal / Agent37): [/docs/migrate](/docs/migrate)
 - Cursor, Windsurf & OpenCode MCP Swarms: [/docs/cursor-windsurf-swarms](/docs/cursor-windsurf-swarms)
 - RLVR / GRPO & SWE-bench Rollout Swarms: [/docs/rl-eval-swarms](/docs/rl-eval-swarms)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
-- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
-- MCP guide: [mcp.md](./mcp.md)
-- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
-- Comparison: Fly.io Sprites — [compare-fly-sprites.md](./compare-fly-sprites.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
 - Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm

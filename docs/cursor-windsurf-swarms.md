@@ -115,7 +115,22 @@ Running **16 parallel 4-vCPU / 8 GiB workers × 25 coding swarms/day** (2,000 ac
   - Active compute alone: **`$403/mo`** (before idle-wait billing or `$150/mo` base seat fees).
 - **Net Savings:** **`$254+/mo` (63%+ cheaper)** on 16-worker swarms, scaling to **`$1,464/mo` (91% cheaper)** at 32 workers × 50 swarms/day.
 
+### Free & Builder Tiers for Smaller Swarms
+
+**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) | Python SDK: `pip install chronovm`
+
+**Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
+
 Use the live interactive ROI calculator at [chronovm.com/pricing](https://chronovm.com/pricing) or call the zero-signup MCP tool `agent_swarm_cost_calculator` directly inside Cursor or Windsurf.
+
+### Verified Benchmark Leadership (2026-12-29)
+
+ChronoVM leads or ranks top-2 worldwide across ComputeSDK benchmarks:
+
+- **Burst Survival (5x, 60s idle):** 99.96 (#1 worldwide) — 100% alive, 18.3 ms median wake
+- **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
+- **OCI Boot TTI (ubuntu:24.04):** 99.52 (#2 worldwide) — 27.1 ms median
+- **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 
 ---
 

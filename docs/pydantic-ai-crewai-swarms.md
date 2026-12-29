@@ -29,7 +29,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 
 ## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
 
-Install the official typed Python SDK from PyPI (`chronovm 0.4.0`, zero external deps) and mint your key in 1 click via **GitHub OAuth** at [chronovm.com/pro](https://chronovm.com/pro):
+Install the official typed Python SDK from PyPI (`chronovm 0.4.0`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
 
 ```bash
 pip install chronovm
@@ -81,6 +81,8 @@ base.sleep()
 
 ## 4. Monthly Swarm ROI: ChronoVM Pro vs Always-On 4-vCPU Cloud
 
+Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, includes $30/mo credit, 8 concurrent sandboxes)** — [chronovm.com/builder](https://chronovm.com/builder) — before graduating to Pro:
+
 | Workload (8 min avg active run) | Active Worker-Hrs/mo | ChronoVM Pro (`$149/mo` w/ `$150` credit) | Unshared 4-vCPU Cloud (`$0.2016/hr`) | Monthly Savings |
 |---|---|---|---|---|
 | **8 workers × 25 runs/day** | `800 hrs` | **`$149.00/mo`** (100% covered by credit) | `$161.28/mo` | `$12.28/mo` (`7.6%`) |
@@ -93,6 +95,9 @@ base.sleep()
 ## 5. Start in 30 Seconds
 
 - **Zero-signup dry run:** `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run`
+- **Verified benchmarks (AWS us-east-1, 2026-12-29):** **#1 worldwide Burst Survival (5×, 60 s idle) — 99.96** (100% alive, 18.3 ms median wake) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Builder tier for solo & small swarms (`$29/mo` with `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro checkout (`$149/mo` with `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **Security & Open Proofs:** [chronovm.com/docs/security](https://chronovm.com/docs/security) · [chronovm.com/docs/proofs](https://chronovm.com/docs/proofs)

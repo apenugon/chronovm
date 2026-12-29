@@ -46,6 +46,12 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ### Via Python SDK (`chronovm` v0.4.0)
 
+No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start):
+
+```bash
+pip install chronovm
+```
+
 ```python
 import os
 from chronovm import ChronoVM
@@ -84,13 +90,16 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 
 ---
 
-## 4. Economics: Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
+## 4. Economics: Free Starter, Builder (`$29/mo`), Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
 
-- **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit):**
+- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-29):** **#1 worldwide Burst Survival (5×, 60 s idle) — 99.96** (100% alive, 18.3 ms median wake, 2.2 ms destroy) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · OCI Boot TTI 99.52 (#2) · Burst TTI 99.39 (#2, 10/10 strict pass) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
+- **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/edge/auth/github/start)
+- **Builder ($29/mo — solo & small swarms, includes $30/mo credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
+- **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit — most popular):**
   - Up to **32 concurrent sandboxes**, `4–8 vCPU / 8–16 GiB` live SMP forks, live zero-reboot scaling, 16-worker parallel swarms, Blackwell GPU teleport, and `$0/hr` sleep between training iterations.
   - Running **32 parallel 4-vCPU rollouts × 50 eval batches/day** (8,000 active worker-hrs/mo) uses `$120` of your `$150` included credit -> **`$149/mo` flat** vs **`$1,613/mo`** on unshared 4-vCPU cloud sandboxes (**91% cheaper**).
 - **ChronoVM Scale (`$999/mo`, includes `$1,000/mo` credit):**
   - **128 concurrent sandboxes**, dedicated single-tenant bare-metal worker nodes, priority NVIDIA Blackwell GPUs, encrypted backups, and custom SLAs.
 
-- [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro)
+- [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/edge/auth/github/start) · [Builder ($29/mo)](https://chronovm.com/builder)
 - [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
