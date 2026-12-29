@@ -11,7 +11,7 @@
 
 ### 1.1 Get an API key
 
-Sign up at `https://chronovm.com/signup` (or use the zero-signup playground for the
+Sign up at [chronovm.com/studio](https://chronovm.com/studio) (or use the zero-signup playground at [chronovm.com/#playground](https://chronovm.com/#playground) — no API key
 first 5 minutes — no API key required). Free Starter tier gives you `$5` credit and
 2 concurrent 1-2 vCPU / 2 GiB sandboxes.
 
