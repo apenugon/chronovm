@@ -1,0 +1,96 @@
+# Running SWE-bench, RLVR & GRPO Best-of-N Rollout Swarms on ChronoVM (2026 Guide)
+
+Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N rollouts**, and **SWE-bench / repository-scale agent evaluations** fail on traditional container clouds for three structural reasons:
+
+1. **Cold-boot & copy overhead destroys rollout throughput:** Booting or cloning 16–64 isolated Linux environments per prompt takes 3–30 seconds on Docker, E2B, Modal, or Agent37 — starving GPUs during every RL step.
+2. **Duplicate RAM blows up infrastructure bills:** Running 32 rollouts of the same Python/Rust/Node repo allocates 32× identical OS + dependency + cache pages in physical RAM.
+3. **Non-deterministic host state corrupts reward signals:** Shared container layers, wall-clock drift, and non-idempotent side effects introduce noisy reward labels and flaky DPO preference pairs.
+
+**ChronoVM** solves all three at the hypervisor & Merkle filesystem layer: **2.75 ms live 4-vCPU / 8 GiB SMP forks** with **95% shared Merkle RAM**, **9 µs host-side Merkle diffs**, **49.5 GB/s STREAM Triad memory bandwidth**, **zero-reboot live CPU/RAM scaling**, **Blackwell GPU teleport**, and **tamper-proof signed execution receipts**.
+
+---
+
+## 1. Why ChronoVM Dominates Best-of-N Rollouts & SWE-bench Evals
+
+| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.0) |
+| --- | --- | --- | --- | --- |
+| **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
+| **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **49,538 MB/s** (STREAM Triad) |
+| **32 parallel rollouts RAM footprint** | 32× full RAM | 32× full RAM billed | 32× billed | **95% shared Merkle RAM** (`~1.08 MiB/VM` base delta) |
+| **Check candidate patch diff before eval** | Enter guest / `git diff` | Enter guest | Enter guest | **9 µs host-side Merkle diff** (zero guest exec) |
+| **Shrink idle rollouts during LLM generation** | Stop container | Billed while warm | Auto-pause | **Live `virtio-balloon` (`MADV_DONTNEED`) + `$0/hr` freeze** |
+| **Verifiable reward & DPO audit trail** | Custom harness | None | None | **Signed SHA-256 execution receipts + tenant-scoped DPO export** |
+| **Active 4-vCPU / 8 GiB KVM rate** | Self-managed fleet | `$0.20–$0.28/hr` | `$0.0301/hr` + disk | **`$0.015/hr`** (`$149/mo` Pro includes `$150` credit) |
+
+---
+
+## 2. Architecture: Best-of-N GRPO / SWE-bench Rollout Loop
+
+```text
+Base Warm Checkpoint (repo cloned, deps built, pytest/cargo cache warm in RAM)
+   │
+   ├── 2.75 ms live fork ──▶ Rollout #1 (patch A) ──▶ pytest ──▶ reward=1.0 + signed receipt
+   ├── 2.75 ms live fork ──▶ Rollout #2 (patch B) ──▶ pytest ──▶ reward=0.0 + signed receipt
+   ├── ... (up to 32 concurrent on Pro, 128+ on Scale)
+   └── 2.75 ms live fork ──▶ Rollout #N (patch N) ──▶ pytest ──▶ reward=1.0 + signed receipt
+                                    │
+                                    ▼
+         9 µs host-side Merkle diff + DPO chosen/rejected pair persisted under PG16 FORCE RLS
+```
+
+Because every child rollout shares the parent's read-only guest RAM and ChronoFS content-addressed Merkle tree via copy-on-write, you can fan out **Best-of-16 or Best-of-32 rollouts in milliseconds**, run parallel test suites at **49.5 GB/s**, harvest exact chosen/rejected DPO trajectories with cryptographic receipts, and freeze or destroy losing branches with zero lingering cost.
+
+---
+
+## 3. Runnable Python SDK & MCP Examples (v0.4.0)
+
+### Via Python SDK (`chronovm` v0.4.0)
+
+```python
+import os
+from chronovm import ChronoVM
+
+cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
+
+# 1. Boot a warm 4-vCPU / 8 GiB base sandbox (2.75 ms live SMP fork)
+base = cvm.create_sandbox(template="smp-4vcpu")
+
+# 2. Fan out parallel Best-of-N candidate patches & verify tests inside isolated KVM VMs
+swarm = cvm.swarm_run(
+    base_vm=base.vm_id,
+    mode="race",
+    tasks=[
+        {"name": "cand-1", "cmd": "git apply /tmp/patch_1.diff && pytest -q"},
+        {"name": "cand-2", "cmd": "git apply /tmp/patch_2.diff && pytest -q"},
+        {"name": "cand-3", "cmd": "git apply /tmp/patch_3.diff && pytest -q"},
+        {"name": "cand-4", "cmd": "git apply /tmp/patch_4.diff && pytest -q"},
+    ],
+)
+print("Rollout results:", swarm)
+
+# 3. Shrink RAM live with zero reboot while the policy model updates weights
+base.scale(vcpus=1, mem_mib=2048)
+base.sleep()  # $0.00/hr idle freeze (~2 ms wake for next training step)
+```
+
+### Via Remote MCP (`https://chronovm.com/mcp`)
+
+ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the box:
+
+- `rl_rollout(task_id, n)` — Execute a Best-of-N RLVR/GRPO rollout across forked VMs and persist tenant-scoped DPO preference pairs.
+- `simulation_run(suite_id, pr_ref)` — Run a 5-scenario deterministic CI simulation matrix across parallel forked microVMs.
+- `sandbox_scale(vm_id, vcpus, mem_mib)` — Burst up to `8 vCPU / 16 GiB` for Rust/C++ compilation and shrink back down to `1 vCPU / 2 GiB` with real `MADV_DONTNEED` host RAM reclamation.
+- `gpu_status()` — Inspect physical NVIDIA Blackwell RTX PRO 6000 GPU VRAM & teleport availability (Pro / Scale / Enterprise).
+
+---
+
+## 4. Economics: Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
+
+- **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit):**
+  - Up to **32 concurrent sandboxes**, `4–8 vCPU / 8–16 GiB` live SMP forks, live zero-reboot scaling, 16-worker parallel swarms, Blackwell GPU teleport, and `$0/hr` sleep between training iterations.
+  - Running **32 parallel 4-vCPU rollouts × 50 eval batches/day** (8,000 active worker-hrs/mo) uses `$120` of your `$150` included credit -> **`$149/mo` flat** vs **`$1,613/mo`** on unshared 4-vCPU cloud sandboxes (**91% cheaper**).
+- **ChronoVM Scale (`$999/mo`, includes `$1,000/mo` credit):**
+  - **128 concurrent sandboxes**, dedicated single-tenant bare-metal worker nodes, priority NVIDIA Blackwell GPUs, encrypted backups, and custom SLAs.
+
+- [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro)
+- [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
