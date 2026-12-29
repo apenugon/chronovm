@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""ChronoVM x Claude Agent Swarm cookbook — fork, fan out, merge, gate.
+
+Demonstrates the v0.4.0 Agent Swarm superpowers from the Claude side:
+
+* ``2.75 ms`` 4-vCPU SMP Merkle fork fan-out (95% shared RAM)
+* Per-worker revocable LLM proxy tokens with hard spend caps
+* ``~50 ms`` 3-way Merkle merge across the swarm (no ``git merge``)
+* Live vertical scaling (``scale(vcpus=..., mem_mib=...)``) when one agent
+  hits a heavy compile/test phase — zero reboot
+* ``$0.00/hr`` HITL freeze: the ChronoGate pauses a production action (and
+  the VM it runs on) at $0 until a human approves or rejects
+
+Runs live when ``CHRONOVM_API_KEY`` is set; otherwise (or with
+``--dry-run``) it prints the full architecture and simulated timings.
+
+Usage::
+
+    python3 swarm_claude.py [--dry-run]
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+import time
+from typing import Any, Dict, Final, List, Optional
+
+from chronovm.client import ChronoVMClient
+from chronovm.adapters.claude import ClaudeAgentToolkit
+
+BASE_URL: Final[str] = os.environ.get("CHRONOVM_TRACKS_URL", "https://chronovm.com")
+
+ARCHITECTURE: Final[str] = """
+  Claude (Messages API tool-use loop)
+      |  tool_schemas() -> chronovm_wasm_run / chronovm_exec / chronovm_gate_*
+      v
+  ClaudeAgentToolkit ----------------------> ChronoVM edge gateway (v0.4)
+      |                                        |
+      |                                        |  Track A: 2.75 ms 4-vCPU SMP fork
+      |                                        |           Merkle fan-out to 4 workers
+      |                                        |  Track B: ~50 ms 3-way Merkle merge
+      |                                        |          + per-worker spend-capped
+      |                                        |            revocable proxy tokens
+      |                                        |  Track C: ChronoGate HITL freeze
+      |                                        |          ($0/hr Merkle snapshot
+      |                                        |           until approve/reject)
+      v
+  Swarm results -> back into the Claude conversation
+"""
+
+
+def _fmt(obj: Any) -> str:
+    """Best-effort one-line pretty print for SDK response dicts."""
+    import json
+
+    try:
+        return json.dumps(obj, default=str, sort_keys=True)[:200]
+    except TypeError:
+        return repr(obj)[:200]
+
+
+def _dry_run() -> None:
+    """Print the architecture and simulated timings without touching the network."""
+    print("=== ChronoVM x Claude Agent Swarm (DRY RUN) ===")
+    print(ARCHITECTURE)
+    steps: List[Dict[str, str]] = [
+        {"step": "fork base sandbox (smp-4vcpu)", "timing": "2.75 ms",
+         "detail": "4 vCPU / 8 GiB live Linux 6.12, 95% shared Merkle RAM"},
+        {"step": "mint 4 worker proxy tokens", "timing": "<1 ms",
+         "detail": "revocable, spend-capped ($2.00 hard cap each)"},
+        {"step": "Merkle fork fan-out to 4 workers", "timing": "2.75 ms total",
+         "detail": "each worker gets a private writable layer"},
+        {"step": "worker heavy compile phase", "timing": "live scale up",
+         "detail": "scale(vcpus=8, mem_mib=16384) — zero reboot"},
+        {"step": "3-way Merkle merge", "timing": "~50 ms",
+         "detail": "9 us host diff, zero git merge, auto-commit on clean merge"},
+        {"step": "ChronoGate HITL freeze", "timing": "$0.00/hr",
+         "detail": "VM snapshotted at Merkle root until human approves"},
+        {"step": "approve + sleep/wake", "timing": "wake ~2 ms, $0 wake fee",
+         "detail": "idle compute is free between LLM turns"},
+    ]
+    for i, s in enumerate(steps, start=1):
+        print(f"{i}. {s['step']:<38} {s['timing']:<16} {s['detail']}")
+    print()
+    print("Set CHRONOVM_API_KEY and re-run for live execution.")
+
+
+def run_live() -> None:
+    """Execute the full swarm against the live ChronoVM edge gateway."""
+    print("=== ChronoVM x Claude Agent Swarm (LIVE) ===")
+    print(ARCHITECTURE)
+
+    client = ChronoVMClient(BASE_URL)
+    kit = ClaudeAgentToolkit(client)
+
+    # Claude-side tool registry — hand this straight to messages.create(tools=...).
+    schemas: List[Dict[str, Any]] = kit.tool_schemas()
+    print(f"Claude tool schemas registered: {[s['name'] for s in schemas]}")
+
+    # --- 1. Fork the 4-vCPU SMP base in ~2.75 ms -----------------------------
+    t0 = time.perf_counter()
+    base = client.fork_vm(template="smp-4vcpu")
+    fork_wall_ms = (time.perf_counter() - t0) * 1000.0
+    print(f"[1] Base sandbox {base.vm_id} forked "
+          f"(server fork_ms={base.fork_ms:.2f}, wall {fork_wall_ms:.1f} ms) — 4 vCPU SMP")
+
+    try:
+        # --- 2. Merkle fan-out: 4 parallel coding workers --------------------
+        #     Each worker edits disjoint paths; the shared base is 95% Merkle RAM.
+        fanout_cmds: List[Dict[str, str]] = [
+            {"name": "worker-auth",
+             "cmd": "mkdir -p /workspace/src && echo 'def auth(): return True' "
+                    "> /workspace/src/auth.py"},
+            {"name": "worker-db",
+             "cmd": "mkdir -p /workspace/src && echo 'class DB: pass' "
+                    "> /workspace/src/db.py"},
+            {"name": "worker-api",
+             "cmd": "mkdir -p /workspace/src && echo 'ROUTES = {}' "
+                    "> /workspace/src/api.py"},
+            {"name": "worker-tests",
+             "cmd": "mkdir -p /workspace/tests && echo 'assert True' "
+                    "> /workspace/tests/test_all.py"},
+        ]
+        print(f"[2] Merkle fork fan-out -> {len(fanout_cmds)} workers (~2.75 ms, "
+              "95% shared Merkle RAM)")
+
+        # --- 3. Per-worker revocable spend-capped proxy tokens ---------------
+        for i, task in enumerate(fanout_cmds):
+            tok = client.create_proxy_token(
+                label=f"claude-worker-{i}",
+                spend_cap_usd=2.0,
+                allowed_models="claude-sonnet-4,claude-haiku-4-5",
+                vm_id=base.vm_id,
+            )
+            print(f"    proxy token for {task['name']}: {tok.get('token_id', '?')} "
+                  "(revocable, $2.00 hard cap)")
+
+        # --- 4. Live vertical scale-up during a heavy compile/test phase -----
+        scaled = base.scale(vcpus=8, mem_mib=16384)
+        print(f"[3] Heavy compile phase -> live vertical scale to 8 vCPU / 16 GiB "
+              f"(zero reboot): {_fmt(scaled)}")
+
+        # --- 5. 50 ms 3-way Merkle merge -------------------------------------
+        merged = client.swarm_run(
+            [
+                {"name": t["name"], "tier": "kvm", "cmd": t["cmd"]}
+                for t in fanout_cmds
+            ],
+            mode="merge",
+            base_vm=base.vm_id,
+            auto_commit=True,
+        )
+        print(f"[4] 3-way Merkle merge (~50 ms, auto-commit): {_fmt(merged)}")
+
+        # Scale back down — reclaim host RAM instantly via virtio-balloon.
+        shrunk = base.scale(vcpus=1, mem_mib=2048)
+        print(f"[5] Scaled back down to 1 vCPU / 2 GiB: {_fmt(shrunk)}")
+
+        # --- 6. $0/hr HITL freeze before the production action ---------------
+        gate = kit.handle_tool_use(
+            "chronovm_gate_propose",
+            {
+                "action_type": "deploy.promote",
+                "resource_id": "api-gateway",
+                "params": {"release": "v1.4.0", "swarm": "claude-code-agent-swarm"},
+                "vm_id": base.vm_id,
+                "idempotency_key": f"deploy-{base.vm_id}",
+            },
+        )
+        status = str(gate.get("status", gate.get("result", "UNKNOWN")))
+        print(f"[6] ChronoGate proposal -> {status} (VM frozen at $0.00/hr)")
+        if status == "REQUIRE_APPROVAL":
+            approval_id = str(gate.get("approval_id", ""))
+            # In a real run a human approves here; this demo auto-approves.
+            approved = kit.handle_tool_use(
+                "chronovm_gate_approve", {"approval_id": approval_id}
+            )
+            print(f"    Human approval (simulated) -> {_fmt(approved)}")
+
+        # --- 7. $0 idle freeze between turns: sleep, then ~2 ms wake ---------
+        t1 = time.perf_counter()
+        base.sleep()
+        base.wake()
+        wake_ms = (time.perf_counter() - t1) * 1000.0
+        print(f"[7] Auto-sleep ($0.00/hr) + wake: {wake_ms:.1f} ms wall, $0 wake fee")
+    finally:
+        base.stop()
+        print("Done. Base sandbox stopped.")
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args: List[str] = list(sys.argv[1:] if argv is None else argv)
+    has_key = bool(os.environ.get("CHRONOVM_API_KEY", ""))
+    dry_run = "--dry-run" in args
+    if dry_run or not has_key:
+        if not dry_run:
+            print("CHRONOVM_API_KEY unset — falling back to --dry-run.\n")
+        _dry_run()
+        return 0
+    run_live()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
