@@ -1863,7 +1863,7 @@ Where ChronoVM **wins**:
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**                         | No                                            | **ChronoVM**    |
 | Hourly cost            | **`$0.015/hr`** (4 vCPU + 8 GiB, list)                | **`$0.0504/vCPU-hr`**                         | **ChronoVM**    |
 | Container ecosystem    | KVM-only (no Sysbox)                                  | **Sysbox containers**, Docker-compatible      | **Daytona**     |
-| Maturity               | New (2026 PoC)                                        | More established                              | **Daytona**     |
+| Maturity               | New (2026 production launch)                          | More established                              | **Daytona**     |
 
 ---
 
@@ -1993,9 +1993,9 @@ runs 4-vCPU / 8 GiB for 720 hours/month, ChronoVM costs `$10.80` vs Daytona's
 
 Where ChronoVM **loses** to Daytona today:
 
-1. **Container ecosystem.** Daytona's Sysbox containers are Docker-compatible.
-   ChronoVM is KVM-only; you can't run Docker images directly.
-2. **Maturity.** Daytona is more established; ChronoVM is a 2026 PoC.
+1. **Container ecosystem.** Daytona's Sysbox containers run Docker daemons natively.
+   ChronoVM imports OCI/Docker images into KVM + ChronoFS microVMs rather than running Docker-in-Docker directly.
+2. **Maturity.** Daytona has been in market longer; ChronoVM is a new 2026 production launch.
 3. **Footprint.** Sysbox containers are lighter than KVM microVMs. If you don't
    need hardware isolation, Daytona is leaner.
 4. **Community.** Daytona's community is larger; more examples, more integrations.
@@ -2013,8 +2013,11 @@ Where ChronoVM **wins**:
 
 ---
 
-## 9. Links
+## 9. Next Steps & Links
 
+- **5-Minute Migration Guide (Daytona -> ChronoVM):** [/docs/migrate](/docs/migrate)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
@@ -2202,8 +2205,11 @@ Where ChronoVM **wins**:
 
 ---
 
-## 9. Links
+## 9. Next Steps & Links
 
+- **5-Minute Migration Guide (Modal -> ChronoVM):** [/docs/migrate](/docs/migrate)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
@@ -2431,8 +2437,11 @@ Where ChronoVM **wins**:
 
 ---
 
-## 11. Links
+## 11. Next Steps & Links
 
+- **5-Minute Migration Guide (Agent37 -> ChronoVM):** [/docs/migrate](/docs/migrate)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
@@ -2455,7 +2464,7 @@ Where ChronoVM **wins**:
 
 Fly.io Sprites is the newest entrant in the agent-sandbox race: Firecracker-based
 microVMs with checkpoint/restore, priced per vCPU-hour. It is a credible,
-production-backed platform. ChronoVM is a 2026 PoC built specifically for parallel
+production-backed platform. ChronoVM is a 2026 production launch built specifically for parallel
 agent swarms. This is the head-to-head, with no marketing padding.
 
 ## 1. Fork / Wake Latency — The Headline Gap
@@ -2568,7 +2577,7 @@ rate.
 - You are already committed to the **Fly ecosystem** (Fly Postgres, fly.io
   Machines, WireGuard mesh) and Sprites slots into that stack.
 - You need **established production track record** — Fly has run Firecracker in
-  production since 2021; ChronoVM is a 2026 PoC. You also get **per-second billing
+  production since 2021; ChronoVM is a new 2026 production launch. You also get **per-second billing
   flexibility** across arbitrary shapes without a plan commitment.
 
 **Pick ChronoVM when:**
@@ -2591,7 +2600,7 @@ rate.
 Where ChronoVM **loses** to Fly.io Sprites today:
 
 1. **Global edge network.** Fly has multi-region PoPs live; ChronoVM is
-   single-region PoC (multi-region roadmap, BYOC for Enterprise).
+   single-region today (multi-region roadmap, BYOC for Enterprise).
 2. **Production maturity.** Fly's Firecracker fleet has years of production
    hardening; ChronoVM's Rattle backend is unaudited (third-party pentest planned
    Q1–Q2 2027), SOC 2 Type II is late 2027.
