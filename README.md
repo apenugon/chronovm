@@ -83,6 +83,7 @@ const { tools } = createVercelAiTools(cvm);
 | [`examples/openai-agents-swarm/`](./examples/openai-agents-swarm/) | OpenAI Agents SDK (`OpenAIAgentsToolkit`) | Idempotent `chronovm_exec` + `auto_sleep`, Tier 0 Wasm dispatch, live `scale()`, 50 ms 3-way merge |
 | [`examples/langgraph-merkle-swarm/`](./examples/langgraph-merkle-swarm/) | LangGraph (`LangGraphSandboxNode`, `MerkleCheckpoint`) | Merkle-root state tokens in graph state, ~2.75 ms branch forks, live `scale()`, 3-way merge |
 | [`examples/vercel-ai-swarm/`](./examples/vercel-ai-swarm/) | TypeScript / Vercel AI SDK (`createVercelAiTools`) | Dynamic ESM zero-dep `--dry-run` or live: 2.75 ms SMP fan-out, Tier 0 Wasm, live `scale()`, 50 ms merge |
+| [`examples/temporal-durable-swarm/`](./examples/temporal-durable-swarm/) | Temporal (`TemporalIdempotentActivity`) | Crash-safe durable workflows, Idempotent Action Outbox dedupe, 2.75 ms SMP forks, live `scale()`, `$0/hr` HITL freeze |
 | [`examples/agent-swarm-3way-merge/`](./examples/agent-swarm-3way-merge/) | Core SDK (`ChronoVMClient`) | End-to-end 3-way parallel repo merge without `git merge` conflicts |
 
 Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chronovm.com/docs/claude-code-swarms)** · Agent Swarm architecture: **[chronovm.com/docs/agent-swarms](https://chronovm.com/docs/agent-swarms)**.
