@@ -1,0 +1,98 @@
+# PydanticAI & CrewAI Spend-Capped Multi-Agent Swarms on ChronoVM
+
+> Run parallel **PydanticAI** and **CrewAI** specialist teams (`backend-agent`, `tests-agent`, `security-agent`) inside hardware-isolated **4-vCPU / 8 GiB Linux 6.12 microVMs** with hard per-worker LLM spend caps (`cvm_wrk_*` -> `HTTP 402`), `<0.5 ms` Tier-0 ChronoWasm pre-flight validation, **2.75 ms live SMP forks**, **50 ms 3-way Merkle merges**, and **`$0/hr` ChronoGate HITL approval freezes**.
+
+---
+
+## 1. Why Multi-Agent Python Swarms Break on Uncapped Containers
+
+When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four production failure modes appear immediately:
+
+| Production Failure Mode | Shared Containers / Raw Sandboxes | ChronoVM Pro (`$149/mo` w/ `$150` credit) |
+|---|---|---|
+| **Runaway Worker LLM Loop** | Single shared `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` burns $50+ in minutes | Per-worker revocable `cvm_wrk_*` proxy token enforces hard `HTTP 402` spend cap & model allowlist |
+| **Slow Policy / Schema Checks** | Booting a container just to validate a JSON payload wastes 200 ms–3 s | **Tier-0 ChronoWasm** (`wasmi`) runs policy checks in `<0.5 ms` (`$0` idle, `$0.50/1M` calls) |
+| **Parallel Edit Collisions** | Manual `git worktree` plumbing and broken merge conflicts | **2.75 ms** live 4-vCPU SMP Merkle fork + **50 ms 3-way Merkle merge** (`9 us` host diff) |
+| **Idle Billing During Human Review** | VMs keep burning hourly compute while waiting on Slack/PR approval | **ChronoGate `$0.00/hr`** full-RAM Merkle freeze with signed cryptographic `receipt_sha256` |
+
+---
+
+## 2. Architecture: 5-Stage Spend-Capped Swarm Pipeline
+
+1. **Tier-0 ChronoWasm Pre-Flight (`POST /edge/v1/wasm/run`):** Validate task schema, repo allowlist, and per-worker budget in `<0.5 ms` before allocating any KVM compute.
+2. **Base Workspace Fork (`POST /edge/v1/sandboxes`):** Fork a pre-warmed `smp-4vcpu` (4 vCPU / 8 GiB RAM, `49.5 GB/s` STREAM Triad) microVM in `2.75 ms` with 95% shared Merkle RAM.
+3. **Mint Scoped Worker Tokens (`POST /edge/v1/proxy-tokens`):** Issue one `cvm_wrk_*` token per PydanticAI / CrewAI specialist (`spend_cap_usd=0.50`, `allowed_models="claude-sonnet-4-6"`). If a worker loops, ChronoVM hard-stops it with `HTTP 402` before your upstream LLM bill spikes.
+4. **Parallel Fan-Out & 3-Way Merkle Merge (`POST /edge/v1/swarms/run`):** Execute `backend-agent`, `tests-agent`, and `security-agent` simultaneously on independent Copy-on-Write branches, then 3-way merge their non-overlapping edits cleanly in ~50 ms.
+5. **ChronoGate HITL Freeze & Zero-Reboot Shrink (`POST /edge/v1/gate/propose` + `scale` + `sleep`):** Pause before deploying the merged PR at `$0.00/hr`, or shrink live `4 vCPU / 8 GiB -> 1 vCPU / 2 GiB` via `virtio-balloon` (`MADV_DONTNEED`) without rebooting.
+
+---
+
+## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
+
+Install the official typed Python SDK (`v0.4.0`):
+
+```bash
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+```
+
+Run Cookbook #9 ([examples/pydantic-ai-swarm/swarm_pydantic_ai.py](https://github.com/apenugon/chronovm/blob/main/examples/pydantic-ai-swarm/swarm_pydantic_ai.py)) immediately with zero signup (`--dry-run`) or live with `CHRONOVM_API_KEY`:
+
+```python
+import os
+from chronovm.client import ChronoVMClient
+
+cvm = ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])
+
+# 1. Sub-millisecond Tier 0 Wasm policy check
+cvm.wasm_run(module="json_transform", input_data={"workers": 3, "cap_usd": 0.50})
+
+# 2. 2.75 ms 4-vCPU SMP fork + per-worker hard spend caps
+base = cvm.create_sandbox(template="smp-4vcpu")
+tok = cvm.create_proxy_token(
+    label="backend-agent",
+    spend_cap_usd=0.50,
+    allowed_models="claude-sonnet-4-6",
+    vm_id=base.vm_id,
+)
+
+# 3. Parallel fan-out + 50 ms 3-way Merkle merge
+merged = cvm.swarm_run(
+    base_vm=base.vm_id,
+    mode="merge",
+    tasks=[
+        {"name": "backend-agent", "cmd": "pytest tests/api -q"},
+        {"name": "tests-agent", "cmd": "pytest tests/unit -q"},
+        {"name": "security-agent", "cmd": "ruff check src/"},
+    ],
+)
+
+# 4. $0/hr ChronoGate HITL freeze before deploy + live downscale
+gate = cvm.gate_propose(
+    action_type="deploy_merged_pr",
+    resource_id=f"swarm:{base.vm_id}",
+    params={"workers": 3},
+    vm_id=base.vm_id,
+)
+cvm.scale_sandbox(base.vm_id, vcpus=1, mem_mib=2048)
+base.sleep()
+```
+
+---
+
+## 4. Monthly Swarm ROI: ChronoVM Pro vs Always-On 4-vCPU Cloud
+
+| Workload (8 min avg active run) | Active Worker-Hrs/mo | ChronoVM Pro (`$149/mo` w/ `$150` credit) | Unshared 4-vCPU Cloud (`$0.2016/hr`) | Monthly Savings |
+|---|---|---|---|---|
+| **8 workers × 25 runs/day** | `800 hrs` | **`$149.00/mo`** (100% covered by credit) | `$161.28/mo` | `$12.28/mo` (`7.6%`) |
+| **16 workers × 50 runs/day** | `3,200 hrs` | **`$149.00/mo`** (100% covered by credit) | `$645.12/mo` | **`$496.12/mo` (`76.9%`)** |
+| **32 workers × 50 runs/day** | `6,400 hrs` | **`$149.00/mo`** (100% covered by credit) | `$1,290.24/mo` | **`$1,141.24/mo` (`88.5%`)** |
+| **64 workers × 100 runs/day** | `25,600 hrs` | **`$383.00/mo`** | `$5,160.96/mo` | **`$4,777.96/mo` (`92.6%`)** |
+
+---
+
+## 5. Start in 30 Seconds
+
+- **Zero-signup dry run:** `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run`
+- **Direct Pro checkout (`$149/mo` with `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
+- **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **Security & Open Proofs:** [chronovm.com/docs/security](https://chronovm.com/docs/security) · [chronovm.com/docs/proofs](https://chronovm.com/docs/proofs)
