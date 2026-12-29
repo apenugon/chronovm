@@ -27,6 +27,18 @@
 | **Per-Worker LLM Spend Caps** | **Yes (`cvm_wrk_*` hard HTTP 402)** | — | — | — | — |
 | **Active 4-vCPU / 8 GiB KVM Rate** | **$0.015/hr** (50% cheaper) | $0.05+/hr | $0.05+/vCPU-hr | $0.0301/hr | $0.071+/hr |
 
+### Verified AWS `us-east-1` ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
+
+| Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
+|---|---|---|
+| **Filesystem API Throughput (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0`, `128 MiB` in `1.98 s`) | **`#1` worldwide** (`+12.46` pts) |
+| **Burst Survival (`5×`, `60 s` idle)** | **`99.96`** (`100%` alive, `18.3 ms` med wake, `2.2 ms` destroy) | **`#1` worldwide** |
+| **Snapshot / FS Snapshot / Pause-Resume / Fidelity** | **`99.93`** · **`99.94`** · **`99.91`** · **`99.84`** (`100%` state) | **`#1` worldwide** (4×) |
+| **Reliability (`20×` create → exec → destroy)** | **`100.0%`** (`20/20`, `63.4 ms` p50) | **`#1` worldwide** (`5.8×` faster) |
+| **Filesystem I/O (`fsync` durable SQLite)** | **`94.61`** (`453.7 ms`) | **`#1` worldwide** (`+2.01` pts) |
+| **OCI Boot TTI (`ubuntu:24.04`) & Burst TTI (`10×`)** | **`99.52`** (`27.1 ms` med) · **`99.39`** (`58.4 ms` p50, `10/10`) | **`#2` worldwide** (2×) |
+| **OS & CI Capabilities (Docker-in-KVM) + Conformance** | **`60/60` PASS** · **`5/5` Docker** · **`28/28` Conformance PASS** | **Tied `#1`** |
+
 ---
 
 ## 1-Command MCP Setup (Zero Signup Required to Benchmark)
@@ -103,7 +115,7 @@ Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chr
 
 ## Plans Built for Swarm Scale
 
-- **Free Starter ($0/mo):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep
+- **Free Starter ($0/mo — No Credit Card):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep ([1-Click GitHub OAuth Start](https://chronovm.com/edge/auth/github/start))
 - **Builder ($29/mo — Solo & Small Swarms):** **`$30/mo` included compute credit** · **8 concurrent sandboxes** · **4 vCPU / 8 GiB live SMP forks (`2.75 ms`)** · **8-worker swarms + 50 ms 3-way merge** · **live zero-reboot scaling & `$0/hr` HITL freeze** ([Start Builder](https://chronovm.com/builder))
 - **Pro ($149/mo — Most Popular):** **`$150/mo` included compute credit** · **32 concurrent sandboxes** · **4–8 vCPU / 8–16 GiB live SMP forks** · **live zero-downtime `virtio-balloon` scaling** · **16-worker parallel swarms + 50 ms 3-way merge** · **Blackwell GPU teleport** · **ChronoGate `$0`-idle HITL freeze** ([Start Pro](https://chronovm.com/pro))
 - **Scale ($999/mo):** `$1,000/mo` credit · 128 concurrent sandboxes · dedicated warm pools · priority Blackwell GPUs
