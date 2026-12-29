@@ -56,6 +56,7 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
 ```
 ```python
+import os
 from chronovm import ChronoVM
 
 cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
@@ -90,7 +91,7 @@ const { tools } = createVercelAiTools(cvm);
 | [`examples/agent-swarm-3way-merge/`](./examples/agent-swarm-3way-merge/) | Core SDK (`ChronoVMClient`) | End-to-end 3-way parallel repo merge without `git merge` conflicts |
 | [`examples/benchmark-swarm/`](./examples/benchmark-swarm/) | Self-Benchmark Harness (`bench_swarm.py`) | Reproduce live 4-vCPU SMP fork, Tier 0 Wasm, live `scale()`, 3-way merge & Pro ROI (`--dry-run` / `--json` / live) |
 
-Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chronovm.com/docs/claude-code-swarms)** · Agent Swarm architecture: **[chronovm.com/docs/agent-swarms](https://chronovm.com/docs/agent-swarms)**.
+Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chronovm.com/docs/claude-code-swarms)** · Cursor / Windsurf / OpenCode MCP guide: **[chronovm.com/docs/cursor-windsurf-swarms](https://chronovm.com/docs/cursor-windsurf-swarms)** ([local copy](./docs/cursor-windsurf-swarms.md)) · Agent Swarm architecture: **[chronovm.com/docs/agent-swarms](https://chronovm.com/docs/agent-swarms)**.
 
 ---
 
