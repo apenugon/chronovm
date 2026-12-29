@@ -1,0 +1,32 @@
+{
+  "name": "@chronovm/mcp",
+  "version": "0.4.0",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "chronovm-mcp": "./bin/chronovm-mcp.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm"
+  },
+  "homepage": "https://chronovm.com/docs/mcp",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "wasm",
+    "ai-agents",
+    "claude",
+    "cursor"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/chronovm-mcp.mjs"
+  }
+}

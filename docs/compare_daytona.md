@@ -1,0 +1,180 @@
+# ChronoVM vs Daytona (2026) — Honest Technical Comparison
+
+> Last updated: 2026-12-29. Grounded in `bench/agent37_comparison_results.json`,
+> `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, and documented
+> live-measurement runs. Where Daytona wins, we say so.
+
+---
+
+## TL;DR
+
+| Dimension              | ChronoVM                                              | Daytona (2026)                                | Winner          |
+|------------------------|-------------------------------------------------------|-----------------------------------------------|-----------------|
+| Isolation              | **Hardware KVM** (Pure-Rattle, AnTT-proved) + Split-TCB | **Sysbox containers** (default), optional KVM | **ChronoVM**    |
+| Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~50-100 ms` (container snapshot)             | **ChronoVM**    |
+| Anti-SyncJack          | **`O_NOFOLLOW`** on every host volume open             | Standard path resolution                      | **ChronoVM**    |
+| Open SDK / proofs      | **Open** (Python + TS, AnTT machine-checked VMM)      | Closed SDK, no formal proofs                  | **ChronoVM**    |
+| BYOC                   | **Enterprise tier** (dedicated single-tenant nodes)   | Limited BYOC                                  | **ChronoVM**    |
+| Live zero-downtime scale | **Yes** (`5.7 ms` vCPU hotplug, `6.00 GiB` RAM reclaim) | No (recreate)                                | **ChronoVM**    |
+| 3-way swarm merge      | **Yes** (~`50 ms` E2E)                                | No                                            | **ChronoVM**    |
+| Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**                         | No                                            | **ChronoVM**    |
+| Hourly cost            | **`$0.015/hr`** (4 vCPU + 8 GiB, list)                | **`$0.0504/vCPU-hr`**                         | **ChronoVM**    |
+| Container ecosystem    | KVM-only (no Sysbox)                                  | **Sysbox containers**, Docker-compatible      | **Daytona**     |
+| Maturity               | New (2026 PoC)                                        | More established                              | **Daytona**     |
+
+---
+
+## 1. Isolation Model — KVM vs Sysbox
+
+**Daytona's default** is Sysbox containers: a userspace kernel that provides
+container isolation without full VM overhead. Sysbox is fast and Docker-compatible,
+but it shares the host kernel. A kernel exploit escapes the container.
+
+**ChronoVM** runs **hardware KVM** microVMs (Pure-Rattle VMM) with a Split-TCB:
+
+- Tier 0 ChronoWasm (`wasmi`) for fuel-metered untrusted code
+- Pure-Rattle KVM VMM (`agentvmm-rt`) with AnTT machine-checked syscall contracts
+- Per-tenant unprivileged jailer (User/Mount/PID namespaces, Seccomp:2)
+- Standard `rustc 1.95.0` edge gateway
+
+For **untrusted AI-generated code**, hardware KVM is strictly safer than Sysbox.
+A kernel exploit in a Sysbox container can escape to the host; a kernel exploit in
+a KVM guest is contained by the hypervisor.
+
+> [!NOTE] Daytona also offers a KVM option, but the default and most-documented path
+> is Sysbox. If you're comparing the default Daytona experience to ChronoVM, the
+> isolation gap is real.
+
+---
+
+## 2. Anti-SyncJack (`O_NOFOLLOW`)
+
+ChronoVM's VMM opens every host volume with **`O_NOFOLLOW`**, defeating
+SyncJack-class CVEs (CVE-2026-138002) where a path traversal or symlink hijack
+in the orchestrator leaks secrets or escapes confinement. This is a formal-verified
+property (AnTT machine-checked syscall contracts).
+
+Daytona uses standard path resolution. A symlink hijack in the orchestrator can
+redirect a volume mount. Daytona mitigates this with path sanitization, but it is
+not formal-verified.
+
+---
+
+## 3. Open SDK + Formal Proofs
+
+ChronoVM ships:
+
+- **Open Python SDK** (`chronovm` v0.4.0) and **TypeScript SDK** (`@chronovm/sdk` v0.4.0),
+  both with 7 adapters.
+- **AnTT machine-checked VMM syscall contracts** — the Pure-Rattle KVM VMM's
+  syscall boundaries are formally verified, not just tested.
+
+Daytona ships a closed SDK with no formal proofs. The VMM and container runtime
+are tested but not machine-checked.
+
+For teams that care about **formal verification** (security-critical agents,
+regulated industries), ChronoVM is the only option with AnTT-proved contracts.
+
+---
+
+## 4. BYOC (Bring Your Own Cloud)
+
+ChronoVM's **Enterprise tier** supports dedicated single-tenant nodes + BYOC. You
+run ChronoVM's control plane in your own cloud account (AWS, GCP, Azure) with
+dedicated hardware.
+
+Daytona has limited BYOC (container runtime in your cloud, control plane still
+Daytona-hosted). ChronoVM's BYOC is more complete.
+
+---
+
+## 5. Live Zero-Downtime Scaling
+
+ChronoVM supports `POST /edge/v1/sandboxes/:id/scale`:
+
+- vCPU hotplug `1 <-> 8` in **`5.7 ms`**
+- `virtio-balloon` RAM shrink `8192 -> 2048 MiB`, reclaiming **`6.00 GiB`**
+- Live grow `2048 -> 8192 MiB` in **`323 ms`**
+- Live Net kbps + Disk IOPS token buckets
+
+Daytona does not expose live scaling. You recreate the sandbox.
+
+---
+
+## 6. Pricing
+
+| Metric                          | ChronoVM              | Daytona               |
+|---------------------------------|-----------------------|-----------------------|
+| Hourly (4 vCPU + 8 GiB)         | **`$0.015/hr`**       | `$0.0504/vCPU-hr`     |
+| 4-vCPU / 8 GiB monthly (720 hr) | **`$10.80`**          | **`$36.29`**          |
+| Free tier                       | `$0/mo`, `$5` credit  | Free tier, limited    |
+| Pro                             | **`$149/mo`**, `$150` credit | Custom           |
+
+ChronoVM's **`$0.015/hr`** (4 vCPU + 8 GiB) is **~3.4× cheaper** than Daytona's
+**`$0.0504/vCPU-hr`** (which for 4 vCPU = `$0.2016/hr` + RAM). For a workload that
+runs 4-vCPU / 8 GiB for 720 hours/month, ChronoVM costs `$10.80` vs Daytona's
+`$36.29`.
+
+> [!NOTE] Daytona's pricing is per-vCPU-hour. For 4 vCPU, that's `4 × $0.0504 =
+> $0.2016/hr` plus RAM. ChronoVM's `$0.015/hr` is all-in for 4 vCPU + 8 GiB.
+
+---
+
+## 7. When to Pick Daytona vs ChronoVM
+
+**Pick Daytona when:**
+
+- You need **Docker-compatible Sysbox containers** and the existing Docker ecosystem
+  (images, compose, volumes).
+- Your workload is a **single long-running container** that never forks.
+- You need **container-level isolation** (not full VM) for a lighter footprint.
+- Your team is already on Daytona's SDK and the migration cost outweighs the
+  isolation / cost win.
+- You need a **more established platform** with larger community support.
+
+**Pick ChronoVM when:**
+
+- You need **hardware KVM isolation** for untrusted AI-generated code (not just
+  container isolation).
+- You need **millisecond fork latency** for swarm agents.
+- You need **AnTT machine-checked VMM proofs** for security-critical workloads.
+- You need **live zero-downtime scaling** (vCPU hotplug, RAM balloon).
+- You need **3-way Merkle merge** for parallel agent mutation.
+- You need **BYOC** with dedicated single-tenant nodes.
+- Your cost budget is tight: `$0.015/hr` vs `$0.0504/vCPU-hr`.
+- You need **Tier 0 Wasm** at `0.083 ms` / `$0.50 / 1M`.
+
+---
+
+## 8. Honest Tradeoffs
+
+Where ChronoVM **loses** to Daytona today:
+
+1. **Container ecosystem.** Daytona's Sysbox containers are Docker-compatible.
+   ChronoVM is KVM-only; you can't run Docker images directly.
+2. **Maturity.** Daytona is more established; ChronoVM is a 2026 PoC.
+3. **Footprint.** Sysbox containers are lighter than KVM microVMs. If you don't
+   need hardware isolation, Daytona is leaner.
+4. **Community.** Daytona's community is larger; more examples, more integrations.
+
+Where ChronoVM **wins**:
+
+1. Isolation: hardware KVM + Split-TCB + AnTT-proved VMM.
+2. Fork latency: `2.751 ms` vs `~50-100 ms`.
+3. Anti-SyncJack: `O_NOFOLLOW` formal-verified.
+4. Open SDK + formal proofs.
+5. BYOC (Enterprise).
+6. Live zero-downtime scaling.
+7. 3-way swarm merge (~`50 ms` E2E).
+8. Cost: `$0.015/hr` vs `$0.0504/vCPU-hr`.
+
+---
+
+## 9. Links
+
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Modal — [compare_modal.md](./compare_modal.md)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)

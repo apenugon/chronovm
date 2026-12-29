@@ -1,0 +1,175 @@
+#!/usr/bin/env node
+/**
+ * ChronoVM MCP Server — zero-dependency stdio JSON-RPC 2.0 bridge
+ * Forwards MCP protocol messages to the ChronoVM cloud endpoint.
+ */
+
+const CHRONOVM_URL = process.env.CHRONOVM_MCP_URL || "https://chronovm.com/mcp";
+const CHRONOVM_API_KEY = process.env.CHRONOVM_API_KEY;
+
+// Build standard headers (Bearer token optional)
+const headers = {
+  "Content-Type": "application/json",
+};
+
+if (CHRONOVM_API_KEY) {
+  headers["Authorization"] = `Bearer ${CHRONOVM_API_KEY}`;
+}
+
+/**
+ * Send a JSON-RPC 2.0 response to stdout (newline-delimited)
+ */
+function sendResponse(response) {
+  const line = JSON.stringify(response) + "\n";
+  process.stdout.write(line);
+}
+
+/**
+ * Send a JSON-RPC 2.0 error to stdout
+ */
+function sendError(id, code, message, data) {
+  const error = { jsonrpc: "2.0", id, error: { code, message } };
+  if (data !== undefined) {
+    error.error.data = data;
+  }
+  sendResponse(error);
+}
+
+/**
+ * Forward a JSON-RPC request to the ChronoVM cloud and relay the response
+ */
+async function forwardRequest(request) {
+  try {
+    const res = await fetch(CHRONOVM_URL, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(request),
+    });
+
+    if (!res.ok && res.status !== 200) {
+      throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+    }
+
+    const response = await res.json();
+    return response;
+  } catch (err) {
+    throw new Error(`Network error: ${err.message}`);
+  }
+}
+
+/**
+ * Handle an incoming JSON-RPC message (request or notification)
+ */
+async function handleMessage(message) {
+  const { id, method, params } = message;
+
+  // Notifications have no id; just forward and ignore the response
+  const isNotification = id === undefined || id === null;
+
+  try {
+    if (method === "initialize") {
+      // Initialize is special: we can handle it locally or forward
+      // For simplicity, forward to ChronoVM cloud
+      const forwarded = await forwardRequest(message);
+      if (!isNotification) {
+        sendResponse(forwarded);
+      }
+      return;
+    }
+
+    if (method === "notifications/initialized") {
+      // No-op or forward depending on server behavior
+      if (!isNotification) {
+        sendResponse({ jsonrpc: "2.0", id, result: {} });
+      }
+      return;
+    }
+
+    if (method === "ping") {
+      // Standard ping: respond with empty result
+      if (!isNotification) {
+        sendResponse({ jsonrpc: "2.0", id, result: {} });
+      }
+      return;
+    }
+
+    if (method === "tools/list") {
+      // Forward to ChronoVM cloud
+      const forwarded = await forwardRequest(message);
+      if (!isNotification) {
+        sendResponse(forwarded);
+      }
+      return;
+    }
+
+    if (method === "tools/call") {
+      // Forward to ChronoVM cloud
+      const forwarded = await forwardRequest(message);
+      if (!isNotification) {
+        sendResponse(forwarded);
+      }
+      return;
+    }
+
+    // Unknown method: try forwarding
+    const forwarded = await forwardRequest(message);
+    if (!isNotification) {
+      sendResponse(forwarded);
+    }
+  } catch (err) {
+    process.stderr.write(`[chronovm-mcp] Error handling ${method}: ${err.message}\n`);
+    if (!isNotification) {
+      sendError(id, -32603, err.message);
+    }
+  }
+}
+
+/**
+ * Read stdin line-by-line and process JSON-RPC messages
+ */
+async function main() {
+  let buffer = "";
+
+  process.stdin.setEncoding("utf8");
+
+  process.stdin.on("data", (chunk) => {
+    buffer += chunk;
+
+    // Process complete lines
+    let newlineIndex;
+    while ((newlineIndex = buffer.indexOf("\n")) !== -1) {
+      const line = buffer.slice(0, newlineIndex).trim();
+      buffer = buffer.slice(newlineIndex + 1);
+
+      if (line.length === 0) continue;
+
+      try {
+        const message = JSON.parse(line);
+        handleMessage(message).catch((err) => {
+          process.stderr.write(`[chronovm-mcp] Unhandled error: ${err.message}\n`);
+        });
+      } catch (err) {
+        process.stderr.write(`[chronovm-mcp] JSON parse error on line: ${line}\n`);
+      }
+    }
+  });
+
+  process.stdin.on("end", () => {
+    process.exit(0);
+  });
+
+  process.stdin.on("error", (err) => {
+    process.stderr.write(`[chronovm-mcp] stdin error: ${err.message}\n`);
+    process.exit(1);
+  });
+
+  // Log startup to stderr
+  process.stderr.write(`[chronovm-mcp] ChronoVM MCP Server started\n`);
+  process.stderr.write(`[chronovm-mcp] Endpoint: ${CHRONOVM_URL}\n`);
+  process.stderr.write(`[chronovm-mcp] API Key: ${CHRONOVM_API_KEY ? "set" : "not set"}\n`);
+}
+
+main().catch((err) => {
+  process.stderr.write(`[chronovm-mcp] Fatal error: ${err.message}\n`);
+  process.exit(1);
+});

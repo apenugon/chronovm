@@ -1,0 +1,70 @@
+{
+  "name": "@chronovm/sdk",
+  "version": "0.4.0",
+  "description": "TypeScript / Node 22 SDK for ChronoVM — deterministic Linux 6.12 microVM cloud with Merkle RAM fork, per-turn time-travel rollback, $0/hr hibernation, tunnel auto-resume, Tier 0 ChronoWasm, Agent Swarms (race / 3-way merge / quorum), ChronoGate HITL freeze + transactional outbox, signed verifiable receipts, proxy-tokens, and Blackwell GPU compute. Zero runtime dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./compat": {
+      "types": "./dist/compat.d.mts",
+      "import": "./dist/compat.mjs",
+      "default": "./dist/compat.mjs"
+    },
+    "./adapters": {
+      "types": "./dist/adapters.d.mts",
+      "import": "./dist/adapters.mjs",
+      "default": "./dist/adapters.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "chronovm",
+    "microvm",
+    "sandbox",
+    "agent",
+    "e2b",
+    "daytona",
+    "sprite",
+    "merkle",
+    "rollback",
+    "gpu",
+    "blackwell",
+    "rl",
+    "simulations",
+    "vercel-ai",
+    "openai-agents",
+    "anthropic",
+    "claude",
+    "swarm",
+    "wasm",
+    "hitl"
+  ],
+  "repository": {
+    "type": "git",
+    "directory": "sdk/typescript"
+  },
+  "scripts": {
+    "build": "tsc --emitDeclarationOnly false && cp dist/index.js dist/index.mjs && cp dist/adapters.js dist/adapters.mjs && cp dist/adapters.d.ts dist/adapters.d.mts && sed \"s|'\\./index\\.js'|'./index.mjs'|g\" dist/compat.js > dist/compat.mjs && sed \"s|'\\./index\\.js'|'./index.mjs'|g\" dist/adapters.js > dist/adapters.mjs.tmp && mv dist/adapters.mjs.tmp dist/adapters.mjs && cp dist/index.d.ts dist/index.d.mts && cp dist/compat.d.ts dist/compat.d.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/sdk_live.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

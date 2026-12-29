@@ -1,0 +1,83 @@
+# ChronoVM — Live Linux MicroVMs Built for Agent Swarms
+
+**Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm edits in 50 ms. Resize CPU & RAM live with zero reboot. Freeze at $0/hr during LLM or human waits.**
+
+[![Live Playground](https://img.shields.io/badge/Try_Live_30s-chronovm.com-34d399)](https://chronovm.com/#playground)
+[![MCP Server](https://img.shields.io/badge/MCP-https%3A%2F%2Fchronovm.com%2Fmcp-blue)](https://chronovm.com/docs/mcp)
+[![Security Whitepaper](https://img.shields.io/badge/Security-159%2F159_Fuzz_Pass-brightgreen)](https://chronovm.com/docs/security)
+
+---
+
+## Why Agent Swarms Run on ChronoVM
+
+| Capability | ChronoVM | E2B | Daytona | Agent37 | Modal |
+|---|---|---|---|---|---|
+| **Live Full-State Fork (RAM + Disk)** | **1.54 ms (1 vCPU) / 2.75 ms (4 vCPU / 8 GiB)** | ~150 ms | ~90–200 ms | ~30,000 ms (disk reboot) | ~300–1,000 ms |
+| **3-Way Parallel Swarm Merge** | **~50 ms** (`9 µs` host Merkle diff) | — | — | Manual / Git | — |
+| **Zero-Downtime Live CPU + RAM Scaling** | **Yes (`1↔8` vCPU + `virtio-balloon` `MADV_DONTNEED`)** | Reboot | Reboot | Reboot | Container restart |
+| **Memory Bandwidth (4 vCPU / 8 GiB)** | **49,538 MB/s** STREAM Triad | — | — | 31,055 MB/s | — |
+| **Tier 0 Wasm Capability Isolate** | **<0.5 ms** (`$0` idle, `$0.50/1M` calls) | — | — | — | — |
+| **Idle Cost During LLM / HITL Waits** | **$0.00/hr** (Merkle freeze) | Billed | Billed | Auto-pause | Scale-to-zero |
+| **Per-Worker LLM Spend Caps** | **Yes (`cvm_wrk_*` hard HTTP 402)** | — | — | — | — |
+| **Active 4-vCPU / 8 GiB KVM Rate** | **$0.015/hr** (50% cheaper) | $0.05+/hr | $0.05+/vCPU-hr | $0.0301/hr | $0.071+/hr |
+
+---
+
+## 1-Command MCP Setup (Zero Signup Required to Benchmark)
+
+### Claude Code
+```bash
+claude mcp add --transport http chronovm https://chronovm.com/mcp
+```
+
+### Cursor / Windsurf / Claude Desktop (`mcp.json`)
+```json
+{
+  "mcpServers": {
+    "chronovm": {
+      "url": "https://chronovm.com/mcp"
+    }
+  }
+}
+```
+
+Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`). Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
+
+---
+
+## Quickstart SDKs (v0.4.0)
+
+### Python (`chronovm` — Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal)
+```bash
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+```
+```python
+from chronovm import ChronoVM
+
+cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
+sbx = cvm.create_sandbox(template="smp-4vcpu", vcpus=4, mem_mib=8192)  # 2.75 ms live SMP fork
+sbx.exec("pytest -n 4")
+sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclaims 6 GiB)
+sbx.sleep()  # $0/hr while waiting on LLM
+```
+
+### TypeScript (`@chronovm/sdk` — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK)
+```bash
+npm i github:apenugon/chronovm
+```
+```ts
+import { ChronoVM, createVercelAiTools } from '@chronovm/sdk';
+
+const cvm = new ChronoVM({ edgeUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
+const { tools } = createVercelAiTools(cvm);
+```
+
+---
+
+## Plans Built for Swarm Scale
+
+- **Free Starter ($0/mo):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep
+- **Pro ($149/mo — Most Popular):** **`$150/mo` included compute credit** · **32 concurrent sandboxes** · **4–8 vCPU / 8–16 GiB live SMP forks** · **live zero-downtime `virtio-balloon` scaling** · **16-worker parallel swarms + 50 ms 3-way merge** · **Blackwell GPU teleport** · **ChronoGate `$0`-idle HITL freeze**
+- **Scale ($999/mo):** `$1,000/mo` credit · 128 concurrent sandboxes · dedicated warm pools · priority Blackwell GPUs
+
+Start in 30 seconds at **[chronovm.com](https://chronovm.com)** · Read our candid **[Security Whitepaper](https://chronovm.com/docs/security)** · Full LLM reference: **[chronovm.com/llms-full.txt](https://chronovm.com/llms-full.txt)**.

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chronovm"
+version = "0.4.0"
+description = "ChronoVM next-generation Agent SDK — zero-dependency, stdlib-only"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.scripts]
+chronovm = "chronovm.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chronovm", "chronovm.adapters"]

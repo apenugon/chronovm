@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.chronovm/chronovm",
+  "description": "Live Linux microVMs that fork RAM+disk in 2 ms (up to 8 vCPU / 16 GiB), Tier 0 Wasm isolates (<0.5 ms), 3-way swarm merge, zero-downtime live scaling, and $0/hr HITL freeze.",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/apenugon/chronovm",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chronovm.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@chronovm/mcp",
+      "version": "0.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": [
+        {
+          "name": "CHRONOVM_API_KEY",
+          "description": "ChronoVM API key (optional for playground/pricing tools)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
