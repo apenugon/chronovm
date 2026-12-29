@@ -1,0 +1,72 @@
+name: Verify SDKs, Swarm Cookbooks, MCP & Open Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Type-check Python SDK & all 4 Python Agent Swarm cookbooks (mypy --strict)
+        run: |
+          pip install --quiet mypy
+          MYPYPATH=sdk/python mypy --strict \
+            sdk/python/chronovm \
+            examples/claude-code-agent-swarm/swarm_claude.py \
+            examples/openai-agents-swarm/swarm_openai.py \
+            examples/langgraph-merkle-swarm/swarm_langgraph.py \
+            examples/temporal-durable-swarm/swarm_temporal.py
+
+      - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
+        run: |
+          PYTHONPATH=sdk/python python3 examples/claude-code-agent-swarm/swarm_claude.py --dry-run
+          PYTHONPATH=sdk/python python3 examples/openai-agents-swarm/swarm_openai.py --dry-run
+          PYTHONPATH=sdk/python python3 examples/langgraph-merkle-swarm/swarm_langgraph.py --dry-run
+          PYTHONPATH=sdk/python python3 examples/temporal-durable-swarm/swarm_temporal.py --dry-run
+          node --check examples/vercel-ai-swarm/swarm_vercel.mjs
+          node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
+
+      - name: Build TypeScript SDK (@chronovm/sdk)
+        working-directory: sdk/typescript
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Verify MCP stdio bridge & server.json schema
+        run: |
+          node --check mcp-server/bin/chronovm-mcp.mjs
+          python3 -c "import json; d=json.load(open('mcp-server/server.json')); assert d['name']=='io.github.apenugon/chronovm' and len(d['description'])<=100"
+          OUT=$(printf '%s\n%s\n%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"gh-ci","version":"1.0"}}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            '{"jsonrpc":"2.0","id":3,"method":"prompts/list"}' \
+            '{"jsonrpc":"2.0","id":4,"method":"resources/list"}' \
+            | timeout 20 node mcp-server/bin/chronovm-mcp.mjs)
+          echo "$OUT" | python3 -c "
+          import sys, json
+          by_id = {x['id']: x for x in (json.loads(l) for l in sys.stdin if l.strip())}
+          assert len(by_id[2]['result']['tools']) >= 15
+          assert len(by_id[3]['result']['prompts']) >= 3
+          assert len(by_id[4]['result']['resources']) >= 5
+          print('CI_MCP_OK:', len(by_id[2]['result']['tools']), 'tools,', len(by_id[3]['result']['prompts']), 'prompts,', len(by_id[4]['result']['resources']), 'resources')
+          "
+
+      - name: Validate Open-Proof verification artifacts
+        run: |
+          test -s proofs/VERDICT.txt
+          test -s proofs/SECURITY_PROOFS.md
+          python3 -c "import json; d=json.load(open('proofs/security_fuzz_results.json')); print('FUZZ_KEYS:', list(d.keys())[:6]); assert d.get('crashes_5xx', 0) == 0"
