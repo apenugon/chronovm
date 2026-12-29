@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Type-check Python SDK & all 4 Python Agent Swarm cookbooks (mypy --strict)
+      - name: Type-check Python SDK & all 7 Python Agent Swarm cookbooks (mypy --strict)
         run: |
           pip install --quiet mypy
           MYPYPATH=sdk/python mypy --strict \
@@ -31,7 +31,8 @@ jobs:
             examples/langgraph-merkle-swarm/swarm_langgraph.py \
             examples/temporal-durable-swarm/swarm_temporal.py \
             examples/agent-swarm-3way-merge/swarm_merge.py \
-            examples/benchmark-swarm/bench_swarm.py
+            examples/benchmark-swarm/bench_swarm.py \
+            examples/rlvr-swe-bench-swarm/rlvr_rollout.py
 
       - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
         run: |
@@ -41,6 +42,7 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/temporal-durable-swarm/swarm_temporal.py --dry-run
           PYTHONPATH=sdk/python python3 examples/agent-swarm-3way-merge/swarm_merge.py --dry-run
           PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json > /dev/null
+          PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run --json > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
 
@@ -64,8 +66,9 @@ jobs:
           import sys, json
           by_id = {x['id']: x for x in (json.loads(l) for l in sys.stdin if l.strip())}
           assert len(by_id[2]['result']['tools']) >= 15
+          assert all('annotations' in t for t in by_id[2]['result']['tools'])
           assert len(by_id[3]['result']['prompts']) >= 3
-          assert len(by_id[4]['result']['resources']) >= 5
+          assert len(by_id[4]['result']['resources']) >= 9
           print('CI_MCP_OK:', len(by_id[2]['result']['tools']), 'tools,', len(by_id[3]['result']['prompts']), 'prompts,', len(by_id[4]['result']['resources']), 'resources')
           "
 

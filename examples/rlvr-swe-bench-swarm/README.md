@@ -1,0 +1,21 @@
+# ChronoVM RLVR / GRPO & SWE-bench Best-of-N Rollout Swarm
+
+Runnable `mypy --strict` cookbook showing how AI labs and coding-agent teams fan out Best-of-N candidate patch rollouts in **2.75 ms live 4-vCPU / 8 GiB SMP forks** (95% shared Merkle RAM, 49.5 GB/s STREAM Triad), emit verifiable DPO preference pairs with SHA-256 receipts, shrink live RAM with `virtio-balloon` (`MADV_DONTNEED`), and freeze at `$0.00/hr` between policy updates.
+
+## Run Zero-Signup Dry Run
+
+```bash
+PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run
+PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run --json
+```
+
+## Run Live on ChronoVM Pro (`$149/mo` w/ `$150` Included Credit)
+
+```bash
+export CHRONOVM_API_KEY="cvm_live_..."
+PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --candidates 8
+```
+
+- Full architecture guide: [chronovm.com/docs/rl-eval-swarms](https://chronovm.com/docs/rl-eval-swarms)
+- Interactive Swarm ROI Calculator: [chronovm.com/pricing](https://chronovm.com/pricing)
+- Start Pro (`$149/mo` w/ `$150` credit): [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro)
