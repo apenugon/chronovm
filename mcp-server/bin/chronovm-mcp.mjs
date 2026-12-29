@@ -10,6 +10,7 @@ const CHRONOVM_API_KEY = process.env.CHRONOVM_API_KEY;
 // Build standard headers (Bearer token optional)
 const headers = {
   "Content-Type": "application/json",
+  "User-Agent": "chronovm-mcp/0.4.0",
 };
 
 if (CHRONOVM_API_KEY) {
@@ -46,12 +47,23 @@ async function forwardRequest(request) {
       body: JSON.stringify(request),
     });
 
-    if (!res.ok && res.status !== 200) {
+    const text = await res.text();
+    let parsed = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      parsed = null;
+    }
+
+    if (parsed && typeof parsed === "object" && "jsonrpc" in parsed) {
+      return parsed;
+    }
+
+    if (!res.ok) {
       throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
 
-    const response = await res.json();
-    return response;
+    return parsed;
   } catch (err) {
     throw new Error(`Network error: ${err.message}`);
   }
@@ -129,6 +141,32 @@ async function handleMessage(message) {
  */
 async function main() {
   let buffer = "";
+  let stdinEnded = false;
+  const pending = new Set();
+
+  function maybeExit() {
+    if (stdinEnded && pending.size === 0) {
+      process.exit(0);
+    }
+  }
+
+  function dispatchLine(line) {
+    if (line.length === 0) return;
+    try {
+      const message = JSON.parse(line);
+      const task = handleMessage(message)
+        .catch((err) => {
+          process.stderr.write(`[chronovm-mcp] Unhandled error: ${err.message}\n`);
+        })
+        .finally(() => {
+          pending.delete(task);
+          maybeExit();
+        });
+      pending.add(task);
+    } catch (err) {
+      process.stderr.write(`[chronovm-mcp] JSON parse error on line: ${line}\n`);
+    }
+  }
 
   process.stdin.setEncoding("utf8");
 
@@ -140,22 +178,17 @@ async function main() {
     while ((newlineIndex = buffer.indexOf("\n")) !== -1) {
       const line = buffer.slice(0, newlineIndex).trim();
       buffer = buffer.slice(newlineIndex + 1);
-
-      if (line.length === 0) continue;
-
-      try {
-        const message = JSON.parse(line);
-        handleMessage(message).catch((err) => {
-          process.stderr.write(`[chronovm-mcp] Unhandled error: ${err.message}\n`);
-        });
-      } catch (err) {
-        process.stderr.write(`[chronovm-mcp] JSON parse error on line: ${line}\n`);
-      }
+      dispatchLine(line);
     }
   });
 
   process.stdin.on("end", () => {
-    process.exit(0);
+    if (buffer.trim().length > 0) {
+      dispatchLine(buffer.trim());
+      buffer = "";
+    }
+    stdinEnded = true;
+    maybeExit();
   });
 
   process.stdin.on("error", (err) => {
