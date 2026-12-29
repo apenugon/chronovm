@@ -27,7 +27,7 @@ Benchmark config (from `bench/agent37_comparison_results.json` `config`):
 
 ```json
 {
-  "sock": "/home/akul/DevProjects/chronovm/runtime/agentvmm.sock",
+  "sock": "/run/chronovm/agentvmm.sock",
   "ckpt": "debian-glibc",
   "vcpus": 4,
   "mem_mib": 8192,
@@ -311,53 +311,59 @@ chronovm benchmark agent37-compare --runs 5
 >   Agent37 gVisor (seq read/write 1m), but not for ChronoVM.
 > - **Rattle backend is unaudited.** A third-party pentest is planned for Q1-Q2 2027.
 > - **No SOC 2 Type II yet.** Type I in progress, Type II late 2027.
-> - **Single-region PoC.** Multi-region is on the roadmap but not live.
+> - **Single-region today.** Multi-region is on the roadmap; Enterprise BYOC supports dedicated regional nodes.
 
 ---
 
-## 10. Reproduction Checklist
+## 10. Reproduce Live in 30 Seconds (Zero Signup or API Key)
 
-To reproduce every number in this document:
+### Option A — Instant Live Edge Playground (Zero Signup)
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/chronovm/chronovm && cd chronovm
+# 1. Measure real 3-way Merkle swarm merge + signed receipt on https://chronovm.com
+curl -sS -X POST https://chronovm.com/edge/playground/run \
+  -H "Content-Type: application/json" \
+  -d '{"demo":"swarm_merge"}'
 
-# 2. Install the benchmark suite
-cargo install chronovm-bench
+# 2. Measure Tier 0 ChronoWasm fuel-metered isolate (<0.5 ms)
+curl -sS -X POST https://chronovm.com/edge/playground/run \
+  -H "Content-Type: application/json" \
+  -d '{"demo":"wasm_erp"}'
+```
 
-# 3. Run the full benchmark suite (5 runs, debian-glibc checkpoint)
-chronovm benchmark agent37-compare --runs 5
+### Option B — Self-Benchmark Harness (`examples/benchmark-swarm/bench_swarm.py`)
 
-# 4. Run the adversarial fuzz suite
-chronovm fuzz run --suite adversarial --output bench/security_fuzz_results.json
+```bash
+# 1. Clone the public Open-Proof SDK, Cookbooks & Benchmark repo
+git clone https://github.com/apenugon/chronovm && cd chronovm
 
-# 5. Run fork latency benchmark
-chronovm benchmark fork --vcpus 4 --mem 8192 --runs 5
+# 2. Run deterministic dry-run + Pro ROI math (zero signup)
+PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json
 
-# 6. Run live-scale benchmark
-chronovm benchmark scale --runs 5
+# 3. Run live against your own isolated 4-vCPU / 8 GiB KVM microVMs
+export CHRONOVM_API_KEY="cvm_live_..."
+PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --json
+```
 
-# 7. Run STREAM Triad benchmark
-chronovm benchmark stream --runs 5
+### Option C — Inspect via Remote MCP (Claude Code / Cursor / Windsurf)
 
-# 8. Run Tier 0 Wasm benchmark
-chronovm benchmark wasm --runs 5
-
-# 9. Run 3-way merge benchmark
-chronovm benchmark merge --runs 5
+```bash
+claude mcp add --transport http chronovm https://chronovm.com/mcp
+# Invoke read-only zero-signup tools: playground_swarm_merge, playground_wasm_erp, agent_swarm_cost_calculator
 ```
 
 ---
 
-## 11. Links
+## 11. Next Steps & Links
 
+- **Start ChronoVM Pro ($149/mo · $150 Credit Included):** [/pro](/pro)
+- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **5-Minute Migration Guide (E2B / Daytona / Modal / Agent37):** [/docs/migrate](/docs/migrate)
+- **Public SDKs, 8 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 - Full LLM reference: [llms-full.txt](./llms-full.txt)
 - MCP guide: [docs_mcp.md](./docs_mcp.md)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Benchmark suite: `bench/agent37_comparison_results.json`
-- Fuzz suite: `bench/security_fuzz_results.json`
-- Security whitepaper: `docs/SECURITY_WHITEPAPER.md`
+- Security whitepaper & 159/159 fuzz report: [/docs/security](/docs/security) · [/docs/proofs](/docs/proofs)
