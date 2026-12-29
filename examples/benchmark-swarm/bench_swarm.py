@@ -221,9 +221,7 @@ def chronovm_net_monthly_usd(
         "credit_usd": PRO_INCLUDED_CREDIT_USD,
         "plan_usd": PRO_MONTHLY_USD,
         "credit_covered_usage_usd": round(usage_usd, 2),
-        "out_of_pocket_usd": round(
-            PRO_MONTHLY_USD - PRO_INCLUDED_CREDIT_USD + overage_usd, 2
-        ),
+        "out_of_pocket_usd": round(PRO_MONTHLY_USD + overage_usd, 2),
         "credit_surplus_usd": round(credit_surplus_usd, 2),
     }
 
