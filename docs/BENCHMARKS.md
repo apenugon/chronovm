@@ -397,13 +397,13 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 | **OS Capabilities (`docker-preflight.sh`)** | **`100.00%`** (`60 PASS · 0 WARN · 0 FAIL`) | LithosAI `100.00` | **TIED `#1`** — full cgroups v2, Netfilter, OverlayFS, FUSE, TUN |
 | **CI Capabilities (Docker-in-KVM)** | **`100.00%` (`5/5`) PASS** | LithosAI `100.00` | **TIED `#1`** — `dockerd`, `pull alpine`, `run+42`, `-v`, bridge net |
 | **Snapshot Fanout (`5×`)** | **`99.86`** (`restoreMax 15.0 ms` · `wall 48.2 ms`) | Kedge `99.86` | **TIED `#1`** |
-| **OCI Boot TTI (`ubuntu:24.04`)** | **`98.93`** (`5/5` verified `Ubuntu 24.04.5 LTS` · `63.2 ms` med · `66.8 ms` p95) | Kedge `99.79` / LithosBox `98.87` | **`#2` worldwide** — zero-ext4 ChronoFS + warm OCI Merkle fork (`4.0 ms` create) |
+| **OCI Boot TTI (`ubuntu:24.04`)** | **`99.52`** (`5/5` verified `Ubuntu 24.04.5 LTS` · `27.1 ms` med · `31.6 ms` p95) | Kedge `99.79` / LithosBox `98.87` | **`#2` worldwide** — zero-ext4 ChronoFS + warm OCI Merkle fork (`2.0–4.6 ms` create) |
 | **RootFS Throughput (`512 MiB` `conv=fsync` + cold read)** | **`1.15 GB/s` write (`0.44 s`) · `1.01 GB/s` read (`0.51 s`)** | — | **5.4× faster** via Slot-1 2 MiB THP + coalesced `virtio-blk` |
 | **Persistent Volumes (`512 MiB` `/workspace/vol`)** | **`1.23 GB/s` write (`0.42 s`) · `1.49 GB/s` read (`0.34 s`)** | — | **5.7× faster** — coalesced 1 MiB CoW spill + 2 MiB THP |
-| **Burst TTI (`10×` concurrent)** | **`10/10` (`100%`) · `164.3 ms` p50** (`smp-4vcpu`, `206.8 ms` wall · `177.2 ms` max) | Kedge `99.6` | `100%` reliable concurrent 4-vCPU SMP burst (`0.0%` idle host CPU) |
+| **Burst TTI (`10×` concurrent)** | **`99.39`** (`10/10` · `58.4 ms` p50 · `66.0 ms` p95 · `67.7 ms` wall) | Kedge `99.6` / Runtime `99.1` | **`#2` worldwide** — beats Runtime `99.1` & Isorun `99.0` (`smp-4vcpu`: `10/10` @ `164.3 ms`) |
 | **CRIU** (live process dump + restore) | **`100%` PASS** (`Looks good.`, `DUMP/RESTORE/ALIVE=PASS`) | — | Live counter state preserved (`123459 → 123463`) |
 | **Heavy Snapshot (`100 MiB` random)** | **`100%` SHA-256 PASS** (`ckpt 82 ms` · `restore 90 ms`) | — | Cryptographically byte-verified across fork restore |
-| **Burst Survival (`60 s` idle)** | **`99.89`** (`100%` alive · `ttiMed 106.5 ms` · `destroy 3.0 ms`) | Styne `99.92` | `0.03` behind `#1`; zero idle kills |
+| **Burst Survival (`60 s` idle)** | **`99.96`** (`100%` alive · `ttiMed 18.3 ms` · `ttiMax 21.9 ms` · `destroy 2.2 ms`) | Styne `99.92` | **NEW `#1` (`+0.04` pts)** — zero idle kills, UART FIFO coalescing + pre-warmed CoW pool |
 | **Cross-WAN GPU Teleportation (Pro/Scale)** | **`270.95 ms` E2E** (AWS `us-east-1` ↔ RTX PRO 6000 Blackwell) | Unique to ChronoVM | Cryptographic `cpu_to_gpu_merkle_root_match: true` (`0x9ae87fed0ef70a08`) |
 | **Fresh Guest RAM & Bare-Metal Headroom** | AWS `m8i.4xlarge`: **`2.2 GB/s`** fresh RAM (`0.11 s` / 256 MiB) · **`1.15 GB/s`** RootFS · **`1.49 GB/s`** Volumes | Dedicated Enterprise bare-metal: **`41.9 s` DAX (`24.4 s` Typecheck) · `100/100` @ `246 ms` Burst-100** | Sparse 2 MiB Anonymous THP eliminates nested L2 EPT page faults |
 
