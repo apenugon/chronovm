@@ -1,731 +1,731 @@
 {
-    "components": {
-        "securitySchemes": {
-            "BearerAuth": {
-                "scheme": "bearer",
-                "type": "http"
-            },
-            "OperatorKey": {
-                "in": "header",
-                "name": "X-ChronoVM-Operator-Key",
-                "type": "apiKey"
-            }
-        }
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "OperatorKey": {
+        "in": "header",
+        "name": "X-ChronoVM-Operator-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "ChronoVM Agent Swarms, MCP & Benchmarks Documentation",
+    "url": "https://chronovm.com/docs/mcp"
+  },
+  "info": {
+    "description": "Hardware KVM MicroVMs + Tier-0 ChronoWasm built for Parallel Agent Swarms: ~2.75 ms 4-vCPU/8 GiB live SMP Merkle forks, ~50 ms 3-way ChronoFS merge, zero-reboot live vCPU + virtio-balloon RAM scaling (up to 8 vCPU / 16 GiB), $0/hr ChronoGate HITL freeze, Split-TCB standard-rustc Edge + PostgreSQL 16 FORCE RLS (26 tables) + Open-Proof AnTT verification (https://github.com/apenugon/chronovm/tree/main/proofs), Streamable HTTP MCP (15 annotated tools, 4 prompts, 10 resources), and Pro ($149/mo with $150 included credit: https://chronovm.com/pro).",
+    "title": "ChronoVM Production Multi-Tenant Edge API",
+    "version": "0.5.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/edge/auth/login": {
+      "post": {
+        "summary": "Argon2id login returning SHA-256-hashed session_token (rate-limited 5/min)"
+      }
     },
-    "externalDocs": {
-        "description": "ChronoVM Agent Swarms, MCP & Benchmarks Documentation",
-        "url": "https://chronovm.com/docs/mcp"
+    "/edge/auth/logout": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Immediately revoke active session token in PostgreSQL"
+      }
     },
-    "info": {
-        "description": "Hardware KVM MicroVMs + Tier-0 ChronoWasm built for Parallel Agent Swarms: ~2.75 ms 4-vCPU/8 GiB live SMP Merkle forks, ~50 ms 3-way ChronoFS merge, zero-reboot live vCPU + virtio-balloon RAM scaling (up to 8 vCPU / 16 GiB), $0/hr ChronoGate HITL freeze, Split-TCB standard-rustc Edge + PostgreSQL 16 FORCE RLS (26 tables) + Open-Proof AnTT verification (https://github.com/apenugon/chronovm/tree/main/proofs), Streamable HTTP MCP (15 annotated tools, 3 prompts, 9 resources), and Pro ($149/mo with $150 included credit: https://chronovm.com/studio?tab=billing&mode=register&plan=pro).",
-        "title": "ChronoVM Production Multi-Tenant Edge API",
-        "version": "0.5.0"
+    "/edge/auth/register": {
+      "post": {
+        "summary": "Self-serve developer signup (atomic org + Argon2id owner + $5.00 starter credit; anti-abuse guarded with MX/disposable/canonical-email/IP checks)"
+      }
     },
-    "openapi": "3.1.0",
-    "paths": {
-        "/edge/auth/login": {
-            "post": {
-                "summary": "Argon2id login returning SHA-256-hashed session_token (rate-limited 5/min)"
-            }
-        },
-        "/edge/auth/logout": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Immediately revoke active session token in PostgreSQL"
-            }
-        },
-        "/edge/auth/register": {
-            "post": {
-                "summary": "Self-serve developer signup (atomic org + Argon2id owner + $5.00 starter credit; anti-abuse guarded with MX/disposable/canonical-email/IP checks)"
-            }
-        },
-        "/edge/billing/stripe-webhook": {
-            "post": {
-                "summary": "HMAC-SHA256 verified Stripe billing webhook (idempotent plan upgrade + invoice)"
-            }
-        },
-        "/edge/health": {
-            "get": {
-                "summary": "Edge health, PostgreSQL 16 FORCE RLS posture (26 tables), and jailed tenant daemon status"
-            }
-        },
-        "/edge/metrics": {
-            "get": {
-                "security": [
-                    {
-                        "OperatorKey": []
-                    }
-                ],
-                "summary": "Operator-authenticated Prometheus metrics exposition"
-            }
-        },
-        "/edge/playground/run": {
-            "post": {
-                "summary": "Zero-signup 30-second live playground (demos: swarm_merge | wasm_erp | hitl_freeze) returning measured wall-clock traces & SHA-256 receipts"
-            }
-        },
-        "/edge/preview/{token}/{path}": {
-            "get": {
-                "summary": "Scoped preview tunnel proxy into tenant-isolated KVM dev server"
-            }
-        },
-        "/edge/replay/{share_token}": {
-            "get": {
-                "summary": "Inspect a shareable Time-Travel Replay artifact at $0 compute cost (HTML/JSON)"
-            }
-        },
-        "/edge/v1/api-keys": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant scoped API keys (FORCE RLS, never exposes secret)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Mint revocable scoped API key (admin/owner RBAC)"
-            }
-        },
-        "/edge/v1/api-keys/{key_id}": {
-            "delete": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Immediately revoke a tenant API key (admin/owner RBAC)"
-            }
-        },
-        "/edge/v1/audit": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Read tenant security audit log (FORCE RLS)"
-            }
-        },
-        "/edge/v1/billing/checkout": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Create a real live Stripe Checkout Session (pro $149/mo with $150 credit | scale $999/mo | enterprise; unlocks 32 VMs, 8 vCPU/16 GiB SMP & Blackwell GPU)"
-            }
-        },
-        "/edge/v1/budget": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Configure tenant HTTP 402 budget cap (admin RBAC)"
-            }
-        },
-        "/edge/v1/chronofs/bisect": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Parallel multi-branch KVM bisect over checkpoint history"
-            }
-        },
-        "/edge/v1/chronofs/diff": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Host-side ~9 us semantic Merkle Disk diff between checkpoints/VMs (zero guest exec)"
-            }
-        },
-        "/edge/v1/chronofs/merge": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Host-side 3-way Merkle Disk merge across parallel forked agent branches (~50 ms)"
-            }
-        },
-        "/edge/v1/chronofs/stats": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Inspect ChronoFS global CAS deduplication stats across zero-ext4 OCI images"
-            }
-        },
-        "/edge/v1/fleet/health": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Inspect live multi-node mesh peer health, automatic failover counter, and encrypted Postgres restore drill status"
-            }
-        },
-        "/edge/v1/gate/propose": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Propose a gated high-risk action via ChronoGate HITL policy engine ($0/hr frozen Merkle VM until human approval)"
-            }
-        },
-        "/edge/v1/gpu/status": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Physical Blackwell GPU status via HMAC-signed tenant proxy"
-            }
-        },
-        "/edge/v1/gpu/{op}": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Tenant-isolated GPU matmul/checkpoint/fork/free"
-            }
-        },
-        "/edge/v1/harnesses": {
-            "get": {
-                "summary": "List pre-warmed agent harnesses (Claude Code, Codex, OpenCode, OpenClaw, Hermes, Pi) & SDK adapters"
-            }
-        },
-        "/edge/v1/invoices": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant Stripe billing invoices (FORCE RLS)"
-            }
-        },
-        "/edge/v1/jobs": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant jobs (FORCE RLS)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Execute durable KVM job in tenant's jailed daemon"
-            }
-        },
-        "/edge/v1/mcp": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Authenticated 100% tenant-isolated JSON-RPC 2.0 MCP Server"
-            }
-        },
-        "/edge/v1/me": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Inspect authenticated principal, org_id, role, and isolation tier"
-            }
-        },
-        "/edge/v1/pricing": {
-            "get": {
-                "summary": "Return live Free Starter, Pro ($149/mo w/ $150 credit), and Scale ($999/mo) pricing & active compute rates"
-            }
-        },
-        "/edge/v1/proxy-tokens": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List revocable spend-capped worker LLM/MCP proxy tokens (cvm_wrk_*)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Mint a revocable spend-capped worker token with hard HTTP 402 spend ceiling"
-            }
-        },
-        "/edge/v1/receipts/verify": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Cryptographically verify a sandbox's entire SHA-256 execution receipt chain"
-            }
-        },
-        "/edge/v1/replays": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Mint a zero-VM-cost shareable Time-Travel Replay artifact (FORCE RLS)"
-            }
-        },
-        "/edge/v1/replays/{replay_id}/fork": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Fork a live KVM sandbox from a shared Time-Travel Replay checkpoint (~2ms)"
-            }
-        },
-        "/edge/v1/rl/rollout": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Run K-branch RLVR/GRPO rollout inside tenant's jailed KVM daemon"
-            }
-        },
-        "/edge/v1/rl/rollouts": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant RLVR rollouts (FORCE RLS)"
-            }
-        },
-        "/edge/v1/sandboxes": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List calling tenant's sandboxes (PostgreSQL 16 FORCE RLS)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Fork/boot a Linux 6.12 KVM sandbox (1-8 SMP vCPUs, 256 MiB-16 GiB RAM, smp-4vcpu 2.75 ms live fork, Alpine or Debian 12 glibc, custom OCI templates)"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/checkpoint": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Checkpoint RAM + disk inside calling tenant's sandbox"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/commit-volume": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Sync & persist attached /workspace/vol ext4 volume overlay (O_NOFOLLOW)"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/exec": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Execute shell command inside calling tenant's sandbox"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/exec/stream": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Live Server-Sent Events (text/event-stream) command execution up to 600s"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/hotplug": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Live resize guest RAM (256 MiB - 16 GiB virtio-balloon) without reboot"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/policy": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Attach unhackable hypervisor FUSE-layer protected path guardrails to a sandbox"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/preview": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Mint scoped preview tunnel URL for a tenant sandbox port"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/pty": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Authenticated TLS 1.3 RFC 6455 Streaming WebSocket PTY (Sec-WebSocket-Protocol auth + Ctrl-C)"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/receipts": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List SHA-256 chained Proof-Carrying Execution Receipts (FORCE RLS)"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/scale": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Live zero-downtime vertical scaling: vCPU hotplug (1-8), real virtio-balloon RAM (256 MiB - 16 GiB via MADV_DONTNEED), net_mbps, and disk_iops"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/signal": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Deliver SIGINT (Ctrl-C) to an executing command in the sandbox"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/sleep": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Merkle-checkpoint a running sandbox and park at $0.00/hr idle compute cost"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/speculate": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Parallel speculative execution of N candidate commands with per-branch ChronoFS diffs"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/speculate/commit": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Commit winning speculative branch onto sandbox in ~1.5ms"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/stop": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Stop calling tenant's sandbox"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/teleport": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Millisecond cross-node Merkle Teleportation of live workspace state to standby mesh worker"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/violations": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List hypervisor-blocked guardrail violations on a sandbox"
-            }
-        },
-        "/edge/v1/sandboxes/{vm_id}/wake": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Restore a sleeping sandbox from its Merkle checkpoint in ~2 ms"
-            }
-        },
-        "/edge/v1/secrets": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List & decrypt tenant secrets (admin RBAC + NIST AES-256-GCM)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Store encrypted tenant secret (admin RBAC + NIST AES-256-GCM)"
-            }
-        },
-        "/edge/v1/simulations": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant CI simulation runs (FORCE RLS)"
-            }
-        },
-        "/edge/v1/simulations/run": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Run 5-scenario CI simulation inside tenant's jailed KVM daemon"
-            }
-        },
-        "/edge/v1/swarms": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List recent parallel agent swarm runs for the tenant (FORCE RLS)"
-            }
-        },
-        "/edge/v1/swarms/run": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Fan out a parallel coding agent swarm (2.75 ms live SMP forks, mode: race|quorum|merge) and 3-way merge via ChronoFS in ~50 ms"
-            }
-        },
-        "/edge/v1/templates": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant custom Merkle templates (FORCE RLS)"
-            }
-        },
-        "/edge/v1/templates/build": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Build & checkpoint a custom tenant Merkle template inside jailed KVM"
-            }
-        },
-        "/edge/v1/templates/dockerfile": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Build & checkpoint a custom tenant Merkle template from a multi-step Dockerfile with real Docker Hub / GHCR OCI FROM pulls (FROM/ENV/WORKDIR/COPY/RUN)"
-            }
-        },
-        "/edge/v1/usage": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Read tenant metering & budget status (FORCE RLS)"
-            }
-        },
-        "/edge/v1/users": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant RBAC users (FORCE RLS)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Create tenant RBAC user (admin RBAC)"
-            }
-        },
-        "/edge/v1/volumes": {
-            "get": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "List tenant persistent ext4 volumes (FORCE RLS)"
-            },
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Create a persistent tenant ext4 volume (FORCE RLS + O_NOFOLLOW)"
-            }
-        },
-        "/edge/v1/volumes/{volume_id}": {
-            "delete": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Delete a persistent tenant volume (FORCE RLS)"
-            }
-        },
-        "/edge/v1/wasm/run": {
-            "post": {
-                "security": [
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "summary": "Execute a fuel-metered Tier 0 ChronoWasm capability isolate (<0.5 ms, $0.50/1M calls, zero sockets/FS)"
-            }
-        },
-        "/llms-full.txt": {
-            "get": {
-                "summary": "Complete AEO reference (benchmarks, Agent Swarm guides, 10-competitor comparisons, Open Proofs)"
-            }
-        },
-        "/llms.txt": {
-            "get": {
-                "summary": "Concise AEO agent discovery guide"
-            }
-        },
-        "/mcp": {
-            "get": {
-                "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.0, Glama Verified Connector)"
-            },
-            "post": {
-                "summary": "Public & Bearer-authenticated Streamable HTTP MCP endpoint (15 MCP 2025-03-26 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 3 Agent Swarm prompts, 9 live chronovm:// resources)"
-            }
-        },
-        "/openapi.json": {
-            "get": {
-                "summary": "OpenAPI 3.1 JSON specification"
-            }
-        }
+    "/edge/billing/stripe-webhook": {
+      "post": {
+        "summary": "HMAC-SHA256 verified Stripe billing webhook (idempotent plan upgrade + invoice)"
+      }
     },
-    "servers": [
-        {
-            "description": "Production TLS 1.3 Edge (chronovm.com)",
-            "url": "https://chronovm.com"
-        },
-        {
-            "description": "Production API Edge (api.chronovm.com)",
-            "url": "https://api.chronovm.com"
-        }
-    ]
+    "/edge/health": {
+      "get": {
+        "summary": "Edge health, PostgreSQL 16 FORCE RLS posture (26 tables), and jailed tenant daemon status"
+      }
+    },
+    "/edge/metrics": {
+      "get": {
+        "security": [
+          {
+            "OperatorKey": []
+          }
+        ],
+        "summary": "Operator-authenticated Prometheus metrics exposition"
+      }
+    },
+    "/edge/playground/run": {
+      "post": {
+        "summary": "Zero-signup 30-second live playground (demos: swarm_merge | wasm_erp | hitl_freeze) returning measured wall-clock traces & SHA-256 receipts"
+      }
+    },
+    "/edge/preview/{token}/{path}": {
+      "get": {
+        "summary": "Scoped preview tunnel proxy into tenant-isolated KVM dev server"
+      }
+    },
+    "/edge/replay/{share_token}": {
+      "get": {
+        "summary": "Inspect a shareable Time-Travel Replay artifact at $0 compute cost (HTML/JSON)"
+      }
+    },
+    "/edge/v1/api-keys": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant scoped API keys (FORCE RLS, never exposes secret)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Mint revocable scoped API key (admin/owner RBAC)"
+      }
+    },
+    "/edge/v1/api-keys/{key_id}": {
+      "delete": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Immediately revoke a tenant API key (admin/owner RBAC)"
+      }
+    },
+    "/edge/v1/audit": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Read tenant security audit log (FORCE RLS)"
+      }
+    },
+    "/edge/v1/billing/checkout": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create a real live Stripe Checkout Session (pro $149/mo with $150 credit | scale $999/mo | enterprise; unlocks 32 VMs, 8 vCPU/16 GiB SMP & Blackwell GPU)"
+      }
+    },
+    "/edge/v1/budget": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Configure tenant HTTP 402 budget cap (admin RBAC)"
+      }
+    },
+    "/edge/v1/chronofs/bisect": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Parallel multi-branch KVM bisect over checkpoint history"
+      }
+    },
+    "/edge/v1/chronofs/diff": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Host-side ~9 us semantic Merkle Disk diff between checkpoints/VMs (zero guest exec)"
+      }
+    },
+    "/edge/v1/chronofs/merge": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Host-side 3-way Merkle Disk merge across parallel forked agent branches (~50 ms)"
+      }
+    },
+    "/edge/v1/chronofs/stats": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Inspect ChronoFS global CAS deduplication stats across zero-ext4 OCI images"
+      }
+    },
+    "/edge/v1/fleet/health": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Inspect live multi-node mesh peer health, automatic failover counter, and encrypted Postgres restore drill status"
+      }
+    },
+    "/edge/v1/gate/propose": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Propose a gated high-risk action via ChronoGate HITL policy engine ($0/hr frozen Merkle VM until human approval)"
+      }
+    },
+    "/edge/v1/gpu/status": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Physical Blackwell GPU status via HMAC-signed tenant proxy"
+      }
+    },
+    "/edge/v1/gpu/{op}": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Tenant-isolated GPU matmul/checkpoint/fork/free"
+      }
+    },
+    "/edge/v1/harnesses": {
+      "get": {
+        "summary": "List pre-warmed agent harnesses (Claude Code, Codex, OpenCode, OpenClaw, Hermes, Pi) & SDK adapters"
+      }
+    },
+    "/edge/v1/invoices": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant Stripe billing invoices (FORCE RLS)"
+      }
+    },
+    "/edge/v1/jobs": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant jobs (FORCE RLS)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Execute durable KVM job in tenant's jailed daemon"
+      }
+    },
+    "/edge/v1/mcp": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Authenticated 100% tenant-isolated JSON-RPC 2.0 MCP Server"
+      }
+    },
+    "/edge/v1/me": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Inspect authenticated principal, org_id, role, and isolation tier"
+      }
+    },
+    "/edge/v1/pricing": {
+      "get": {
+        "summary": "Return live Free Starter, Pro ($149/mo w/ $150 credit), and Scale ($999/mo) pricing & active compute rates"
+      }
+    },
+    "/edge/v1/proxy-tokens": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List revocable spend-capped worker LLM/MCP proxy tokens (cvm_wrk_*)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Mint a revocable spend-capped worker token with hard HTTP 402 spend ceiling"
+      }
+    },
+    "/edge/v1/receipts/verify": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Cryptographically verify a sandbox's entire SHA-256 execution receipt chain"
+      }
+    },
+    "/edge/v1/replays": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Mint a zero-VM-cost shareable Time-Travel Replay artifact (FORCE RLS)"
+      }
+    },
+    "/edge/v1/replays/{replay_id}/fork": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Fork a live KVM sandbox from a shared Time-Travel Replay checkpoint (~2ms)"
+      }
+    },
+    "/edge/v1/rl/rollout": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Run K-branch RLVR/GRPO rollout inside tenant's jailed KVM daemon"
+      }
+    },
+    "/edge/v1/rl/rollouts": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant RLVR rollouts (FORCE RLS)"
+      }
+    },
+    "/edge/v1/sandboxes": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List calling tenant's sandboxes (PostgreSQL 16 FORCE RLS)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Fork/boot a Linux 6.12 KVM sandbox (1-8 SMP vCPUs, 256 MiB-16 GiB RAM, smp-4vcpu 2.75 ms live fork, Alpine or Debian 12 glibc, custom OCI templates)"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/checkpoint": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Checkpoint RAM + disk inside calling tenant's sandbox"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/commit-volume": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Sync & persist attached /workspace/vol ext4 volume overlay (O_NOFOLLOW)"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/exec": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Execute shell command inside calling tenant's sandbox"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/exec/stream": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Live Server-Sent Events (text/event-stream) command execution up to 600s"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/hotplug": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Live resize guest RAM (256 MiB - 16 GiB virtio-balloon) without reboot"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/policy": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Attach unhackable hypervisor FUSE-layer protected path guardrails to a sandbox"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/preview": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Mint scoped preview tunnel URL for a tenant sandbox port"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/pty": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Authenticated TLS 1.3 RFC 6455 Streaming WebSocket PTY (Sec-WebSocket-Protocol auth + Ctrl-C)"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/receipts": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List SHA-256 chained Proof-Carrying Execution Receipts (FORCE RLS)"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/scale": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Live zero-downtime vertical scaling: vCPU hotplug (1-8), real virtio-balloon RAM (256 MiB - 16 GiB via MADV_DONTNEED), net_mbps, and disk_iops"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/signal": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Deliver SIGINT (Ctrl-C) to an executing command in the sandbox"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/sleep": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Merkle-checkpoint a running sandbox and park at $0.00/hr idle compute cost"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/speculate": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Parallel speculative execution of N candidate commands with per-branch ChronoFS diffs"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/speculate/commit": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Commit winning speculative branch onto sandbox in ~1.5ms"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/stop": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Stop calling tenant's sandbox"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/teleport": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Millisecond cross-node Merkle Teleportation of live workspace state to standby mesh worker"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/violations": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List hypervisor-blocked guardrail violations on a sandbox"
+      }
+    },
+    "/edge/v1/sandboxes/{vm_id}/wake": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Restore a sleeping sandbox from its Merkle checkpoint in ~2 ms"
+      }
+    },
+    "/edge/v1/secrets": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List & decrypt tenant secrets (admin RBAC + NIST AES-256-GCM)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Store encrypted tenant secret (admin RBAC + NIST AES-256-GCM)"
+      }
+    },
+    "/edge/v1/simulations": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant CI simulation runs (FORCE RLS)"
+      }
+    },
+    "/edge/v1/simulations/run": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Run 5-scenario CI simulation inside tenant's jailed KVM daemon"
+      }
+    },
+    "/edge/v1/swarms": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List recent parallel agent swarm runs for the tenant (FORCE RLS)"
+      }
+    },
+    "/edge/v1/swarms/run": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Fan out a parallel coding agent swarm (2.75 ms live SMP forks, mode: race|quorum|merge) and 3-way merge via ChronoFS in ~50 ms"
+      }
+    },
+    "/edge/v1/templates": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant custom Merkle templates (FORCE RLS)"
+      }
+    },
+    "/edge/v1/templates/build": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Build & checkpoint a custom tenant Merkle template inside jailed KVM"
+      }
+    },
+    "/edge/v1/templates/dockerfile": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Build & checkpoint a custom tenant Merkle template from a multi-step Dockerfile with real Docker Hub / GHCR OCI FROM pulls (FROM/ENV/WORKDIR/COPY/RUN)"
+      }
+    },
+    "/edge/v1/usage": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Read tenant metering & budget status (FORCE RLS)"
+      }
+    },
+    "/edge/v1/users": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant RBAC users (FORCE RLS)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create tenant RBAC user (admin RBAC)"
+      }
+    },
+    "/edge/v1/volumes": {
+      "get": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List tenant persistent ext4 volumes (FORCE RLS)"
+      },
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create a persistent tenant ext4 volume (FORCE RLS + O_NOFOLLOW)"
+      }
+    },
+    "/edge/v1/volumes/{volume_id}": {
+      "delete": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Delete a persistent tenant volume (FORCE RLS)"
+      }
+    },
+    "/edge/v1/wasm/run": {
+      "post": {
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Execute a fuel-metered Tier 0 ChronoWasm capability isolate (<0.5 ms, $0.50/1M calls, zero sockets/FS)"
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "summary": "Complete AEO reference (benchmarks, Agent Swarm guides, 10-competitor comparisons, Open Proofs)"
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "Concise AEO agent discovery guide"
+      }
+    },
+    "/mcp": {
+      "get": {
+        "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.0, Glama Verified Connector)"
+      },
+      "post": {
+        "summary": "Public & Bearer-authenticated Streamable HTTP MCP endpoint (15 MCP 2025-03-26 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 4 Agent Swarm prompts, 10 live chronovm:// resources)"
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1 JSON specification"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Production TLS 1.3 Edge (chronovm.com)",
+      "url": "https://chronovm.com"
+    },
+    {
+      "description": "Production API Edge (api.chronovm.com)",
+      "url": "https://api.chronovm.com"
+    }
+  ]
 }

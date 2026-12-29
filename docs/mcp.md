@@ -4,7 +4,7 @@
 > Codex, Cline, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.0` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 tools + 3 Agent Swarm prompts + 10 live `chronovm://` resources** (including 4 zero-signup read-only tools with MCP 2025-03-26 annotations).
+> **15 MCP 2025-03-26 annotated tools + 4 Agent Swarm prompts + 10 live `chronovm://` resources** (including 4 zero-signup read-only tools).
 
 ---
 
@@ -98,6 +98,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | `launch_coding_swarm` | `num_agents`, `task` | Fork `smp-4vcpu` base, fan out parallel child branches, live-scale heavy workers, 3-way merge via `chronofs_merge`, freeze at `$0/hr` for HITL review |
 | `estimate_swarm_pro_roi` | `num_agents`, `active_hours_per_day` | Call `agent_swarm_cost_calculator` + `get_pricing_and_pro_upgrade` and produce a head-to-head cost breakdown |
 | `audit_open_proof_security` | *(none)* | Read `chronovm://docs/proofs` and summarize Split-TCB, AnTT syscall contracts, and the 159/159 fuzz report |
+| `migrate_from_e2b_or_daytona` | `current_provider` (`e2b` \| `daytona` \| `modal` \| `agent37`) | Read `chronovm://docs/migrate`, run `agent_swarm_cost_calculator`, and generate a drop-in 5-minute migration diff + Pro ROI breakdown |
 
 ### 3.2 Live MCP Resources (`resources/list`, `resources/read`)
 

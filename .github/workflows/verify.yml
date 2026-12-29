@@ -67,8 +67,8 @@ jobs:
           by_id = {x['id']: x for x in (json.loads(l) for l in sys.stdin if l.strip())}
           assert len(by_id[2]['result']['tools']) >= 15
           assert all('annotations' in t for t in by_id[2]['result']['tools'])
-          assert len(by_id[3]['result']['prompts']) >= 3
-          assert len(by_id[4]['result']['resources']) >= 9
+          assert len(by_id[3]['result']['prompts']) >= 4
+          assert len(by_id[4]['result']['resources']) >= 10
           print('CI_MCP_OK:', len(by_id[2]['result']['tools']), 'tools,', len(by_id[3]['result']['prompts']), 'prompts,', len(by_id[4]['result']['resources']), 'resources')
           "
 
