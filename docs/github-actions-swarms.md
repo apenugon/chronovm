@@ -112,4 +112,5 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 - **Calculate your exact CI Swarm savings:** [/pricing](/pricing)
 - **5-Minute Migration from E2B / Daytona / Modal / Agent37:** [/docs/migrate](/docs/migrate)
 - **Connect Claude Code / Cursor / Windsurf via MCP:** [/docs/mcp](/docs/mcp)
-- **Inspect 8 CI-Verified Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
+- **Runnable Cookbook #10 (`pr_swarm.py` + `chronovm-pr-swarm.yml`):** [examples/github-actions-pr-swarm](https://github.com/apenugon/chronovm/tree/main/examples/github-actions-pr-swarm)
+- **Inspect All 10 CI-Verified Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
