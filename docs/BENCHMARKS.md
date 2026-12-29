@@ -387,6 +387,7 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 
 | Benchmark | Live AWS `us-east-1` (`https://chronovm.com`) | Public `#1` Target | Status / Notes |
 |---|---|---|---|
+| **Filesystem API Throughput (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0` · `40k 7.1 ms` · `1m 28.5 ms` · `16m 260 ms` · `64m 1.07 s` · `128m 1.98 s`) | BuildPulse `87.54` | **NEW `#1` (`+12.46` pts)** — zero-base64 binary HTTP/2 + zero-clone ChronoFS |
 | **Snapshot** (`sandbox-snapshot`) | **`99.93`** (`create 2.1 ms` · `ckpt 6.9 ms` · `restore 4.7 ms`) | Kedge `99.80` | **NEW `#1`** — zero-dirty-log EPT + `/proc/self/pagemap` CoW |
 | **Filesystem Snapshot** | **`99.94`** (`ckpt 10.6 ms` · `restore 8.3 ms`) | Kedge `99.44` | **NEW `#1`** |
 | **Pause / Resume** | **`99.91`** (`pause 8.6 ms` · `resume 7.2 ms`) | Kedge `99.88` | **NEW `#1`** |
@@ -396,6 +397,8 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 | **OS Capabilities (`docker-preflight.sh`)** | **`100.00%`** (`60 PASS · 0 WARN · 0 FAIL`) | LithosAI `100.00` | **TIED `#1`** — full cgroups v2, Netfilter, OverlayFS, FUSE, TUN |
 | **CI Capabilities (Docker-in-KVM)** | **`100.00%` (`5/5`) PASS** | LithosAI `100.00` | **TIED `#1`** — `dockerd`, `pull alpine`, `run+42`, `-v`, bridge net |
 | **Snapshot Fanout (`5×`)** | **`99.86`** (`restoreMax 15.0 ms` · `wall 48.2 ms`) | Kedge `99.86` | **TIED `#1`** |
+| **OCI Boot TTI (`ubuntu:24.04`)** | **`98.91`** (`5/5` verified `Ubuntu 24.04.5 LTS` · `66.1 ms` med · `66.6 ms` p95) | Kedge `99.79` / LithosBox `98.87` | **`#2` worldwide** — zero-ext4 ChronoFS + warm OCI Merkle fork |
+| **Burst TTI (`10×` concurrent `node -v`)** | **`10/10` (`100%`) · `229.8 ms` med** (`233.1 ms` p95 · `97.74`) | Kedge `99.6` | `100%` reliable concurrent burst |
 | **CRIU** (live process dump + restore) | **`100%` PASS** (`Looks good.`, `DUMP/RESTORE/ALIVE=PASS`) | — | Live counter state preserved (`123459 → 123463`) |
 | **Heavy Snapshot (`100 MiB` random)** | **`100%` SHA-256 PASS** (`ckpt 82 ms` · `restore 90 ms`) | — | Cryptographically byte-verified across fork restore |
 | **Burst Survival (`60 s` idle)** | **`99.89`** (`100%` alive · `ttiMed 106.5 ms` · `destroy 3.0 ms`) | Styne `99.92` | `0.03` behind `#1`; zero idle kills |
