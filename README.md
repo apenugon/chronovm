@@ -5,10 +5,12 @@
 **Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm edits in 50 ms. Resize CPU & RAM live with zero reboot. Freeze at $0/hr during LLM or human waits.**
 
 [![CI Verify](https://github.com/apenugon/chronovm/actions/workflows/verify.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml)
+[![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
 [![Live Playground](https://img.shields.io/badge/Try_Live_30s-chronovm.com-34d399)](https://chronovm.com/#playground)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 [![ChronoVM MCP connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 [![Security Whitepaper](https://img.shields.io/badge/Open_Proof-159%2F159_Fuzz_Pass-brightgreen)](https://chronovm.com/docs/security)
+[![ComputeSDK Adapter](https://img.shields.io/badge/ComputeSDK-PR_%231609-6366f1)](https://github.com/computesdk/computesdk/pull/1609)
 
 ---
 
@@ -51,10 +53,11 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ## Quickstart SDKs (v0.4.0)
 
-### Python (`chronovm` — Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal)
+### Python (`chronovm` — Live on PyPI · Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal)
 ```bash
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+pip install chronovm
 ```
+*(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
 import os
 from chronovm import ChronoVM

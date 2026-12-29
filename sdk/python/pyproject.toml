@@ -5,9 +5,28 @@ build-backend = "hatchling.build"
 [project]
 name = "chronovm"
 version = "0.4.0"
-description = "ChronoVM next-generation Agent SDK — zero-dependency, stdlib-only"
+description = "ChronoVM Python SDK — 2 ms live Linux 6.12 KVM microVM forks, 3-way Merkle swarm merge, $0/hr pause/resume, Tier-0 Wasm, and Blackwell GPU teleportation. Zero runtime dependencies."
+readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
+authors = [{ name = "ChronoVM", email = "hello@chronovm.com" }]
+keywords = ["chronovm", "sandbox", "microvm", "kvm", "ai-agents", "agent-swarms", "wasm", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Documentation = "https://chronovm.com/docs/benchmarks"
+Repository = "https://github.com/apenugon/chronovm"
+Issues = "https://github.com/apenugon/chronovm/issues"
 
 [project.scripts]
 chronovm = "chronovm.cli:main"
