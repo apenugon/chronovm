@@ -2,17 +2,20 @@
 from __future__ import annotations
 
 import os
-from chronovm import ChronoVM
+import sys
+from chronovm.client import ChronoVMClient
 
 
 def main() -> None:
-    cvm = ChronoVM(
-        base_url=os.environ.get("CHRONOVM_URL", "https://chronovm.com"),
-        api_key=os.environ["CHRONOVM_API_KEY"],
-    )
+    if "--dry-run" in sys.argv or not os.environ.get("CHRONOVM_API_KEY"):
+        print("ChronoVM 3-Way Merge Swarm (DRY RUN): fork smp-4vcpu (2.75 ms) -> mint $2 cap token -> 3-way merge (~50 ms) -> live scale(1 vCPU, 2048 MiB) -> $0/hr sleep/wake.")
+        print("Set CHRONOVM_API_KEY from https://chronovm.com/studio to execute live.")
+        return
+
+    cvm = ChronoVMClient(os.environ.get("CHRONOVM_URL", "https://chronovm.com"))
 
     # 1. Fork a 4-vCPU / 8 GiB live Linux 6.12 sandbox in ~2.75 ms
-    base = cvm.create_sandbox(template="smp-4vcpu", vcpus=4, mem_mib=8192)
+    base = cvm.fork_vm(template="smp-4vcpu")
     try:
         # 2. Mint a spend-capped ($2.00 hard cap) revocable worker token so a runaway agent cannot burn your LLM bill
         tok = cvm.create_proxy_token(
