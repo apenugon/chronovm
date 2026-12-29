@@ -1,0 +1,23 @@
+name: ChronoVM PR Agent Swarm
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  pr-swarm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ChronoVM v0.4 SDK
+        run: pip install --quiet "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+
+      - name: Run 4-worker parallel PR swarm & write GitHub Step Summary
+        env:
+          CHRONOVM_API_KEY: ${{ secrets.CHRONOVM_API_KEY }}
+        run: python3 examples/github-actions-pr-swarm/pr_swarm.py --pr "${{ github.event.pull_request.number }}"

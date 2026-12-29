@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Type-check Python SDK & all 8 Python Agent Swarm cookbooks (mypy --strict)
+      - name: Type-check Python SDK & all 9 Python Agent Swarm cookbooks (mypy --strict)
         run: |
           pip install --quiet mypy
           MYPYPATH=sdk/python mypy --strict \
@@ -33,7 +33,8 @@ jobs:
             examples/agent-swarm-3way-merge/swarm_merge.py \
             examples/benchmark-swarm/bench_swarm.py \
             examples/rlvr-swe-bench-swarm/rlvr_rollout.py \
-            examples/pydantic-ai-swarm/swarm_pydantic_ai.py
+            examples/pydantic-ai-swarm/swarm_pydantic_ai.py \
+            examples/github-actions-pr-swarm/pr_swarm.py
 
       - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
         run: |
@@ -45,6 +46,7 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run --json > /dev/null
+          PYTHONPATH=sdk/python python3 examples/github-actions-pr-swarm/pr_swarm.py --dry-run --json > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
 
