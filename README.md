@@ -101,7 +101,8 @@ Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chr
 ## Plans Built for Swarm Scale
 
 - **Free Starter ($0/mo):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep
-- **Pro ($149/mo — Most Popular):** **`$150/mo` included compute credit** · **32 concurrent sandboxes** · **4–8 vCPU / 8–16 GiB live SMP forks** · **live zero-downtime `virtio-balloon` scaling** · **16-worker parallel swarms + 50 ms 3-way merge** · **Blackwell GPU teleport** · **ChronoGate `$0`-idle HITL freeze**
+- **Builder ($29/mo — Solo & Small Swarms):** **`$30/mo` included compute credit** · **8 concurrent sandboxes** · **4 vCPU / 8 GiB live SMP forks (`2.75 ms`)** · **8-worker swarms + 50 ms 3-way merge** · **live zero-reboot scaling & `$0/hr` HITL freeze** ([Start Builder](https://chronovm.com/builder))
+- **Pro ($149/mo — Most Popular):** **`$150/mo` included compute credit** · **32 concurrent sandboxes** · **4–8 vCPU / 8–16 GiB live SMP forks** · **live zero-downtime `virtio-balloon` scaling** · **16-worker parallel swarms + 50 ms 3-way merge** · **Blackwell GPU teleport** · **ChronoGate `$0`-idle HITL freeze** ([Start Pro](https://chronovm.com/pro))
 - **Scale ($999/mo):** `$1,000/mo` credit · 128 concurrent sandboxes · dedicated warm pools · priority Blackwell GPUs
 
 Start in 30 seconds at **[chronovm.com](https://chronovm.com)** · Read our candid **[Security Whitepaper](https://chronovm.com/docs/security)** · Full LLM reference: **[chronovm.com/llms-full.txt](https://chronovm.com/llms-full.txt)**.
