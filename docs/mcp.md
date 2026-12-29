@@ -4,7 +4,7 @@
 > Codex, Cline, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.0` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 MCP 2025-03-26 annotated tools + 4 Agent Swarm prompts + 10 live `chronovm://` resources** (including 4 zero-signup read-only tools).
+> **15 MCP 2025-03-26 annotated tools + 4 Agent Swarm prompts + 11 live `chronovm://` resources** (including 4 zero-signup read-only tools).
 
 ---
 
@@ -108,6 +108,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 - `chronovm://docs/cursor-windsurf-swarms` (`text/markdown`) — Drop-in MCP configs for Cursor, Windsurf Cascade & OpenCode
 - `chronovm://docs/rl-eval-swarms` (`text/markdown`) — SWE-bench, RLVR & GRPO Best-of-N parallel rollout swarms
 - `chronovm://docs/migrate` (`text/markdown`) — 5-Minute Migration Guide from E2B, Daytona, Modal & Agent37 to ChronoVM
+- `chronovm://docs/github-actions-swarms` (`text/markdown`) — Autonomous GitHub Actions PR & CI Agent Swarms workflow guide
 - `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 benchmarks
 - `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & 159/159 fuzz results
 - `chronovm://docs/security` (`text/markdown`) — Candid CISO Security Whitepaper (Split-TCB, 26 PG16 FORCE RLS tables)
