@@ -3,8 +3,8 @@
 **Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm edits in 50 ms. Resize CPU & RAM live with zero reboot. Freeze at $0/hr during LLM or human waits.**
 
 [![Live Playground](https://img.shields.io/badge/Try_Live_30s-chronovm.com-34d399)](https://chronovm.com/#playground)
-[![MCP Server](https://img.shields.io/badge/MCP-https%3A%2F%2Fchronovm.com%2Fmcp-blue)](https://chronovm.com/docs/mcp)
-[![Security Whitepaper](https://img.shields.io/badge/Security-159%2F159_Fuzz_Pass-brightgreen)](https://chronovm.com/docs/security)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+[![Security Whitepaper](https://img.shields.io/badge/Open_Proof-159%2F159_Fuzz_Pass-brightgreen)](https://chronovm.com/docs/security)
 
 ---
 
@@ -71,6 +71,19 @@ import { ChronoVM, createVercelAiTools } from '@chronovm/sdk';
 const cvm = new ChronoVM({ edgeUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
 const { tools } = createVercelAiTools(cvm);
 ```
+
+---
+
+## Runnable Agent Swarm Cookbooks (`mypy --strict`, zero-dep `--dry-run` or live)
+
+| Cookbook | Framework | Superpowers Demonstrated |
+|---|---|---|
+| [`examples/claude-code-agent-swarm/`](./examples/claude-code-agent-swarm/) | Claude Agent SDK (`ClaudeAgentToolkit`) | 2.75 ms SMP fan-out, spend-capped worker proxy tokens, live `scale()`, 50 ms 3-way merge, `$0/hr` HITL freeze |
+| [`examples/openai-agents-swarm/`](./examples/openai-agents-swarm/) | OpenAI Agents SDK (`OpenAIAgentsToolkit`) | Idempotent `chronovm_exec` + `auto_sleep`, Tier 0 Wasm dispatch, live `scale()`, 50 ms 3-way merge |
+| [`examples/langgraph-merkle-swarm/`](./examples/langgraph-merkle-swarm/) | LangGraph (`LangGraphSandboxNode`, `MerkleCheckpoint`) | Merkle-root state tokens in graph state, ~2.75 ms branch forks, live `scale()`, 3-way merge |
+| [`examples/agent-swarm-3way-merge/`](./examples/agent-swarm-3way-merge/) | Core SDK (`ChronoVMClient`) | End-to-end 3-way parallel repo merge without `git merge` conflicts |
+
+Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chronovm.com/docs/claude-code-swarms)** · Agent Swarm architecture: **[chronovm.com/docs/agent-swarms](https://chronovm.com/docs/agent-swarms)**.
 
 ---
 
