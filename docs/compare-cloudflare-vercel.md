@@ -78,5 +78,6 @@ await cvm.edge.sleep(base.vmId);
 
 - **Zero-signup live 3-way merge playground:** [chronovm.com/#playground](https://chronovm.com/#playground)
 - **Start Pro (`$149/mo` with `$150/mo` included compute credit):** [chronovm.com/pro](https://chronovm.com/pro)
+- **5-Minute Migration Guide:** [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **Runnable Vercel AI SDK Swarm Cookbook:** [examples/vercel-ai-swarm](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm)
