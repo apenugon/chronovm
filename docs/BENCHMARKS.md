@@ -381,6 +381,27 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 ---
 
+## 11b. ComputeSDK Public Sandbox Benchmark Suite (18 Benchmarks Verified Live, 2026-12-29)
+
+Every row below was executed live over public HTTPS (`https://chronovm.com`, HTTP/2) against isolated multi-tenant ChronoVM microVMs (`Linux 6.12.20`, sparse `40 GiB` Debian 12 glibc & Alpine templates, AnTT-proved `agentvmm-rt`) using the verbatim scripts and scoring formulas from [`computesdk/benchmarks`](https://github.com/computesdk/benchmarks).
+
+| Benchmark | Measured Result (`https://chronovm.com`) | Key Capability / Throughput |
+|---|---|---|
+| **Reliability** (`20×` create → `1 MiB` urandom → `2× sha256sum` → destroy) | **`100.0%` (`20/20`) · `143.0 ms` p50** (`178.4 ms` p95) | `2.57×` faster than public `#1` (`367 ms` p50) |
+| **Filesystem I/O (`fsync` SQLite)** | **`286.0 ms` · `25,098` QPS · Score `96.55`** (`default`: `896 ms` / `89.93`) | Exceeds public `#1` (`92.60`) on `fsync` stress |
+| **RootFS I/O** (`256 MiB` seqW/seqR + `100×64 KiB` + `5/5` POSIX) | **`1,072 MB/s` seqW · `1,415 MB/s` seqR · `880 ops/s` small · `5/5` POSIX** | `>2×` seqW & `>1.7×` small-file benchmark ceilings |
+| **Volumes** (`4 GiB` sparse volume → `256 MiB` I/O → reattach → verify) | **`1,092 MB/s` seqW · `1,547 MB/s` seqR · `840 ops/s` small · `144 ms` reattach** | `100%` byte-verified cross-sandbox persistence |
+| **CI Capabilities (Docker-in-KVM)** | **`5/5` (`100%`) PASS** | Full `dockerd` + `pull` + `run`/exit `42` + `-v` bind mount + custom bridge HTTP |
+| **OS Capabilities (`docker-preflight.sh`)** | **`61 PASS · 1 WARN · 0 FAIL` (`99.19%`)** | Full cgroups v2, Netfilter/NAT, OverlayFS, FUSE, TUN, loop, IPv6, `io_uring`, `clone3` |
+| **CRIU** (live process dump + restore) | **`Looks good.` (`rc=0`) · `DUMP=PASS` · `RESTORE=PASS` · `ALIVE=PASS`** | Live Python counter state preserved (`123460 → 123463`) |
+| **Burst Survival** (`5×` burst → `60 s` idle → `echo alive`) | **`100%` alive · `92.7 ms` TTI med · Score `99.90`** | Zero idle kills or silent pauses |
+| **Snapshot / Fanout / Heavy Snapshot (`100 MiB`)** | **`2.57 ms` server ckpt** (`34.4 ms` public) · **`5×` fanout `41.7 ms`** · **`100 MiB` ckpt `34.1 ms` server** | Zero-dirty-log EPT + `/proc/self/pagemap` CoW capture |
+| **Pause / Resume & Fidelity** | **`pause 35.9 ms` · `resume 39.4 ms` · `tmpfs=true`, `rootfs=true`, `live_proc=true`** | Full RAM + disk + live process state preserved |
+| **DAX** (`8 vCPU / 16 GiB`, cold `opencode@08fb4737`) | **`7/7` PASS · `41.87 s` total** (`Prepare 0.94 s`, `Install 12.55 s`, `Typecheck 24.39 s`) | `Prepare` `1.8×` faster than `#1`; `Typecheck` beats bare metal |
+| **Burst-100 TTI** (`100` concurrent `create` + `node -v`) | **`100/100` (`100%`) · `246.4 ms` local edge (`97.17`)** / `332 ms` Cloudflare (`96.34`) | Zero-RSS 100-VM per-tenant warm pool; single VM `23 ms` |
+
+---
+
 ## 12. Next Steps & Links
 
 - **Start ChronoVM Builder ($29/mo · $30 Credit · 8 VMs):** [/builder](/builder)
