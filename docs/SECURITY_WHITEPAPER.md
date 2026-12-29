@@ -323,25 +323,25 @@ For high-paying enterprise customers:
 
 ```bash
 # 1. Verify 19/19 unconditional x86-64 IsVerified logic theorems (0 axioms, 0 libc)
-bash /home/akul/DevProjects/chronovm/agentvmm-verify/verify_x86.sh
+bash ./agentvmm-verify/verify_x86.sh
 
 # 2. Verify 11/11 live red-team security auditor exploits are blocked
-python3 /home/akul/DevProjects/chronovm/tests/test_security_redteam.py
+python3 ./tests/test_security_redteam.py
 
 # 3. Verify 10/10 PostgreSQL 16 FORCE RLS + RBAC + restart durability E2E
-python3 /home/akul/DevProjects/chronovm/tests/test_pg_product_e2e.py
+python3 ./tests/test_pg_product_e2e.py
 
 # 4. Verify RA-TLS Zero-Source Proof Bundle (dev-emulation attestation)
-python3 /home/akul/DevProjects/chronovm/tee/verify_tee_client.py
+python3 ./tee/verify_tee_client.py
 
 # 5. Live edge health check (confirms 26 RLS tables, isolation model, etc.)
 curl -sf http://127.0.0.1:8825/edge/health | jq '.force_rls_tables, .isolation_model'
 
 # 6. Run live 159-check adversarial security & Wasm fuzz suite (mypy --strict verified)
-python3 /home/akul/DevProjects/chronovm/tests/adversarial_fuzz_suite.py
+python3 ./tests/adversarial_fuzz_suite.py
 
 # 7. Run live 27-test Tracks A/B/C governance, swarm & cross-tenant RLS E2E suite
-python3 /home/akul/DevProjects/chronovm/tests/test_tracks_abc_e2e.py
+python3 ./tests/test_tracks_abc_e2e.py
 ```
 
 ---
