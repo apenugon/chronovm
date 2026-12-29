@@ -29,7 +29,8 @@ jobs:
             examples/claude-code-agent-swarm/swarm_claude.py \
             examples/openai-agents-swarm/swarm_openai.py \
             examples/langgraph-merkle-swarm/swarm_langgraph.py \
-            examples/temporal-durable-swarm/swarm_temporal.py
+            examples/temporal-durable-swarm/swarm_temporal.py \
+            examples/benchmark-swarm/bench_swarm.py
 
       - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
         run: |
@@ -37,6 +38,7 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/openai-agents-swarm/swarm_openai.py --dry-run
           PYTHONPATH=sdk/python python3 examples/langgraph-merkle-swarm/swarm_langgraph.py --dry-run
           PYTHONPATH=sdk/python python3 examples/temporal-durable-swarm/swarm_temporal.py --dry-run
+          PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
 

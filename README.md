@@ -1,5 +1,7 @@
 # ChronoVM — Live Linux MicroVMs Built for Agent Swarms
 
+![ChronoVM — Live computers that branch like Git](./assets/og-chronovm.png)
+
 **Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm edits in 50 ms. Resize CPU & RAM live with zero reboot. Freeze at $0/hr during LLM or human waits.**
 
 [![CI Verify](https://github.com/apenugon/chronovm/actions/workflows/verify.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml)
@@ -86,6 +88,7 @@ const { tools } = createVercelAiTools(cvm);
 | [`examples/vercel-ai-swarm/`](./examples/vercel-ai-swarm/) | TypeScript / Vercel AI SDK (`createVercelAiTools`) | Dynamic ESM zero-dep `--dry-run` or live: 2.75 ms SMP fan-out, Tier 0 Wasm, live `scale()`, 50 ms merge |
 | [`examples/temporal-durable-swarm/`](./examples/temporal-durable-swarm/) | Temporal (`TemporalIdempotentActivity`) | Crash-safe durable workflows, Idempotent Action Outbox dedupe, 2.75 ms SMP forks, live `scale()`, `$0/hr` HITL freeze |
 | [`examples/agent-swarm-3way-merge/`](./examples/agent-swarm-3way-merge/) | Core SDK (`ChronoVMClient`) | End-to-end 3-way parallel repo merge without `git merge` conflicts |
+| [`examples/benchmark-swarm/`](./examples/benchmark-swarm/) | Self-Benchmark Harness (`bench_swarm.py`) | Reproduce live 4-vCPU SMP fork, Tier 0 Wasm, live `scale()`, 3-way merge & Pro ROI (`--dry-run` / `--json` / live) |
 
 Full multi-framework guide: **[chronovm.com/docs/claude-code-swarms](https://chronovm.com/docs/claude-code-swarms)** · Agent Swarm architecture: **[chronovm.com/docs/agent-swarms](https://chronovm.com/docs/agent-swarms)**.
 

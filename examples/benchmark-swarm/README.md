@@ -1,0 +1,30 @@
+# ChronoVM Agent Swarm Self-Benchmark Harness
+
+Reproduce ChronoVM's Agent Swarm benchmarks directly from your own terminal against `https://chronovm.com` — or run in zero-dependency `--dry-run` mode to inspect the documented 2026 comparison table and Pro (`$149/mo`) ROI math.
+
+## Quick Run (Zero Signup Required for `--dry-run`)
+
+```bash
+# Dry-run reference table + 20-agent swarm Pro ROI math:
+python3 examples/benchmark-swarm/bench_swarm.py --dry-run
+
+# JSON output for CI/dashboards:
+python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json
+
+# Live timed run against https://chronovm.com (requires free/Pro API key from https://chronovm.com/studio):
+export CHRONOVM_API_KEY="cvm_..."
+python3 examples/benchmark-swarm/bench_swarm.py --runs 5
+```
+
+## What Live Mode Measures
+
+1. **4-vCPU / 8 GiB Live SMP Fork (`smp-4vcpu`):** Server `fork_ms` and end-to-end wall-clock `p50` / `p95`.
+2. **Tier 0 ChronoWasm (`erp_order_total`):** Sub-millisecond fuel-metered Wasm isolation latency.
+3. **Zero-Downtime Live Vertical Scaling (`scale()`):** Live `virtio-balloon` RAM shrink (`8192 -> 2048 MiB`) and grow (`2048 -> 8192 MiB`) + vCPU hotplug with zero guest reboot.
+4. **3-Way ChronoFS Merkle Merge (`swarm_run(..., mode="merge")`):** Parallel multi-worker edits merged without `git merge` conflicts.
+
+## Open Proof & Verification
+
+- AnTT machine-checked syscall contracts, binary SHA-256 attestation, and 159/159 adversarial fuzz report: [`proofs/`](../../proofs/)
+- Full benchmark methodology: [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- Upgrade to **Pro (`$149/mo` with `$150/mo` included credit, 32 concurrent sandboxes, 8 vCPU / 16 GiB live SMP, Blackwell GPU teleport):** [chronovm.com/#pricing](https://chronovm.com/#pricing)
