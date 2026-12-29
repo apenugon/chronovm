@@ -1,0 +1,159 @@
+# 5-Minute Migration Guide: Moving Agent Swarms from E2B, Daytona, Modal & Agent37 to ChronoVM
+
+Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
+
+---
+
+## 1. Install the ChronoVM SDK or Remote MCP Server
+
+```bash
+# Python SDK (v0.4.0 — mypy --strict, zero heavy deps)
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+
+# TypeScript / Node 22+ SDK (zero-dependency ESM)
+npm i https://github.com/apenugon/chronovm/releases/download/v0.4.0/chronovm-sdk-0.4.0.tgz
+
+# Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
+claude mcp add --transport http chronovm https://chronovm.com/mcp
+```
+
+Get your API key ($5 starter credit or **Pro `$149/mo` w/ `$150/mo` included credit** & 32 concurrent VMs) at [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro).
+
+---
+
+## 2. Migrating from E2B (`e2b` / `e2b-code-interpreter`)
+
+### Before (E2B — ~150 ms Firecracker boot, billed while warm, no 3-way merge)
+
+```python
+from e2b_code_interpreter import Sandbox
+
+sbx = Sandbox(api_key=os.environ["E2B_API_KEY"])
+res = sbx.commands.run("pytest -q")
+sbx.kill()
+```
+
+### After (ChronoVM — 2.75 ms live 4-vCPU SMP fork, live scaling, $0/hr sleep, 50 ms 3-way merge)
+
+```python
+import os
+from chronovm import ChronoVM
+
+cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
+sbx = cvm.create_sandbox(template="smp-4vcpu")  # 2.75 ms live 4-vCPU / 8 GiB fork
+try:
+    res = sbx.exec("pytest -q")
+    # Shrink live with zero reboot while waiting on LLM tokens
+    sbx.scale(vcpus=1, mem_mib=2048)
+    sbx.sleep()  # $0.00/hr idle freeze (~2 ms wake)
+finally:
+    sbx.stop()
+```
+
+**Why teams move from E2B:** E2B Pro charges `$150/mo` base + `$0.0504/vCPU-hr` (`$0.2016/hr` for 4 vCPU) with no 3-way Merkle merge and no zero-reboot RAM scaling. ChronoVM Pro is `$149/mo` **including `$150/mo` compute credit** at `$0.015/active 4-vCPU-hr` — saving **63–91%** on parallel agent swarms.
+
+---
+
+## 3. Migrating from Daytona (`daytona-sdk`)
+
+### Before (Daytona — Sysbox container default, ~90–200 ms start, no RAM fork)
+
+```python
+from daytona import Daytona
+
+daytona = Daytona()
+sandbox = daytona.create()
+out = sandbox.process.exec("cargo test")
+daytona.remove(sandbox)
+```
+
+### After (ChronoVM — Hardware KVM EPT + Split-TCB, 2.75 ms SMP fork + 50 ms 3-way swarm merge)
+
+```python
+import os
+from chronovm import ChronoVM
+
+cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
+base = cvm.create_sandbox(template="smp-4vcpu")
+try:
+    # Fan out 2 parallel workers & 3-way merge changes in ~50 ms (9 µs host Merkle diff)
+    merged = cvm.swarm_run(
+        base_vm=base.vm_id,
+        mode="merge",
+        auto_commit=True,
+        tasks=[
+            {"name": "impl", "cmd": "cargo test --lib"},
+            {"name": "clippy", "cmd": "cargo clippy -- -D warnings"},
+        ],
+    )
+finally:
+    base.stop()
+```
+
+**Why teams move from Daytona:** ChronoVM isolates every tenant in hardware KVM EPT + `user_ns` + `mount_ns` + `pid_ns` + `Seccomp:2` with AnTT-proved `O_NOFOLLOW` host filesystem confinement (eliminating SyncJack-class host-daemon symlink escapes), and adds native 3-way Merkle merge.
+
+---
+
+## 4. Migrating from Modal (`modal.Sandbox`)
+
+### Before (Modal — ~300–1,000 ms gVisor container boot, `$250/mo` Team + `$0.071+/vCPU-hr`)
+
+```python
+import modal
+
+app = modal.App.lookup("agent-runner", create_if_missing=True)
+sb = modal.Sandbox.create("pytest", "-q", app=app)
+sb.wait()
+```
+
+### After (ChronoVM — full Linux 6.12 KVM + Tier 0 Wasm + Blackwell GPU teleport)
+
+```python
+import os
+from chronovm import ChronoVM
+
+cvm = ChronoVM(api_key=os.environ["CHRONOVM_API_KEY"])
+# Route tiny validation/math tool calls to Tier 0 Wasm (<0.5 ms, $0.50/1M calls)
+# and full repo/build tasks to 2.75 ms 4-vCPU / 8 GiB live KVM forks!
+sbx = cvm.create_sandbox(template="smp-4vcpu")
+try:
+    sbx.exec("pytest -n 4 -q")
+finally:
+    sbx.stop()
+```
+
+---
+
+## 5. Migrating from Agent37 (TypeScript / Node 22)
+
+```ts
+import { ChronoVMClient } from "@chronovm/sdk";
+
+const cvm = new ChronoVMClient({
+  baseUrl: "https://chronovm.com",
+  apiKey: process.env.CHRONOVM_API_KEY,
+});
+
+// 2.75 ms live 4-vCPU / 8 GiB SMP fork (vs ~30,000 ms 3-way disk reboot on Agent37)
+const base = await cvm.edge.sandbox(undefined, { template: "smp-4vcpu" });
+const merged = await cvm.edge.swarmRun({
+  mode: "merge",
+  tasks: [
+    { name: "feature", cmd: "npm test" },
+    { name: "lint", cmd: "npm run lint" },
+  ],
+});
+await cvm.edge.scale(base.vmId, { vcpus: 1, memMib: 2048 });
+await cvm.edge.sleep(base.vmId); // $0/hr freeze
+```
+
+**ChronoVM vs Agent37:** **2.75 ms** live RAM+disk fork vs ~30,000 ms reboot, **49,538 MB/s** vs 31,055 MB/s STREAM Triad, hardware KVM vs shared gVisor, `$0.015/hr` vs `$0.0301/hr` + `$0.10/GB` disk fees.
+
+---
+
+## 6. Side-by-Side Migration Checklist
+
+1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground) or `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
+2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
+3. **Launch Pro (`$149/mo` — `$150/mo` included credit):** [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro).
+4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
