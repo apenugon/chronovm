@@ -29,10 +29,10 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 
 ## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
 
-Install the official typed Python SDK (`v0.4.0`):
+Install the official typed Python SDK from PyPI (`chronovm 0.4.0`, zero external deps) and mint your key in 1 click via **GitHub OAuth** at [chronovm.com/pro](https://chronovm.com/pro):
 
 ```bash
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+pip install chronovm
 ```
 
 Run Cookbook #9 ([examples/pydantic-ai-swarm/swarm_pydantic_ai.py](https://github.com/apenugon/chronovm/blob/main/examples/pydantic-ai-swarm/swarm_pydantic_ai.py)) immediately with zero signup (`--dry-run`) or live with `CHRONOVM_API_KEY`:

@@ -32,8 +32,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ChronoVM v0.4.0 SDK
-        run: pip install --quiet "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+      - name: Install ChronoVM v0.4.0 SDK (PyPI)
+        run: pip install --quiet chronovm
 
       - name: Run 4-Worker Parallel PR Swarm & 3-Way Merkle Merge
         env:

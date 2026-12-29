@@ -151,7 +151,7 @@ Where ChronoVM **loses** to Fly.io Sprites today:
 3. **Ecosystem breadth.** Fly ships Postgres, volumes, private networking, and
    WireGuard mesh alongside Sprites; ChronoVM's surface is narrower.
 4. **In-VM workload coverage.** ChronoVM's benchmark harness skipped Node,
-   SQLite, git, Better Auth workloads (see `docs_benchmarks.md` §9).
+   SQLite, git, Better Auth workloads (see `BENCHMARKS.md` §9).
 
 Where ChronoVM **wins**:
 
@@ -165,10 +165,12 @@ Where ChronoVM **wins**:
 
 ## 8. Links
 
-- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Security whitepaper: `../SECURITY_WHITEPAPER.md`
+- Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
+- 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
+- Agent swarms guide: [agent-swarms.md](./agent-swarms.md)
+- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
+- MCP guide: [mcp.md](./mcp.md)
+- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
+- Comparison: Agent37 — [compare-agent37.md](./compare-agent37.md)
+- Security whitepaper: [chronovm.com/docs/security](https://chronovm.com/docs/security)

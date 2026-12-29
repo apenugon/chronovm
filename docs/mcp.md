@@ -4,7 +4,7 @@
 > Codex, Cline, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.0` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 MCP 2025-03-26 annotated tools + 4 Agent Swarm prompts + 11 live `chronovm://` resources** (including 4 zero-signup read-only tools).
+> **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources** (including 4 zero-signup read-only tools).
 
 ---
 
@@ -131,7 +131,7 @@ Agent (via MCP):
 5. sandbox_scale(vm_id=..., vcpus=1, mem_mib=2048)   -> reclaims 6.00 GiB via virtio-balloon
 ```
 
-### 4.2 Upgrade to Pro (`$149/mo` with `$150/mo` credit)
+### 4.2 Upgrade to Builder (`$29/mo` w/ `$30` credit) or Pro (`$149/mo` w/ `$150` credit)
 
 Ask your agent to call `get_pricing_and_pro_upgrade`, or create a live Stripe Checkout session directly:
 
@@ -139,7 +139,7 @@ Ask your agent to call `get_pricing_and_pro_upgrade`, or create a live Stripe Ch
 curl -X POST https://chronovm.com/edge/v1/billing/checkout \
   -H "Authorization: Bearer $CHRONOVM_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"plan":"pro"}'
+  -d '{"plan":"pro"}'   # or {"plan":"builder"} for $29/mo
 ```
 
 ---
@@ -149,18 +149,19 @@ curl -X POST https://chronovm.com/edge/v1/billing/checkout \
 | Tier | Price | What you get |
 |---|---|---|
 | **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep |
+| **Builder** | **`$29/mo`** | **`$30/mo` included compute credit**, 8 concurrent sandboxes (up to 4 vCPU / 8 GiB SMP), live zero-downtime scaling, 50 ms 3-way swarm merge, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, 4–8 vCPU / 8–16 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Scale** | `$999/mo` | `$1,000/mo` credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs |
 
-Get started at [chronovm.com/studio](https://chronovm.com/studio) or upgrade at [chronovm.com/#pricing](https://chronovm.com/#pricing).
+Get started at [chronovm.com/studio](https://chronovm.com/studio), launch [Builder ($29/mo)](https://chronovm.com/builder), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro).
 
 ---
 
 ## 6. Links & Verification
 
-- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.0`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.1`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 - TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
-- SDKs, 6 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
-- Comparisons: [vs E2B](./compare_e2b.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
+- SDKs, 10 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
+- Guides: [Agent Swarms](./agent-swarms.md) · [Claude & LangGraph Swarms](./claude-code-swarms.md) · [Temporal Swarms](./temporal-swarms.md) · [Benchmarks](./BENCHMARKS.md) · [Full LLM Reference](../llms-full.txt)
+- Comparisons: [vs E2B](./compare-e2b.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md)

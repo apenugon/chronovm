@@ -46,6 +46,14 @@ ChronoVM forks a warm microVM (RAM + disk, via Merkle CoW) in **`2.75 ms`** medi
 - **`49,538 MB/s` STREAM Triad** (4-vCPU / 8 GiB forked guest) — forked workers get
   full memory bandwidth, not a degraded copy.
 - 16 forks ≈ **`44 ms`** of total fork latency, vs `160–480 s` of container boots.
+- **Live AWS `us-east-1` ComputeSDK Verified Numbers (`https://chronovm.com`):**
+  - **Snapshot (`sandbox-snapshot`):** **`99.93`** (`#1` — `create 2.1 ms`, `ckpt 6.9 ms`, `restore 4.7 ms`)
+  - **Filesystem API Throughput (`40 KiB → 128 MiB`):** **`100.00 / 100`** (`#1` — `rankScore 200.0`, `128 MiB` in `1.98 s`, zero-base64 binary HTTP/2)
+  - **Pause / Resume (`$0` idle HITL freeze):** **`99.91`** (`#1` — `8.6 ms` pause / `7.2 ms` resume)
+  - **Reliability (`20/20`):** **`100%` @ `63.4 ms` p50** (`#1` — `5.8×` faster than prior `#1`)
+  - **OCI Boot TTI (`ubuntu:24.04`):** **`98.91`** (`#2` — `66.1 ms` med via zero-ext4 ChronoFS CAS + warm OCI Merkle fork)
+  - **Cross-WAN Blackwell GPU Teleportation (Pro `$149/mo` / Scale `$999/mo`):** **`270.95 ms`** E2E round-trip with cryptographic Merkle root match (`cpu_to_gpu_merkle_root_match: true`)
+  - **ComputeSDK Adapter:** `@computesdk/chronovm` ([PR #1609](https://github.com/computesdk/computesdk/pull/1609))
 
 ### 2.2 `~50 ms` host-side 3-way `ChronoFS` Merkle merge
 
@@ -111,10 +119,10 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`chronovm` v0.4.0)
+### 3.1 Python (`chronovm` v0.4.0 on PyPI)
 
 ```bash
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+pip install chronovm
 ```
 
 ```python
@@ -192,33 +200,34 @@ Or Cursor / Windsurf / OpenCode (`mcp.json`):
 }
 ```
 
-Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to 8 vCPU / 16 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 3 Agent Swarm prompts + 10 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
+Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to 8 vCPU / 16 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
 
 ---
 
-## 4. Free Starter vs Pro — What a Swarm Needs
+## 4. Free Starter vs Builder vs Pro — What a Swarm Needs
 
-| | **Free Starter** (`$0/mo`) | **Pro** (`$149/mo`) |
-|---|---|---|
-| Included credit | `$5` starter credit | **`$150/mo`** compute credit (effectively pays for itself) |
-| Concurrent swarm VMs | 2 | **32 concurrent** sandboxes |
-| Max shape | up to 4 vCPU / 8 GiB | **up to 8 vCPU / 16 GiB** live SMP forks |
-| 16-worker swarms + 3-way merge | — | **Yes** (Pro) |
-| Live zero-downtime scaling | — | **Yes** (vCPU hotplug, `virtio-balloon`) |
-| ChronoGate HITL freeze (`$0` idle) | — | **Yes** |
-| GPU | CPU-only (HTTP `402` on GPU routes) | **Blackwell GPU teleport** |
-| MCP | 4 zero-signup tools + basic sandboxes | Full 15-tool server + 32 VMs + GPU |
+| | **Free Starter** (`$0/mo`) | **Builder** (`$29/mo`) | **Pro** (`$149/mo`) |
+|---|---|---|---|
+| Included credit | `$5` starter credit | **`$30/mo`** compute credit | **`$150/mo`** compute credit (effectively pays for itself) |
+| Concurrent swarm VMs | 2 | **8 concurrent** sandboxes | **32 concurrent** sandboxes |
+| Max shape | up to 4 vCPU / 8 GiB | up to 4 vCPU / 8 GiB SMP | **up to 8 vCPU / 16 GiB** live SMP forks |
+| Parallel swarm + 3-way merge | — | **Yes** (up to 8 workers) | **Yes** (16–32+ workers) |
+| Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 8 vCPU / 16 GiB) |
+| ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
+| GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
+| MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |
 
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
-- **Direct Pro Checkout:** [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro)
+- **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
+- **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)
 
 ```bash
 curl -X POST https://chronovm.com/edge/v1/billing/checkout \
   -H "Authorization: Bearer $CHRONOVM_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"plan":"pro"}'
+  -d '{"plan":"pro"}'   # or {"plan":"builder"} for $29/mo
 # -> live https://checkout.stripe.com/c/pay/... URL
 ```
 
@@ -231,9 +240,9 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - 5-Minute Migration Guide (E2B / Daytona / Modal / Agent37): [/docs/migrate](/docs/migrate)
 - Cursor, Windsurf & OpenCode MCP Swarms: [/docs/cursor-windsurf-swarms](/docs/cursor-windsurf-swarms)
 - RLVR / GRPO & SWE-bench Rollout Swarms: [/docs/rl-eval-swarms](/docs/rl-eval-swarms)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
-- Public SDKs, 8 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm
+- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- Benchmarks: [BENCHMARKS.md](./BENCHMARKS.md)
+- MCP guide: [mcp.md](./mcp.md)
+- Comparison: E2B — [compare-e2b.md](./compare-e2b.md)
+- Comparison: Fly.io Sprites — [compare-fly-sprites.md](./compare-fly-sprites.md)
+- Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm

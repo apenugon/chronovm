@@ -7,17 +7,20 @@ Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, 
 ## 1. Install the ChronoVM SDK or Remote MCP Server
 
 ```bash
-# Python SDK (v0.4.0 — mypy --strict, zero heavy deps)
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=sdk/python"
+# Python SDK (v0.4.0 on PyPI — mypy --strict, zero heavy deps)
+pip install chronovm
+
+# ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
+# @computesdk/chronovm — drop-in ComputeSDK provider for ChronoVM
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
-npm i https://github.com/apenugon/chronovm/releases/download/v0.4.0/chronovm-sdk-0.4.0.tgz
+npm i https://github.com/apenugon/chronovm/releases/download/v0.4.1/chronovm-sdk-0.4.1.tgz
 
 # Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
-Get your API key ($5 starter credit or **Pro `$149/mo` w/ `$150/mo` included credit** & 32 concurrent VMs) at [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro).
+Get your API key in 1 click via **GitHub OAuth** ($5 starter credit, **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder](https://chronovm.com/builder), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro](https://chronovm.com/pro)).
 
 ---
 
@@ -155,5 +158,5 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 
 1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground) or `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
 2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
-3. **Launch Pro (`$149/mo` — `$150/mo` included credit):** [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro).
+3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro](https://chronovm.com/pro).
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
