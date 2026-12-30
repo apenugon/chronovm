@@ -32,6 +32,7 @@ jobs:
             examples/temporal-durable-swarm/swarm_temporal.py \
             examples/agent-swarm-3way-merge/swarm_merge.py \
             examples/benchmark-swarm/bench_swarm.py \
+            examples/benchmark-swarm/verify_live_public.py \
             examples/rlvr-swe-bench-swarm/rlvr_rollout.py \
             examples/pydantic-ai-swarm/swarm_pydantic_ai.py \
             examples/github-actions-pr-swarm/pr_swarm.py
@@ -44,6 +45,7 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/temporal-durable-swarm/swarm_temporal.py --dry-run
           PYTHONPATH=sdk/python python3 examples/agent-swarm-3way-merge/swarm_merge.py --dry-run
           PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json > /dev/null
+          python3 examples/benchmark-swarm/verify_live_public.py --dry-run
           PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/github-actions-pr-swarm/pr_swarm.py --dry-run --json > /dev/null
@@ -72,7 +74,7 @@ jobs:
           assert len(by_id[2]['result']['tools']) >= 15
           assert all('annotations' in t for t in by_id[2]['result']['tools'])
           assert len(by_id[3]['result']['prompts']) >= 5
-          assert len(by_id[4]['result']['resources']) >= 13
+          assert len(by_id[4]['result']['resources']) >= 22
           print('CI_MCP_OK:', len(by_id[2]['result']['tools']), 'tools,', len(by_id[3]['result']['prompts']), 'prompts,', len(by_id[4]['result']['resources']), 'resources')
           "
 
