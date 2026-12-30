@@ -1,6 +1,6 @@
 ---
 name: chronovm-swarm
-description: Run parallel coding-agent swarms, untrusted code execution, 3-way workspace merges, and sub-millisecond Wasm isolates on bare-metal Linux 6.12 KVM microVMs via ChronoVM MCP or Python/TypeScript SDKs.
+description: The fastest Linux microVM cloud for parallel agent swarms — fork bare-metal AMD Zen 5 KVM microVMs in 2 ms (up to 32 vCPU / 64 GiB), 3-way merge workspaces in 50 ms, run <0.5 ms Wasm isolates, and freeze at $0/hr via ChronoVM MCP or SDKs.
 license: Apache-2.0
 tags:
   - microvm
@@ -22,7 +22,7 @@ metadata:
 
 # ChronoVM Agent Swarm & MicroVM Sandbox Skill
 
-Use this skill whenever an agent needs hardware-isolated Linux 6.12 KVM microVMs, sub-millisecond WebAssembly capability isolates, parallel best-of-N / fan-out coding swarms with 3-way conflict-free merging, live zero-reboot CPU/RAM scaling, or `$0/hr` sleep/HITL freeze.
+Use this skill whenever an agent needs the fastest Linux microVM cloud for parallel agent swarms (browser automation, research, evals, workflows, or code): hardware-isolated bare-metal AMD Zen 5 KVM microVMs (`2 ms` forks, up to `32 vCPU / 64 GiB` live zero-reboot scaling), `<0.5 ms` WebAssembly capability isolates, `50 ms` 3-way conflict-free merging, or `$0/hr` sleep/HITL freeze.
 
 ## 1. Connect the Hosted Streamable HTTP MCP Server (1 Command)
 
