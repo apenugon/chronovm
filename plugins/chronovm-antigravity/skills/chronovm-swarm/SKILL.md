@@ -13,7 +13,7 @@ tags:
   - codex
 metadata:
   author: ChronoVM
-  version: "0.4.2"
+  version: "0.4.3"
   homepage: "https://chronovm.com"
   repository: "https://github.com/apenugon/chronovm"
   mcp_endpoint: "https://chronovm.com/mcp"
@@ -80,7 +80,7 @@ Call these MCP tools immediately on connect to verify latency, run a live Tier-0
 1. Open [https://chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio).
 2. Export `CHRONOVM_API_KEY="cvm_org_..."`.
 3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder](https://chronovm.com/builder) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro](https://chronovm.com/pro).
-4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners](https://chronovm.com/partners) (28 live `chronovm://` MCP resources available on connect).
+4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners](https://chronovm.com/partners) (`6` swarm prompts & `30` live `chronovm://` MCP resources on connect; `11` CI-verified cookbooks incl. `examples/browser-use-swarm/`).
 
 ## 4. Authenticated Swarm Workflow (MCP or Python SDK)
 
