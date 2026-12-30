@@ -12,6 +12,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
 [![Agent-Skills.md](https://img.shields.io/badge/agent--skills.md-listed-34d399)](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
+[![AgentSkill.sh](https://img.shields.io/badge/agentskill.sh-score_80-34d399)](https://agentskill.sh/@apenugon/chronovm-swarm)
 [![ChronoVM MCP connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 [![Security Whitepaper](https://img.shields.io/badge/Open_Proof-159%2F159_Fuzz_Pass-brightgreen)](https://chronovm.com/docs/security)
 [![ComputeSDK Adapter](https://img.shields.io/badge/ComputeSDK-PR_%231609-6366f1)](https://github.com/computesdk/computesdk/pull/1609)
@@ -69,6 +70,13 @@ codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 For authenticated microVMs, set `url = "https://chronovm.com/mcp"` with `bearer_token_env_var = "CHRONOVM_API_KEY"` in your Codex MCP server config.
 
+### Google Antigravity (`agy` CLI & Desktop Plugin — `plugins/chronovm-antigravity`)
+```bash
+git clone https://github.com/apenugon/chronovm.git
+ln -s "$(pwd)/chronovm/plugins/chronovm-antigravity" ~/.gemini/config/plugins/chronovm-swarm
+agy plugin enable chronovm-swarm
+```
+
 ### Cursor / Windsurf / Cline (`mcp.json`)
 ```json
 {
@@ -107,15 +115,19 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK)
+### TypeScript (`sdk/typescript` — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
 ```bash
-npm i github:apenugon/chronovm
+git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
 ```
 ```ts
-import { ChronoVM, createVercelAiTools } from 'chronovm';
+import { ChronoVMClient } from './dist/index.mjs';
+import { createVercelAiTools, ChronoVMSandbox } from './dist/adapters.mjs';
 
-const cvm = new ChronoVM({ edgeUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
+const cvm = new ChronoVMClient({ edgeBaseUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
 const { tools } = createVercelAiTools(cvm);
+
+// Or drop directly into Mastra Workspace:
+const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 ```
 
 ---
