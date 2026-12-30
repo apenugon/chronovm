@@ -98,7 +98,7 @@ We benchmark openly and publish the exact gaps that remain:
 - **Live Zero-Downtime Vertical Scaling (`POST /edge/v1/sandboxes/:id/scale`):** Live vCPU hotplug `1 ↔ 8` in **`5.7 ms`**, real `virtio-balloon` RAM shrink `8192 → 2048 MiB` reclaiming **`6.00 GiB`** via `madvise(MADV_DONTNEED)`, live grow in **`323 ms`**, plus live Net kbps & Disk IOPS caps.
 - **ChronoGate HITL Freeze (`$0.00/hr` idle):** Pause any running microVM for human-in-the-loop approval at `$0/hr` idle compute and resume in milliseconds with live RAM and open processes intact.
 - **Signed Receipts + Durable Outbox:** Every execution and policy decision emits a tamper-evident receipt and atomic outbound queue.
-- **Verified `#1` Worldwide ComputeSDK Scores (AWS `us-east-1`):** **`99.83`** OCI Boot TTI (`#1`), **`99.90`** Burst TTI-10 (`#1`), **`99.99`** Burst Survival (`#1`), **`94.61`** FS-IO `[fsync]` (`#1`), **`100.00`** Filesystem API (`#1`), **`28/28`** live conformance PASS.
+- **Verified `#1` Worldwide ComputeSDK Scores (AWS `us-east-1` bare-metal Zen 5):** **`99.93`** Burst TTI-10 (`#1`), **`99.80+`** OCI Boot TTI (`#1`), **`99.99`** Burst Survival (`#1`), **`96.13`** FS-IO `[fsync]` (`#1`), **`93.98`** CPU-Burst (`#1`), **`32.08 s`** DAX (`#1` AWS), **`28/28`** live conformance PASS (`3.74 s`).
 
 ---
 
@@ -122,7 +122,7 @@ We benchmark openly and publish the exact gaps that remain:
 |---|---|
 | Free Starter | `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + `50 ms` 3-way merge |
-| **Pro** | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4–8 vCPU / 8–16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze |
+| **Pro** | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze |
 
 **Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
 

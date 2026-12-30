@@ -220,9 +220,9 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 |---|---|---|---|
 | Included credit | `$5` starter credit | **`$30/mo`** compute credit | **`$150/mo`** compute credit (effectively pays for itself) |
 | Concurrent swarm VMs | 2 | **8 concurrent** sandboxes | **32 concurrent** sandboxes |
-| Max shape | up to 4 vCPU / 8 GiB | up to 4 vCPU / 8 GiB SMP | **up to 8 vCPU / 16 GiB** live SMP forks |
+| Max shape | up to 4 vCPU / 8 GiB | up to 4 vCPU / 8 GiB SMP | **up to 32 vCPU / 64 GiB** live SMP forks |
 | Parallel swarm + 3-way merge | — | **Yes** (up to 8 workers) | **Yes** (16–32+ workers) |
-| Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 8 vCPU / 16 GiB) |
+| Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 32 vCPU / 64 GiB) |
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
 | GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
 | MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |

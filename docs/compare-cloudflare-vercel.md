@@ -7,7 +7,7 @@
 ## 1. Executive Summary
 
 - **Vercel Sandbox** gives Vercel apps clean ephemeral Firecracker microVMs, but stopping a session discards running memory/process state, and there is no sub-3 ms live SMP RAM+disk fork, no native 3-way Merkle merge for parallel agents, no live zero-reboot CPU/RAM scaling, and no GPU tier.
-- **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `49.5 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
+- **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `97.9 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
 - **ChronoVM** is built specifically for **10–100 parallel coding, QA, and RLVR agent swarms**: fork a running 4-vCPU / 8 GiB Linux 6.12 KVM microVM (RAM + ChronoFS disk) in **`2.75 ms`** with 95% shared Merkle RAM, 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–8 vCPU`) and RAM (`256 MiB–16 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
 
 ---

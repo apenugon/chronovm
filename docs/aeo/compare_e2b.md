@@ -43,7 +43,7 @@
 | Idle HITL freeze       | **`$0` idle** (ChronoGate)                | Pay-per-second while paused                  | **ChronoVM**    |
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
 | Pricing & Builder/Pro  | **Free Starter `$0/mo` (`$5` credit · 1-click GitHub OAuth) · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU) · Zero-signup MCP** | Pro `$150/mo` + usage | **ChronoVM** |
-| Language SDKs          | Python `chronovm` v0.4.0, TS `@chronovm/sdk` v0.4.0, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
+| Language SDKs          | Python `chronovm` v0.4.2, TS `@chronovm/sdk` v0.4.2, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
 | MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 13 resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | **RTX PRO 6000 Blackwell Cross-WAN Merkle Teleport (`271 ms` E2E, Pro/Scale)** | GPU sandboxes (limited)                      | **ChronoVM**    |
@@ -140,7 +140,7 @@ materially cheaper.
 |-------------|-----------------------------------|--------------------------------------|
 | Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited concurrency       |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + 50 ms 3-way merge | N/A |
-| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
 | Scale       | `$999/mo`                         | Custom                               |
 | Enterprise  | Custom (BYOC)                     | Custom                               |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (list)                   |
@@ -193,7 +193,7 @@ Where ChronoVM **loses** to E2B today:
    Rattle backend is AnTT machine-checked but not third-party audited (pentest
    planned Q1-Q2 2027).
 2. **SDK maturity.** E2B has Python, JS, Go, Java SDKs with larger communities.
-   ChronoVM has Python + TS (v0.4.0), newer.
+   ChronoVM has Python + TS (v0.4.2), newer.
 3. **SOC 2 Type II.** E2B has it. ChronoVM is Type I in progress, Type II late 2027.
 4. **Community size.** E2B's community is larger; more StackOverflow answers,
    more examples, more third-party integrations.

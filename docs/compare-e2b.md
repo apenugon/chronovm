@@ -125,7 +125,7 @@ materially cheaper.
 |-------------|-----------------------------------|--------------------------------------|
 | Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited concurrency       |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + 50 ms 3-way merge | N/A |
-| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
 | Scale       | `$999/mo`                         | Custom                               |
 | Enterprise  | Custom (BYOC)                     | Custom                               |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (list)                   |

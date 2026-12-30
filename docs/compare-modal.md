@@ -114,7 +114,7 @@ desired resources.
 |-------------|-----------------------------------|-----------------------------------------|
 | Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited compute              |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB, 8-worker swarms + 50 ms merge | N/A |
-| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
 | Scale       | `$999/mo`                         | Custom                                  |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (approximate)               |
 

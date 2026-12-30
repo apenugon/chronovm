@@ -7,14 +7,14 @@
 ## 1. Executive Summary
 
 - **Vercel Sandbox** gives Vercel apps clean ephemeral Firecracker microVMs, but stopping a session discards running memory/process state, and there is no sub-3 ms live SMP RAM+disk fork, no native 3-way Merkle merge for parallel agents, no live zero-reboot CPU/RAM scaling, and no GPU tier.
-- **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `49.5 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
+- **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `97.9 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
 - **ChronoVM** is built specifically for **10–100 parallel coding, QA, and RLVR agent swarms**: fork a running 4-vCPU / 8 GiB Linux 6.12 KVM microVM (RAM + ChronoFS disk) in **`2.75 ms`** with 95% shared Merkle RAM, 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–8 vCPU`) and RAM (`256 MiB–16 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
 
 ---
 
 ## 2. Side-by-Side Technical Comparison (2026)
 
-| Capability | ChronoVM (v0.4.1) | Vercel Sandbox | Cloudflare Sandboxes |
+| Capability | ChronoVM (v0.4.2) | Vercel Sandbox | Cloudflare Sandboxes |
 |---|---|---|---|
 | **Isolation Model** | Hardware Linux 6.12 KVM + `user/mount/pid` + Seccomp:2 + Split-TCB standard-Rust edge (`26` PG16 `FORCE RLS` tables) | Firecracker microVMs | Linux containers on Cloudflare edge / Durable Objects |
 | **Live Full-State Fork (RAM + Disk)** | **`1.54 ms`** (1 vCPU) / **`2.75 ms`** (4 vCPU / 8 GiB SMP, 95% shared Merkle RAM) | Snapshot/restart (stopping drops live RAM processes) | Container boot / restart (no live RAM fork) |
@@ -71,7 +71,7 @@ scores come from the published weekly ComputeSDK public leaderboard as of
 |------|-------|--------|------------|--------------|------|
 | **Free Starter** | `$0/mo` | `$5` | 2 sandboxes, 4 vCPU / 8 GiB, `$0` idle | 1-click [GitHub OAuth](https://chronovm.com/edge/auth/github/start) | |
 | **Builder** | `$29/mo` | `$30/mo` | 8 sandboxes, `2.75 ms` forks | 8-worker swarms + `50 ms` 3-way merge | [chronovm.com/builder](https://chronovm.com/builder) |
-| **Pro** | `$149/mo` | `$150/mo` | 32 sandboxes, 8 vCPU / 16 GiB, 16-worker swarms | Blackwell GPU teleport, `0-downtime` scaling | [chronovm.com/pro](https://chronovm.com/pro) |
+| **Pro** | `$149/mo` | `$150/mo` | 32 sandboxes, up to 32 vCPU / 64 GiB, 16-worker swarms | Blackwell GPU teleport, `0-downtime` scaling | [chronovm.com/pro](https://chronovm.com/pro) |
 
 ---
 

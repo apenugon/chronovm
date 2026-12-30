@@ -20,7 +20,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 ## 2. Architecture: 5-Stage Spend-Capped Swarm Pipeline
 
 1. **Tier-0 ChronoWasm Pre-Flight (`POST /edge/v1/wasm/run`):** Validate task schema, repo allowlist, and per-worker budget in `<0.5 ms` before allocating any KVM compute.
-2. **Base Workspace Fork (`POST /edge/v1/sandboxes`):** Fork a pre-warmed `smp-4vcpu` (4 vCPU / 8 GiB RAM, `49.5 GB/s` STREAM Triad) microVM in `2.75 ms` with 95% shared Merkle RAM.
+2. **Base Workspace Fork (`POST /edge/v1/sandboxes`):** Fork a pre-warmed `smp-4vcpu` (4 vCPU / 8 GiB RAM, `97.9 GB/s` STREAM Triad) microVM in `2.75 ms` with 95% shared Merkle RAM.
 3. **Mint Scoped Worker Tokens (`POST /edge/v1/proxy-tokens`):** Issue one `cvm_wrk_*` token per PydanticAI / CrewAI specialist (`spend_cap_usd=0.50`, `allowed_models="claude-sonnet-4-6"`). If a worker loops, ChronoVM hard-stops it with `HTTP 402` before your upstream LLM bill spikes.
 4. **Parallel Fan-Out & 3-Way Merkle Merge (`POST /edge/v1/swarms/run`):** Execute `backend-agent`, `tests-agent`, and `security-agent` simultaneously on independent Copy-on-Write branches, then 3-way merge their non-overlapping edits cleanly in ~50 ms.
 5. **ChronoGate HITL Freeze & Zero-Reboot Shrink (`POST /edge/v1/gate/propose` + `scale` + `sleep`):** Pause before deploying the merged PR at `$0.00/hr`, or shrink live `4 vCPU / 8 GiB -> 1 vCPU / 2 GiB` via `virtio-balloon` (`MADV_DONTNEED`) without rebooting.

@@ -8,7 +8,7 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Features
 
-- **Live Linux microVMs**: Fork RAM+disk in 2 ms (up to 8 vCPU / 16 GiB)
+- **Live Linux microVMs**: Fork RAM+disk in 2 ms (up to 32 vCPU / 64 GiB)
 - **Tier 0 Wasm isolates**: <0.5 ms cold start
 - **3-way swarm merge**: Coordinate multiple agents seamlessly
 - **Zero-downtime live scaling**: Scale without interrupting execution

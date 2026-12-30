@@ -152,7 +152,7 @@ and "one standby agent" shapes; ChronoVM is engineered for N-way fan-out with
 ## 7. Python SDK & MCP (60-Second Setup)
 
 ```python
-# pip install chronovm==0.4.0   (CHRONOVM_API_KEY env var)
+# pip install chronovm==0.4.2   (CHRONOVM_API_KEY env var)
 from chronovm.client import ChronoVMClient
 
 client = ChronoVMClient()

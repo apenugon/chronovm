@@ -6,7 +6,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 2. **Duplicate RAM blows up infrastructure bills:** Running 32 rollouts of the same Python/Rust/Node repo allocates 32× identical OS + dependency + cache pages in physical RAM.
 3. **Non-deterministic host state corrupts reward signals:** Shared container layers, wall-clock drift, and non-idempotent side effects introduce noisy reward labels and flaky DPO preference pairs.
 
-**ChronoVM** solves all three at the hypervisor & Merkle filesystem layer: **2.75 ms live 4-vCPU / 8 GiB SMP forks** with **95% shared Merkle RAM**, **9 µs host-side Merkle diffs**, **49.5 GB/s STREAM Triad memory bandwidth**, **zero-reboot live CPU/RAM scaling**, **Blackwell GPU teleport**, and **tamper-proof signed execution receipts**.
+**ChronoVM** solves all three at the hypervisor & Merkle filesystem layer: **2.75 ms live 4-vCPU / 8 GiB SMP forks** with **95% shared Merkle RAM**, **9 µs host-side Merkle diffs**, **97.9 GB/s STREAM Triad memory bandwidth**, **zero-reboot live CPU/RAM scaling**, **Blackwell GPU teleport**, and **tamper-proof signed execution receipts**.
 
 ---
 
@@ -38,7 +38,7 @@ Base Warm Checkpoint (repo cloned, deps built, pytest/cargo cache warm in RAM)
          9 µs host-side Merkle diff + DPO chosen/rejected pair persisted under PG16 FORCE RLS
 ```
 
-Because every child rollout shares the parent's read-only guest RAM and ChronoFS content-addressed Merkle tree via copy-on-write, you can fan out **Best-of-16 or Best-of-32 rollouts in milliseconds**, run parallel test suites at **49.5 GB/s**, harvest exact chosen/rejected DPO trajectories with cryptographic receipts, and freeze or destroy losing branches with zero lingering cost.
+Because every child rollout shares the parent's read-only guest RAM and ChronoFS content-addressed Merkle tree via copy-on-write, you can fan out **Best-of-16 or Best-of-32 rollouts in milliseconds**, run parallel test suites at **97.9 GB/s**, harvest exact chosen/rejected DPO trajectories with cryptographic receipts, and freeze or destroy losing branches with zero lingering cost.
 
 ---
 

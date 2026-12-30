@@ -27,4 +27,4 @@ python3 examples/benchmark-swarm/bench_swarm.py --runs 5
 
 - AnTT machine-checked syscall contracts, binary SHA-256 attestation, and 159/159 adversarial fuzz report: [`proofs/`](../../proofs/)
 - Full benchmark methodology: [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
-- Upgrade to **Pro (`$149/mo` with `$150/mo` included credit, 32 concurrent sandboxes, 8 vCPU / 16 GiB live SMP, Blackwell GPU teleport):** [chronovm.com/#pricing](https://chronovm.com/#pricing)
+- Upgrade to **Pro (`$149/mo` with `$150/mo` included credit, 32 concurrent sandboxes, up to 32 vCPU / 64 GiB live SMP, Blackwell GPU teleport):** [chronovm.com/#pricing](https://chronovm.com/#pricing)

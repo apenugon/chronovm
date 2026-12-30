@@ -10,7 +10,7 @@ A production-grade, zero-dependency TypeScript/Node ESM cookbook showing how a *
 
 ## Install
 
-One-line npm install from GitHub (v0.4.0, zero runtime dependencies, Node ≥ 22):
+One-line install (zero runtime dependencies, Node ≥ 22):
 
 ```bash
 npm i github:apenugon/chronovm
@@ -90,4 +90,4 @@ await generateText({ model, prompt, tools });
 
 ---
 
-Need 32 concurrent swarm sandboxes, 8 vCPU / 16 GiB live SMP, and Blackwell GPU teleport? Upgrade to **Pro ($149/mo with $150 included compute credit)** at https://chronovm.com/#pricing.
+Start free with `$5` credit (no card) via 1-click GitHub OAuth at https://chronovm.com/edge/auth/github/start, scale to 8 concurrent VMs on **Builder (`$29/mo` with `$30` credit)** at https://chronovm.com/builder, or unlock 32 concurrent sandboxes, **up to 32 vCPU / 64 GiB live SMP** on bare-metal AMD Zen 5, and Blackwell GPU teleport on **Pro (`$149/mo` with `$150` credit)** at https://chronovm.com/pro.

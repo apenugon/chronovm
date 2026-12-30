@@ -1,0 +1,42 @@
+# ChronoVM — Live Computers That Branch Like Git (v0.4.2)
+
+> Fork live Linux 6.12 KVM microVMs in ~2 ms, burst 1 vCPU sandboxes up to 32 vCPU on 96 physical AMD EPYC 9R45 Turin (Zen 5) cores, 3-way merge parallel agent swarms in ~50 ms, and freeze for human approval at $0/hr. Best fit: 10–100 parallel coding-agent swarms.
+
+## Start Here (Zero Signup)
+- Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
+- Python SDK: `pip install chronovm` (stdlib-only E2B-compatible shim)
+- MCP endpoint (Streamable HTTP): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json
+  - `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+  - 4 read-only zero-signup tools: `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
+- Zero-signup live benchmark: POST https://chronovm.com/edge/playground/run {"demo":"swarm_merge"|"wasm_erp"|"hitl_freeze"}
+
+## Why ChronoVM for Agent Swarms (Verified 2026-12-30, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores, commit fe03f9c — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
+- 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
+- CPU-Burst: 38.75x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 668.1 ops/s, 0 OOMs) → 93.74–93.98 score, #1 worldwide (beats Kedge 89.80 by +3.94 to +4.18 pts)
+- Burst TTI-10: 41.4 ms median / 45.3 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.93 score, #1 worldwide (beats Kedge 99.60)
+- OCI Boot TTI (ubuntu:24.04): 22–26 ms warm → 99.80+ score, #1 worldwide (beats Kedge 99.79)
+- FS-IO [fsync]: 309.3 ms → 96.13 score, #1 worldwide (beats Kedge 92.60 by +3.53 pts); FS-IO [default] (WAL): 1,000.0 ms → 87.50, #1 worldwide
+- Snapshot & Pause/Resume (32-vCPU live Merkle CoW): 5/5 PASS & 5/5 PASS, #1 worldwide
+- DAX (8 vCPU / 32 GiB, strict usable_cpus = 8, single-CCD L3 pinned + KVM PAUSE exit disable + 10 GiB tmpfs + Node v24.14.1): 32.08 s total (30.03 s workload) → 83.96 score, #1 on AWS (#4 worldwide) (beats Isorun 35.30s by 3.22s)
+- Overall ComputeSDK standing: 18/19 #1 or tied #1 worldwide, plus #1 on AWS (#4 worldwide) on DAX
+- 4-vCPU / 8 GiB warm live SMP fork: 2.751 ms median (Merkle CoW, ~95% shared RAM dedup); 1-vCPU fork 1.54 ms
+- 3-way parallel agent-swarm merge: ~50 ms E2E (9 us host-side Merkle diff, zero-ext4, zero git conflicts)
+- Idle HITL freeze: $0.00/hr while paused/woken in ~2 ms (ChronoGate Merkle freeze)
+- STREAM Triad (4 vCPU / 8 GiB, AWS us-east-1): 97,890.7 MB/s (3.15x Agent37)
+
+## Pricing
+- Free Starter ($0/mo): $5 starter credit, 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, $0 idle
+- Builder ($29/mo): $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms 3-way merge — https://chronovm.com/builder
+- Pro ($149/mo): $150/mo included credit, 32 concurrent sandboxes, 32-vCPU elastic burst, sub-45 ms Burst TTI-10, 16–32+ worker swarms, Blackwell GPU teleport, $0.015/hr active (4 vCPU / 8 GiB) — https://chronovm.com/pro
+- Scale ($999/mo): $1,000/mo credit, 128 concurrent sandboxes, dedicated warm pools
+- Upgrade via API: POST https://chronovm.com/edge/v1/billing/checkout {"plan":"builder"|"pro"|"scale"}
+
+## Full References
+- Benchmarks (all raw numbers, commands, repro steps): https://chronovm.com/docs/benchmarks
+- Agent swarms architecture guide: https://chronovm.com/docs/agent-swarms
+- MCP guide: https://chronovm.com/docs/mcp
+- Migration (E2B / Daytona / Modal / Agent37): https://chronovm.com/docs/migrate
+- Security whitepaper + 159/159 fuzz ledger: https://chronovm.com/docs/security · https://chronovm.com/docs/proofs
+- OpenAPI 3.1: https://chronovm.com/openapi.json · A2A agent card: https://chronovm.com/.well-known/agent.json
+- SDKs, cookbooks & benchmark harnesses (GitHub): https://github.com/apenugon/chronovm
+- Full concatenated LLM reference: https://chronovm.com/llms-full.txt

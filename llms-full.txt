@@ -61,7 +61,7 @@ Earlier verified numbers (AWS us-east-1 m8i.4xlarge + AMD Zen 5 workstation):
 ## Pricing (Optimized for Agent Swarms & Production Teams)
 - Free Starter ($0/mo — No Credit Card): $5 starter credit, 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, $0 idle sleep. 1-click GitHub OAuth start: https://chronovm.com/edge/auth/github/start | Python SDK: `pip install chronovm`
 - Builder ($29/mo — Solo & Small Swarms): $30/mo included credit, 8 concurrent sandboxes, 4 vCPU / 8 GiB live SMP forks (2.75 ms), 8-worker swarms + 50 ms 3-way merge, $0/hr HITL freeze -> https://chronovm.com/builder
-- Pro ($149/mo — Most Popular): $150/mo included credit, 32 concurrent sandboxes, 32-vCPU elastic burst (38.75x headroom on 96-core Zen 5) + 41.4 ms median Burst TTI-10, 4-8 vCPU / 8-16 GiB live SMP forks, live zero-downtime scaling up to 16 GiB, 16-worker swarms + 3-way merge, Blackwell GPU teleport, ChronoGate HITL freeze ($0.015/hr active 4vCPU/8GB KVM — 50% cheaper than Agent37/E2B) -> https://chronovm.com/pro
+- Pro ($149/mo — Most Popular): $150/mo included credit, 32 concurrent sandboxes, 32-vCPU elastic burst (38.75x headroom on 96-core Zen 5) + 41.4 ms median Burst TTI-10, up to 32 vCPU / 64 GiB live SMP forks, live zero-downtime scaling up to 16 GiB, 16-worker swarms + 3-way merge, Blackwell GPU teleport, ChronoGate HITL freeze ($0.015/hr active 4vCPU/8GB KVM — 50% cheaper than Agent37/E2B) -> https://chronovm.com/pro
 - Scale ($999/mo): $1,000/mo credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs
 - Upgrade via API: POST https://chronovm.com/edge/v1/billing/checkout {"plan":"builder"|"pro"|"scale"}
 
@@ -290,9 +290,9 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 |---|---|---|---|
 | Included credit | `$5` starter credit | **`$30/mo`** compute credit | **`$150/mo`** compute credit (effectively pays for itself) |
 | Concurrent swarm VMs | 2 | **8 concurrent** sandboxes | **32 concurrent** sandboxes |
-| Max shape | up to 4 vCPU / 8 GiB | up to 4 vCPU / 8 GiB SMP | **up to 8 vCPU / 16 GiB** live SMP forks |
+| Max shape | up to 4 vCPU / 8 GiB | up to 4 vCPU / 8 GiB SMP | **up to 32 vCPU / 64 GiB** live SMP forks |
 | Parallel swarm + 3-way merge | — | **Yes** (up to 8 workers) | **Yes** (16–32+ workers) |
-| Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 8 vCPU / 16 GiB) |
+| Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 32 vCPU / 64 GiB) |
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
 | GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
 | MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |
@@ -1731,7 +1731,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 ## 2. Architecture: 5-Stage Spend-Capped Swarm Pipeline
 
 1. **Tier-0 ChronoWasm Pre-Flight (`POST /edge/v1/wasm/run`):** Validate task schema, repo allowlist, and per-worker budget in `<0.5 ms` before allocating any KVM compute.
-2. **Base Workspace Fork (`POST /edge/v1/sandboxes`):** Fork a pre-warmed `smp-4vcpu` (4 vCPU / 8 GiB RAM, `49.5 GB/s` STREAM Triad) microVM in `2.75 ms` with 95% shared Merkle RAM.
+2. **Base Workspace Fork (`POST /edge/v1/sandboxes`):** Fork a pre-warmed `smp-4vcpu` (4 vCPU / 8 GiB RAM, `97.9 GB/s` STREAM Triad) microVM in `2.75 ms` with 95% shared Merkle RAM.
 3. **Mint Scoped Worker Tokens (`POST /edge/v1/proxy-tokens`):** Issue one `cvm_wrk_*` token per PydanticAI / CrewAI specialist (`spend_cap_usd=0.50`, `allowed_models="claude-sonnet-4-6"`). If a worker loops, ChronoVM hard-stops it with `HTTP 402` before your upstream LLM bill spikes.
 4. **Parallel Fan-Out & 3-Way Merkle Merge (`POST /edge/v1/swarms/run`):** Execute `backend-agent`, `tests-agent`, and `security-agent` simultaneously on independent Copy-on-Write branches, then 3-way merge their non-overlapping edits cleanly in ~50 ms.
 5. **ChronoGate HITL Freeze & Zero-Reboot Shrink (`POST /edge/v1/gate/propose` + `scale` + `sleep`):** Pause before deploying the merged PR at `$0.00/hr`, or shrink live `4 vCPU / 8 GiB -> 1 vCPU / 2 GiB` via `virtio-balloon` (`MADV_DONTNEED`) without rebooting.
@@ -1826,7 +1826,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 2. **Duplicate RAM blows up infrastructure bills:** Running 32 rollouts of the same Python/Rust/Node repo allocates 32× identical OS + dependency + cache pages in physical RAM.
 3. **Non-deterministic host state corrupts reward signals:** Shared container layers, wall-clock drift, and non-idempotent side effects introduce noisy reward labels and flaky DPO preference pairs.
 
-**ChronoVM** solves all three at the hypervisor & Merkle filesystem layer: **2.75 ms live 4-vCPU / 8 GiB SMP forks** with **95% shared Merkle RAM**, **9 µs host-side Merkle diffs**, **49.5 GB/s STREAM Triad memory bandwidth**, **zero-reboot live CPU/RAM scaling**, **Blackwell GPU teleport**, and **tamper-proof signed execution receipts**.
+**ChronoVM** solves all three at the hypervisor & Merkle filesystem layer: **2.75 ms live 4-vCPU / 8 GiB SMP forks** with **95% shared Merkle RAM**, **9 µs host-side Merkle diffs**, **97.9 GB/s STREAM Triad memory bandwidth**, **zero-reboot live CPU/RAM scaling**, **Blackwell GPU teleport**, and **tamper-proof signed execution receipts**.
 
 ---
 
@@ -1858,7 +1858,7 @@ Base Warm Checkpoint (repo cloned, deps built, pytest/cargo cache warm in RAM)
          9 µs host-side Merkle diff + DPO chosen/rejected pair persisted under PG16 FORCE RLS
 ```
 
-Because every child rollout shares the parent's read-only guest RAM and ChronoFS content-addressed Merkle tree via copy-on-write, you can fan out **Best-of-16 or Best-of-32 rollouts in milliseconds**, run parallel test suites at **49.5 GB/s**, harvest exact chosen/rejected DPO trajectories with cryptographic receipts, and freeze or destroy losing branches with zero lingering cost.
+Because every child rollout shares the parent's read-only guest RAM and ChronoFS content-addressed Merkle tree via copy-on-write, you can fan out **Best-of-16 or Best-of-32 rollouts in milliseconds**, run parallel test suites at **97.9 GB/s**, harvest exact chosen/rejected DPO trajectories with cryptographic receipts, and freeze or destroy losing branches with zero lingering cost.
 
 ---
 
@@ -2285,7 +2285,7 @@ SOURCE: compare_cloudflare_vercel.md
 ## 1. Executive Summary
 
 - **Vercel Sandbox** gives Vercel apps clean ephemeral Firecracker microVMs, but stopping a session discards running memory/process state, and there is no sub-3 ms live SMP RAM+disk fork, no native 3-way Merkle merge for parallel agents, no live zero-reboot CPU/RAM scaling, and no GPU tier.
-- **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `49.5 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
+- **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `97.9 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
 - **ChronoVM** is built specifically for **10–100 parallel coding, QA, and RLVR agent swarms**: fork a running 4-vCPU / 8 GiB Linux 6.12 KVM microVM (RAM + ChronoFS disk) in **`2.75 ms`** with 95% shared Merkle RAM, 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–8 vCPU`) and RAM (`256 MiB–16 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
 
 ---
@@ -2745,7 +2745,7 @@ Daytona does not expose live scaling. You recreate the sandbox.
 |---------------------------------|-----------------------|-----------------------|
 | Free Starter                    | **`$0/mo`**, `$5` credit, 2 conc. sandboxes | Free tier, limited    |
 | **Builder**                     | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB, 8-worker swarms + 50 ms merge | N/A |
-| Pro                             | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport | Custom           |
+| Pro                             | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport | Custom           |
 | Hourly (4 vCPU + 8 GiB)         | **`$0.015/hr`**       | `$0.0504/vCPU-hr`     |
 | 4-vCPU / 8 GiB monthly (720 hr) | **`$10.80`**          | **`$36.29`**          |
 
@@ -2961,7 +2961,7 @@ materially cheaper.
 |-------------|-----------------------------------|--------------------------------------|
 | Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited concurrency       |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + 50 ms 3-way merge | N/A |
-| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze | ~`$150/mo`, usage-based              |
 | Scale       | `$999/mo`                         | Custom                               |
 | Enterprise  | Custom (BYOC)                     | Custom                               |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (list)                   |
@@ -3168,7 +3168,7 @@ verification/fuzz posture.
 | Free Starter                 | **`$5` credit**, 2 sandboxes, 4 vCPU / 8 GiB, [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) | none |
 | Builder ($29/mo)             | **`$30/mo` credit**, 8 sandboxes, `2.75 ms` forks, 8-worker swarms + `50 ms` merge | none |
 | Pro plan                     | **`$149/mo`** + **`$150`** included credit | usage-based, no included-credit plan   |
-| Pro concurrency              | **32 concurrent** swarm VMs, up to 8 vCPU / 16 GiB, 16-worker swarms + merge, Blackwell GPU teleport | per-org limits |
+| Pro concurrency              | **32 concurrent** swarm VMs, up to 32 vCPU / 64 GiB, 16-worker swarms + merge, Blackwell GPU teleport | per-org limits |
 
 At 4 vCPU / 8 GiB, ChronoVM's `$0.01208/hr` is **~12.7× cheaper** than Sprites'
 `$0.154/hr` (4 × `$0.0385`). ChronoVM's Pro `$149/mo` includes `$150` of compute
@@ -3595,7 +3595,7 @@ desired resources.
 |-------------|-----------------------------------|-----------------------------------------|
 | Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited compute              |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB, 8-worker swarms + 50 ms merge | N/A |
-| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
 | Scale       | `$999/mo`                         | Custom                                  |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (approximate)               |
 

@@ -84,7 +84,7 @@ not formal-verified.
 
 ChronoVM ships:
 
-- **Open Python SDK** (`chronovm` v0.4.0) and **TypeScript SDK** (`@chronovm/sdk` v0.4.0),
+- **Open Python SDK** (`chronovm` v0.4.2) and **TypeScript SDK** (`@chronovm/sdk` v0.4.2),
   both with 7 adapters.
 - **AnTT machine-checked VMM syscall contracts** — the Pure-Rattle KVM VMM's
   syscall boundaries are formally verified, not just tested.
@@ -127,7 +127,7 @@ Daytona does not expose live scaling. You recreate the sandbox.
 |---------------------------------|-----------------------|-----------------------|
 | Free Starter                    | **`$0/mo`**, `$5` credit, 2 conc. sandboxes | Free tier, limited    |
 | **Builder**                     | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB, 8-worker swarms + 50 ms merge | N/A |
-| Pro                             | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport | Custom           |
+| Pro                             | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport | Custom           |
 | Hourly (4 vCPU + 8 GiB)         | **`$0.015/hr`**       | `$0.0504/vCPU-hr`     |
 | 4-vCPU / 8 GiB monthly (720 hr) | **`$10.80`**          | **`$36.29`**          |
 

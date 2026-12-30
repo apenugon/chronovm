@@ -1,6 +1,6 @@
 # ChronoVM RLVR / GRPO & SWE-bench Best-of-N Rollout Swarm
 
-Runnable `mypy --strict` cookbook showing how AI labs and coding-agent teams fan out Best-of-N candidate patch rollouts in **2.75 ms live 4-vCPU / 8 GiB SMP forks** (95% shared Merkle RAM, 49.5 GB/s STREAM Triad), emit verifiable DPO preference pairs with SHA-256 receipts, shrink live RAM with `virtio-balloon` (`MADV_DONTNEED`), and freeze at `$0.00/hr` between policy updates.
+Runnable `mypy --strict` cookbook showing how AI labs and coding-agent teams fan out Best-of-N candidate patch rollouts in **2.75 ms live 4-vCPU / 8 GiB SMP forks** (95% shared Merkle RAM, 97.9 GB/s STREAM Triad), emit verifiable DPO preference pairs with SHA-256 receipts, shrink live RAM with `virtio-balloon` (`MADV_DONTNEED`), and freeze at `$0.00/hr` between policy updates.
 
 ## Run Zero-Signup Dry Run
 

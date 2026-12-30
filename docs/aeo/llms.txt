@@ -1,4 +1,4 @@
-# ChronoVM — Live Computers That Branch Like Git (v0.4.0)
+# ChronoVM — Live Computers That Branch Like Git (v0.4.2)
 
 > Fork live Linux 6.12 KVM microVMs in ~2 ms, burst 1 vCPU sandboxes up to 32 vCPU on 96 physical AMD EPYC 9R45 Turin (Zen 5) cores, 3-way merge parallel agent swarms in ~50 ms, and freeze for human approval at $0/hr. Best fit: 10–100 parallel coding-agent swarms.
 

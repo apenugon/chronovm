@@ -38,7 +38,7 @@
 | Live zero-downtime scale | **Yes** (`5.7 ms` vCPU hotplug, `6.00 GiB` RAM reclaim) | No (cold start)                              | **ChronoVM**    |
 | Pricing (Pro)          | **`$149/mo`**, `$150` credit                          | **`$250/mo`**                                 | **ChronoVM**    |
 | Serverless simplicity  | Requires SDK setup                                    | **`@app.function()` decorator**, zero setup   | **Modal**       |
-| Python ecosystem       | Python SDK v0.4.0 (newer)                             | **Mature Python SDK**, larger community       | **Modal**       |
+| Python ecosystem       | Python SDK v0.4.2 (newer)                             | **Mature Python SDK**, larger community       | **Modal**       |
 | Cold start             | `2.751 ms` fork                                       | `~100-500 ms` (gVisor)                        | **ChronoVM**    |
 | Idle cost              | **`$0`** (ChronoGate freeze)                          | Pay-per-second while idle                     | **ChronoVM**    |
 
@@ -129,7 +129,7 @@ desired resources.
 |-------------|-----------------------------------|-----------------------------------------|
 | Free Starter| `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep | Free tier, limited compute              |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB, 8-worker swarms + 50 ms merge | N/A |
-| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4-8 vCPU / 8-16 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
+| Pro         | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport | **`$250/mo`**                           |
 | Scale       | `$999/mo`                         | Custom                                  |
 | Per-hour (4 vCPU + 8 GiB) | **`$0.01208/hr`**         | ~`$0.05/hr` (approximate)               |
 
@@ -182,7 +182,7 @@ Where ChronoVM **loses** to Modal today:
 1. **Serverless simplicity.** Modal's `@app.function()` decorator is zero-config.
    ChronoVM requires SDK setup and sandbox management.
 2. **Python maturity.** Modal's Python SDK is more mature, larger community, more
-   examples. ChronoVM's Python SDK (v0.4.0) is newer.
+   examples. ChronoVM's Python SDK (v0.4.2) is newer.
 3. **GPU maturity.** Modal's GPU functions (A100, H100) are mature and well-documented.
    ChronoVM's Blackwell GPU teleport is newer.
 4. **Cold-start ecosystem.** Modal has a larger ecosystem of pre-warmed functions,

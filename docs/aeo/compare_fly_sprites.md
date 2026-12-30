@@ -132,7 +132,7 @@ verification/fuzz posture.
 | Free Starter                 | **`$5` credit**, 2 sandboxes, 4 vCPU / 8 GiB, [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) | none |
 | Builder ($29/mo)             | **`$30/mo` credit**, 8 sandboxes, `2.75 ms` forks, 8-worker swarms + `50 ms` merge | none |
 | Pro plan                     | **`$149/mo`** + **`$150`** included credit | usage-based, no included-credit plan   |
-| Pro concurrency              | **32 concurrent** swarm VMs, up to 8 vCPU / 16 GiB, 16-worker swarms + merge, Blackwell GPU teleport | per-org limits |
+| Pro concurrency              | **32 concurrent** swarm VMs, up to 32 vCPU / 64 GiB, 16-worker swarms + merge, Blackwell GPU teleport | per-org limits |
 
 At 4 vCPU / 8 GiB, ChronoVM's `$0.01208/hr` is **~12.7× cheaper** than Sprites'
 `$0.154/hr` (4 × `$0.0385`). ChronoVM's Pro `$149/mo` includes `$150` of compute
