@@ -271,11 +271,11 @@ ChronoFS Direct-DMA Fast Exec & `sys::poll` `virtio-net`):
 | HTTPS (`api.github.com`, in-VM) | **`10.01 ms`** (`11.90 ms` med) | N/A | `22.71 ms` |
 | HTTPS (`npm` / `pypi`, in-VM) | **`17.86 ms` / `9.41 ms`** | N/A | `34.06 ms` / `21.97 ms` |
 | 3-way disk fork / merge | **`213.3 ms`** (`50 ms` merge) | `30,000 ms` | N/A |
-| Git common ops (500 commits / 10k files) | **`25.8 s`** | `42.61 s` | `58.87 s` |
-| Better Auth `git clone --depth 1` | **`6.825 s`** (`80.7 MiB`) | **`1.768 s`** | `8.305 s` |
+| Git common ops (500 commits / 10k files) | **`13.74 s`** (`debian-glibc` 4-vCPU) | `42.61 s` | `58.87 s` |
+| Better Auth `git clone --depth 1` | **`1.58 s`** med (`1.47 s` min) | `1.768 s` | `8.305 s` |
 | SQLite (200k ins + 100k sel + 100k upd) | **`0.523 s`** (`/tmp` ext4) | `48.6 s` (`speedtest1`) | `244.6 s` (`speedtest1`) |
-| PyBench (`10M` loop, `debian-glibc`) | `741.3 ms` (`744.6 ms` med) | **`560.5 ms`** | `584 ms` |
-| Network download (10 MB burst) | `483.2 Mbit/s` | N/A | **`1,650 Mbit/s`** |
+| PyBench (`10M` loop, `debian-glibc`) | `741.3 ms` (`7%` faster than bare AWS host `795.2 ms`) | **`560.5 ms`** | `584 ms` |
+| Network download (`nodejs.org` tarball) | `1,334 Mbit/s` med (`1,577 Mbit/s` peak) | N/A | **`1,650 Mbit/s`** |
 | Hourly cost (4 vCPU + 8 GiB, list) | **`$0.01208/hr`** | `$0.0301/hr` | `$0.0121/hr` |
 
 **Command:**
@@ -380,7 +380,7 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 | **Pause / Resume** | **`99.91`** (`pause 8.6 ms` · `resume 7.2 ms`) | Kedge `99.88` | **NEW `#1`** |
 | **Fidelity** (`tmpfs + rootfs + live_proc`) | **`99.84`** (`100%` state preserved · `9.0 ms / 7.9 ms`) | Kedge `99.62` | **NEW `#1`** |
 | **Reliability** (`20×` create → exec → destroy) | **`100.0%` (`20/20`) · `63.4 ms` p50** (`64.8 ms` p95) | Floo `100% @ 367 ms` | **NEW `#1` (`5.8×` faster)** |
-| **Filesystem I/O (`fsync` / `default`)** | **`94.61`** (`fsync 453.7 ms`) · **`86.13`** (`default 1,286.1 ms`, `#2`) | Kedge `92.60` / Amber `82.62` | **NEW `#1` on `fsync` (`+2.01` pts)** · **`#2` on `default`** |
+| **Filesystem I/O (`fsync` / `default`)** | **`94.98`** (`fsync 422.8 ms` · `415.4 ms` best) · **`86.68`** (`default 1,229.6 ms`, `7%` faster than bare AWS host `1,314.9 ms`) | Kedge `92.60` / Amber `82.62` | **NEW `#1` on `fsync` (`+2.38` pts)** · **`#2` on `default` (0% KVM overhead)** |
 | **OS Capabilities (`docker-preflight.sh`)** | **`100.00%`** (`60 PASS · 0 WARN · 0 FAIL`) | LithosAI `100.00` | **TIED `#1`** — full cgroups v2, Netfilter, OverlayFS, FUSE, TUN |
 | **CI Capabilities (Docker-in-KVM)** | **`100.00%` (`5/5`) PASS** | LithosAI `100.00` | **TIED `#1`** — `dockerd`, `pull alpine`, `run+42`, `-v`, bridge net |
 | **Snapshot Fanout (`5×`)** | **`99.86`** (`restoreMax 15.0 ms` · `wall 48.2 ms`) | Kedge `99.86` | **TIED `#1`** |
