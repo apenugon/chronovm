@@ -55,7 +55,7 @@ python3 verify_live_public.py --dry-run
 CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 ```
 
-Public GitHub Actions CI continuously verifies the live `https://chronovm.com/mcp` endpoint (`15` tools, `5` prompts, `22` resources), zero-auth live playground, and `mypy --strict` SDKs on every push: [github.com/apenugon/chronovm/actions](https://github.com/apenugon/chronovm/actions).
+Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `2025-03-26` audit against public `https://chronovm.com` (latest verified public run: [**GitHub Actions Run #52821580650**](https://github.com/apenugon/chronovm/actions/runs/52821580650) — `5/5` Single TTI, `10/10` Concurrent Burst TTI in `843.7 ms` total cross-cloud wall time incl. fresh TLS handshakes, `nproc=32` elastic burst `PASS`, durable `/workspace` SQLite `fsync` `1.52 ms` / `131,579` commits/s, and live MCP `15` tools / `5` prompts / `23` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
 
 ---
 

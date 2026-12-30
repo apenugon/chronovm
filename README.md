@@ -5,6 +5,7 @@
 **The fastest Linux microVM cloud for parallel agent swarms — browser, research, evals, workflows, or code. Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm workspaces in 50 ms. Resize CPU & RAM live up to 32 vCPU / 64 GiB with zero reboot. Freeze at $0/hr during LLM or human waits.**
 
 [![CI Verify](https://github.com/apenugon/chronovm/actions/workflows/verify.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml)
+[![Live Public Benchmarks](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml)
 [![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
 [![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start)
@@ -35,7 +36,7 @@
 
 ### Verified AWS `us-east-1` Bare-Metal AMD Zen 5 ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
 
-> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge.
+> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from GitHub-hosted `ubuntu-latest` cloud runners** ([latest public run `#52821580650`](https://github.com/apenugon/chronovm/actions/runs/52821580650): `5/5` Single TTI, `10/10` Burst TTI, `nproc=32`, durable `/workspace` `fsync`, live MCP `23` resources).
 
 | Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
 |---|---|---|
