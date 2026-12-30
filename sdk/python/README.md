@@ -1,6 +1,6 @@
 # chronovm
 
-**ChronoVM Python SDK v0.4.1** — zero-dependency, stdlib-only Python client for **ChronoVM**: live Linux 6.12 KVM microVMs built for parallel AI agent swarms (`2.75 ms` 4-vCPU / 8 GiB live SMP forks, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude, OpenAI Agents, LangGraph, and Temporal.
+**ChronoVM Python SDK v0.4.2** — zero-dependency, stdlib-only Python client for **ChronoVM**: bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes built for parallel AI agent swarms (`2.75 ms` 4-vCPU / 8 GiB live SMP forks, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal, and PydanticAI.
 
 ```bash
 pip install chronovm
@@ -12,19 +12,23 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 
 - **1-click GitHub OAuth ($5 free starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
-- **Pro ($149/mo · $150 credit · 32 VMs · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
-- **Remote MCP Server (Claude Code / Cursor / Windsurf):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **Pro ($149/mo · $150 credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
+- **Claude Code MCP:** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **OpenAI Codex CLI MCP:** `codex mcp add chronovm --url https://chronovm.com/mcp`
 
-## Verified AWS `us-east-1` Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
+## Verified AWS `us-east-1` Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
 
-| Benchmark (`https://chronovm.com`) | Measured Result | Standing |
+| Benchmark (`https://chronovm.com`, `m8a.metal-24xl` Zen 5) | Measured Result | Standing |
 |---|---|---|
-| **ComputeSDK OCI Boot TTI (`ubuntu:24.04`)** | **`99.83`** (`9.8 ms` med, `1.8–3.2 ms` create) | **`#1` worldwide** |
-| **ComputeSDK Burst TTI (`10×` concurrent)** | **`99.90`** (`9.7 ms` med, `13.6 ms` wall, `10/10`) | **`#1` worldwide** |
+| **ComputeSDK CPU-Burst (`1 vCPU / 2 GiB`, 32-vCPU burst)** | **`93.98`** (`668.1 ops/s`, `38.75–40.49×`, `0` OOMs) | **`#1` worldwide** (`+4.18` pts over Kedge) |
+| **ComputeSDK Burst TTI-10 (`10×` concurrent)** | **`99.93`** (`41.4 ms` med, `45.3 ms` wall, `10/10`) | **`#1` worldwide** |
+| **ComputeSDK OCI Boot TTI (`ubuntu:24.04`)** | **`99.80+`** (`22–26 ms` warm) | **`#1` worldwide** |
+| **ComputeSDK FS-IO `[fsync]` (durable SQLite)** | **`96.13`** (`309.3 ms`) | **`#1` worldwide** (`+3.53` pts over Kedge) |
+| **ComputeSDK FS-IO `[default]` (WAL)** | **`87.50`** (`1,000.0 ms`) | **`#1` worldwide** |
+| **ComputeSDK DAX (`anomalyco/opencode`, strict 8 vCPU)** | **`32.08 s`** (`83.96` score · `30.03 s` workload) | **`#1` on AWS** (`#4` worldwide) |
 | **ComputeSDK Burst Survival (`5×`, `60 s` idle)** | **`99.99`** (`100%` alive, `7.1 ms` wake) | **`#1` worldwide** |
-| **ComputeSDK Filesystem API (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0`) | **`#1` worldwide** |
-| **ComputeSDK FS-IO `[fsync]` (durable SQLite)** | **`94.61`** (`453.7 ms`) | **`#1` worldwide** |
-| **ComputeSDK Live Conformance Suite** | **`28/28` PASS** (`3.27 s`) | **100% PASS** |
+| **ComputeSDK Filesystem API (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0`, `1.98 s`) | **`#1` worldwide** |
+| **ComputeSDK Live Conformance Suite** | **`28/28` PASS** (`3.74 s`) | **100% PASS** |
 | **STREAM Triad (`4 vCPU / 8 GiB`)** | **`97,890.7 MB/s`** (`3.15×` Agent37) | **ChronoVM** |
 | **In-VM HTTPS (`github.com` / `api.github.com`)** | **`11.52 ms` / `10.01 ms`** (`2.3–3.0×` faster) | **ChronoVM** |
 
