@@ -173,5 +173,5 @@ Python SDK: `pip install chronovm`
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 - TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
 - SDKs, 10 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
-- Comparisons: [vs E2B](./compare_e2b.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
+- Guides: [Agent Swarms](./agent-swarms.md) · [Claude & LangGraph Swarms](./claude-code-swarms.md) · [Temporal Swarms](./temporal-swarms.md) · [Benchmarks](./BENCHMARKS.md) · [Full LLM Reference](../llms-full.txt)
+- Comparisons: [vs E2B](./compare-e2b.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md)

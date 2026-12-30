@@ -17,7 +17,7 @@
     {
       "registryType": "npm",
       "identifier": "chronovm-mcp",
-      "version": "0.4.0",
+      "version": "0.4.2",
       "transport": {
         "type": "stdio"
       },

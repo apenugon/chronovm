@@ -166,7 +166,7 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [https://chronovm.com/pro](https://chronovm.com/pro)
-- **Reproducible Benchmarks:** [docs_benchmarks.md](./docs_benchmarks.md)
-- **Comparisons:** [Agent37](./compare_agent37.md) · [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
+- **Reproducible Benchmarks:** [docs_benchmarks.md](./BENCHMARKS.md)
+- **Comparisons:** [Agent37](./compare-agent37.md) · [E2B](./compare-e2b.md) · [Daytona](./compare-daytona.md) · [Modal](./compare-modal.md)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Full LLM reference: [llms-full.txt](../llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`

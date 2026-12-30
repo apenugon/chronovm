@@ -1,6 +1,6 @@
 version: 1
 display: chronovm
-description: Live Linux microVMs that fork RAM+disk in 2 ms (up to 8 vCPU / 16 GiB), Tier 0 Wasm isolates (<0.5 ms), 3-way swarm merge, zero-downtime live scaling, and $0/hr HITL freeze.
+description: Live Linux microVMs that fork RAM+disk in 2 ms (up to 32 vCPU / 64 GiB), Tier 0 Wasm isolates (<0.5 ms), 3-way swarm merge, zero-downtime live scaling, and $0/hr HITL freeze.
 startCommand:
   type: stdio
   command: node
@@ -12,9 +12,10 @@ configSchema:
     chronovmApiKey:
       type: string
       description: Optional ChronoVM API key for authenticated tools. Without a key, playground and pricing tools work zero-signup.
-commandFunction: (config) => ({
-  type: "stdio",
-  command: "node",
-  args: ["/app/bin/chronovm-mcp.mjs"],
-  env: config.chronovmApiKey ? { CHRONOVM_API_KEY: config.chronovmApiKey } : {},
-})
+commandFunction: |-
+  (config) => ({
+    type: "stdio",
+    command: "node",
+    args: ["/app/bin/chronovm-mcp.mjs"],
+    env: config.chronovmApiKey ? { CHRONOVM_API_KEY: config.chronovmApiKey } : {},
+  })

@@ -221,12 +221,12 @@ Where ChronoVM **wins**:
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
-- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: Freestyle.sh & Blaxel — [compare_freestyle.md](./compare_freestyle.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Agent swarms guide: [docs_agent_swarms.md](./agent-swarms.md)
+- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md)
+- MCP guide: [docs_mcp.md](./mcp.md)
+- Comparison: Freestyle.sh & Blaxel — [compare_freestyle.md](./compare-freestyle.md)
+- Comparison: E2B — [compare_e2b.md](./compare-e2b.md)
 - Proofs: [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs)
 - MCP endpoint: `https://chronovm.com/mcp`
 - ChronoVM Studio: [chronovm.com/studio](https://chronovm.com/studio)

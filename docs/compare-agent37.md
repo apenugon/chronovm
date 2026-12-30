@@ -132,6 +132,6 @@ We benchmark openly and publish the exact gaps that remain:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- Comparisons: [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
-- Reproducible Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md) · MCP: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Comparisons: [E2B](./compare-e2b.md) · [Daytona](./compare-daytona.md) · [Modal](./compare-modal.md)
+- Reproducible Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md) · MCP: [docs_mcp.md](./mcp.md)
+- Full LLM reference: [llms-full.txt](../llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
