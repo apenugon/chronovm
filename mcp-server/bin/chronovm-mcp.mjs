@@ -10,7 +10,7 @@ const CHRONOVM_API_KEY = process.env.CHRONOVM_API_KEY;
 // Build standard headers (Bearer token optional)
 const headers = {
   "Content-Type": "application/json",
-  "User-Agent": "chronovm-mcp/0.4.0",
+  "User-Agent": "chronovm-mcp/0.4.2",
 };
 
 if (CHRONOVM_API_KEY) {

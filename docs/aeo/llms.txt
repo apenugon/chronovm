@@ -4,11 +4,13 @@
 
 ## Start Here (Zero Signup)
 - Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
-- Python SDK: `pip install chronovm` (stdlib-only E2B-compatible shim)
+- Python SDK: `pip install chronovm` (stdlib-only, E2B/Modal compatible, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
+- Agent Skill (Claude Code / Codex / Cursor / Windsurf): `npx skills add apenugon/chronovm`
 - MCP endpoint (Streamable HTTP): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json
-  - `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+  - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+  - OpenAI Codex CLI: `codex mcp add chronovm --url https://chronovm.com/mcp`
   - 4 read-only zero-signup tools: `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
-- Zero-signup live benchmark: POST https://chronovm.com/edge/playground/run {"demo":"swarm_merge"|"wasm_erp"|"hitl_freeze"}
+- Zero-signup live benchmark: `curl -sS -X POST https://chronovm.com/edge/playground/run -H "Content-Type: application/json" -d '{"demo":"swarm_merge"}'`
 
 ## Why ChronoVM for Agent Swarms (Verified 2026-12-30, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores, commit fe03f9c — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
 - 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
@@ -38,5 +40,6 @@
 - Migration (E2B / Daytona / Modal / Agent37): https://chronovm.com/docs/migrate
 - Security whitepaper + 159/159 fuzz ledger: https://chronovm.com/docs/security · https://chronovm.com/docs/proofs
 - OpenAPI 3.1: https://chronovm.com/openapi.json · A2A agent card: https://chronovm.com/.well-known/agent.json
+- Framework integration guides: Agno (https://github.com/apenugon/chronovm/blob/main/docs/integrations/agno.md) · Pydantic AI (https://github.com/apenugon/chronovm/blob/main/docs/integrations/pydantic-ai.md) · AWS Strands Agents (https://github.com/apenugon/chronovm/blob/main/docs/integrations/strands.md)
 - SDKs, cookbooks & benchmark harnesses (GitHub): https://github.com/apenugon/chronovm
 - Full concatenated LLM reference: https://chronovm.com/llms-full.txt
