@@ -2,7 +2,7 @@
 /**
  * ChronoVM x Vercel AI SDK Agent Swarm cookbook — fork, fan out, merge, gate.
  *
- * Demonstrates the v0.4.0 Agent Swarm superpowers from the Vercel AI SDK side
+ * Demonstrates the v0.4.2 Agent Swarm superpowers from the Vercel AI SDK side
  * via the zero-dependency `createVercelAiTools(cvm)` adapter:
  *
  *   - `2.75 ms` fork of a 4-vCPU / 8 GiB SMP Merkle base sandbox (95% shared RAM)

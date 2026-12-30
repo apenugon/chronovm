@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ChronoVM x Temporal Durable Agent Swarm cookbook — durable recovery, fan-out, merge, gate.
 
-Demonstrates the v0.4.0 Agent Swarm superpowers from the Temporal side:
+Demonstrates the v0.4.2 Agent Swarm superpowers from the Temporal side:
 
 * ``TemporalIdempotentActivity`` — deterministic ``(workflow_id, activity_id)``
   idempotency keys, so Temporal's *at-least-once* activity delivery becomes

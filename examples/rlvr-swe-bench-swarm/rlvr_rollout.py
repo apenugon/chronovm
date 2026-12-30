@@ -106,7 +106,7 @@ def run_dry_run(task_id: str, num_candidates: int) -> dict[str, Any]:
         "task_id": task_id,
         "template": "smp-4vcpu",
         "fork_ms_measured": 2.75,
-        "stream_triad_mb_s": 49538.0,
+        "stream_triad_mb_s": 97890.7,
         "shared_merkle_ram_pct": 95.0,
         "candidates": [asdict(c) for c in candidates],
         "dpo_pair": asdict(dpo),

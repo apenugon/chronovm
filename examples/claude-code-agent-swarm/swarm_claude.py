@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ChronoVM x Claude Agent Swarm cookbook — fork, fan out, merge, gate.
 
-Demonstrates the v0.4.0 Agent Swarm superpowers from the Claude side:
+Demonstrates the v0.4.2 Agent Swarm superpowers from the Claude side:
 
 * ``2.75 ms`` 4-vCPU SMP Merkle fork fan-out (95% shared RAM)
 * Per-worker revocable LLM proxy tokens with hard spend caps
