@@ -1,4 +1,4 @@
-# `chronovm` TypeScript SDK (v0.4.2)
+# `chronovm` TypeScript SDK (v0.4.3)
 
 Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.com)** — the fastest Linux microVM cloud for parallel agent swarms (bare-metal AMD EPYC Zen 5 Linux 6.12 KVM microVMs, live Merkle CoW forks, 32-vCPU burst, and `$0/hr` HITL freeze).
 
@@ -7,13 +7,12 @@ Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.co
 - **Official MCP Server (`30` live resources):** `claude mcp add --transport http chronovm https://chronovm.com/mcp` ([Official MCP Registry `io.github.apenugon/chronovm`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm) · [Glama Verified](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm))
 - **Free Starter (`$0/mo`):** `$5.00` free starter credit, no credit card, instant API key via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners)
 
-## Zero-Install Quickstart (Node 22+ `fetch()`) or Build Local SDK
+## Install (1-Command Tarball or Zero-Install `fetch()`)
 
-No package install is required to call ChronoVM from TypeScript / Node 22+ / Edge workers (see [Trigger.dev & Inngest guide](https://chronovm.com/docs/trigger-dev)), or build the zero-dependency typed SDK + adapters directly from this repo:
+Zero transitive dependencies. Works in Node 22+, Bun, Deno, Trigger.dev, Inngest, Mastra, and Vercel AI SDK:
 
 ```bash
-git clone https://github.com/apenugon/chronovm.git
-cd chronovm/sdk/typescript && npm run build
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
 ```
 
 ## Quickstart

@@ -1,7 +1,7 @@
 {
   "name": "chronovm",
-  "version": "0.4.2",
-  "description": "Zero-dependency TypeScript / Node 22 SDK for ChronoVM \u2014 bare-metal AMD Zen 5 Linux 6.12 microVMs (#1 ComputeSDK CPU-Burst 93.98, #1 Burst TTI 41.4 ms / 99.93, #1 FS-IO 96.13, #1 AWS DAX 32.08 s), 2 ms Merkle RAM+disk forks, 3-way swarm merge, Tier 0 ChronoWasm, ChronoGate $0/hr HITL freeze, and Official MCP server.",
+  "version": "0.4.3",
+  "description": "The fastest Linux microVM cloud for parallel agent swarms — bare-metal AMD Zen 5 Linux 6.12 KVM microVMs & Wasm sandboxes (19.0 ms public TTI, 16.1 ms live Merkle CoW fork, 32-vCPU SMP burst, 50 ms 3-way merge & Official MCP).",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
@@ -63,7 +63,7 @@
   "homepage": "https://chronovm.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/apenugon/chronovm.git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
     "directory": "sdk/typescript"
   },
   "scripts": {

@@ -98,9 +98,9 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ---
 
-## Quickstart SDKs (v0.4.2)
+## Quickstart SDKs (v0.4.3)
 
-### Python (`chronovm` — Live on PyPI · Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal)
+### Python (`chronovm` — Live on PyPI · Claude Agent SDK, OpenAI Agents SDK, Browser-Use, LangGraph, Temporal)
 ```bash
 pip install chronovm
 ```
@@ -116,13 +116,13 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`sdk/typescript` — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
+### TypeScript (`chronovm` v0.4.3 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
 ```bash
-git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
 ```
 ```ts
-import { ChronoVMClient } from './dist/index.mjs';
-import { createVercelAiTools, ChronoVMSandbox } from './dist/adapters.mjs';
+import { ChronoVMClient } from 'chronovm';
+import { createVercelAiTools, ChronoVMSandbox } from 'chronovm/adapters';
 
 const cvm = new ChronoVMClient({ edgeBaseUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
 const { tools } = createVercelAiTools(cvm);
