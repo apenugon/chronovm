@@ -679,7 +679,7 @@ git clone https://github.com/apenugon/chronovm && cd chronovm
 PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json
 
 # 3. Run live against your own isolated 4-vCPU / 8 GiB KVM microVMs
-export CHRONOVM_API_KEY="cvm_live_..."
+export CHRONOVM_API_KEY="<YOUR_CHRONOVM_API_KEY>"
 PYTHONPATH=sdk/python python3 examples/benchmark-swarm/bench_swarm.py --json
 ```
 

@@ -10,6 +10,7 @@ ChronoVM Adversarial Security & Fuzz Suite
 """
 
 from __future__ import annotations
+import uuid
 
 import argparse
 import base64
@@ -86,7 +87,7 @@ class TestContext:
         return auth_headers(token)
 
     def register_org(self, org_id: str, email: str) -> Tuple[bool, str, str]:
-        password = "TestPassword123!"
+        password = os.environ.get("CHRONOVM_FUZZ_PASSWORD") or f"fuzz-{uuid.uuid4().hex[:12]}-A1!"
         success, resp = http_request(
             self.base_url,
             "POST",
