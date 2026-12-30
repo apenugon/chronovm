@@ -1,0 +1,95 @@
+name: Live Public Benchmarks (GitHub-Hosted Runner)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  live-public-verify:
+    name: Verify live https://chronovm.com from GitHub ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run independent live public KVM benchmark suite
+        env:
+          CHRONOVM_API_KEY: ${{ secrets.CHRONOVM_BENCH_API_KEY }}
+          CHRONOVM_URL: https://chronovm.com
+        run: |
+          set -euo pipefail
+          echo "## GitHub-Hosted Public Runner Verification" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Runner:** \`ubuntu-latest\` (\`$(uname -srm)\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Run URL:** https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          python3 examples/benchmark-swarm/verify_live_public.py --runs 5 --burst 10 --json | tee live-benchmark-results.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("live-benchmark-results.json"))
+          print("| Benchmark (Public TLS 1.3 `https://chronovm.com`) | Measured on GitHub `ubuntu-latest` | Status |")
+          print("|---|---|---|")
+          if r.get("playground_wall_ms") is not None:
+              print(f"| Zero-Auth Live Playground (`swarm_merge`) | `{r['playground_wall_ms']} ms` (`{str(r.get('playground_receipt_sha256',''))[:16]}...`) | PASS |")
+          if r.get("single_tti"):
+              s = r["single_tti"]
+              print(f"| Single Sandbox TTI (`{s['runs']}x` create→exec→stop, incl. GitHub→AWS RTT) | `{s['median_ms']} ms` med (`{s['min_ms']}–{s['max_ms']} ms`) | {s['passed']}/{s['runs']} PASS |")
+          if r.get("burst_tti_10"):
+              b = r["burst_tti_10"]
+              print(f"| `{b['concurrency']}x` Concurrent Burst TTI (parallel create→exec) | `{b['median_tti_ms']} ms` med / `{b['total_wall_ms']} ms` wall | {b['passed']}/{b['concurrency']} PASS |")
+          if r.get("cpu_burst_32"):
+              c = r["cpu_burst_32"]
+              print(f"| Elastic SMP CPU Burst (`cpus={c['requested_cpus']}`) | `nproc={c['reported_nproc']}` in `{c['wall_ms']} ms` | {'PASS' if c['passed'] else 'FAIL'} |")
+          if r.get("sqlite_fsync"):
+              f = r["sqlite_fsync"]
+              print(f"| Durable `/workspace` SQLite `fsync` (`{f['inserts']}` FULL/DELETE commits) | `{f['elapsed_ms']} ms` (`{f['qps']}` commits/s) | PASS |")
+          assert r["single_tti"]["passed"] == r["single_tti"]["runs"]
+          assert r["burst_tti_10"]["passed"] == r["burst_tti_10"]["concurrency"]
+          assert r["cpu_burst_32"]["passed"] is True
+          assert r["sqlite_fsync"]["passed"] is True
+          PY
+
+      - name: Verify live MCP 2025-03-26 endpoint (tools, prompts, resources, zero-auth tool calls)
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+
+          def rpc(method, params=None):
+              req = urllib.request.Request(
+                  "https://chronovm.com/mcp",
+                  data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}).encode(),
+                  headers={
+                      "Content-Type": "application/json",
+                      "Accept": "application/json, text/event-stream",
+                      "User-Agent": "chronovm-public-verifier/0.4.2",
+                  },
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return json.loads(resp.read())["result"]
+
+          tools = rpc("tools/list")["tools"]
+          prompts = rpc("prompts/list")["prompts"]
+          resources = rpc("resources/list")["resources"]
+          roi = rpc("tools/call", {"name": "agent_swarm_cost_calculator", "arguments": {"num_agents": 16, "active_hours_per_day": 4}})
+          assert len(tools) >= 15
+          assert len(prompts) >= 5
+          assert len(resources) >= 23
+          assert not roi.get("isError", False)
+          print(f"LIVE_MCP_VERIFIED: {len(tools)} tools, {len(prompts)} prompts, {len(resources)} resources, ROI tool OK")
+          PY
+
+      - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        with:
+          name: live-benchmark-results
+          path: live-benchmark-results.json
+          retention-days: 30

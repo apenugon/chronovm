@@ -368,6 +368,7 @@ def main() -> int:
         )
     else:
         single = run_single_tti(base_url, api_key, runs=int(args.runs))
+        time.sleep(3.0)  # allow warm pool refill between distinct benchmark phases
         burst = run_burst_tti(base_url, api_key, concurrency=int(args.burst))
         cpu32 = run_cpu_burst_32(base_url, api_key, cpus=32)
         fsync = run_sqlite_fsync(base_url, api_key, inserts=200)
