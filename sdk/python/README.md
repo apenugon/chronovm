@@ -13,10 +13,13 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 - **1-click GitHub OAuth ($5 free starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro ($149/mo · $150 credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
-- **Claude Code MCP:** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **Founding Swarm Partners (Free Pro 6 mo + $500 credits):** [chronovm.com/partners](https://chronovm.com/partners)
+- **Claude Code MCP (`30` live `chronovm://` resources):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **OpenAI Codex CLI MCP:** `codex mcp add chronovm --url https://chronovm.com/mcp`
 
-## Verified AWS `us-east-1` Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
+## Verified Public & Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
+
+> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Run ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI (`5/5 PASS`, incl. public internet RTT) · `51.69 ms` median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · **`16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS)** · `nproc=32` in `60.53 ms` · durable `/workspace` SQLite `fsync` `1.50 ms` (`133,333` commits/s).
 
 | Benchmark (`https://chronovm.com`, `m8a.metal-24xl` Zen 5) | Measured Result | Standing |
 |---|---|---|
