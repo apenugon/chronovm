@@ -8,187 +8,90 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Features
 
-- **Live Linux microVMs**: Fork RAM+disk in 2 ms (up to 32 vCPU / 64 GiB)
-- **Tier 0 Wasm isolates**: <0.5 ms cold start
-- **3-way swarm merge**: Coordinate multiple agents seamlessly
-- **Zero-downtime live scaling**: Scale without interrupting execution
-- **$0/hr HITL freeze**: Pause for human-in-the-loop review at zero cost
+- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Fork full RAM+disk in `~2 ms`, live zero-reboot scaling up to **32 vCPU / 64 GiB**
+- **Tier 0 Wasm isolates**: `<0.5 ms` cold start (`$0.50 / 1M` calls)
+- **3-way Merkle swarm merge**: Merge parallel coding agent edits in `~50 ms` (`9 µs` host diff)
+- **Zero-downtime live scaling**: vCPU hotplug + `virtio-balloon` RAM scaling (`MADV_DONTNEED`) without rebooting
+- **`$0/hr` HITL freeze**: Pause for human-in-the-loop approval at `$0/hr` and wake in `~2 ms`
 
-## Installation
+## Zero-Install Remote Streamable HTTP (Recommended)
 
-```bash
-npm install chronovm-mcp
-```
+ChronoVM hosts a production MCP `2025-03-26` Streamable HTTP endpoint at **`https://chronovm.com/mcp`** — no local npm package or Docker container required. **4 read-only benchmark & ROI tools work immediately without an API key.**
 
-Or run directly without installation:
+Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint an API key for live KVM microVMs.
 
-```bash
-npx chronovm-mcp
-```
-
-## Configuration
-
-### Environment Variables
-
-- `CHRONOVM_MCP_URL`: MCP endpoint URL (default: `https://chronovm.com/mcp`)
-- `CHRONOVM_API_KEY`: Your ChronoVM API key (optional for playground/pricing tools)
-
-## MCP Client Setup
-
-### Claude Code
+### Claude Code (1 command)
 
 ```bash
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
-Or for stdio transport with API key:
-
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "command": "npx",
-      "args": ["chronovm-mcp"],
-      "env": {
-        "CHRONOVM_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-### Claude Desktop
-
-Add to your Claude Desktop config (`claude_desktop_config.json`):
-
-**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-**Linux**: `~/.config/Claude/claude_desktop_config.json`
-
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "command": "npx",
-      "args": ["chronovm-mcp"],
-      "env": {
-        "CHRONOVM_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-Restart Claude Desktop to load the server.
-
-### Cursor
-
-Create or edit `.cursor/mcp.json` in your project root:
-
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "command": "npx",
-      "args": ["chronovm-mcp"],
-      "env": {
-        "CHRONOVM_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-### Windsurf
-
-Add to your Windsurf MCP config:
-
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "command": "npx",
-      "args": ["chronovm-mcp"],
-      "env": {
-        "CHRONOVM_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-### Codex
-
-Configure in your Codex MCP settings:
-
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "command": "npx",
-      "args": ["chronovm-mcp"],
-      "env": {
-        "CHRONOVM_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-### Cline (VS Code)
-
-Add to Cline's MCP config:
-
-```json
-{
-  "mcpServers": {
-    "chronovm": {
-      "command": "npx",
-      "args": ["chronovm-mcp"],
-      "env": {
-        "CHRONOVM_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-## Usage
-
-### With API Key (Full Access)
+### OpenAI Codex CLI (1 command)
 
 ```bash
-CHRONOVM_API_KEY=your-key npx chronovm-mcp
+codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-### Without API Key (Zero-Signup Playground)
+### Cursor / Windsurf / Claude Desktop / Cline (`mcp.json`)
 
-Playground and pricing tools work without authentication:
-
-```bash
-npx chronovm-mcp
+```json
+{
+  "mcpServers": {
+    "chronovm": {
+      "url": "https://chronovm.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CHRONOVM_API_KEY}"
+      }
+    }
+  }
+}
 ```
 
-### Custom Endpoint
+*(Omit `"headers"` to test the 4 zero-signup playground, benchmark, and ROI tools immediately.)*
+
+## Local Stdio Bridge (For Stdio-Only Clients)
+
+If your MCP host only supports stdio transport, run the zero-dependency Node bridge directly from this repo:
 
 ```bash
-CHRONOVM_MCP_URL=https://your-endpoint.example.com/mcp npx chronovm-mcp
+CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
+```
+
+### Environment Variables
+
+- `CHRONOVM_MCP_URL`: MCP endpoint URL (default: `https://chronovm.com/mcp`)
+- `CHRONOVM_API_KEY`: Your ChronoVM API key (optional for the 4 zero-signup playground/pricing tools)
+
+### Stdio `mcp.json` Example
+
+```json
+{
+  "mcpServers": {
+    "chronovm": {
+      "command": "node",
+      "args": ["/path/to/chronovm/mcp-server/bin/chronovm-mcp.mjs"],
+      "env": {
+        "CHRONOVM_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
 ```
 
 ## Available Tools, Prompts & Resources
 
-When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated & titled tools**, **5 Agent Swarm prompts**, and **18 live `chronovm://` resources**:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **5 Agent Swarm prompts**, and **19 live `chronovm://` resources**:
 
 - **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
-- **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live vCPU up to 32 + `virtio-balloon` RAM up to 64 GiB), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
-- **Interactive prompts:** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
-- **Live resources (18):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://compare/cloudflare-vercel`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://pricing`
+- **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live `1..32` vCPU + `256..65536 MiB` `virtio-balloon` RAM), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
+- **Interactive prompts (5):** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
+- **Live resources (19):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://docs/mastra`, `chronovm://compare/cloudflare`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://pricing`
 
-## Plans (Free Starter · Builder `$29/mo` · Pro `$149/mo`)
+## Plans & Pricing
 
-- **Free Starter (`$0/mo`, no card):** `$5` starter credit · 2 concurrent sandboxes · 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- **Builder (`$29/mo` · `$30/mo` credit included):** 8 concurrent sandboxes · 8-worker swarms + 50 ms 3-way merge · [chronovm.com/builder](https://chronovm.com/builder)
-- **Pro (`$149/mo` · `$150/mo` credit included):** **32 concurrent sandboxes**, **up to `32 vCPU / 64 GiB` live SMP forks** (`2.75 ms`) + live zero-reboot `virtio-balloon` scaling on bare-metal AMD Zen 5, **Blackwell GPU teleport**, `$0/hr` ChronoGate HITL freezes, and **`$0.015/hr`** active 4-vCPU / 8 GiB KVM rate (50% under E2B/Agent37) · [chronovm.com/pro](https://chronovm.com/pro)
+- **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start), 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, `$0/hr` idle sleep
+- **Builder (`$29/mo` with `$30/mo` included credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms 3-way Merkle merge, live zero-reboot scaling, `$0/hr` HITL freeze · [Start Builder](https://chronovm.com/builder)
+- **Pro (`$149/mo` with `$150/mo` included credit):** 32 concurrent sandboxes, live SMP scaling up to **32 vCPU / 64 GiB** on bare-metal AMD Zen 5, 16-worker parallel swarms, Blackwell GPU teleport, `$0/hr` HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) · [Start Pro](https://chronovm.com/pro)
 
 ## Docker
 
