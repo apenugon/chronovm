@@ -1,8 +1,8 @@
-# ChronoVM — Live Linux MicroVMs Built for Agent Swarms
+# ChronoVM — The Fastest Linux MicroVM Cloud for Parallel Agent Swarms
 
-![ChronoVM — Live computers that branch like Git](./assets/og-chronovm.png)
+![ChronoVM — The fastest Linux microVM cloud for parallel agent swarms](./assets/og-chronovm.png)
 
-**Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm edits in 50 ms. Resize CPU & RAM live with zero reboot. Freeze at $0/hr during LLM or human waits.**
+**The fastest Linux microVM cloud for parallel agent swarms — browser, research, evals, workflows, or code. Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm workspaces in 50 ms. Resize CPU & RAM live up to 32 vCPU / 64 GiB with zero reboot. Freeze at $0/hr during LLM or human waits.**
 
 [![CI Verify](https://github.com/apenugon/chronovm/actions/workflows/verify.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml)
 [![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
