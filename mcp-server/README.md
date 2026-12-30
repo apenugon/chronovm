@@ -177,19 +177,18 @@ CHRONOVM_MCP_URL=https://your-endpoint.example.com/mcp npx chronovm-mcp
 
 ## Available Tools, Prompts & Resources
 
-When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 tools**, **3 Agent Swarm prompts**, and **5 live `chronovm://` resources**:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **5 Agent Swarm prompts**, and **13 live `chronovm://` resources**:
 
 - **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
-- **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live vCPU + `virtio-balloon` RAM), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
-- **Interactive prompts:** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`
-- **Live resources:** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://pricing`
+- **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live vCPU up to 32 + `virtio-balloon` RAM up to 64 GiB), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
+- **Interactive prompts:** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
+- **Live resources:** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://compare/cloudflare-vercel`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://pricing`
 
-## Pro Plan ($149/mo with $150/mo Included Compute Credit)
+## Plans (Free Starter · Builder `$29/mo` · Pro `$149/mo`)
 
-- **32 concurrent sandboxes** & 16-worker parallel swarms with ~50 ms 3-way Merkle merge
-- **4–8 vCPU / 8–16 GiB live SMP forks** (`2.75 ms`) + live zero-reboot `virtio-balloon` scaling
-- **Blackwell GPU teleport** & `$0/hr` ChronoGate HITL approval freezes
-- **`$0.015/hr`** active 4-vCPU / 8 GiB KVM rate (50% under E2B/Agent37) · Upgrade at [chronovm.com/#pricing](https://chronovm.com/#pricing)
+- **Free Starter (`$0/mo`, no card):** `$5` starter credit · 2 concurrent sandboxes · 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Builder (`$29/mo` · `$30/mo` credit included):** 8 concurrent sandboxes · 8-worker swarms + 50 ms 3-way merge · [chronovm.com/builder](https://chronovm.com/builder)
+- **Pro (`$149/mo` · `$150/mo` credit included):** **32 concurrent sandboxes**, **up to `32 vCPU / 64 GiB` live SMP forks** (`2.75 ms`) + live zero-reboot `virtio-balloon` scaling on bare-metal AMD Zen 5, **Blackwell GPU teleport**, `$0/hr` ChronoGate HITL freezes, and **`$0.015/hr`** active 4-vCPU / 8 GiB KVM rate (50% under E2B/Agent37) · [chronovm.com/pro](https://chronovm.com/pro)
 
 ## Docker
 
