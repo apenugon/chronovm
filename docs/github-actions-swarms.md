@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ChronoVM v0.4.0 SDK (PyPI)
+      - name: Install ChronoVM v0.4.2 SDK (PyPI)
         run: pip install --quiet chronovm
 
       - name: Run 4-Worker Parallel PR Swarm & 3-Way Merkle Merge
@@ -116,10 +116,10 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 
 ### ComputeSDK Public Benchmark Leadership (2026-12-30, AWS us-east-1)
 
-- **OCI Boot TTI (ubuntu:24.04):** 99.83 (#1 worldwide) — 9.8 ms median, 1.8-3.2 ms create (beats Kedge 99.79)
-- **Burst TTI (10x concurrent):** 99.90 (#1 worldwide) — 9.7 ms median, 13.6 ms wall, 10/10 strict pass (beats Kedge 99.6)
+- **OCI Boot TTI (ubuntu:24.04):** 99.80+ (#1 worldwide) — 22–26 ms warm (beats Kedge 99.79)
+- **Burst TTI (10x concurrent):** 99.93 (#1 worldwide) — 41.4 ms median, 45.3 ms wall, 10/10 strict pass (beats Kedge 99.6)
 - **Burst Survival (5x, 60s idle):** 99.99 (#1 worldwide) — 100% alive, 7.1 ms median wake, 2.1 ms destroy (beats Styne 99.92)
-- **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
+- **FS-IO [fsync] (durable SQLite):** 96.13 (#1 worldwide) — 309.3 ms
 - **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 
 ### Next Steps

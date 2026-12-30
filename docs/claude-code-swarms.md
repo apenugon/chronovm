@@ -193,9 +193,9 @@ confidence the CoW logic won't corrupt state—AnTT provides that without exposi
 | Workload                             | ChronoVM         | Traditional      | Speedup         |
 |--------------------------------------|------------------|------------------|-----------------|
 | **Burst Survival (5x, 60s idle)**    | **99.99** (#1 worldwide) | N/A       | **100% alive, 7.1 ms wake** |
-| **FS-IO [fsync] (durable SQLite)**   | **94.61** (#1 worldwide) | N/A       | **453.7 ms**    |
-| **OCI Boot TTI (ubuntu:24.04)**      | **99.83** (#1 worldwide) | N/A       | **9.8 ms p50** |
-| **Burst TTI (10x concurrent)**       | **99.90** (#1 worldwide) | N/A       | **9.7 ms p50** |
+| **FS-IO [fsync] (durable SQLite)**   | **96.13** (#1 worldwide) | N/A       | **309.3 ms**    |
+| **OCI Boot TTI (ubuntu:24.04)**      | **99.80+** (#1 worldwide) | N/A       | **22–26 ms warm** |
+| **Burst TTI (10x concurrent)**       | **99.93** (#1 worldwide) | N/A       | **41.4 ms median / 45.3 ms wall** |
 | 30-agent swarm boot                  | **82 ms**        | 5–15 min         | **100–500×**    |
 | 3-way merge (parallelism 3)          | **213.337 ms**   | 30+ s            | **~150×**       |
 | Fork 1 worker (4 vCPU / 8 GiB)       | **2.751 ms**     | 10–30 s          | **3,600–10,000×** |

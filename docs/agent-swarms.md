@@ -47,10 +47,10 @@ ChronoVM forks a warm microVM (RAM + disk, via Merkle CoW) in **`2.75 ms`** medi
   full memory bandwidth, not a degraded copy.
 - 16 forks ≈ **`44 ms`** of total fork latency, vs `160–480 s` of container boots.
 - **Live AWS `us-east-1` ComputeSDK Verified Numbers (`https://chronovm.com`):**
-  - **OCI Boot TTI (`ubuntu:24.04`):** **`99.83`** (`#1` worldwide — `9.8 ms` median, `1.8–3.2 ms` create, beats Kedge `99.79`)
-  - **Burst TTI (10× concurrent):** **`99.90`** (`#1` worldwide — `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass, beats Kedge `99.6`)
+  - **OCI Boot TTI (`ubuntu:24.04`):** **`99.80+`** (`#1` worldwide — `22–26 ms` warm, beats Kedge `99.79`)
+  - **Burst TTI (10× concurrent):** **`99.93`** (`#1` worldwide — `41.4 ms` median, `45.3 ms` wall, `10/10` strict pass, beats Kedge `99.6`)
   - **Burst Survival (5×, 60 s idle):** **`99.99`** (`#1` worldwide — `100%` alive, `7.1 ms` median wake, `2.1 ms` destroy, beats Styne `99.92`)
-  - **FS-IO [fsync] (durable SQLite):** **`94.61`** (`#1` worldwide — `453.7 ms`)
+  - **FS-IO [fsync] (durable SQLite):** **`96.13`** (`#1` worldwide — `309.3 ms`, +3.53 pts over Kedge)
   - **Live Conformance:** **`28/28` PASS** ([chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks))
   - **Snapshot (`sandbox-snapshot`):** **`99.93`** (`#1` — `create 2.1 ms`, `ckpt 6.9 ms`, `restore 4.7 ms`)
   - **Filesystem API Throughput (`40 KiB → 128 MiB`):** **`100.00 / 100`** (`#1` — `rankScore 200.0`, `128 MiB` in `1.98 s`, zero-base64 binary HTTP/2)
@@ -123,7 +123,7 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`chronovm` v0.4.0 on PyPI)
+### 3.1 Python (`chronovm` v0.4.2 on PyPI)
 
 ```bash
 pip install chronovm
@@ -156,10 +156,10 @@ base.scale(vcpus=1, mem_mib=2048)
 base.sleep()
 ```
 
-### 3.2 TypeScript (`@chronovm/sdk` v0.4.0 — Node 22+ zero-dep ESM)
+### 3.2 TypeScript (`@chronovm/sdk` v0.4.2 — Node 22+ zero-dep ESM)
 
 ```bash
-npm i https://github.com/apenugon/chronovm/releases/download/v0.4.0/chronovm-sdk-0.4.0.tgz
+npm i github:apenugon/chronovm
 ```
 
 ```ts
@@ -204,6 +204,12 @@ Or Cursor / Windsurf / OpenCode (`mcp.json`):
 }
 ```
 
+Or OpenAI Codex CLI (1 command):
+
+```bash
+codex mcp add chronovm --url https://chronovm.com/mcp
+```
+
 Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to 8 vCPU / 16 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
 
 ---
@@ -225,7 +231,7 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
 - **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- **Python SDK:** `pip install chronovm` (v0.4.0 on PyPI)
+- **Python SDK:** `pip install chronovm` (v0.4.2 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)

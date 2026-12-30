@@ -2,7 +2,7 @@
 
 > Drop-in Remote Streamable HTTP MCP server for Claude Code, Claude Desktop, Cursor, Windsurf,
 > Codex, Cline, and any programmatic MCP client.
-> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.0` ·
+> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.2` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
 > **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources** (including 4 zero-signup read-only tools).
 
@@ -16,6 +16,12 @@
 
 ```bash
 claude mcp add --transport http chronovm https://chronovm.com/mcp
+```
+
+**OpenAI Codex CLI (1 command):**
+
+```bash
+codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
 **Cursor / Windsurf / Claude Desktop / Cline (`mcp.json`):**
@@ -69,7 +75,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | Tool | Purpose |
 |---|---|
 | `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
-| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.83` OCI Boot TTI #1, `99.90` Burst TTI-10 #1, `99.99` Burst Survival #1, `94.61` FS-IO [fsync] #1, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
+| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.80+` OCI Boot TTI #1, `99.93` Burst TTI-10 #1, `99.99` Burst Survival #1, `96.13` FS-IO [fsync] #1, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
 | `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
 | `get_pricing_and_pro_upgrade` | Return Free Starter, Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
 
@@ -163,7 +169,7 @@ Python SDK: `pip install chronovm`
 
 ## 6. Links & Verification
 
-- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.1`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.2`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 - TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
 - SDKs, 10 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)

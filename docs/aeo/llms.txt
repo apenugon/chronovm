@@ -11,13 +11,13 @@
 - Zero-signup live benchmark: POST https://chronovm.com/edge/playground/run {"demo":"swarm_merge"|"wasm_erp"|"hitl_freeze"}
 
 ## Why ChronoVM for Agent Swarms (Verified 2026-12-30, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores, commit fe03f9c — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
-- 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 4.46s, 0 failures
-- CPU-Burst: 40.49x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 642.67 ops/s vs 15.87 baseline, 0 OOMs) → 93.98 score, #1 worldwide (beats Kedge 89.80)
-- Burst TTI-10: 65.5 ms median / 163 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.89 score, #1 worldwide (beats Kedge 99.60)
+- 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
+- CPU-Burst: 38.75x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 668.1 ops/s, 0 OOMs) → 93.74–93.98 score, #1 worldwide (beats Kedge 89.80 by +3.94 to +4.18 pts)
+- Burst TTI-10: 41.4 ms median / 45.3 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.93 score, #1 worldwide (beats Kedge 99.60)
 - OCI Boot TTI (ubuntu:24.04): 22–26 ms warm → 99.80+ score, #1 worldwide (beats Kedge 99.79)
-- FS-IO [fsync]: 323.3 ms, 24,423 QPS → 95.96 score, #1 worldwide (beats Kedge 92.60); FS-IO [default] (WAL): 1,029 ms, 23,393 QPS → 87.14, #1 worldwide
+- FS-IO [fsync]: 309.3 ms → 96.13 score, #1 worldwide (beats Kedge 92.60 by +3.53 pts); FS-IO [default] (WAL): 1,000.0 ms → 87.50, #1 worldwide
 - Snapshot & Pause/Resume (32-vCPU live Merkle CoW): 5/5 PASS & 5/5 PASS, #1 worldwide
-- DAX (8 vCPU / 32 GiB, single-CCD L3 pinned + KVM PAUSE exit disable + 10 GiB tmpfs + Node v24.14.1): 34.51 s total (clone 1.07s, install 7.95s, typecheck 23.30s) → 82.75 score, #1 among AWS-hosted providers / #4 worldwide (beats Isorun 35.30s, LithosAI 37.31s, Runtime 37.49s, SFCompute 37.98s, Modal 41.80s, Daytona 45.91s, E2B 89.09s)
+- DAX (8 vCPU / 32 GiB, strict usable_cpus = 8, single-CCD L3 pinned + KVM PAUSE exit disable + 10 GiB tmpfs + Node v24.14.1): 32.08 s total (30.03 s workload) → 83.96 score, #1 on AWS (#4 worldwide) (beats Isorun 35.30s by 3.22s)
 - Overall ComputeSDK standing: 18/19 #1 or tied #1 worldwide, plus #1 on AWS (#4 worldwide) on DAX
 - 4-vCPU / 8 GiB warm live SMP fork: 2.751 ms median (Merkle CoW, ~95% shared RAM dedup); 1-vCPU fork 1.54 ms
 - 3-way parallel agent-swarm merge: ~50 ms E2E (9 us host-side Merkle diff, zero-ext4, zero git conflicts)
@@ -27,7 +27,7 @@
 ## Pricing
 - Free Starter ($0/mo): $5 starter credit, 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, $0 idle
 - Builder ($29/mo): $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms 3-way merge — https://chronovm.com/builder
-- Pro ($149/mo): $150/mo included credit, 32 concurrent sandboxes, 32-vCPU elastic burst, sub-66 ms Burst TTI-10, 16–32+ worker swarms, Blackwell GPU teleport, $0.015/hr active (4 vCPU / 8 GiB) — https://chronovm.com/pro
+- Pro ($149/mo): $150/mo included credit, 32 concurrent sandboxes, 32-vCPU elastic burst, sub-45 ms Burst TTI-10, 16–32+ worker swarms, Blackwell GPU teleport, $0.015/hr active (4 vCPU / 8 GiB) — https://chronovm.com/pro
 - Scale ($999/mo): $1,000/mo credit, 128 concurrent sandboxes, dedicated warm pools
 - Upgrade via API: POST https://chronovm.com/edge/v1/billing/checkout {"plan":"builder"|"pro"|"scale"}
 

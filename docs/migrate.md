@@ -1,6 +1,6 @@
 # 5-Minute Migration Guide: Moving Agent Swarms from E2B, Daytona, Modal & Agent37 to ChronoVM
 
-Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.83` OCI Boot TTI, `99.90` Burst TTI-10, `99.99` Burst Survival, `94.61` FS-IO [fsync], `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
+Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.80+` OCI Boot TTI, `99.93` Burst TTI-10, `99.99` Burst Survival, `96.13` FS-IO [fsync], `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
 
 **Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)) → `pip install chronovm` → fork your first sandbox.
 
@@ -9,19 +9,20 @@ Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, 
 ## 1. Install the ChronoVM SDK or Remote MCP Server
 
 ```bash
-# Python SDK (v0.4.0 on PyPI — mypy --strict, zero heavy deps)
+# Python SDK (v0.4.2 on PyPI — mypy --strict, zero heavy deps)
 pip install chronovm
 
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
 # @computesdk/chronovm — drop-in ComputeSDK provider for ChronoVM
-# Verified AWS us-east-1 benchmarks: 99.83 OCI Boot TTI #1, 99.90 Burst TTI-10 #1,
-# 99.99 Burst Survival #1, 94.61 FS-IO #1 — https://chronovm.com/docs/benchmarks
+# Verified AWS us-east-1 benchmarks: 99.80+ OCI Boot TTI #1, 99.93 Burst TTI-10 #1,
+# 99.99 Burst Survival #1, 96.13 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
-npm i https://github.com/apenugon/chronovm/releases/download/v0.4.1/chronovm-sdk-0.4.1.tgz
+npm i github:apenugon/chronovm
 
 # Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
+codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
 Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder](https://chronovm.com/builder), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro](https://chronovm.com/pro)).

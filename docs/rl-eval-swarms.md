@@ -12,7 +12,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 
 ## 1. Why ChronoVM Dominates Best-of-N Rollouts & SWE-bench Evals
 
-| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.0) |
+| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.2) |
 | --- | --- | --- | --- | --- |
 | **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
 | **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **97,890.7 MB/s** (STREAM Triad, AWS `us-east-1`) |
@@ -42,9 +42,9 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ---
 
-## 3. Runnable Python SDK & MCP Examples (v0.4.0)
+## 3. Runnable Python SDK & MCP Examples (v0.4.2)
 
-### Via Python SDK (`chronovm` v0.4.0)
+### Via Python SDK (`chronovm` v0.4.2)
 
 No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start):
 
@@ -92,7 +92,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 
 ## 4. Economics: Free Starter, Builder (`$29/mo`), Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
 
-- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI (10×, 10/10 strict) — 99.90** (`9.7 ms` med, `13.6 ms` wall, beats Kedge `99.6`) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, 2.1 ms destroy, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.80+** (`22–26 ms` warm, beats Kedge `99.79`) · **#1 worldwide Burst TTI (10×, 10/10 strict) — 99.93** (`41.4 ms` med, `45.3 ms` wall, beats Kedge `99.6`) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, 2.1 ms destroy, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 96.13** (309.3 ms) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
 - **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/edge/auth/github/start)
 - **Builder ($29/mo — solo & small swarms, includes $30/mo credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 - **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit — most popular):**
