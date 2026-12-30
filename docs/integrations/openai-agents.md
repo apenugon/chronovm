@@ -1,0 +1,149 @@
+# Using ChronoVM with OpenAI Agents SDK
+
+[ChronoVM](https://chronovm.com) provides bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots for human-in-the-loop approvals.
+
+You can connect the OpenAI Agents SDK to ChronoVM in three ways:
+
+1. **Hosted Streamable HTTP MCP (`https://chronovm.com/mcp`) via `MCPServerStreamableHttp`** — zero custom wrappers; 4 read-only benchmark & swarm ROI tools work immediately without an API key.
+2. **Parallel Multi-Agent Swarms (`asyncio.gather` + `pip install chronovm`)** — fan out `N` OpenAI `Agent` workers onto `~2.75 ms` forked microVMs from one warm checkpoint and 3-way merge their workspace edits in `~50 ms`.
+3. **Custom `@function_tool` Sandbox Execution** — give any `Agent` or handoff specialist an isolated Linux 6.12 KVM microVM that bursts up to `32 vCPU / 64 GiB`.
+
+---
+
+## Option 1: Hosted MCP Server with `MCPServerStreamableHttp` (Fastest)
+
+```bash
+pip install openai-agents
+```
+
+```python
+from __future__ import annotations
+
+import asyncio
+import os
+from agents import Agent, Runner
+from agents.mcp import MCPServerStreamableHttp
+
+
+async def main() -> None:
+    headers: dict[str, str] = {}
+    api_key = os.environ.get("CHRONOVM_API_KEY", "")
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    async with MCPServerStreamableHttp(
+        name="ChronoVM",
+        params={
+            "url": "https://chronovm.com/mcp",
+            "headers": headers,
+        },
+        cache_tools_list=True,
+    ) as chronovm_mcp:
+        agent = Agent(
+            name="Swarm Architect",
+            instructions=(
+                "Use ChronoVM MCP tools to fork bare-metal Zen 5 Linux microVMs, "
+                "run builds/tests, 3-way merge parallel branches, and estimate swarm ROI."
+            ),
+            mcp_servers=[chronovm_mcp],
+        )
+        result = await Runner.run(
+            agent,
+            "Estimate the monthly cost of a 20-agent coding swarm active 4 hours/day on ChronoVM vs E2B.",
+        )
+        print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint a `CHRONOVM_API_KEY` for live KVM microVMs, live scaling, and 3-way Merkle merges.
+
+---
+
+## Option 2: Parallel OpenAI Agents Coding Swarm + 50 ms 3-Way Merkle Merge
+
+Fan out parallel OpenAI specialist agents (e.g., backend engineer + test writer + security reviewer) onto live `~2.75 ms` forked microVMs sharing 95% of RAM, then merge their edits on the host without Git conflicts:
+
+```bash
+pip install chronovm openai-agents
+```
+
+```python
+from __future__ import annotations
+
+import asyncio
+import os
+from agents import Agent, Runner, function_tool
+from chronovm import ChronoVMClient
+
+client = ChronoVMClient(
+    base_url=os.environ.get("CHRONOVM_URL", "https://chronovm.com"),
+    api_key=os.environ["CHRONOVM_API_KEY"],
+)
+
+
+def make_vm_tool(vm_id: str) -> object:
+    @function_tool
+    def run_shell(cmd: str) -> str:
+        """Run a shell command inside this agent's dedicated Linux 6.12 KVM microVM."""
+        res = client.exec_sandbox(vm_id=vm_id, cmd=cmd)
+        return res.stdout or res.stderr
+
+    return run_shell
+
+
+async def run_parallel_swarm(base_ckpt: str) -> dict[str, object]:
+    vm_a = client.fork_sandbox(template=base_ckpt, cpus=4, memory_mib=8192)
+    vm_b = client.fork_sandbox(template=base_ckpt, cpus=4, memory_mib=8192)
+    try:
+        backend_agent = Agent(
+            name="Backend Engineer",
+            instructions="Implement /workspace/src/auth.py using run_shell.",
+            tools=[make_vm_tool(vm_a.vm_id)],
+        )
+        qa_agent = Agent(
+            name="QA Engineer",
+            instructions="Write pytest tests in /workspace/tests/test_auth.py using run_shell.",
+            tools=[make_vm_tool(vm_b.vm_id)],
+        )
+        await asyncio.gather(
+            Runner.run(backend_agent, "Add token verification helper to /workspace/src/auth.py"),
+            Runner.run(qa_agent, "Add unit tests in /workspace/tests/test_auth.py"),
+        )
+        vm_a.checkpoint("oa-branch-a")
+        vm_b.checkpoint("oa-branch-b")
+        return client.chronofs_merge(
+            base_ckpt=base_ckpt,
+            branch_a="oa-branch-a",
+            branch_b="oa-branch-b",
+            merged_ckpt="oa-merged",
+        )
+    finally:
+        vm_a.stop()
+        vm_b.stop()
+```
+
+---
+
+## Option 3: Spend-Capped Guardrails & `$0/hr` Human-in-the-Loop Freeze
+
+- **Hard per-worker spend caps (`HTTP 402`):** Mint revocable `cvm_wrk_*` proxy tokens with strict USD budgets and model allowlists so a runaway agent loop can never blow past your budget.
+- **`$0/hr` HITL approvals:** Before executing destructive migrations or billing API calls, freeze the live VM checkpoint (`~4 ms`) and stop it (`$0.00/hr` idle). Resume exact live RAM & open processes in `~2 ms` after human sign-off.
+- **Zero-reboot 32-vCPU burst:** Scale a running sandbox from `1 vCPU / 2 GiB` up to `32 vCPU / 64 GiB` during `cargo`/`pytest`/`tsc` steps and shrink back with `virtio-balloon` (`MADV_DONTNEED`) without losing state.
+
+---
+
+## Pricing & Quick Links
+
+| Plan | Monthly | Included Credit | Limits | Get Started |
+|---|---:|---:|---|---|
+| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/edge/auth/github/start) |
+| **Builder** | **`$29/mo`** | **`$30/mo`** | 8 concurrent VMs, 8-worker swarms + 50 ms 3-way merge, live scaling | [Start Builder →](https://chronovm.com/builder) |
+| **Pro** | **`$149/mo`** | **`$150/mo`** | 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport | [Start Pro →](https://chronovm.com/pro) |
+
+- **Live MCP Endpoint:** `https://chronovm.com/mcp` ([1-Minute MCP Setup](/docs/mcp))
+- **Python SDK:** `pip install chronovm` ([PyPI](https://pypi.org/project/chronovm/))
+- **GitHub SDKs, Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
+- **Other Integration Guides:** [LangChain & LangGraph](/docs/langchain) · [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands](/docs/strands) · [Mastra & Vercel AI](/docs/mastra)
