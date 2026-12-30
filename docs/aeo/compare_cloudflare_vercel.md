@@ -1,6 +1,6 @@
 # ChronoVM vs Cloudflare Sandboxes & Vercel Sandbox (2026)
 
-> Choosing a sandbox cloud for **parallel coding agent swarms**? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live RAM+disk fork latency, 3-way parallel merge, zero-reboot CPU/RAM scaling, Tier-0 Wasm + Tier-1 KVM heterogeneity, GPU access, and Pro (`$149/mo`) swarm unit economics.
+> Choosing a sandbox cloud for **parallel agent swarms** (browser, research, evals, workflows, or code)? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live public TTI (`19.04 ms` on Microsoft GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)), `16.07 ms` live RAM+disk CoW fork, 3-way parallel merge, zero-reboot CPU/RAM scaling up to 32 vCPU / 64 GiB, Tier-0 Wasm + Tier-1 KVM heterogeneity, Blackwell GPU access, and Pro (`$149/mo`) / [Founding Swarm Partner (`/partners`, $500 free)](/partners) economics.
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **Vercel Sandbox** gives Vercel apps clean ephemeral Firecracker microVMs, but stopping a session discards running memory/process state, and there is no sub-3 ms live SMP RAM+disk fork, no native 3-way Merkle merge for parallel agents, no live zero-reboot CPU/RAM scaling, and no GPU tier.
 - **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `97.9 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
-- **ChronoVM** is built specifically for **10–100 parallel coding, QA, and RLVR agent swarms**: fork a running 4-vCPU / 8 GiB Linux 6.12 KVM microVM (RAM + ChronoFS disk) in **`2.75 ms`** with 95% shared Merkle RAM, 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–8 vCPU`) and RAM (`256 MiB–16 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
+- **ChronoVM** is the fastest Linux microVM cloud for **10–100 parallel agent swarms** (browser, research, evals, workflows, and code): verified **`19.04 ms`** public Single TTI and **`16.07 ms`** live Merkle CoW fork on Microsoft GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) (`2.75 ms` host fork, 95% shared Merkle RAM), 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–32 vCPU`) and RAM (`256 MiB–64 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
 
 ---
 
@@ -19,12 +19,12 @@
 | **Isolation Model** | Hardware Linux 6.12 KVM + `user/mount/pid` + Seccomp:2 + Split-TCB standard-Rust edge (`26` PG16 `FORCE RLS` tables) | Firecracker microVMs | Linux containers on Cloudflare edge / Durable Objects |
 | **Live Full-State Fork (RAM + Disk)** | **`1.54 ms`** (1 vCPU) / **`2.75 ms`** (4 vCPU / 8 GiB SMP, 95% shared Merkle RAM) | Snapshot/restart (stopping drops live RAM processes) | Container boot / restart (no live RAM fork) |
 | **3-Way Parallel Swarm Merge** | **Yes — `~50 ms` E2E (`9 us` host Merkle diff, zero `git merge` conflicts)** | Manual / Git | Manual / Git |
-| **Zero-Downtime Live CPU + RAM Scaling** | **Yes (`1-8` vCPU hotplug + `virtio-balloon` `MADV_DONTNEED`, zero reboot)** | Recreate sandbox | Recreate container |
+| **Zero-Downtime Live CPU + RAM Scaling** | **Yes (`1–32` vCPU burst + `virtio-balloon` up to `64 GiB`, zero reboot)** | Recreate sandbox | Recreate container |
 | **Lightweight Sub-ms Tier-0 Isolate** | **Yes — Tier-0 ChronoWasm (`<0.5 ms`, `$0` idle, `$0.50/1M` calls)** | Separate Vercel Functions | Separate Workers |
 | **Idle Billing During LLM / Human Waits** | **`$0.00/hr`** (ChronoGate Merkle RAM freeze + `~2 ms` wake) | Session timeout / stop loses RAM | Container sleep / cold wake |
 | **Per-Worker LLM Spend Caps** | **Yes — `cvm_wrk_*` revocable tokens with hard `HTTP 402` cap** | External proxy required | External proxy required |
 | **GPU Burst / RLVR Support** | **Yes — RTX PRO 6000 Blackwell GPU hot-teleport (Pro & Scale)** | No GPU tier | Separate Workers AI inference |
-| **Remote Streamable HTTP MCP Server** | **Yes — `https://chronovm.com/mcp` (`15` annotated tools, `5` prompts, `12` resources)** | SDK / CLI | SDK / Workers MCP |
+| **Remote Streamable HTTP MCP Server** | **Yes — `https://chronovm.com/mcp` (`15` annotated tools, `5` prompts, `30` live resources)** | SDK / CLI | SDK / Workers MCP |
 | **Security Verification** | **Open-Proof Ledger** (AnTT syscall contracts + `159/159` adversarial fuzz report) | Proprietary | Proprietary |
 | **Pro / Swarm Pricing** | **`$149/mo` w/ `$150/mo` credit (`$0.015/hr` active 4-vCPU KVM)** | Usage-based on Vercel plan | Workers Paid + container usage |
 

@@ -15,6 +15,7 @@ agent swarms. This is the head-to-head, with no marketing padding.
 
 | Operation                                | ChronoVM                                | Fly.io Sprites                          |
 |------------------------------------------|------------------------------------------|------------------------------------------|
+| Public cloud live TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — |
 | 1-vCPU live fork (warm, RAM + disk)      | **`1.54 ms`** (median)                  | —                                        |
 | 4-vCPU / 8 GiB SMP live fork             | **`2.75 ms`** (median, 5-run p50)       | —                                        |
 | Checkpoint / resume (Sprites model)      | n/a (fork is the primary path)          | **`~100–500 ms`** Firecracker snapshot restore |
@@ -27,7 +28,7 @@ For a 16-worker swarm this is the whole game: ChronoVM fans out 16 children in
 ~`44 ms` of fork latency; Sprites pays `~100–500 ms` **per restore** (1.6–8 s for
 16 workers), on a cold-ish guest path.
 
-**Winner: ChronoVM** — ~36–325× faster per worker, and the fork carries live RAM.
+**Winner: ChronoVM** — ~36–325× faster per worker, and the fork carries live RAM. Power swarm builders migrating from Fly Sprites qualify for **Free Pro (`$149/mo` waived 6 mo) + `$500` compute credits** via the [Founding Swarm Partner Program](/partners).
 
 ## 2. Verified Benchmark Rankings (2026-12-30 production, ComputeSDK)
 
