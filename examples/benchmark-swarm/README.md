@@ -4,6 +4,20 @@ Reproduce ChronoVM's Agent Swarm benchmarks directly from your own terminal agai
 
 ## Quick Run (Zero Signup Required for `--dry-run`)
 
+### 1. Independent 60-Second Public Live Verification CLI (`verify_live_public.py` — zero dependencies)
+
+Run this from any external laptop or CI runner against live public `https://chronovm.com` to independently verify Single TTI, `10×` Concurrent Burst TTI, `32`-vCPU elastic burst (`nproc=32`), and durable SQLite `fsync` commits — and print a copy-pasteable Markdown verification report:
+
+```bash
+# Zero-signup smoke check against live /edge/playground/run:
+python3 examples/benchmark-swarm/verify_live_public.py --dry-run
+
+# Full live verification with a free $5 GitHub OAuth key (https://chronovm.com/edge/auth/github/start):
+CHRONOVM_API_KEY="cvm_..." python3 examples/benchmark-swarm/verify_live_public.py
+```
+
+### 2. Full Agent Swarm & ROI Benchmark (`bench_swarm.py`)
+
 ```bash
 # Dry-run reference table + 20-agent swarm Pro ROI math:
 python3 examples/benchmark-swarm/bench_swarm.py --dry-run
@@ -11,7 +25,7 @@ python3 examples/benchmark-swarm/bench_swarm.py --dry-run
 # JSON output for CI/dashboards:
 python3 examples/benchmark-swarm/bench_swarm.py --dry-run --json
 
-# Live timed run against https://chronovm.com (requires free/Pro API key from https://chronovm.com/studio):
+# Live timed run against https://chronovm.com (requires free/Builder/Pro API key from https://chronovm.com/studio):
 export CHRONOVM_API_KEY="cvm_..."
 python3 examples/benchmark-swarm/bench_swarm.py --runs 5
 ```
