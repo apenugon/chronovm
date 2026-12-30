@@ -22,7 +22,7 @@ Use this skill whenever an agent needs hardware-isolated Linux 6.12 KVM microVMs
 # Zero-auth discovery & playground
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 # Authenticated microVMs & swarms (export CHRONOVM_API_KEY first)
-claude mcp add --transport http --header "Authorization: Bearer ${CHRONOVM_API_KEY}" chronovm https://chronovm.com/mcp
+project `.mcp.json` with `"type": "http"`, `"url": "https://chronovm.com/mcp"`, and `"headers": {"Authorization": "Bearer ${CHRONOVM_API_KEY}"}` (or `claude mcp add --transport http chronovm https://chronovm.com/mcp` for zero-auth discovery)
 ```
 
 ### OpenAI Codex CLI
@@ -31,7 +31,7 @@ codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` under `[mcp_servers.chronovm]` in `~/.codex/config.toml`.
 
-### Cursor / Windsurf / Cline / Hermes (`mcp.json`)
+### Cursor / Windsurf (for Cline, add `"type": "streamableHttp"` and use `"Bearer ${env:CHRONOVM_API_KEY}"`) / Hermes (`mcp.json`)
 ```json
 {
   "mcpServers": {
