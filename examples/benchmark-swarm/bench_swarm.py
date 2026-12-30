@@ -128,7 +128,7 @@ REFERENCE_TABLE: Final[List[Dict[str, str]]] = [
     },
     {
         "metric": "STREAM Triad (4 vCPU / 8 GiB)",
-        "chronovm": "49,538.5 MB/s",
+        "chronovm": "97,890.7 MB/s",
         "e2b": "-",
         "daytona": "-",
         "agent37": "31,055 MB/s",
