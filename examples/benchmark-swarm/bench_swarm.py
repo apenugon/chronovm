@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ChronoVM Agent Swarm self-benchmark harness (v0.4.0 Python SDK).
+"""ChronoVM Agent Swarm self-benchmark harness (v0.4.2 Python SDK).
 
 Times the six numbers the ChronoVM 2026 benchmark report is built on, against
 the live edge gateway, and puts them next to E2B / Agent37 / Daytona / Modal
@@ -47,6 +47,9 @@ from chronovm.client import ChronoVMClient, ChronoVMError, TracksSandbox
 
 BASE_URL: Final[str] = "https://chronovm.com"
 PRICING_URL: Final[str] = "https://chronovm.com/#pricing"
+GITHUB_FREE_URL: Final[str] = "https://chronovm.com/edge/auth/github/start"
+BUILDER_URL: Final[str] = "https://chronovm.com/builder"
+PRO_URL: Final[str] = "https://chronovm.com/pro"
 OPEN_PROOF_URL: Final[str] = (
     "https://github.com/apenugon/chronovm/tree/main/proofs"
 )
@@ -55,18 +58,20 @@ SMP_TEMPLATE: Final[str] = "smp-4vcpu"
 WASM_MODULE: Final[str] = "erp_order_total"
 WASM_ARGS: Final[Tuple[int, int]] = (250, 1999)
 
-# Pro plan economics for a 20-agent coding swarm (docs/compare_*.md).
+# Plan economics for a 20-agent coding swarm (docs/compare_*.md).
+BUILDER_MONTHLY_USD: Final[float] = 29.0
+BUILDER_INCLUDED_CREDIT_USD: Final[float] = 30.0
 PRO_MONTHLY_USD: Final[float] = 149.0
 PRO_INCLUDED_CREDIT_USD: Final[float] = 150.0
 SWARM_AGENTS: Final[int] = 20
 HOURS_PER_MONTH: Final[int] = 720
 
-# Documented 2026 reference numbers — see docs/docs_benchmarks.md.
+# Documented 2026 bare-metal AMD Zen 5 reference numbers — see docs/BENCHMARKS.md.
 REF_FORK_1VCPU_MS: Final[float] = 1.54
 REF_FORK_SMP_MS: Final[float] = 2.751
 REF_MERGE_MS: Final[float] = 50.0
 REF_WASM_MS: Final[float] = 0.083
-REF_STREAM_MBPS: Final[float] = 49538.5
+REF_STREAM_MBPS: Final[float] = 97890.7
 REF_BALLOON_RECLAIM_GIB: Final[float] = 6.00
 
 # Hourly list rate for 4 vCPU + 8 GiB (README headline table).
@@ -285,10 +290,11 @@ def print_pro_cta(measured: Optional[Dict[str, float]]) -> None:
         rows.append(measured_row)
     print(render_table(["Item", "Amount", "Basis"], rows))
     print()
-    print(f"**Pro: ${PRO_MONTHLY_USD:,.0f}/mo with ${PRO_INCLUDED_CREDIT_USD:,.0f} "
-          f"included compute credit** -> {PRICING_URL}")
+    print(f"**Free Starter ($5 credit, no card):** 1-click GitHub OAuth -> {GITHUB_FREE_URL}")
+    print(f"**Builder (${BUILDER_MONTHLY_USD:,.0f}/mo w/ ${BUILDER_INCLUDED_CREDIT_USD:,.0f} credit, 8 VMs):** {BUILDER_URL}")
+    print(f"**Pro (${PRO_MONTHLY_USD:,.0f}/mo w/ ${PRO_INCLUDED_CREDIT_USD:,.0f} credit, 32 VMs, up to 32 vCPU / 64 GiB SMP):** {PRO_URL}")
     print()
-    print(f"Open-Proof (fuzz + formal artefacts): {OPEN_PROOF_URL}")
+    print(f"Interactive ROI Calculator: {PRICING_URL} | Open-Proof: {OPEN_PROOF_URL}")
 
 
 def _measured_rows(measured: Optional[Dict[str, float]]) -> List[List[str]]:
@@ -313,7 +319,13 @@ def dry_run_report(as_json: bool) -> Dict[str, Any]:
             "competitor_monthly_usd": {
                 v: swarm_monthly_usd(v) for v in ("E2B", "Daytona", "Agent37", "Modal")
             },
-            "links": {"pricing": PRICING_URL, "open_proof": OPEN_PROOF_URL},
+            "links": {
+                "free_github_oauth": GITHUB_FREE_URL,
+                "builder": BUILDER_URL,
+                "pro": PRO_URL,
+                "pricing": PRICING_URL,
+                "open_proof": OPEN_PROOF_URL,
+            },
         }
         print(json.dumps(payload, indent=2, sort_keys=True))
         return payload
@@ -589,7 +601,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Command line for the self-benchmark harness."""
     parser: argparse.ArgumentParser = argparse.ArgumentParser(
         prog="bench_swarm.py",
-        description="ChronoVM Agent Swarm self-benchmark (v0.4.0 Python SDK).",
+        description="ChronoVM Agent Swarm self-benchmark (v0.4.2 Python SDK).",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
