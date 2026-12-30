@@ -71,7 +71,7 @@ For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` und
 Call these MCP tools immediately on connect to verify latency, run a live Tier-0 Wasm isolate, or estimate swarm savings:
 
 - `playground_wasm_erp` — runs a real fuel-metered Tier-0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) with signed receipt.
-- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (`#1` CPU-Burst `93.98`, `#1` Burst TTI-10 `99.93 / 41.4 ms`, `#1` FS-IO `96.13 / 309.3 ms`, `#1` AWS DAX `32.08 s`, `28/28` Conformance in `3.74 s`).
+- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Run `#52823652667`: `19.04 ms` Single TTI, `51.69 ms` `10×` Burst, `16.07 ms` Live Merkle CoW Fork `6/6` PASS, `nproc=32` in `60.53 ms`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
 - `agent_swarm_cost_calculator` — computes exact monthly savings vs E2B, Daytona, Modal, and Agent37 for your worker count.
 - `get_pricing_and_pro_upgrade` — returns Free Starter (`$5` credit, no credit card), Builder (`$29/mo`, `$30` credit), Pro (`$149/mo`, `$150` credit + Blackwell GPU teleport), and Scale (`$999/mo`).
 
@@ -80,6 +80,7 @@ Call these MCP tools immediately on connect to verify latency, run a live Tier-0
 1. Open [https://chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio).
 2. Export `CHRONOVM_API_KEY="cvm_org_..."`.
 3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder](https://chronovm.com/builder) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro](https://chronovm.com/pro).
+4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners](https://chronovm.com/partners) (28 live `chronovm://` MCP resources available on connect).
 
 ## 4. Authenticated Swarm Workflow (MCP or Python SDK)
 

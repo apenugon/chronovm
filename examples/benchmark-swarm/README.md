@@ -6,7 +6,14 @@ Reproduce ChronoVM's Agent Swarm benchmarks directly from your own terminal agai
 
 ### 1. Independent 60-Second Public Live Verification CLI (`verify_live_public.py` — zero dependencies)
 
-Run this from any external laptop or CI runner against live public `https://chronovm.com` to independently verify Single TTI, `10×` Concurrent Burst TTI, `32`-vCPU elastic burst (`nproc=32`), and durable SQLite `fsync` commits — and print a copy-pasteable Markdown verification report:
+Run this from any external laptop or CI runner against live public `https://chronovm.com` to independently verify Single TTI, `10×` Concurrent Burst TTI, `32`-vCPU elastic burst (`nproc=32`), durable `/workspace` SQLite `fsync` commits, and **6/6 Conformance + Live Merkle CoW Checkpoint & Fork** (exit codes, workspace inheritance, and branch isolation) — and print a copy-pasteable Markdown verification report:
+
+> **Latest Verified Microsoft GitHub-Hosted `ubuntu-latest` Public Run ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):**
+> - **Single Sandbox TTI (`5/5 PASS`):** `19.04 ms` median (`17.35–19.99 ms`, incl. public internet RTT)
+> - **`10×` Concurrent Burst TTI (`10/10 PASS`):** `51.69 ms` median (`189.67 ms` total wall)
+> - **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** checkpoint `12.47 ms` · fork `16.07 ms` (branch isolation verified)
+> - **32-vCPU Elastic SMP Burst:** `nproc=32` in `60.53 ms` (`PASS`)
+> - **Durable `/workspace` SQLite `fsync` (`200` commits):** `1.50 ms` (`133,333` commits/s)
 
 ```bash
 # Zero-signup smoke check against live /edge/playground/run:
@@ -41,4 +48,5 @@ python3 examples/benchmark-swarm/bench_swarm.py --runs 5
 
 - AnTT machine-checked syscall contracts, binary SHA-256 attestation, and 159/159 adversarial fuzz report: [`proofs/`](../../proofs/)
 - Full benchmark methodology: [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **Founding Swarm Partner Program (Free Pro `$149/mo` waived 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners)
 - Upgrade to **Pro (`$149/mo` with `$150/mo` included credit, 32 concurrent sandboxes, up to 32 vCPU / 64 GiB live SMP, Blackwell GPU teleport):** [chronovm.com/#pricing](https://chronovm.com/#pricing)
