@@ -75,3 +75,5 @@ def sandboxed_metric(ckpt_id: str, candidate_script: str) -> float:
 * **Builder (`$29/mo`):** `$30/mo` credit · 8 concurrent VMs · 8-worker swarms → [/builder](/builder)
 * **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [/pro](/pro)
 * **Founding Swarm Partner:** Free Pro (6 mo) + `$500` credits → [/partners](/partners)
+
+- **Runnable Cookbook #15 (`mypy --strict`, zero-dep `--dry-run` or live):** [examples/llamaindex-dspy-swarm](https://github.com/apenugon/chronovm/tree/main/examples/llamaindex-dspy-swarm)
