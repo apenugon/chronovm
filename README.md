@@ -5,7 +5,9 @@
 **Fork live Linux 6.12 microVMs (including 4-vCPU / 8 GiB SMP) in ~2.7 ms with 95% shared Merkle RAM. 3-way merge parallel swarm edits in 50 ms. Resize CPU & RAM live with zero reboot. Freeze at $0/hr during LLM or human waits.**
 
 [![CI Verify](https://github.com/apenugon/chronovm/actions/workflows/verify.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml)
+[![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
+[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start)
 [![Live Playground](https://img.shields.io/badge/Try_Live_30s-chronovm.com-34d399)](https://chronovm.com/#playground)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 [![ChronoVM MCP connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
@@ -20,7 +22,7 @@
 |---|---|---|---|---|---|
 | **Live Full-State Fork (RAM + Disk)** | **1.54 ms (1 vCPU) / 2.75 ms (4 vCPU / 8 GiB)** | ~150 ms | ~90–200 ms | ~30,000 ms (disk reboot) | ~300–1,000 ms |
 | **3-Way Parallel Swarm Merge** | **~50 ms** (`9 µs` host Merkle diff) | — | — | Manual / Git | — |
-| **Zero-Downtime Live CPU + RAM Scaling** | **Yes (`1↔8` vCPU + `virtio-balloon` `MADV_DONTNEED`)** | Reboot | Reboot | Reboot | Container restart |
+| **Zero-Downtime Live CPU + RAM Scaling** | **Yes (up to `32` vCPU / `64 GiB` + `virtio-balloon` `MADV_DONTNEED`)** | Reboot | Reboot | Reboot | Container restart |
 | **Memory Bandwidth (4 vCPU / 8 GiB)** | **97,890.7 MB/s** STREAM Triad (`3.15×` Agent37) | — | — | 31,055 MB/s | — |
 | **In-VM HTTPS (`github.com` / `api.github.com`)** | **11.52 ms / 10.01 ms** (`2.3×–3.0×` faster) | — | — | 34.3 ms / 22.71 ms | — |
 | **Tier 0 Wasm Capability Isolate** | **<0.5 ms** (`$0` idle, `$0.50/1M` calls) | — | — | — | — |
@@ -49,6 +51,11 @@
 
 ## 1-Command MCP Setup (Zero Signup Required to Benchmark)
 
+### Agent Skill & Codex Plugin (`skills/chronovm-swarm/SKILL.md` + `.codex-plugin/plugin.json`)
+```bash
+npx skills add apenugon/chronovm
+```
+
 ### Claude Code
 ```bash
 claude mcp add --transport http chronovm https://chronovm.com/mcp
@@ -58,22 +65,23 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```bash
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
-Or add to `~/.codex/config.toml`:
-```toml
-[mcp_servers.chronovm]
-url = "https://chronovm.com/mcp"
-```
+For authenticated microVMs, set `url = "https://chronovm.com/mcp"` with `bearer_token_env_var = "CHRONOVM_API_KEY"` in your Codex MCP server config.
 
-### Cursor / Windsurf / Claude Desktop (`mcp.json`)
+### Cursor / Windsurf / Cline (`mcp.json`)
 ```json
 {
   "mcpServers": {
     "chronovm": {
-      "url": "https://chronovm.com/mcp"
+      "type": "streamableHttp",
+      "url": "https://chronovm.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CHRONOVM_API_KEY}"
+      }
     }
   }
 }
 ```
+*(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)**.)*
 
 Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`). Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
