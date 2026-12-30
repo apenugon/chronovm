@@ -1,6 +1,8 @@
 # Using ChronoVM with Strands Agents
 
-[ChronoVM](https://chronovm.com) gives [Strands Agents](https://strandsagents.com/) isolated **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes with sub-10 ms snapshot fork/restore, live CPU/RAM scaling up to **32 vCPU / 64 GiB**, per-sandbox spend caps, and deterministic replay.
+[ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — giving [Strands Agents](https://strandsagents.com/) isolated **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes with sub-10 ms snapshot fork/restore, live CPU/RAM scaling up to **32 vCPU / 64 GiB**, per-sandbox spend caps, and deterministic replay.
+
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
 
 You can connect Strands Agents to ChronoVM in two ways:
 
@@ -88,6 +90,7 @@ print(agent("Use run_in_chronovm to print the CPU count with `nproc` and Python 
 
 - **Free Starter Tier:** $5 free credits via 1-click GitHub OAuth ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register))
 - **Builder ($29/mo)** with $30 credit & **Pro ($149/mo)** with $150 credit, `$0/hr` frozen snapshots, and hard per-sandbox spend caps
+- **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
 - **Repository & Open-Proof Benchmarks:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 - **PyPI:** [pypi.org/project/chronovm](https://pypi.org/project/chronovm/)
 - **MCP Endpoint:** `https://chronovm.com/mcp` (`io.github.apenugon/chronovm` in the Official MCP Registry)

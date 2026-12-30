@@ -1,6 +1,8 @@
 # Using ChronoVM with Microsoft AutoGen (AG2 / `autogen-agentchat`)
 
-[ChronoVM](https://chronovm.com) provides bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Microsoft AutoGen](https://microsoft.github.io/autogen/) (`autogen-agentchat` / `autogen-ext` / AG2) multi-agent teams with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during human-in-the-loop reviews.
+[ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Microsoft AutoGen](https://microsoft.github.io/autogen/) (`autogen-agentchat` / `autogen-ext` / AG2) multi-agent teams with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during human-in-the-loop reviews.
+
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
 
 You can connect AutoGen to ChronoVM in three ways:
 
@@ -144,5 +146,6 @@ async def merge_autogen_swarm(base_ckpt: str) -> dict[str, object]:
 
 - **Live MCP Endpoint:** `https://chronovm.com/mcp` ([1-Minute MCP Setup](/docs/mcp))
 - **Python SDK:** `pip install chronovm` ([PyPI](https://pypi.org/project/chronovm/))
+- **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
 - **GitHub SDKs, Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 - **Other Integration Guides:** [LangChain & LangGraph](/docs/langchain) · [OpenAI Agents SDK](/docs/openai-agents) · [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands](/docs/strands) · [Mastra & Vercel AI](/docs/mastra)

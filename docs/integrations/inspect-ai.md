@@ -2,6 +2,8 @@
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — making it an ideal hardware-isolated execution backend for [Inspect AI](https://inspect.aisi.org.uk/) (`UKGovernmentBEIS/inspect_ai`) and [Harbor / Terminal-Bench](https://github.com/laude-institute/harbor) evaluation fleets.
 
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
 When running 50–500 parallel evaluation trials, shared Docker containers suffer from host kernel escape risks, cold-start storms, memory pressure, and root-level eval tampering. ChronoVM solves all four natively on bare-metal AMD Zen 5:
 
 - **Hardware KVM isolation per trial:** Dedicated Linux 6.12 guest kernel + `user_ns` + `mount_ns` + `pid_ns` + `Seccomp:2` (no shared host kernel).
@@ -178,4 +180,5 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 - **Builder (`$29/mo`):** `$30/mo` included credit, 8 concurrent VMs, live zero-reboot scaling ([Start Builder](https://chronovm.com/builder))
 - **Pro (`$149/mo`):** `$150/mo` included credit, 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport ([Start Pro](https://chronovm.com/pro))
 - **Scale (`$999/mo`):** `$1,000/mo` credit, 128 concurrent VMs, dedicated bare-metal fleet nodes
+- **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
 - **60-Second Public Verifier:** [`verify_live_public.py`](https://github.com/apenugon/chronovm/blob/main/examples/benchmark-swarm/verify_live_public.py) · **MCP Setup:** [`/docs/mcp`](/docs/mcp) · **RL/Eval Swarms:** [`/docs/rl-eval-swarms`](/docs/rl-eval-swarms)

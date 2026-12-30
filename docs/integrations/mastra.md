@@ -1,6 +1,8 @@
 # Using ChronoVM with Mastra & Vercel AI SDK (TypeScript)
 
-[ChronoVM](https://chronovm.com) provides bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Mastra](https://mastra.ai/) and [Vercel AI SDK](https://sdk.vercel.ai/) agents with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
+[ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Mastra](https://mastra.ai/) and [Vercel AI SDK](https://sdk.vercel.ai/) agents with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
+
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
 
 You can use ChronoVM from TypeScript today in three ways:
 
@@ -105,4 +107,5 @@ const { tools } = createVercelAiTools(client);
 - **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro](https://chronovm.com/pro)
+- **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
 - **Official MCP Registry:** `io.github.apenugon/chronovm` (`https://chronovm.com/mcp`)
