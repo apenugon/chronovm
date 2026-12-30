@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apenugon/chronovm",
-  "description": "2 ms live KVM microVMs & Tier-0 Wasm for parallel agent swarms: 50 ms 3-way merge, live scaling.",
-  "version": "0.4.0",
+  "description": "KVM microVMs & Wasm sandboxes: 2ms forks, 50ms 3-way swarm merge, live SMP, $0/hr idle freeze.",
+  "version": "0.4.2",
   "repository": {
     "url": "https://github.com/apenugon/chronovm",
     "source": "github"
