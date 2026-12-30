@@ -120,7 +120,7 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`chronovm` v0.4.2 on PyPI)
+### 3.1 Python (`chronovm` v0.4.3 on PyPI)
 
 ```bash
 pip install chronovm
@@ -153,14 +153,14 @@ base.scale(vcpus=1, mem_mib=2048)
 base.sleep()
 ```
 
-### 3.2 TypeScript (`@chronovm/sdk` v0.4.2 — Node 22+ zero-dep ESM)
+### 3.2 TypeScript (`chronovm` v0.4.3 — Node 22+ zero-dep ESM)
 
 ```bash
 npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
 ```
 
 ```ts
-import { ChronoVMClient } from "@chronovm/sdk";
+import { ChronoVMClient } from "chronovm";
 
 const cvm = new ChronoVMClient({
   baseUrl: "https://chronovm.com",
@@ -207,7 +207,7 @@ Or OpenAI Codex CLI (1 command):
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
+Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 6 Agent Swarm prompts + 30 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
 
 ---
 
@@ -228,7 +228,7 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
 - **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- **Python SDK:** `pip install chronovm` (v0.4.2 on PyPI)
+- **Python SDK:** `pip install chronovm` (v0.4.3 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)

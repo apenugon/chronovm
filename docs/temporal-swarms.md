@@ -44,7 +44,7 @@ ChronoVM's checkpoint + outbox layer makes *resuming* deterministic and *retryin
 
 ## Setup: real imports and the Temporal adapter
 
-The Python SDK (v0.4.2) ships `ChronoVMClient` and a purpose-built Temporal adapter:
+The Python SDK (v0.4.3) ships `ChronoVMClient` and a purpose-built Temporal adapter:
 
 ```python
 from chronovm.client import ChronoVMClient

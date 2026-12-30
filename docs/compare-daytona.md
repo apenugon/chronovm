@@ -86,7 +86,7 @@ not formal-verified.
 
 ChronoVM ships:
 
-- **Open Python SDK** (`chronovm` v0.4.2) and **TypeScript SDK** (`@chronovm/sdk` v0.4.2),
+- **Open Python SDK** (`chronovm` v0.4.3) and **TypeScript SDK** (`chronovm` v0.4.3),
   both with 7 adapters.
 - **AnTT machine-checked VMM syscall contracts** — the Pure-Rattle KVM VMM's
   syscall boundaries are formally verified, not just tested.

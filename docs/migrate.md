@@ -9,7 +9,7 @@ Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, 
 ## 1. Install the ChronoVM SDK or Remote MCP Server
 
 ```bash
-# Python SDK (v0.4.2 on PyPI — mypy --strict, zero heavy deps)
+# Python SDK (v0.4.3 on PyPI — mypy --strict, zero heavy deps)
 pip install chronovm
 
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
@@ -135,7 +135,7 @@ finally:
 ## 5. Migrating from Agent37 (TypeScript / Node 22)
 
 ```ts
-import { ChronoVMClient } from "@chronovm/sdk";
+import { ChronoVMClient } from "chronovm";
 
 const cvm = new ChronoVMClient({
   baseUrl: "https://chronovm.com",
