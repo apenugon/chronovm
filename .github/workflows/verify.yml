@@ -55,6 +55,8 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run --json > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
+          node --check examples/trigger-dev-inngest-swarm/swarm_workflow.mjs
+          node examples/trigger-dev-inngest-swarm/swarm_workflow.mjs --dry-run --json > /dev/null
 
       - name: Build TypeScript SDK (@chronovm/sdk)
         working-directory: sdk/typescript

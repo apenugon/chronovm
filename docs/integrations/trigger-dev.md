@@ -67,3 +67,5 @@ Use `batchTriggerAndWait` (Trigger.dev) or `step.run` (Inngest) to fan out 10–
 * **Builder (`$29/mo`):** `$30/mo` credit · 8 concurrent VMs · 8-worker swarms → [/builder](/builder)
 * **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [/pro](/pro)
 * **Founding Swarm Partner:** Free Pro (6 mo) + `$500` credits → [/partners](/partners)
+
+- **Runnable Cookbook #13 (Node 22+ zero-dep `--dry-run` or live):** [examples/trigger-dev-inngest-swarm](https://github.com/apenugon/chronovm/tree/main/examples/trigger-dev-inngest-swarm)
