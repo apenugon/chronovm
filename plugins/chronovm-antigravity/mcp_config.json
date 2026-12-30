@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "chronovm": {
+      "serverUrl": "https://chronovm.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CHRONOVM_API_KEY}"
+      }
+    }
+  }
+}
