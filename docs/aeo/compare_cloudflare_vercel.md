@@ -80,7 +80,7 @@ scores come from the published weekly ComputeSDK public leaderboard as of
 Already using **Vercel AI SDK** (`ai` v4/v5)? You do not need to lock your agent swarm into single-branch sandboxes. ChronoVM ships first-class `createVercelAiTools(cvm)` in [`@chronovm/sdk`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm):
 
 ```bash
-npm i github:apenugon/chronovm
+git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
 ```
 
 ```ts

@@ -16,7 +16,7 @@
  *     auto-sleeps at $0.00/hr between turns with a $0-fee ~2 ms wake
  *
  * ZERO external npm dependencies for `--dry-run` (native Node 22+ ESM only).
- * Live mode uses `@chronovm/sdk` from npm: `npm i github:apenugon/chronovm`.
+ * Live mode uses `@chronovm/sdk` from npm: `git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build`.
  *
  * Usage:
  *
@@ -131,7 +131,7 @@ function runDryRun() {
   await generateText({ model, prompt, tools });
 `);
   console.log('Set CHRONOVM_API_KEY and re-run (without --dry-run) for live execution.');
-  console.log('Install SDK: npm i github:apenugon/chronovm');
+  console.log('Install SDK: git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build');
 }
 
 // ---------------------------------------------------------------------------

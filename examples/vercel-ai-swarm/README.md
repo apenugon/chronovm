@@ -13,7 +13,7 @@ A production-grade, zero-dependency TypeScript/Node ESM cookbook showing how a *
 One-line install (zero runtime dependencies, Node ≥ 22):
 
 ```bash
-npm i github:apenugon/chronovm
+git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
 ```
 
 …or wire the MCP server into any MCP-capable agent stack in one line:

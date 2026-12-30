@@ -18,7 +18,7 @@ pip install chronovm
 # 99.99 Burst Survival #1, 96.13 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
-npm i github:apenugon/chronovm
+git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
 
 # Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
