@@ -16,13 +16,14 @@
 | Capability | DIY Docker | DIY gVisor | DIY Firecracker | **ChronoVM** |
 |---|---|---|---|---|
 | **Isolation Boundary** | Shared host Linux kernel | User-space syscall proxy | Hardware KVM microVM | **Hardware KVM + Tier 0 Wasm + Split-TCB** |
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667))** | DIY host | DIY host | DIY Firecracker fleet | **`19.04 ms` Single TTI · `51.69 ms` `10×` Burst · `16.07 ms` Live CoW Fork (`6/6` PASS)** |
 | **Live RAM + Disk Fork (4 vCPU / 8 GiB)** | No (cold container start) | No (cold sandbox start) | DIY snapshot plumbing | **`2.751 ms`** warm Merkle CoW fork |
 | **OCI Boot TTI (ComputeSDK)** | Container only (no KVM) | Container only (no KVM) | DIY ext4 rootfs build | **`99.80+`** (`#1` worldwide, `22–26 ms` warm) |
-| **Burst TTI-10 (`10×` concurrent, warm pool)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.89`** (`#1` worldwide, `65.5 ms` med, `163 ms` wall) |
+| **Burst TTI-10 (`10×` concurrent, warm pool)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.93`** (`#1` worldwide, `41.4 ms` med, `45.3 ms` wall) |
 | **Burst Survival (`60 s` idle)** | Always-on RAM billed | Always-on RAM billed | DIY idle reaper / pause | **`99.99`** (`#1` worldwide, `7.1 ms` wake, `100%` alive) |
-| **CPU-Burst (1 vCPU / 2 GiB)** | Shared kernel burst | Syscall proxy overhead | DIY | **`93.98`** (`#1` worldwide — 40.49x headroom, `642.67 ops/s`, 0 OOMs) |
-| **DAX (8 vCPU real-repo build)** | DIY toolchain + cgroups | Syscall proxy overhead | DIY | **`34.51 s`** (`82.75` — `#1` among AWS-hosted / `#4` worldwide) |
-| **Filesystem API & FS-IO `[fsync]`** | OverlayFS copy-up | Gofer FS proxy tax | Raw ext4 image per VM | **`100.00`** FS API (`#1`) · **`95.96`** FS-IO (`#1`, `323.3 ms`, `24,423 QPS`) |
+| **CPU-Burst (1 vCPU / 2 GiB)** | Shared kernel burst | Syscall proxy overhead | DIY | **`93.98`** (`#1` worldwide — 40.49x headroom, `668.1 ops/s`, 0 OOMs) |
+| **DAX (8 vCPU real-repo build)** | DIY toolchain + cgroups | Syscall proxy overhead | DIY | **`32.08 s`** (`83.96` — `#1` on AWS / `#4` worldwide) |
+| **Filesystem API & FS-IO `[fsync]`** | OverlayFS copy-up | Gofer FS proxy tax | Raw ext4 image per VM | **`100.00`** FS API (`#1`) · **`96.13`** FS-IO (`#1`, `309.3 ms`) |
 | **STREAM Triad memory BW** | Host-dependent | ~30.7 GB/s (sandboxed) | Host-dependent | **`97,890.7 MB/s`** (AWS `m8i.4xlarge`, 4 vCPU) |
 | **In-VM HTTPS (`github.com`)** | Host netstack | ~34.3 ms (netstack) | DIY TAP/NAT plumbing | **`11.52 ms`** min (`13.38 ms` med) |
 | **3-way parallel swarm merge** | Manual `git merge` | Manual `git merge` | Manual `git merge` | **`~50 ms` E2E** (`9 µs` host Merkle diff, zero ext4) |
