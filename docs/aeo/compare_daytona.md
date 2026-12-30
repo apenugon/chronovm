@@ -11,13 +11,15 @@
 **Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
 
 **Key Results:**
-- **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `642.67 ops/s`, 0 OOMs) vs Daytona `71.33`
-- **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `34.51 s` (#1 among AWS-hosted / #4 worldwide, `82.75` score) vs Daytona `45.91 s` (`77.04`)
-- **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `65.5 ms` median / `163 ms` wall (`99.89` score, #1 worldwide)
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** **`19.04 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`51.69 ms`** median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · **`12.47 ms`** Live Merkle CoW Checkpoint · **`16.07 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`
+- **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs Daytona `71.33`
+- **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs Daytona `45.91 s` (`77.04`)
+- **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
 - **OCI Boot TTI (`ubuntu:24.04`):** ChronoVM `22–26 ms` warm (`99.80+`, #1 worldwide)
-- **FS-IO [fsync] (SQLite synchronous=FULL):** ChronoVM `323.3 ms` total, `24,423 QPS` (`95.96`, #1 worldwide); [default]: `1,029 ms`, `23,393 QPS` (`87.14`, #1 worldwide)
+- **FS-IO [fsync] (SQLite synchronous=FULL):** ChronoVM `309.3 ms` total (`96.13`, #1 worldwide); [default]: `1,000.0 ms` (`87.50`, #1 worldwide)
 - **Snapshot & Pause/Resume (32-vCPU live Merkle CoW):** 5/5 PASS & 5/5 PASS (#1 worldwide)
-- **ComputeSDK Conformance:** `28/28 PASS` in `4.46 s` (live https://chronovm.com)
+- **ComputeSDK Conformance:** `28/28 PASS` in `3.74 s` (live https://chronovm.com)
+- **Migrating a Swarm from Daytona?** Power builders qualify for **Free Pro (`$149/mo` waived 6 mo) + `$500` compute credits** via the [Founding Swarm Partner Program](/partners).
 
 ---
 
@@ -28,10 +30,10 @@
 | Isolation              | **Hardware KVM** (Pure-Rattle, AnTT-proved) + Split-TCB | **Sysbox containers** (default), optional KVM | **ChronoVM**    |
 | Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~50-100 ms` (container snapshot)             | **ChronoVM**    |
 | Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A                               | **ChronoVM (`#1`)** |
-| FS-IO [fsync] (durable SQLite) | **`95.96` (#1 worldwide — `323.3 ms`, `24,423 QPS`)**        | N/A                                           | **ChronoVM (`#1`)** |
+| FS-IO [fsync] (durable SQLite) | **`96.13` (#1 worldwide — `309.3 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
 | OCI Boot TTI (`ubuntu:24.04`) | **`99.80+` (#1 worldwide — `22–26 ms` warm)**   | N/A                                           | **ChronoVM (`#1`)** |
-| Burst TTI (10× concurrent) | **`99.89` (#1 worldwide — `65.5 ms` med, `163 ms` wall)** | N/A            | **ChronoVM (`#1`)** |
-| ComputeSDK Live Conformance | **`28/28 PASS` (`4.46 s`)**                             | N/A                                           | **ChronoVM**    |
+| Burst TTI (10× concurrent) | **`99.93` (#1 worldwide — `41.4 ms` med, `45.3 ms` wall)** | N/A            | **ChronoVM (`#1`)** |
+| ComputeSDK Live Conformance | **`28/28 PASS` (`3.74 s`)**                             | N/A                                           | **ChronoVM**    |
 | Anti-SyncJack          | **`O_NOFOLLOW`** on every host volume open             | Standard path resolution                      | **ChronoVM**    |
 | Open SDK / proofs      | **Open** (Python + TS, AnTT machine-checked VMM)      | Closed SDK, no formal proofs                  | **ChronoVM**    |
 | BYOC                   | **Enterprise tier** (dedicated single-tenant nodes)   | Limited BYOC                                  | **ChronoVM**    |
