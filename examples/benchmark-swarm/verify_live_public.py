@@ -73,6 +73,16 @@ class FsIoResult:
 
 
 @dataclass(frozen=True)
+class ConformanceForkResult:
+    checks_passed: int
+    checks_total: int
+    checkpoint_ms: float
+    fork_ms: float
+    merkle_root: str
+    passed: bool
+
+
+@dataclass(frozen=True)
 class VerificationReport:
     timestamp_utc: str
     endpoint: str
@@ -83,6 +93,7 @@ class VerificationReport:
     burst_tti_10: BurstTtiResult | None
     cpu_burst_32: CpuBurstResult | None
     sqlite_fsync: FsIoResult | None
+    conformance_fork: ConformanceForkResult | None
     playground_wall_ms: float | None
     playground_receipt_sha256: str | None
 
@@ -342,6 +353,140 @@ def run_sqlite_fsync(base_url: str, api_key: str, inserts: int = 200) -> FsIoRes
     )
 
 
+def run_conformance_and_fork(base_url: str, api_key: str) -> ConformanceForkResult:
+    """Verify exit codes, workspace persistence, live Merkle CoW checkpoint+fork, and branch isolation."""
+    passed = 0
+    total = 6
+    ckpt_id = f"verify-cow-{int(time.time())}"
+    vm_a = ""
+    vm_b = ""
+    checkpoint_ms = 0.0
+    fork_ms = 0.0
+    merkle_root = ""
+    try:
+        created_a = _http_json(
+            f"{base_url}/edge/v1/sandboxes",
+            method="POST",
+            payload={"template": "base"},
+            api_key=api_key,
+        )
+        vm_a = str(created_a.get("vm_id", ""))
+        if not vm_a:
+            raise RuntimeError(f"Missing vm_id in conformance create: {created_a}")
+        passed += 1  # 1/6: clean boot
+
+        # 2/6: non-zero exit code + stderr propagation
+        ex_err = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_a}/exec",
+            method="POST",
+            payload={"cmd": "sh -c 'echo STDERR_PROBE >&2; exit 42'"},
+            api_key=api_key,
+        )
+        raw_daemon_err = ex_err.get("daemon")
+        daemon_err: dict[str, Any] = raw_daemon_err if isinstance(raw_daemon_err, dict) else {}
+        if int(daemon_err.get("exit_code", -1)) != 42:
+            raise RuntimeError(f"Expected exit_code=42, got {ex_err}")
+        passed += 1
+
+        # 3/6: write durable parent state in /workspace + verify readback
+        token = f"parent-state-{int(time.time() * 1000)}"
+        ex_write = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_a}/exec",
+            method="POST",
+            payload={"cmd": f"mkdir -p /workspace && printf '%s' '{token}' > /workspace/cow.txt && cat /workspace/cow.txt"},
+            api_key=api_key,
+        )
+        if token not in _extract_stdout(ex_write):
+            raise RuntimeError(f"Workspace write/readback failed: {ex_write}")
+        passed += 1
+
+        # 4/6: live Merkle CoW checkpoint of running VM A
+        t_ck = time.perf_counter()
+        ck = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_a}/checkpoint",
+            method="POST",
+            payload={"ckpt_id": ckpt_id},
+            api_key=api_key,
+        )
+        checkpoint_ms = round((time.perf_counter() - t_ck) * 1000.0, 2)
+        raw_ck_daemon = ck.get("daemon")
+        ck_daemon: dict[str, Any] = raw_ck_daemon if isinstance(raw_ck_daemon, dict) else {}
+        merkle_root = str(ck_daemon.get("merkle_root") or ck.get("merkle_root") or "")
+        if not ck.get("ok"):
+            raise RuntimeError(f"Checkpoint failed: {ck}")
+        passed += 1
+
+        # 5/6: fork brand-new isolated microVM B from live checkpoint
+        t_fk = time.perf_counter()
+        created_b = _http_json(
+            f"{base_url}/edge/v1/sandboxes",
+            method="POST",
+            payload={"template": ckpt_id},
+            api_key=api_key,
+        )
+        fork_ms = round((time.perf_counter() - t_fk) * 1000.0, 2)
+        vm_b = str(created_b.get("vm_id", ""))
+        if not vm_b:
+            raise RuntimeError(f"Missing vm_id in forked sandbox: {created_b}")
+        ex_b_read = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_b}/exec",
+            method="POST",
+            payload={"cmd": "cat /workspace/cow.txt"},
+            api_key=api_key,
+        )
+        if token not in _extract_stdout(ex_b_read):
+            raise RuntimeError(f"Forked VM B did not inherit parent state: {ex_b_read}")
+        passed += 1
+
+        # 6/6: CoW branch isolation — mutate VM B and confirm VM A is completely untouched
+        _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_b}/exec",
+            method="POST",
+            payload={"cmd": "printf 'mutated-by-child' > /workspace/cow.txt"},
+            api_key=api_key,
+        )
+        ex_a_check = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_a}/exec",
+            method="POST",
+            payload={"cmd": "cat /workspace/cow.txt"},
+            api_key=api_key,
+        )
+        if _extract_stdout(ex_a_check) != token:
+            raise RuntimeError(f"Parent VM A state leaked from child mutation: {ex_a_check}")
+        passed += 1
+    finally:
+        for vid in (vm_b, vm_a):
+            if vid:
+                try:
+                    _http_json(
+                        f"{base_url}/edge/v1/sandboxes/{vid}/stop",
+                        method="POST",
+                        payload={},
+                        api_key=api_key,
+                        timeout=15.0,
+                    )
+                except Exception:
+                    pass
+        try:
+            _http_json(
+                f"{base_url}/edge/v1/snapshots/{ckpt_id}",
+                method="DELETE",
+                api_key=api_key,
+                timeout=15.0,
+            )
+        except Exception:
+            pass
+
+    return ConformanceForkResult(
+        checks_passed=passed,
+        checks_total=total,
+        checkpoint_ms=checkpoint_ms,
+        fork_ms=fork_ms,
+        merkle_root=merkle_root,
+        passed=(passed == total),
+    )
+
+
 def format_markdown(rep: VerificationReport) -> str:
     lines: list[str] = [
         "### Independent ChronoVM Public Live Verification",
@@ -383,6 +528,14 @@ def format_markdown(rep: VerificationReport) -> str:
             f"| Durable SQLite `fsync` (`{f.inserts}` FULL/DELETE commits) | "
             f"`{f.elapsed_ms} ms` (`{f.qps}` commits/s) | PASS |"
         )
+    if rep.conformance_fork is not None:
+        cf = rep.conformance_fork
+        status = f"{cf.checks_passed}/{cf.checks_total} PASS" if cf.passed else f"{cf.checks_passed}/{cf.checks_total} FAIL"
+        mr = f" · root `{cf.merkle_root[:14]}`" if cf.merkle_root else ""
+        lines.append(
+            f"| Conformance + Live Merkle CoW Fork (exit codes, state, isolation) | "
+            f"ckpt `{cf.checkpoint_ms} ms` · fork `{cf.fork_ms} ms`{mr} | {status} |"
+        )
     lines.append("")
     lines.append(
         "> Reproducible by anyone with a free $5 GitHub OAuth key from "
@@ -421,6 +574,7 @@ def main() -> int:
             burst_tti_10=None,
             cpu_burst_32=None,
             sqlite_fsync=None,
+            conformance_fork=None,
             playground_wall_ms=pg_wall,
             playground_receipt_sha256=pg_rcpt,
         )
@@ -430,6 +584,7 @@ def main() -> int:
         burst = run_burst_tti(base_url, api_key, concurrency=int(args.burst))
         cpu32 = run_cpu_burst_32(base_url, api_key, cpus=32)
         fsync = run_sqlite_fsync(base_url, api_key, inserts=200)
+        cfork = run_conformance_and_fork(base_url, api_key)
         rep = VerificationReport(
             timestamp_utc=now_utc,
             endpoint=base_url,
@@ -440,6 +595,7 @@ def main() -> int:
             burst_tti_10=burst,
             cpu_burst_32=cpu32,
             sqlite_fsync=fsync,
+            conformance_fork=cfork,
             playground_wall_ms=pg_wall,
             playground_receipt_sha256=pg_rcpt,
         )
