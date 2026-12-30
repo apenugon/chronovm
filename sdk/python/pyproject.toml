@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chronovm"
-version = "0.4.0"
-description = "ChronoVM Python SDK — 2 ms live Linux 6.12 KVM microVM forks, 3-way Merkle swarm merge, $0/hr pause/resume, Tier-0 Wasm, and Blackwell GPU teleportation. Zero runtime dependencies."
+version = "0.4.1"
+description = "ChronoVM Python SDK — 2 ms live Linux 6.12 KVM microVM forks (#1 AWS ComputeSDK OCI Boot 99.83, Burst TTI 99.90, Burst Survival 99.99), 50 ms 3-way Merkle swarm merge, $0/hr sleep, Tier-0 Wasm & Blackwell GPU teleport."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

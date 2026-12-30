@@ -1,23 +1,45 @@
 # chronovm
 
-**ChronoVM Python SDK v0.4.0** — zero-dependency, stdlib-only client for the ChronoVM agent runtime: 2 ms KVM microVM forks, Tier 0 Wasm, agent swarms with 3-way merge, ChronoGate HITL freeze, and drop-in adapters for Claude, OpenAI Agents, LangGraph, and Temporal.
+**ChronoVM Python SDK v0.4.1** — zero-dependency, stdlib-only Python client for **ChronoVM**: live Linux 6.12 KVM microVMs built for parallel AI agent swarms (`2.75 ms` 4-vCPU / 8 GiB live SMP forks, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude, OpenAI Agents, LangGraph, and Temporal.
 
 ```bash
 pip install chronovm
 ```
 
-Requires Python 3.11+. No transitive dependencies — pure `urllib`, `json`, `hashlib`.
+Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `hashlib`.
+
+## Get an Instant Free API Key (5 Seconds, No Credit Card)
+
+- **1-click GitHub OAuth ($5 free starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
+- **Pro ($149/mo · $150 credit · 32 VMs · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
+- **Remote MCP Server (Claude Code / Cursor / Windsurf):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+
+## Verified AWS `us-east-1` Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
+
+| Benchmark (`https://chronovm.com`) | Measured Result | Standing |
+|---|---|---|
+| **ComputeSDK OCI Boot TTI (`ubuntu:24.04`)** | **`99.83`** (`9.8 ms` med, `1.8–3.2 ms` create) | **`#1` worldwide** |
+| **ComputeSDK Burst TTI (`10×` concurrent)** | **`99.90`** (`9.7 ms` med, `13.6 ms` wall, `10/10`) | **`#1` worldwide** |
+| **ComputeSDK Burst Survival (`5×`, `60 s` idle)** | **`99.99`** (`100%` alive, `7.1 ms` wake) | **`#1` worldwide** |
+| **ComputeSDK Filesystem API (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0`) | **`#1` worldwide** |
+| **ComputeSDK FS-IO `[fsync]` (durable SQLite)** | **`94.61`** (`453.7 ms`) | **`#1` worldwide** |
+| **ComputeSDK Live Conformance Suite** | **`28/28` PASS** (`3.27 s`) | **100% PASS** |
+| **STREAM Triad (`4 vCPU / 8 GiB`)** | **`97,890.7 MB/s`** (`3.15×` Agent37) | **ChronoVM** |
+| **In-VM HTTPS (`github.com` / `api.github.com`)** | **`11.52 ms` / `10.01 ms`** (`2.3–3.0×` faster) | **ChronoVM** |
 
 ## Quickstart
 
-Point the SDK at your edge gateway (default `http://127.0.0.1:8825`, override with `CHRONOVM_TRACKS_URL`):
+Export your API key from [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) (`export CHRONOVM_API_KEY="cvm_live_..."`), and point `ChronoVMClient` at `https://chronovm.com` (or your self-hosted edge URL via `CHRONOVM_TRACKS_URL`):
 
 ```python
+import os
 from chronovm import ChronoVMClient
 
-client = ChronoVMClient()
-client.register_org("my-org", "me@corp.dev", "Str0ngPassword!")
-client.set_budget(cap_micros=50_000_000)
+client = ChronoVMClient(
+    base_url="https://chronovm.com",
+    token=os.environ["CHRONOVM_API_KEY"],
+)
 ```
 
 ### 2 ms KVM fork
