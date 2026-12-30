@@ -19,13 +19,17 @@ Use this skill whenever an agent needs hardware-isolated Linux 6.12 KVM microVMs
 
 ### Claude Code
 ```bash
+# Zero-auth discovery & playground
 claude mcp add --transport http chronovm https://chronovm.com/mcp
+# Authenticated microVMs & swarms (export CHRONOVM_API_KEY first)
+claude mcp add --transport http --header "Authorization: Bearer ${CHRONOVM_API_KEY}" chronovm https://chronovm.com/mcp
 ```
 
 ### OpenAI Codex CLI
 ```bash
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
+For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` under `[mcp_servers.chronovm]` in `~/.codex/config.toml`.
 
 ### Cursor / Windsurf / Cline / Hermes (`mcp.json`)
 ```json
@@ -70,20 +74,23 @@ client = ChronoVMClient(
 
 # 1. Fork a warm 4-vCPU / 8 GiB Linux 6.12 KVM microVM (~2.75 ms Merkle CoW)
 base = client.fork_vm(template="smp-4vcpu")
+try:
+    # 2. Fan out parallel workers and 3-way merge edits in ~50 ms (no git merge conflicts)
+    merged = client.swarm_run(
+        [
+            {"name": "wasm-check", "tier": "wasm", "module": "erp_order_total", "args": [100, 500]},
+            {"name": "fix-tests", "tier": "kvm", "cmd": "pytest -q"},
+            {"name": "lint", "tier": "kvm", "cmd": "ruff check ."},
+        ],
+        mode="merge",
+        base_vm=base.vm_id,
+    )
 
-# 2. Fan out parallel workers and 3-way merge edits in ~50 ms (no git merge conflicts)
-merged = client.swarm_run(
-    [
-        {"name": "wasm-check", "tier": "wasm", "module": "erp_order_total", "args": [100, 500]},
-        {"name": "fix-tests", "tier": "kvm", "cmd": "pytest -q"},
-        {"name": "lint", "tier": "kvm", "cmd": "ruff check ."},
-    ],
-    mode="merge",
-)
-
-# 3. Scale down live without rebooting & freeze at $0/hr during LLM or human waits
-client.scale_sandbox(base.vm_id, vcpus=1, mem_mib=2048)
-base.sleep()
+    # 3. Scale down live without rebooting
+    client.scale_sandbox(base.vm_id, vcpus=1, mem_mib=2048)
+finally:
+    # 4. Always freeze at $0/hr on completion or error
+    base.sleep()
 ```
 
 ## 5. When to Choose Each Tier
