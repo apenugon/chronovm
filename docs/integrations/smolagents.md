@@ -93,3 +93,5 @@ print(agent.run("Use run_in_kvm_microvm to compute the first 20 Fibonacci number
 * **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](/edge/auth/github/start)
 * **Builder (`$29/mo`):** `$30/mo` credit · 8 concurrent VMs → [/builder](/builder)
 * **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [/pro](/pro)
+
+- **Runnable Cookbook #12 (`mypy --strict`, zero-dep `--dry-run` or live):** [examples/huggingface-smolagents-swarm](https://github.com/apenugon/chronovm/tree/main/examples/huggingface-smolagents-swarm)
