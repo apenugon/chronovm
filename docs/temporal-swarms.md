@@ -97,12 +97,12 @@ stored result without touching the VM or the downstream system.
 | 2nd-gen live SMP checkpoint | **4.012 ms** |
 | Child fork from scaled parent | **3.901 ms** |
 | End-to-end 3-way Merkle merge | **~50 ms** (host-side diff: **9 μs**, zero `git merge` conflicts) |
-| Burst Survival score (5×, 60 s idle, AWS us-east-1, verified 2026-12-29) | **#1 worldwide: 99.96** — 100% alive, 18.3 ms median wake, 2.2 ms destroy ([benchmarks](https://chronovm.com/docs/benchmarks)) |
+| Burst Survival score (5×, 60 s idle, AWS us-east-1, verified 2026-12-30) | **#1 worldwide: 99.99** — 100% alive, 7.1 ms median wake, 2.1 ms destroy ([benchmarks](https://chronovm.com/docs/benchmarks)) |
 | FS-IO [fsync] durable SQLite (same run) | **#1 worldwide: 94.61** — 453.7 ms; 28/28 Live Conformance PASS |
 | Live vCPU hotplug 1 ↔ 8 | **5.7 ms**, no reboot |
 | virtio-balloon RAM reclaim (8192 → 2048 MiB) | **6.00 GiB** reclaimed via `madvise(MADV_DONTNEED)` |
 | Tier 0 ChronoWasm validation | **<0.5 ms** per call, **$0.50 / 1M calls** |
-| STREAM Triad memory bandwidth (4-vCPU / 8 GiB guest) | **49,538.5 MB/s** |
+| STREAM Triad memory bandwidth (4-vCPU / 8 GiB guest) | **97,890.7 MB/s** (AWS `us-east-1` `m8i.4xlarge`; `49,538.5 MB/s` on AMD Zen 5) |
 
 Practical consequence: a 30-agent swarm forks in ~**82 ms** (30 × 2.751 ms) and any agent that
 crashes can be forked from its last Merkle checkpoint in single-digit milliseconds — Temporal
@@ -192,7 +192,7 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 | **Pro** | **$149/mo** (includes **$150 credit**) — most popular | **32** | Blackwell GPU teleport |
 | **Scale** | **$999/mo** | **128** | Dedicated nodes |
 
-- **Verified 2026 benchmarks:** #1 worldwide Burst Survival (5×, 60 s idle) — **99.96** (100% alive, 18.3 ms median wake) · #1 worldwide FS-IO [fsync] durable SQLite — **94.61** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO [fsync] durable SQLite — **94.61** · #1 worldwide OCI Boot TTI — **99.83** · #1 worldwide Burst TTI-10 — **99.90** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 - 1-click GitHub OAuth Free Start: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)

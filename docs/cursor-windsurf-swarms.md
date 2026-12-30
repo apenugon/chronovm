@@ -123,13 +123,14 @@ Running **16 parallel 4-vCPU / 8 GiB workers × 25 coding swarms/day** (2,000 ac
 
 Use the live interactive ROI calculator at [chronovm.com/pricing](https://chronovm.com/pricing) or call the zero-signup MCP tool `agent_swarm_cost_calculator` directly inside Cursor or Windsurf.
 
-### Verified Benchmark Leadership (2026-12-29)
+### Verified Benchmark Leadership (2026-12-30, AWS us-east-1)
 
-ChronoVM leads or ranks top-2 worldwide across ComputeSDK benchmarks:
+ChronoVM ranks #1 worldwide across ComputeSDK benchmarks:
 
-- **Burst Survival (5x, 60s idle):** 99.96 (#1 worldwide) — 100% alive, 18.3 ms median wake
+- **OCI Boot TTI (ubuntu:24.04):** 99.83 (#1 worldwide) — 9.8 ms median, 1.8-3.2 ms create (beats Kedge 99.79)
+- **Burst TTI (10x concurrent):** 99.90 (#1 worldwide) — 9.7 ms median, 13.6 ms wall, 10/10 strict pass (beats Kedge 99.6)
+- **Burst Survival (5x, 60s idle):** 99.99 (#1 worldwide) — 100% alive, 7.1 ms median wake (beats Styne 99.92)
 - **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
-- **OCI Boot TTI (ubuntu:24.04):** 99.52 (#2 worldwide) — 27.1 ms median
 - **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 
 ---

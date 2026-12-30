@@ -1,6 +1,6 @@
 # 5-Minute Migration Guide: Moving Agent Swarms from E2B, Daytona, Modal & Agent37 to ChronoVM
 
-Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.96` Burst Survival, `94.61` FS-IO [fsync], `99.52` OCI Boot TTI, `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
+Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.83` OCI Boot TTI, `99.90` Burst TTI-10, `99.99` Burst Survival, `94.61` FS-IO [fsync], `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
 
 **Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)) → `pip install chronovm` → fork your first sandbox.
 
@@ -14,8 +14,8 @@ pip install chronovm
 
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
 # @computesdk/chronovm — drop-in ComputeSDK provider for ChronoVM
-# Verified AWS us-east-1 benchmarks: 99.96 Burst Survival #1, 94.61 FS-IO #1,
-# 99.52 OCI Boot TTI #2, 99.39 Burst TTI #2 — https://chronovm.com/docs/benchmarks
+# Verified AWS us-east-1 benchmarks: 99.83 OCI Boot TTI #1, 99.90 Burst TTI-10 #1,
+# 99.99 Burst Survival #1, 94.61 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
 npm i https://github.com/apenugon/chronovm/releases/download/v0.4.1/chronovm-sdk-0.4.1.tgz
@@ -154,7 +154,7 @@ await cvm.edge.scale(base.vmId, { vcpus: 1, memMib: 2048 });
 await cvm.edge.sleep(base.vmId); // $0/hr freeze
 ```
 
-**ChronoVM vs Agent37:** **2.75 ms** live RAM+disk fork vs ~30,000 ms reboot, **49,538 MB/s** vs 31,055 MB/s STREAM Triad, hardware KVM vs shared gVisor, `$0.015/hr` vs `$0.0301/hr` + `$0.10/GB` disk fees.
+**ChronoVM vs Agent37:** **2.75 ms** live RAM+disk fork vs ~30,000 ms reboot, **97,890.7 MB/s** vs 31,055 MB/s STREAM Triad (AWS `us-east-1`), hardware KVM vs shared gVisor, `$0.015/hr` vs `$0.0301/hr` + `$0.10/GB` disk fees.
 
 ---
 

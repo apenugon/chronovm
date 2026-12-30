@@ -15,10 +15,10 @@
 | ComputeSDK Snapshot / Pause-Resume | **`99.93` (`6.9 ms` ckpt / `4.7 ms` restore)** · **`99.91` (`8.6 / 7.2 ms`)** | Slower ext4 snapshot / pause | **ChronoVM (`#1`)** |
 | ComputeSDK File API (`40 KiB → 128 MiB`) | **`100.00 / 100` (`rankScore 200.0`, `128 MiB` in `1.98 s`)** | Slower HTTP upload/download | **ChronoVM (`#1`)** |
 | ComputeSDK Reliability (`20/20`) | **`100%` @ `63.4 ms` p50** | Higher create+exec p50 | **ChronoVM (`#1`)** |
-| OCI Boot TTI (`ubuntu:24.04`) | **`99.52` (#2 worldwide — `27.1 ms` med, 2.0-4.6 ms create)** | Pre-built E2B template required | **ChronoVM** |
-| Burst Survival (5×, 60s idle) | **`99.96` (#1 worldwide — 100% alive, `18.3 ms` wake, `2.2 ms` destroy)** | N/A | **ChronoVM (`#1`)** |
+| OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, 1.8-3.2 ms create)** | Pre-built E2B template required | **ChronoVM (`#1`)** |
+| Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A | **ChronoVM (`#1`)** |
 | FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)** | N/A | **ChronoVM (`#1`)** |
-| Burst TTI (10× concurrent) | **`99.39` (#2 worldwide — `58.4 ms` p50, 10/10 strict)** | N/A | **ChronoVM** |
+| Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A | **ChronoVM (`#1`)** |
 | ComputeSDK Live Conformance | **`28/28 PASS`** | N/A | **ChronoVM** |
 | Docker-in-KVM & OS Capabilities | **`5/5` CI (`100%`) · `60/60` OS (`100%`) · Full CRIU** | Limited nested Docker/CRIU | **ChronoVM (`#1`)** |
 | Isolation              | Hardware KVM (Pure-Rattle, AnTT-proved)   | Firecracker microVM (KVM) + ext4             | Tie (both KVM)  |

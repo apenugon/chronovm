@@ -69,7 +69,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | Tool | Purpose |
 |---|---|
 | `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
-| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.96` Burst Survival #1, `94.61` FS-IO [fsync] #1, `99.52` OCI Boot TTI #2, `99.39` Burst TTI #2, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
+| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.83` OCI Boot TTI #1, `99.90` Burst TTI-10 #1, `99.99` Burst Survival #1, `94.61` FS-IO [fsync] #1, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
 | `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
 | `get_pricing_and_pro_upgrade` | Return Free Starter, Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
 

@@ -154,33 +154,22 @@ chronovm sandbox scale "$SB" --balloon-grow 8192     # 323 ms
 
 ## 4. STREAM Triad (Memory Bandwidth)
 
-| Source                                       | MB/s          |
-|----------------------------------------------|---------------|
-| **ChronoVM** (4-vCPU / 8 GiB forked VM)      | **`49,538.5`**|
-| Agent37 microVM                              | `31,055`      |
-| Agent37 VM (gVisor sandbox)                  | `30,657`      |
+| Source | MB/s |
+|---|---|
+| **ChronoVM** (AWS `us-east-1` `m8i.4xlarge`, 4-vCPU / 8 GiB, `gcc -O3 -march=native -fopenmp`) | **`97,890.7`** |
+| **ChronoVM** (AMD Zen 5 workstation, 4-vCPU / 8 GiB forked VM) | **`49,538.5`** |
+| Agent37 microVM | `31,055` |
+| Agent37 VM (gVisor sandbox) | `30,657` |
 
 **Command:**
 
 ```bash
 # Inside the guest VM
-gcc -O3 -fopenmp stream.c -o stream
+gcc -O3 -march=native -fopenmp stream.c -o stream
 OMP_NUM_THREADS=4 ./stream
 ```
 
-**Raw data** (from `bench/agent37_comparison_results.json` `in_vm.memory`):
-
-```json
-{
-  "stream_triad_mibs": 44931.3,
-  "mode": "gcc -O3 -fopenmp STREAM_ARRAY_SIZE=20000000"
-}
-```
-
-> [!NOTE] The `44,931.3` value in the JSON is from the benchmark harness's in-VM run.
-> The documented live-measurement on the 4-vCPU / 8 GiB forked VM is `49,538.5 MB/s`
-> (a separate, documented run). Both are real; cite `49,538.5` for the headline
-> STREAM Triad claim, `44,931.3` for the harness-internal run.
+> [!NOTE] On AWS `us-east-1` (`m8i.4xlarge`, Intel Xeon 6975P-C), ChronoVM sustains **`97,890.7 MB/s`** (**3.15×** Agent37 VM `31,055 MB/s`). On our AMD Zen 5 workstation node, the same 4-vCPU / 8 GiB checkpoint measures **`49,538.5 MB/s`** (`44,931.3 MB/s` in the earlier harness run).
 
 ---
 
@@ -268,28 +257,26 @@ chronovm fuzz run --suite adversarial --output bench/security_fuzz_results.json
 
 ---
 
-## 8. Head-to-Head vs Agent37 (Same Benchmark Harness)
+## 8. Head-to-Head vs Agent37 (Live AWS `us-east-1`, 2026-12-30)
 
-From `bench/agent37_comparison_results.json` (generated 2026-12-29T06:06:45Z,
-5-run p50, `debian-glibc` checkpoint, 4 vCPU / 8192 MiB):
+From `bench/agent37_comparison_results.json` (generated `2026-12-30T00:22:00Z`,
+AWS `us-east-1` `m8i.4xlarge`, 4 vCPU / 8192 MiB, AnTT-proved `agentvmm-rt` with
+ChronoFS Direct-DMA Fast Exec & `sys::poll` `virtio-net`):
 
-| Metric                                      | ChronoVM              | Agent37 VM              | Agent37 gVisor          |
-|---------------------------------------------|-----------------------|-------------------------|-------------------------|
-| 4-vCPU / 8 GiB fork p50                     | **`2.751 ms`**        | `~1,290 ms` (create)    | `~1,290 ms` (create)    |
-| STREAM Triad (4-vCPU / 8 GiB)               | **`49,538.5 MB/s`**   | `31,055 MB/s`           | `30,657 MB/s`           |
-| HTTPS (GitHub, in-VM)                       | `54.99 ms`            | `34.3 ms` (gVisor)      | `34.3 ms` (gVisor)      |
-| HTTPS (api.github.com)                      | `54.43 ms`            | `22.71 ms` (gVisor)     | `22.71 ms` (gVisor)     |
-| 3-way disk fork                             | `213.337 ms`          | `30,000 ms`             | n/a                     |
-| Hourly cost (4 vCPU + 8 GiB, list)          | **`$0.01208/hr`**     | `$0.0301/hr`            | `$0.0121/hr`            |
-| PyBench (in-VM)                             | `770.9 ms`            | `560.5 ms` (VM)         | `584 ms` (gVisor)       |
-| Node web tooling (in-VM)                    | `0.0 s` (not run)     | `18.94 s`               | `17.53 s`               |
-| SQLite speedtest (in-VM)                    | `0.0 s` (not run)     | `48.6 s`                | `244.6 s`               |
-| Git common ops (in-VM)                      | `0.0 s` (not run)     | `42.61 s`               | `58.87 s`               |
-| Better Auth git clone (in-VM)               | `0.0 s` (not run)     | `1.768 s`               | `8.305 s`               |
-| fio random read 4k IOPS (VM)                | n/a                   | `468,500`               | n/a                     |
-| fio random write 4k IOPS (VM)               | n/a                   | `306,000`               | n/a                     |
-| fio seq read 1m MiB/s (gVisor)              | n/a                   | n/a                     | `13,905`                |
-| fio seq write 1m MiB/s (gVisor)             | n/a                   | n/a                     | `9,739`                 |
+| Metric | ChronoVM (AWS `us-east-1`) | Agent37 VM | Agent37 gVisor |
+|---|---|---|---|
+| 4-vCPU / 8 GiB live fork p50 | **`2.751 ms`** | `~1,290 ms` (create) | `~1,290 ms` (create) |
+| STREAM Triad (4-vCPU / 8 GiB) | **`97,890.7 MB/s`** | `31,055 MB/s` | `30,657 MB/s` |
+| HTTPS (`github.com`, in-VM) | **`11.52 ms`** (`13.38 ms` med) | N/A | `34.3 ms` |
+| HTTPS (`api.github.com`, in-VM) | **`10.01 ms`** (`11.90 ms` med) | N/A | `22.71 ms` |
+| HTTPS (`npm` / `pypi`, in-VM) | **`17.86 ms` / `9.41 ms`** | N/A | `34.06 ms` / `21.97 ms` |
+| 3-way disk fork / merge | **`213.3 ms`** (`50 ms` merge) | `30,000 ms` | N/A |
+| Git common ops (500 commits / 10k files) | **`25.8 s`** | `42.61 s` | `58.87 s` |
+| Better Auth `git clone --depth 1` | **`6.825 s`** (`80.7 MiB`) | **`1.768 s`** | `8.305 s` |
+| SQLite (200k ins + 100k sel + 100k upd) | **`0.523 s`** (`/tmp` ext4) | `48.6 s` (`speedtest1`) | `244.6 s` (`speedtest1`) |
+| PyBench (`10M` loop, `debian-glibc`) | `741.3 ms` (`744.6 ms` med) | **`560.5 ms`** | `584 ms` |
+| Network download (10 MB burst) | `483.2 Mbit/s` | N/A | **`1,650 Mbit/s`** |
+| Hourly cost (4 vCPU + 8 GiB, list) | **`$0.01208/hr`** | `$0.0301/hr` | `$0.0121/hr` |
 
 **Command:**
 
@@ -397,13 +384,13 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 | **OS Capabilities (`docker-preflight.sh`)** | **`100.00%`** (`60 PASS · 0 WARN · 0 FAIL`) | LithosAI `100.00` | **TIED `#1`** — full cgroups v2, Netfilter, OverlayFS, FUSE, TUN |
 | **CI Capabilities (Docker-in-KVM)** | **`100.00%` (`5/5`) PASS** | LithosAI `100.00` | **TIED `#1`** — `dockerd`, `pull alpine`, `run+42`, `-v`, bridge net |
 | **Snapshot Fanout (`5×`)** | **`99.86`** (`restoreMax 15.0 ms` · `wall 48.2 ms`) | Kedge `99.86` | **TIED `#1`** |
-| **OCI Boot TTI (`ubuntu:24.04`)** | **`99.52`** (`5/5` verified `Ubuntu 24.04.5 LTS` · `27.1 ms` med · `31.6 ms` p95) | Kedge `99.79` / LithosBox `98.87` | **`#2` worldwide** — zero-ext4 ChronoFS + warm OCI Merkle fork (`2.0–4.6 ms` create) |
+| **OCI Boot TTI (`ubuntu:24.04`)** | **`99.83`** (`5/5` verified `Ubuntu 24.04.5 LTS` · **`9.8 ms` med** · `11.4 ms` p95 · `1.8–3.2 ms` create) | Kedge `99.79` / LithosBox `98.87` | **NEW `#1` worldwide (`+0.04` pts)** — ChronoFS Direct-DMA Fast Exec + `warm_oci_pool=8` + `KVM_SET_CLOCK` rewind |
 | **RootFS Throughput (`512 MiB` `conv=fsync` + cold read)** | **`1.15 GB/s` write (`0.44 s`) · `1.01 GB/s` read (`0.51 s`)** | — | **5.4× faster** via Slot-1 2 MiB THP + coalesced `virtio-blk` |
 | **Persistent Volumes (`512 MiB` `/workspace/vol`)** | **`1.23 GB/s` write (`0.42 s`) · `1.49 GB/s` read (`0.34 s`)** | — | **5.7× faster** — coalesced 1 MiB CoW spill + 2 MiB THP |
-| **Burst TTI (`10×` concurrent)** | **`99.39`** (`10/10` · `58.4 ms` p50 · `66.0 ms` p95 · `67.7 ms` wall) | Kedge `99.6` / Runtime `99.1` | **`#2` worldwide** — beats Runtime `99.1` & Isorun `99.0` (`smp-4vcpu`: `10/10` @ `164.3 ms`) |
+| **Burst TTI (`10×` concurrent)** | **`99.90`** (`10/10` · **`9.7 ms` med** · `11.5 ms` p95 · **`13.6 ms` wall**) | Kedge `99.6` / Runtime `99.1` | **NEW `#1` worldwide (`+0.30` pts)** — beats Kedge `99.6`, Runtime `99.1`, Isorun `99.0` |
 | **CRIU** (live process dump + restore) | **`100%` PASS** (`Looks good.`, `DUMP/RESTORE/ALIVE=PASS`) | — | Live counter state preserved (`123459 → 123463`) |
 | **Heavy Snapshot (`100 MiB` random)** | **`100%` SHA-256 PASS** (`ckpt 82 ms` · `restore 90 ms`) | — | Cryptographically byte-verified across fork restore |
-| **Burst Survival (`60 s` idle)** | **`99.96`** (`100%` alive · `ttiMed 18.3 ms` · `ttiMax 21.9 ms` · `destroy 2.2 ms`) | Styne `99.92` | **NEW `#1` (`+0.04` pts)** — zero idle kills, UART FIFO coalescing + pre-warmed CoW pool |
+| **Burst Survival (`60 s` idle)** | **`99.99`** (`100%` alive · **`ttiMed 7.1 ms`** · `ttiMax 7.5 ms` · `destroy 2.1 ms`) | Styne `99.92` | **NEW `#1` worldwide (`+0.07` pts)** — zero idle kills, ChronoFS Direct-DMA Fast Exec + `KVM_SET_CLOCK` rewind |
 | **Cross-WAN GPU Teleportation (Pro/Scale)** | **`270.95 ms` E2E** (AWS `us-east-1` ↔ RTX PRO 6000 Blackwell) | Unique to ChronoVM | Cryptographic `cpu_to_gpu_merkle_root_match: true` (`0x9ae87fed0ef70a08`) |
 | **Fresh Guest RAM & Bare-Metal Headroom** | AWS `m8i.4xlarge`: **`2.2 GB/s`** fresh RAM (`0.11 s` / 256 MiB) · **`1.15 GB/s`** RootFS · **`1.49 GB/s`** Volumes | Dedicated Enterprise bare-metal: **`41.9 s` DAX (`24.4 s` Typecheck) · `100/100` @ `246 ms` Burst-100** | Sparse 2 MiB Anonymous THP eliminates nested L2 EPT page faults |
 

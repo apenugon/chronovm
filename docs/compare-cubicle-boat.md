@@ -35,14 +35,14 @@ fan-out.
 
 ## 2. Verified Benchmark Rankings (us-east-1, ComputeSDK)
 
-ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-29):
+ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-30, AWS `us-east-1`):
 
 | Benchmark | ChronoVM | Global Rank | Details |
 |-----------|----------|------------|---------|
-| **Burst Survival** (5×, 60s idle) | **99.96** | **#1 worldwide** | 100% alive, `18.3 ms` median wake, `2.2 ms` destroy |
+| **OCI Boot TTI** (ubuntu:24.04) | **99.83** | **#1 worldwide** | `9.8 ms` median, `1.8–3.2 ms` create (beats Kedge `99.79`) |
+| **Burst TTI** (10× concurrent) | **99.90** | **#1 worldwide** | `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass (beats Kedge `99.6`) |
+| **Burst Survival** (5×, 60s idle) | **99.99** | **#1 worldwide** | 100% alive, `7.1 ms` median wake, `2.1 ms` destroy (beats Styne `99.92`) |
 | **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
-| **OCI Boot TTI** (ubuntu:24.04) | **99.52** | **#2 worldwide** | `27.1 ms` median, `2.0–4.6 ms` create |
-| **Burst TTI** (10× concurrent) | **99.39** | **#2 worldwide** | `58.4 ms` p50, `10/10` strict pass |
 | **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
 ## 3. Multi-Branch Merge — 3-Way Merkle vs Sequential Merge
@@ -82,12 +82,12 @@ balloon-shrink the idle 14, hand `6+ GiB` each back — no guest reboot anywhere
 
 | Metric               | ChronoVM                            | Cubicle.sh   | Boat.dev | Solari |
 |-----------------------|--------------------------------------|-------------|----------|--------|
-| STREAM Triad (4 vCPU / 8 GiB) | **`49,538.5 MB/s`** | — | — | — |
+| STREAM Triad (4 vCPU / 8 GiB) | **`97,890.7 MB/s`** | — | — | — |
 | Adversarial fuzz      | **`159/159`** checks, `0` crashes    | not published | not published | not published |
 | Formal verification   | **AnTT machine-checked proofs**       | none published | none published | none published |
 
 None publish comparable figures, so the honest claim is narrower: ChronoVM measures
-**49,538.5 MB/s** STREAM Triad on a forked 4-vCPU / 8 GiB VM, and its verification
+**97,890.7 MB/s** STREAM Triad on a 4-vCPU / 8 GiB guest VM (AWS `us-east-1` `m8i.4xlarge`; `49,538.5 MB/s` on AMD Zen 5), and its verification
 posture — AnTT formal proof verdicts + the 159-check fuzz report — is **public while
 the source is closed** ("Open Proof, Closed Source") at
 [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs).

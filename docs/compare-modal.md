@@ -12,10 +12,10 @@
 |------------------------|-------------------------------------------------------|-----------------------------------------------|-----------------|
 | Isolation              | **Hardware KVM** (Pure-Rattle) + full Linux rootfs    | **gVisor** serverless functions               | **ChronoVM**    |
 | Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~100-500 ms` (gVisor snapshot)               | **ChronoVM**    |
-| Burst Survival (5×, 60s idle) | **`99.96` (#1 worldwide — 100% alive, `18.3 ms` wake)** | N/A                               | **ChronoVM (`#1`)** |
+| Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A                               | **ChronoVM (`#1`)** |
 | FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
-| OCI Boot TTI (`ubuntu:24.04`) | **`99.52` (#2 worldwide — `27.1 ms` med)**   | N/A                                           | **ChronoVM**    |
-| Burst TTI (10× concurrent) | **`99.39` (#2 worldwide — `58.4 ms` p50, 10/10 strict)** | N/A            | **ChronoVM**    |
+| OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, `1.8-3.2 ms` create)**   | N/A                                           | **ChronoVM (`#1`)** |
+| Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A            | **ChronoVM (`#1`)** |
 | ComputeSDK Live Conformance | **`28/28 PASS`**                             | N/A                                           | **ChronoVM**    |
 | Filesystem             | **ChronoFS** (Merkle CoW, zero-ext4, full Linux)      | gVisor filesystem (function-scoped)           | **ChronoVM**    |
 | 3-way swarm merge      | **Yes** (~`50 ms` E2E)                                | No                                            | **ChronoVM**    |

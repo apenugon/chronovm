@@ -21,7 +21,8 @@
 | **Live Full-State Fork (RAM + Disk)** | **1.54 ms (1 vCPU) / 2.75 ms (4 vCPU / 8 GiB)** | ~150 ms | ~90–200 ms | ~30,000 ms (disk reboot) | ~300–1,000 ms |
 | **3-Way Parallel Swarm Merge** | **~50 ms** (`9 µs` host Merkle diff) | — | — | Manual / Git | — |
 | **Zero-Downtime Live CPU + RAM Scaling** | **Yes (`1↔8` vCPU + `virtio-balloon` `MADV_DONTNEED`)** | Reboot | Reboot | Reboot | Container restart |
-| **Memory Bandwidth (4 vCPU / 8 GiB)** | **49,538 MB/s** STREAM Triad | — | — | 31,055 MB/s | — |
+| **Memory Bandwidth (4 vCPU / 8 GiB)** | **97,890.7 MB/s** STREAM Triad (`3.15×` Agent37) | — | — | 31,055 MB/s | — |
+| **In-VM HTTPS (`github.com` / `api.github.com`)** | **11.52 ms / 10.01 ms** (`2.3×–3.0×` faster) | — | — | 34.3 ms / 22.71 ms | — |
 | **Tier 0 Wasm Capability Isolate** | **<0.5 ms** (`$0` idle, `$0.50/1M` calls) | — | — | — | — |
 | **Idle Cost During LLM / HITL Waits** | **$0.00/hr** (Merkle freeze) | Billed | Billed | Auto-pause | Scale-to-zero |
 | **Per-Worker LLM Spend Caps** | **Yes (`cvm_wrk_*` hard HTTP 402)** | — | — | — | — |
@@ -32,12 +33,13 @@
 | Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
 |---|---|---|
 | **Filesystem API Throughput (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0`, `128 MiB` in `1.98 s`) | **`#1` worldwide** (`+12.46` pts) |
-| **Burst Survival (`5×`, `60 s` idle)** | **`99.96`** (`100%` alive, `18.3 ms` med wake, `2.2 ms` destroy) | **`#1` worldwide** |
+| **Burst Survival (`5×`, `60 s` idle)** | **`99.99`** (`100%` alive, `7.1 ms` med wake, `2.1 ms` destroy) | **`#1` worldwide** (`+0.07` pts) |
+| **Burst TTI (`10×` concurrent)** | **`99.90`** (`9.7 ms` med, `11.5 ms` p95, `13.6 ms` wall, `10/10`) | **`#1` worldwide** (`+0.30` pts) |
+| **OCI Boot TTI (`ubuntu:24.04`)** | **`99.83`** (`9.8 ms` med, `11.4 ms` p95, `1.8–3.2 ms` create) | **`#1` worldwide** (`+0.04` pts) |
 | **Snapshot / FS Snapshot / Pause-Resume / Fidelity** | **`99.93`** · **`99.94`** · **`99.91`** · **`99.84`** (`100%` state) | **`#1` worldwide** (4×) |
 | **Reliability (`20×` create → exec → destroy)** | **`100.0%`** (`20/20`, `63.4 ms` p50) | **`#1` worldwide** (`5.8×` faster) |
 | **Filesystem I/O (`fsync` durable SQLite)** | **`94.61`** (`453.7 ms`) | **`#1` worldwide** (`+2.01` pts) |
-| **OCI Boot TTI (`ubuntu:24.04`) & Burst TTI (`10×`)** | **`99.52`** (`27.1 ms` med) · **`99.39`** (`58.4 ms` p50, `10/10`) | **`#2` worldwide** (2×) |
-| **OS & CI Capabilities (Docker-in-KVM) + Conformance** | **`60/60` PASS** · **`5/5` Docker** · **`28/28` Conformance PASS** | **Tied `#1`** |
+| **OS & CI Capabilities (Docker-in-KVM) + Conformance** | **`60/60` PASS** · **`5/5` Docker** · **`28/28` Conformance PASS** (`3.27 s`) | **Tied `#1`** |
 
 ---
 

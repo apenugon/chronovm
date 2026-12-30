@@ -95,7 +95,7 @@ Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, inc
 ## 5. Start in 30 Seconds
 
 - **Zero-signup dry run:** `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run`
-- **Verified benchmarks (AWS us-east-1, 2026-12-29):** **#1 worldwide Burst Survival (5×, 60 s idle) — 99.96** (100% alive, 18.3 ms median wake) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified benchmarks (AWS us-east-1, 2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI-10 — 99.90** (`9.7 ms` med, `13.6 ms` wall) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 - **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - **Builder tier for solo & small swarms (`$29/mo` with `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro checkout (`$149/mo` with `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)

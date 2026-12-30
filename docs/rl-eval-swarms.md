@@ -15,7 +15,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 | Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.0) |
 | --- | --- | --- | --- | --- |
 | **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
-| **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **49,538 MB/s** (STREAM Triad) |
+| **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **97,890.7 MB/s** (STREAM Triad, AWS `us-east-1`) |
 | **32 parallel rollouts RAM footprint** | 32× full RAM | 32× full RAM billed | 32× billed | **95% shared Merkle RAM** (`~1.08 MiB/VM` base delta) |
 | **Check candidate patch diff before eval** | Enter guest / `git diff` | Enter guest | Enter guest | **9 µs host-side Merkle diff** (zero guest exec) |
 | **Shrink idle rollouts during LLM generation** | Stop container | Billed while warm | Auto-pause | **Live `virtio-balloon` (`MADV_DONTNEED`) + `$0/hr` freeze** |
@@ -92,7 +92,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 
 ## 4. Economics: Free Starter, Builder (`$29/mo`), Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
 
-- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-29):** **#1 worldwide Burst Survival (5×, 60 s idle) — 99.96** (100% alive, 18.3 ms median wake, 2.2 ms destroy) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · OCI Boot TTI 99.52 (#2) · Burst TTI 99.39 (#2, 10/10 strict pass) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI (10×, 10/10 strict) — 99.90** (`9.7 ms` med, `13.6 ms` wall, beats Kedge `99.6`) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, 2.1 ms destroy, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
 - **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/edge/auth/github/start)
 - **Builder ($29/mo — solo & small swarms, includes $30/mo credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 - **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit — most popular):**

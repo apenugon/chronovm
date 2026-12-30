@@ -35,7 +35,7 @@ ChronoVM solves all five: 2.75 ms forks, 95% RAM dedup, 50 ms auto-merge, $0/hr 
 | 4-vCPU / 8 GiB SMP fork (live Merkle)         | **2.751 ms** p50  |
 | 2nd-gen live SMP checkpoint                   | **4.012 ms**      |
 | Child fork from scaled parent                 | **3.901 ms**      |
-| STREAM Triad (4-vCPU / 8 GiB guest)           | **49,538.5 MB/s** |
+| STREAM Triad (4-vCPU / 8 GiB guest)           | **97,890.7 MB/s** (AWS `us-east-1` `m8i.4xlarge`; `49,538.5 MB/s` on AMD Zen 5) |
 
 A 30-agent swarm forks in ~**82 ms** (30 × 2.75 ms).
 
@@ -192,10 +192,10 @@ confidence the CoW logic won't corrupt state—AnTT provides that without exposi
 
 | Workload                             | ChronoVM         | Traditional      | Speedup         |
 |--------------------------------------|------------------|------------------|-----------------|
-| **Burst Survival (5x, 60s idle)**    | **99.96** (#1 worldwide) | N/A       | **100% alive, 18.3 ms wake** |
+| **Burst Survival (5x, 60s idle)**    | **99.99** (#1 worldwide) | N/A       | **100% alive, 7.1 ms wake** |
 | **FS-IO [fsync] (durable SQLite)**   | **94.61** (#1 worldwide) | N/A       | **453.7 ms**    |
-| **OCI Boot TTI (ubuntu:24.04)**      | **99.52** (#2 worldwide) | N/A       | **27.1 ms p50** |
-| **Burst TTI (10x concurrent)**       | **99.39** (#2 worldwide) | N/A       | **58.4 ms p50** |
+| **OCI Boot TTI (ubuntu:24.04)**      | **99.83** (#1 worldwide) | N/A       | **9.8 ms p50** |
+| **Burst TTI (10x concurrent)**       | **99.90** (#1 worldwide) | N/A       | **9.7 ms p50** |
 | 30-agent swarm boot                  | **82 ms**        | 5–15 min         | **100–500×**    |
 | 3-way merge (parallelism 3)          | **213.337 ms**   | 30+ s            | **~150×**       |
 | Fork 1 worker (4 vCPU / 8 GiB)       | **2.751 ms**     | 10–30 s          | **3,600–10,000×** |

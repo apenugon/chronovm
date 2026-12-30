@@ -80,7 +80,7 @@ jobs:
 | Capability | GitHub Larger Runners (4-vCPU) | E2B / Daytona inside CI | ChronoVM Pro (`$149/mo`) |
 | --- | --- | --- | --- |
 | **Fan out 16 parallel 4-vCPU workers** | 16× runner cold boots (30–90 s) | 16× ~150–200 ms + unshared RAM | **2.75 ms live SMP fork** (`95%` shared Merkle RAM) |
-| **Memory bandwidth per 4-vCPU worker** | ~15–25 GB/s | ~20–30 GB/s | **49,538 MB/s** STREAM Triad |
+| **Memory bandwidth per 4-vCPU worker** | ~15–25 GB/s | ~20–30 GB/s | **97,890.7 MB/s** STREAM Triad (AWS `us-east-1`) |
 | **Merge patches from parallel agents** | Manual git push / conflict loops | Manual git merge | **~50 ms host-side 3-way Merkle merge** (`9 µs` diff) |
 | **Cost while waiting on LLM / reviewer** | Billed per runner-minute | Billed while warm | **`$0.00/hr` Merkle freeze** (ChronoGate HITL) |
 | **Untrusted PR secret & cache protection** | Shared runner environment | Container / Firecracker | **Split-TCB (0 secrets in VMM) + AnTT cache anti-poisoning** |
@@ -114,11 +114,12 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 
 ## 5. Verified Benchmarks & Next Steps
 
-### ComputeSDK Public Benchmark Leadership (2026-12-29, AWS us-east-1)
+### ComputeSDK Public Benchmark Leadership (2026-12-30, AWS us-east-1)
 
-- **Burst Survival (5x, 60s idle):** 99.96 (#1 worldwide) — 100% alive, 18.3 ms median wake, 2.2 ms destroy
+- **OCI Boot TTI (ubuntu:24.04):** 99.83 (#1 worldwide) — 9.8 ms median, 1.8-3.2 ms create (beats Kedge 99.79)
+- **Burst TTI (10x concurrent):** 99.90 (#1 worldwide) — 9.7 ms median, 13.6 ms wall, 10/10 strict pass (beats Kedge 99.6)
+- **Burst Survival (5x, 60s idle):** 99.99 (#1 worldwide) — 100% alive, 7.1 ms median wake, 2.1 ms destroy (beats Styne 99.92)
 - **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
-- **OCI Boot TTI (ubuntu:24.04):** 99.52 (#2 worldwide) — 27.1 ms median
 - **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 
 ### Next Steps

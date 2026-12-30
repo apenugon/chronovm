@@ -43,14 +43,14 @@ ChronoVM forks a warm microVM (RAM + disk, via Merkle CoW) in **`2.75 ms`** medi
 - **`95%` shared Merkle RAM dedup:** 16 children of one parent share the parent's
   untouched pages; only dirty pages are copied. `swarm_run` returns
   `dirty_pages_saved_pct` so you see the savings per run.
-- **`49,538 MB/s` STREAM Triad** (4-vCPU / 8 GiB forked guest) — forked workers get
+- **`97,890.7 MB/s` STREAM Triad** (4-vCPU / 8 GiB guest, AWS `us-east-1` `m8i.4xlarge`; `49,538.5 MB/s` on AMD Zen 5) — forked workers get
   full memory bandwidth, not a degraded copy.
 - 16 forks ≈ **`44 ms`** of total fork latency, vs `160–480 s` of container boots.
 - **Live AWS `us-east-1` ComputeSDK Verified Numbers (`https://chronovm.com`):**
-  - **Burst Survival (5×, 60 s idle):** **`99.96`** (`#1` worldwide — `100%` alive, `18.3 ms` median wake, `2.2 ms` destroy)
+  - **OCI Boot TTI (`ubuntu:24.04`):** **`99.83`** (`#1` worldwide — `9.8 ms` median, `1.8–3.2 ms` create, beats Kedge `99.79`)
+  - **Burst TTI (10× concurrent):** **`99.90`** (`#1` worldwide — `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass, beats Kedge `99.6`)
+  - **Burst Survival (5×, 60 s idle):** **`99.99`** (`#1` worldwide — `100%` alive, `7.1 ms` median wake, `2.1 ms` destroy, beats Styne `99.92`)
   - **FS-IO [fsync] (durable SQLite):** **`94.61`** (`#1` worldwide — `453.7 ms`)
-  - **OCI Boot TTI (`ubuntu:24.04`):** **`99.52`** (`#2` worldwide — `27.1 ms` median)
-  - **Burst TTI (10× concurrent):** **`99.39`** (`#2` worldwide — `58.4 ms` p50, `10/10` strict pass)
   - **Live Conformance:** **`28/28` PASS** ([chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks))
   - **Snapshot (`sandbox-snapshot`):** **`99.93`** (`#1` — `create 2.1 ms`, `ckpt 6.9 ms`, `restore 4.7 ms`)
   - **Filesystem API Throughput (`40 KiB → 128 MiB`):** **`100.00 / 100`** (`#1` — `rankScore 200.0`, `128 MiB` in `1.98 s`, zero-base64 binary HTTP/2)
