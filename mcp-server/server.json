@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apenugon/chronovm",
-  "description": "KVM microVMs & Wasm sandboxes: 2ms forks, 50ms 3-way swarm merge, live SMP, $0/hr idle freeze.",
-  "version": "0.4.2",
+  "description": "Fastest Linux microVM cloud for agent swarms: 19ms public TTI, 16ms CoW forks, 32-vCPU & $0 idle.",
+  "version": "0.4.3",
   "repository": {
     "url": "https://github.com/apenugon/chronovm",
     "source": "github"
@@ -11,24 +11,6 @@
     {
       "type": "streamable-http",
       "url": "https://chronovm.com/mcp"
-    }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "chronovm-mcp",
-      "version": "0.4.2",
-      "transport": {
-        "type": "stdio"
-      },
-      "packageArguments": [],
-      "environmentVariables": [
-        {
-          "name": "CHRONOVM_API_KEY",
-          "description": "ChronoVM API key (optional for playground/pricing tools)",
-          "isRequired": false
-        }
-      ]
     }
   ]
 }
