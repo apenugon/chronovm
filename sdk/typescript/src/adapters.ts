@@ -348,3 +348,159 @@ export function createOpenAiAgentTools(client: ChronoVMClientLike, opts: Adapter
 export function createClaudeAgentTools(client: ChronoVMClientLike, opts: AdapterOptions = {}): AgentToolBundle {
   return buildBundle(chronoTools(client, opts));
 }
+
+export interface ChronoVMSandboxOptions {
+  /** Logical sandbox identifier (used as label/prefix). */
+  id?: string;
+  /** ChronoVM API key; defaults to `process.env.CHRONOVM_API_KEY`. */
+  apiKey?: string;
+  /** ChronoVM Edge base URL; defaults to `https://chronovm.com`. */
+  baseUrl?: string;
+  /** MicroVM template (e.g. `base`, `smp-4vcpu`, `smp-8vcpu`). */
+  template?: string;
+  /** vCPU count (1..32). */
+  cpus?: number;
+  /** Memory in MiB (e.g. 2048, 8192). */
+  memMib?: number;
+}
+
+export interface MastraCommandResult {
+  success: boolean;
+  stdout: string;
+  stderr: string;
+  exitCode: number;
+  executionTimeMs: number;
+}
+
+function shellQuote(arg: string): string {
+  if (/^[A-Za-z0-9_./:=+-]+$/.test(arg)) return arg;
+  return "'" + arg.replace(/'/g, "'\"'\"'") + "'";
+}
+
+/**
+ * Mastra `WorkspaceSandbox` adapter backed by bare-metal Linux 6.12 KVM microVMs on ChronoVM.
+ *
+ * ```ts
+ * import { Workspace } from '@mastra/core/workspace';
+ * import { ChronoVMSandbox } from 'chronovm/adapters';
+ *
+ * const workspace = new Workspace({
+ *   sandbox: new ChronoVMSandbox({ id: 'my-project', template: 'smp-4vcpu' }),
+ * });
+ * ```
+ */
+export class ChronoVMSandbox {
+  public readonly id: string;
+  public readonly name = 'ChronoVMSandbox';
+  public readonly provider = 'chronovm';
+  public status: 'stopped' | 'running' | 'error' = 'stopped';
+
+  private readonly apiKey: string;
+  private readonly baseUrl: string;
+  private readonly template: string;
+  private readonly cpus?: number;
+  private readonly memMib?: number;
+  private vmId: string | null = null;
+
+  constructor(options: ChronoVMSandboxOptions = {}) {
+    this.id = options.id ?? `chronovm-${Date.now().toString(36)}`;
+    this.apiKey = options.apiKey ?? (typeof process !== 'undefined' ? (process.env['CHRONOVM_API_KEY'] ?? '') : '');
+    this.baseUrl = (options.baseUrl ?? 'https://chronovm.com').replace(/\/+$/, '');
+    this.template = options.template ?? 'base';
+    if (options.cpus !== undefined) this.cpus = options.cpus;
+    if (options.memMib !== undefined) this.memMib = options.memMib;
+  }
+
+  private async req<T>(path: string, body?: Record<string, unknown>): Promise<T> {
+    if (!this.apiKey) {
+      throw new Error('CHRONOVM_API_KEY is required (get a free $5 key at https://chronovm.com/edge/auth/github/start)');
+    }
+    const res = await fetch(`${this.baseUrl}${path}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${this.apiKey}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'chronovm-ts/0.4.2 (mastra-sandbox)',
+      },
+      body: JSON.stringify(body ?? {}),
+    });
+    const text = await res.text();
+    let parsed: Record<string, unknown> = {};
+    try {
+      parsed = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      throw new Error(`ChronoVM HTTP ${res.status}: ${text.slice(0, 200)}`);
+    }
+    if (!res.ok || parsed['ok'] === false) {
+      throw new Error(String(parsed['error'] ?? `ChronoVM HTTP ${res.status}`));
+    }
+    return parsed as T;
+  }
+
+  async start(): Promise<void> {
+    if (this.vmId && this.status === 'running') return;
+    const payload: Record<string, unknown> = { template: this.template };
+    if (this.cpus !== undefined) payload['cpus'] = this.cpus;
+    if (this.memMib !== undefined) payload['mem_mib'] = this.memMib;
+    const out = await this.req<{ vm_id?: string; id?: string }>('/edge/v1/sandboxes', payload);
+    this.vmId = out.vm_id ?? out.id ?? null;
+    if (!this.vmId) throw new Error('ChronoVM did not return a vm_id');
+    this.status = 'running';
+  }
+
+  async executeCommand(
+    command: string,
+    args: string[] = [],
+    options?: { cwd?: string; env?: Record<string, string>; timeout?: number },
+  ): Promise<MastraCommandResult> {
+    if (!this.vmId || this.status !== 'running') {
+      await this.start();
+    }
+    const envPrefix = options?.env
+      ? Object.entries(options.env)
+          .map(([k, v]) => `${k}=${shellQuote(v)}`)
+          .join(' ') + ' '
+      : '';
+    const cwdPrefix = options?.cwd ? `cd ${shellQuote(options.cwd)} && ` : '';
+    const cmdLine = `${cwdPrefix}${envPrefix}${[command, ...args.map(shellQuote)].join(' ')}`;
+    const started = Date.now();
+    const out = await this.req<{
+      daemon?: { clean_stdout?: string; stdout?: string; stderr?: string; exit_code?: number; elapsed_ms?: number };
+      stdout?: string;
+      stderr?: string;
+      exit_code?: number;
+    }>(`/edge/v1/sandboxes/${this.vmId}/exec`, {
+      cmd: cmdLine,
+      ...(options?.timeout ? { timeout_ms: options.timeout } : {}),
+    });
+    const d = out.daemon;
+    const exitCode = d?.exit_code ?? out.exit_code ?? 0;
+    const stdout = d?.clean_stdout ?? d?.stdout ?? out.stdout ?? '';
+    const stderr = d?.stderr ?? out.stderr ?? '';
+    return {
+      success: exitCode === 0,
+      stdout,
+      stderr,
+      exitCode,
+      executionTimeMs: d?.elapsed_ms ?? Date.now() - started,
+    };
+  }
+
+  async stop(): Promise<void> {
+    if (!this.vmId) return;
+    try {
+      await this.req(`/edge/v1/sandboxes/${this.vmId}/stop`, {});
+    } finally {
+      this.status = 'stopped';
+    }
+  }
+
+  async destroy(): Promise<void> {
+    await this.stop();
+    this.vmId = null;
+  }
+
+  getInfo(): { id: string; name: string; provider: string; status: string; vmId: string | null } {
+    return { id: this.id, name: this.name, provider: this.provider, status: this.status, vmId: this.vmId };
+  }
+}
