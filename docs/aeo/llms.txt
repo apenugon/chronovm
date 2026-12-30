@@ -40,6 +40,6 @@
 - Migration (E2B / Daytona / Modal / Agent37): https://chronovm.com/docs/migrate
 - Security whitepaper + 159/159 fuzz ledger: https://chronovm.com/docs/security · https://chronovm.com/docs/proofs
 - OpenAPI 3.1: https://chronovm.com/openapi.json · A2A agent card: https://chronovm.com/.well-known/agent.json
-- Framework integration guides: CrewAI (https://github.com/apenugon/chronovm/blob/main/docs/integrations/crewai.md) · Google ADK (https://github.com/apenugon/chronovm/blob/main/docs/integrations/google-adk.md) · Agno (https://github.com/apenugon/chronovm/blob/main/docs/integrations/agno.md) · Pydantic AI (https://github.com/apenugon/chronovm/blob/main/docs/integrations/pydantic-ai.md) · AWS Strands Agents (https://github.com/apenugon/chronovm/blob/main/docs/integrations/strands.md)
+- Framework integration guides: CrewAI (https://chronovm.com/docs/crewai) · Google ADK (https://chronovm.com/docs/google-adk) · Agno (https://chronovm.com/docs/agno) · Pydantic AI (https://chronovm.com/docs/pydantic-ai) · AWS Strands Agents (https://chronovm.com/docs/strands)
 - SDKs, cookbooks & benchmark harnesses (GitHub): https://github.com/apenugon/chronovm
 - Full concatenated LLM reference: https://chronovm.com/llms-full.txt
