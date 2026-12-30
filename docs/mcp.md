@@ -2,9 +2,9 @@
 
 > Drop-in Remote Streamable HTTP MCP server for Claude Code, Claude Desktop, Cursor, Windsurf,
 > Codex, Cline, and any programmatic MCP client.
-> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.2` ·
+> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.3` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources** (including 4 zero-signup read-only tools).
+> **15 MCP 2025-03-26 annotated tools + 6 Agent Swarm prompts + 30 live `chronovm://` resources** (including 4 zero-signup read-only tools).
 
 ---
 
@@ -40,7 +40,7 @@ codex mcp add chronovm --url https://chronovm.com/mcp
 
 **1-click GitHub OAuth (Free Starter, `$0/mo`, `$5` starter credit, no credit card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 
-Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — or launch [Pro ($149/mo w/ $150 credit)](https://chronovm.com/studio?tab=billing&mode=register&plan=pro) directly — mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
+Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — or launch [Builder ($29/mo w/ $30 credit)](https://chronovm.com/builder) or [Pro ($149/mo w/ $150 credit)](https://chronovm.com/pro) directly — mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
 
 ```json
 {
@@ -75,9 +75,9 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | Tool | Purpose |
 |---|---|
 | `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
-| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.80+` OCI Boot TTI #1, `99.93` Burst TTI-10 #1, `99.99` Burst Survival #1, `96.13` FS-IO [fsync] #1, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
-| `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
-| `get_pricing_and_pro_upgrade` | Return Free Starter, Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
+| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 AWS Bare-Metal Zen 5 benchmarks (`99.93` Burst TTI #1, `96.13` FS-IO [fsync] #1, `93.98` CPU-Burst #1, `32.08 s` DAX #1, `97.9 GB/s` STREAM Triad, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
+| `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Builder (`$29/mo` with `$30` credit) & Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
+| `get_pricing_and_pro_upgrade` | Return Free Starter (`$5` credit via GitHub OAuth), Builder (`$29/mo`), Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
 
 ### 2.2 Authenticated Sandbox, Scaling & Swarm Tools (`Bearer <CHRONOVM_API_KEY>`)
 
@@ -87,7 +87,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | `vm_exec` | Execute a shell command inside a live tenant-isolated Linux 6.12 microVM |
 | `vm_checkpoint` | Capture an incremental KVM dirty-page Merkle RAM+disk checkpoint in `~2–4 ms` |
 | `vm_stop` | Stop and reclaim a running microVM |
-| `sandbox_scale` | **Live zero-downtime vertical scaling**: vCPU hotplug (`1..8`), real `virtio-balloon` RAM (`256..16384 MiB` via `MADV_DONTNEED`), `net_mbps`, `disk_iops` |
+| `sandbox_scale` | **Live zero-downtime vertical scaling**: vCPU hotplug (`1..32`), real `virtio-balloon` RAM (`256..65536 MiB` / `64 GiB` via `MADV_DONTNEED`), `net_mbps`, `disk_iops` |
 | `wasm_run` | Run a fuel-metered Tier 0 ChronoWasm capability isolate (`<0.5 ms`, `$0.50 / 1M` calls) |
 | `chronofs_diff` | Host-side `O(log N)` Merkle filesystem diff in `~9 µs` without guest exec |
 | `chronofs_merge` | 3-way Merkle filesystem merge across parallel agent forks in `~50 ms` without `git merge` |
@@ -104,11 +104,13 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | Prompt | Arguments | What it guides your agent to do |
 |---|---|---|
 | `launch_coding_swarm` | `num_agents`, `task` | Fork `smp-4vcpu` base, fan out parallel child branches, live-scale heavy workers, 3-way merge via `chronofs_merge`, freeze at `$0/hr` for HITL review |
+| `launch_browser_research_swarm` | `num_workers`, `goal` | Checkpoint warm Chromium/Playwright VM, fan out isolated KVM browser/research workers (`16.1 ms` CoW fork), SSRF firewall + per-worker spend caps |
 | `estimate_swarm_pro_roi` | `num_agents`, `active_hours_per_day` | Call `agent_swarm_cost_calculator` + `get_pricing_and_pro_upgrade` and produce a head-to-head cost breakdown |
 | `audit_open_proof_security` | *(none)* | Read `chronovm://docs/proofs` and summarize Split-TCB, AnTT syscall contracts, and the 159/159 fuzz report |
-| `migrate_from_e2b_or_daytona` | `current_provider` (`e2b` \| `daytona` \| `modal` \| `agent37`) | Read `chronovm://docs/migrate`, run `agent_swarm_cost_calculator`, and generate a drop-in 5-minute migration diff + Pro ROI breakdown |
+| `migrate_from_e2b_or_daytona` | `current_provider` (`e2b` \| `daytona` \| `modal` \| `agent37`) | Read `chronovm://docs/migrate`, run `agent_swarm_cost_calculator`, and generate a drop-in 5-minute migration diff + Builder/Pro ROI breakdown |
+| `design_spend_capped_swarm` | `framework`, `budget_usd`, `num_workers` | Architect a PydanticAI / CrewAI / Claude / OpenAI multi-agent swarm with per-worker `cvm_wrk_*` HTTP 402 spend caps, Tier-0 Wasm pre-flight, and 2 ms KVM forks |
 
-### 3.2 Live MCP Resources (`resources/list`, `resources/read`)
+### 3.2 Live MCP Resources (`resources/list`, `resources/read` — 30 Total)
 
 - `chronovm://docs/agent-swarms` (`text/markdown`) — 10–100 parallel coding agent swarms architecture
 - `chronovm://docs/claude-code-swarms` (`text/markdown`) — Claude Code, LangGraph & OpenAI Agents multi-framework guide
@@ -117,10 +119,22 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 - `chronovm://docs/rl-eval-swarms` (`text/markdown`) — SWE-bench, RLVR & GRPO Best-of-N parallel rollout swarms
 - `chronovm://docs/migrate` (`text/markdown`) — 5-Minute Migration Guide from E2B, Daytona, Modal & Agent37 to ChronoVM
 - `chronovm://docs/github-actions-swarms` (`text/markdown`) — Autonomous GitHub Actions PR & CI Agent Swarms workflow guide
-- `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 benchmarks
+- `chronovm://docs/pydantic-ai-crewai-swarms` (`text/markdown`) — PydanticAI & CrewAI spend-capped multi-agent swarms
+- `chronovm://docs/crewai` (`text/markdown`) — Using ChronoVM with CrewAI (`MCPServerAdapter` & `ChronoVMSandboxTool`)
+- `chronovm://docs/google-adk` (`text/markdown`) — Using ChronoVM with Google ADK (`McpToolset` & `ParallelAgent`)
+- `chronovm://docs/agno` (`text/markdown`) — Using ChronoVM with Agno (`MCPTools` & `ChronoVMTools` Toolkit)
+- `chronovm://docs/pydantic-ai` (`text/markdown`) — Using ChronoVM with Pydantic AI (`MCPServerStreamableHTTP`, SDK & REST)
+- `chronovm://docs/strands` (`text/markdown`) — Using ChronoVM with AWS Strands Agents (MCP & SDK)
+- `chronovm://docs/mastra` (`text/markdown`) — Using ChronoVM with Mastra & Vercel AI SDK (TypeScript)
+- `chronovm://docs/langchain` (`text/markdown`) — Using ChronoVM with LangChain & LangGraph (`MultiServerMCPClient` & `Send()` swarms)
+- `chronovm://docs/openai-agents` (`text/markdown`) — Using ChronoVM with OpenAI Agents SDK (`MCPServerStreamableHttp` & `asyncio.gather` swarms)
+- `chronovm://docs/autogen` (`text/markdown`) — Using ChronoVM with Microsoft AutoGen / AG2 (`McpWorkbench` & parallel coding teams)
+- `chronovm://docs/inspect-ai` (`text/markdown`) — Using ChronoVM with Inspect AI & Harbor / Terminal-Bench parallel eval fleets
+- `chronovm://compare/cloudflare` (`text/markdown`) — ChronoVM vs Cloudflare Sandboxes & Vercel Sandbox
+- `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 bare-metal AMD Zen 5 benchmarks
 - `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & 159/159 fuzz results
 - `chronovm://docs/security` (`text/markdown`) — Candid CISO Security Whitepaper (Split-TCB, 26 PG16 FORCE RLS tables)
-- `chronovm://pricing` (`application/json`) — Live Free / Pro / Scale plan schema & checkout API
+- `chronovm://pricing` (`application/json`) — Live Free / Builder / Pro / Scale plan schema & checkout API
 
 ---
 
@@ -129,7 +143,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 ### 4.1 Fan out a parallel coding swarm & 3-way merge
 
 ```text
-You: "Fork smp-4vcpu into 4 parallel workers, run tests in each, scale any heavy builder to 8 vCPU / 16 GiB, and 3-way merge."
+You: "Fork smp-4vcpu into 4 parallel workers, run tests in each, scale any heavy builder to up to 32 vCPU / 64 GiB, and 3-way merge."
 
 Agent (via MCP):
 1. vm_fork(template="smp-4vcpu")                     -> 2.75 ms live 4-vCPU / 8 GiB SMP fork
@@ -158,7 +172,7 @@ curl -X POST https://chronovm.com/edge/v1/billing/checkout \
 |---|---|---|
 | **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep, 1-click GitHub OAuth: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) |
 | **Builder** | **`$29/mo`** | **`$30/mo` included compute credit**, 8 concurrent sandboxes (up to 4 vCPU / 8 GiB SMP), 8-worker swarms + 50 ms 3-way merge, live zero-downtime scaling, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
-| **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, 4–8 vCPU / 8–16 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
+| **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, up to 32 vCPU / 64 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Scale** | `$999/mo` | `$1,000/mo` credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs |
 
 Get started at [chronovm.com/studio](https://chronovm.com/studio), 1-click GitHub OAuth Free Start at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start), launch [Builder ($29/mo)](https://chronovm.com/builder), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro).
@@ -169,9 +183,16 @@ Python SDK: `pip install chronovm`
 
 ## 6. Links & Verification
 
-- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.2`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.3`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
+- HOL Plugin Registry: [hol.org/registry/plugins](https://hol.org/registry/plugins) · Agent Skill (`npx skills add apenugon/chronovm`): [skills.sh](https://www.skills.sh/apenugon/chronovm/chronovm-swarm) · [agent-skills.md](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
+- PyPI Python SDK (`pip install chronovm`): [pypi.org/project/chronovm](https://pypi.org/project/chronovm/)
 - TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
 - SDKs, 10 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Guides: [Agent Swarms](./agent-swarms.md) · [Claude & LangGraph Swarms](./claude-code-swarms.md) · [Temporal Swarms](./temporal-swarms.md) · [Benchmarks](./BENCHMARKS.md) · [Full LLM Reference](../llms-full.txt)
-- Comparisons: [vs E2B](./compare-e2b.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md)
+- Framework Integration Guides: [LangChain & LangGraph](/docs/langchain) · [OpenAI Agents SDK](/docs/openai-agents) · [AutoGen (AG2)](/docs/autogen) · [Inspect AI & Harbor](/docs/inspect-ai) · [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands Agents](/docs/strands) · [Mastra & Vercel AI](/docs/mastra)
+- Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
+- Comparisons: [vs E2B](./compare_e2b.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

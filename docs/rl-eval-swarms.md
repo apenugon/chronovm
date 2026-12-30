@@ -85,7 +85,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 
 - `rl_rollout(task_id, n)` — Execute a Best-of-N RLVR/GRPO rollout across forked VMs and persist tenant-scoped DPO preference pairs.
 - `simulation_run(suite_id, pr_ref)` — Run a 5-scenario deterministic CI simulation matrix across parallel forked microVMs.
-- `sandbox_scale(vm_id, vcpus, mem_mib)` — Burst up to `8 vCPU / 16 GiB` for Rust/C++ compilation and shrink back down to `1 vCPU / 2 GiB` with real `MADV_DONTNEED` host RAM reclamation.
+- `sandbox_scale(vm_id, vcpus, mem_mib)` — Burst up to `up to 32 vCPU / 64 GiB` for Rust/C++ compilation and shrink back down to `1 vCPU / 2 GiB` with real `MADV_DONTNEED` host RAM reclamation.
 - `gpu_status()` — Inspect physical NVIDIA Blackwell RTX PRO 6000 GPU VRAM & teleport availability (Pro / Scale / Enterprise).
 
 ---
@@ -96,10 +96,14 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 - **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/edge/auth/github/start)
 - **Builder ($29/mo — solo & small swarms, includes $30/mo credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 - **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit — most popular):**
-  - Up to **32 concurrent sandboxes**, `4–8 vCPU / 8–16 GiB` live SMP forks, live zero-reboot scaling, 16-worker parallel swarms, Blackwell GPU teleport, and `$0/hr` sleep between training iterations.
+  - Up to **32 concurrent sandboxes**, `up to 32 vCPU / 64 GiB` live SMP forks, live zero-reboot scaling, 16-worker parallel swarms, Blackwell GPU teleport, and `$0/hr` sleep between training iterations.
   - Running **32 parallel 4-vCPU rollouts × 50 eval batches/day** (8,000 active worker-hrs/mo) uses `$120` of your `$150` included credit -> **`$149/mo` flat** vs **`$1,613/mo`** on unshared 4-vCPU cloud sandboxes (**91% cheaper**).
 - **ChronoVM Scale (`$999/mo`, includes `$1,000/mo` credit):**
   - **128 concurrent sandboxes**, dedicated single-tenant bare-metal worker nodes, priority NVIDIA Blackwell GPUs, encrypted backups, and custom SLAs.
 
 - [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/edge/auth/github/start) · [Builder ($29/mo)](https://chronovm.com/builder)
 - [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

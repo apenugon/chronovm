@@ -17,7 +17,7 @@
         "url": "https://chronovm.com/docs/mcp"
     },
     "info": {
-        "description": "Hardware KVM MicroVMs + Tier-0 ChronoWasm built for Parallel Agent Swarms (self-measured on AWS bare-metal Zen 5 using ComputeSDK open harnesses: #1 worldwide Burst TTI-10 99.93 [41.4 ms], #1 OCI Boot TTI 99.80+ [22-26 ms], #1 FS-IO [fsync] 96.13 [309 ms], #1 CPU-Burst 93.98, #1 AWS DAX 32.08 s, 28/28 Conformance PASS in 3.74 s): ~2.75 ms live SMP Merkle forks, ~50 ms 3-way ChronoFS merge, zero-reboot live vCPU + virtio-balloon RAM scaling (up to 32 vCPU / 64 GiB SMP), $0/hr ChronoGate HITL freeze, Split-TCB standard-rustc Edge + PostgreSQL 16 FORCE RLS (26 tables) + Open-Proof AnTT verification (https://github.com/apenugon/chronovm/tree/main/proofs), Streamable HTTP MCP (15 annotated tools, 5 prompts, 13 resources), 1-click GitHub OAuth Free Starter ($5 credit: https://chronovm.com/edge/auth/github/start), Builder ($29/mo w/ $30 credit: https://chronovm.com/builder), and Pro ($149/mo w/ $150 credit: https://chronovm.com/pro).",
+        "description": "The fastest Linux microVM cloud for parallel agent swarms \u2014 bare-metal AMD Zen 5 KVM MicroVMs + Tier-0 ChronoWasm. Independent Microsoft GitHub-hosted public proof (https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single TTI (5/5), 51.69 ms 10x burst, 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP in 60.53 ms, 6/6 conformance PASS (self-measured ComputeSDK: #1 Burst TTI-10 99.93, #1 OCI Boot 99.80+, #1 FS-IO [fsync] 96.13, #1 CPU-Burst 93.98, #1 AWS DAX 32.08 s, 28/28 PASS). Streamable HTTP MCP (15 tools, 5 prompts, 30 resources), Free Starter ($5 credit via GitHub OAuth: https://chronovm.com/edge/auth/github/start), Builder ($29/mo: https://chronovm.com/builder), Pro ($149/mo: https://chronovm.com/pro), and Founding Swarm Partners ($500 free Pro: https://chronovm.com/partners).",
         "title": "ChronoVM Production Multi-Tenant Edge API",
         "version": "0.5.0"
     },
@@ -711,10 +711,10 @@
         },
         "/mcp": {
             "get": {
-                "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.2, Glama Verified Connector)"
+                "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.3, Glama Verified Connector)"
             },
             "post": {
-                "summary": "Public & Bearer-authenticated Streamable HTTP MCP endpoint (15 MCP 2025-03-26 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 5 Agent Swarm prompts, 13 live chronovm:// resources)"
+                "summary": "Public & Bearer-authenticated Streamable HTTP MCP endpoint (15 MCP 2025-03-26 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 5 Agent Swarm prompts, 23 live chronovm:// resources)"
             }
         },
         "/openapi.json": {

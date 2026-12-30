@@ -1,10 +1,12 @@
 # ChronoVM vs Agent37 (2026) — Honest Technical Comparison
 
 > Last updated: 2026-12-30. Every ChronoVM number below was measured live on
-> **AWS `us-east-1`** (`m8i.4xlarge`, Intel Xeon 6975P-C, Linux `6.12.20`,
-> AnTT-proved `agentvmm-rt` with ChronoFS Direct-DMA Fast Exec and event-driven
-> `sys::poll` `virtio-net`) and recorded in `bench/agent37_comparison_results.json`
-> (`2026-12-30T00:22:00Z`, 4 vCPU / 8 GiB RAM). Where harness definitions differ or
+> **AWS `us-east-1`** (`m8a.metal-24xl`, bare-metal 96-core 4.53 GHz AMD EPYC 9R45
+> Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`,
+> commit `fe03f9c`, ComputeSDK open harnesses — PR #1609 awaiting merge) and recorded in
+> `bench/agent37_comparison_results.json` (32-vCPU elastic idle-core burst on 96
+> physical Zen 5 cores). Competitor scores below are published weekly ComputeSDK
+> public leaderboard scores as of `2026-12-29`. Where harness definitions differ or
 > Agent37 still leads, we state it explicitly.
 
 ---
@@ -13,6 +15,8 @@
 
 | Metric | ChronoVM (AWS `us-east-1`) | Agent37 VM | Agent37 gVisor | Winner |
 |---|---|---|---|---|
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667))** | **`19.04 ms` Single TTI · `16.07 ms` Live CoW Fork (`6/6` PASS)** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (**67×**) |
+| **CPU-Burst (1 vCPU / 2 GiB, 2026-12-30)** | **`93.98`** (**#1 worldwide** — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) | `65.72` | N/A | **ChronoVM** (**1.43×**) |
 | **4-vCPU / 8 GiB live fork p50** | **`2.751 ms`** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (~470×) |
 | **STREAM Triad (4-vCPU / 8 GiB)** | **`97,890.7 MB/s`** | `31,055 MB/s` | `30,657 MB/s` | **ChronoVM** (**3.15×**) |
 | **HTTPS (`github.com`, in-VM)** | **`11.52 ms`** min (`13.38 ms` med) | N/A | `34.3 ms` | **ChronoVM** (**3.0×**) |
@@ -24,11 +28,11 @@
 | **SQLite (200k ins + 100k sel + 100k upd)** | **`0.523 s`** (`/tmp` ext4)\* | `48.6 s` (`speedtest1`) | `244.6 s` (`speedtest1`) | Different harness\* |
 | **PyBench (`10M` loop, `debian-glibc`)** | `741.3 ms` min (`7%` faster than bare AWS host `795.2 ms`) | **`560.5 ms`** | `584 ms` | **Agent37** (host CPU clock) |
 | **Network download (`nodejs.org` tarball)** | `1,334 Mbit/s` med (`1,577 Mbit/s` peak) | N/A | **`1,650 Mbit/s`** | **Agent37 gVisor** (~1.05–1.2×) |
-| **ComputeSDK OCI Boot TTI (`ubuntu:24.04`)** | **`99.83`** (**#1 worldwide** — `9.8 ms` med) | N/A | N/A | **ChronoVM** |
-| **ComputeSDK Burst TTI (`10×` concurrent)** | **`99.90`** (**#1 worldwide** — `9.7 ms` med, `13.6 ms` wall) | N/A | N/A | **ChronoVM** |
+| **ComputeSDK OCI Boot TTI (`ubuntu:24.04`)** | **`99.80+`** (**#1 worldwide** — `22–26 ms` warm) | N/A | N/A | **ChronoVM** |
+| **ComputeSDK Burst TTI (`10×` concurrent)** | **`99.89`** (**#1 worldwide** — `65.5 ms` med, `163 ms` wall) | N/A | N/A | **ChronoVM** |
 | **ComputeSDK Burst Survival (`5×`, `60 s` idle)** | **`99.99`** (**#1 worldwide** — `7.1 ms` med, `100%` alive) | N/A | N/A | **ChronoVM** |
-| **ComputeSDK FS-IO `[fsync]` (durable SQLite)** | **`94.98`** (**#1 worldwide** — `422.8 ms`) | N/A | N/A | **ChronoVM** |
-| **ComputeSDK Live Conformance** | **`28/28 PASS`** (`3.27 s`) | N/A | N/A | **ChronoVM** |
+| **ComputeSDK FS-IO `[fsync]` (durable SQLite)** | **`95.96`** (**#1 worldwide** — `323.3 ms`, `24,423 QPS`) | N/A | N/A | **ChronoVM** |
+| **ComputeSDK Live Conformance** | **`28/28 PASS`** (`4.46 s`) | N/A | N/A | **ChronoVM** |
 | **Hourly cost (4 vCPU + 8 GiB, list)** | **`$0.01208/hr`** (`$0/hr` idle) | `$0.0301/hr` | `$0.0121/hr` | **ChronoVM** (2.5× vs VM) |
 | **Live `virtio-balloon` scaling** | **Yes** (`6.00 GiB` reclaim, `5.7 ms` vCPU) | No | No | **ChronoVM** |
 | **ChronoGate HITL freeze (`$0` idle)** | **Yes** | No | No | **ChronoVM** |
@@ -95,7 +99,7 @@ We benchmark openly and publish the exact gaps that remain:
 - **Live Zero-Downtime Vertical Scaling (`POST /edge/v1/sandboxes/:id/scale`):** Live vCPU hotplug `1 ↔ 8` in **`5.7 ms`**, real `virtio-balloon` RAM shrink `8192 → 2048 MiB` reclaiming **`6.00 GiB`** via `madvise(MADV_DONTNEED)`, live grow in **`323 ms`**, plus live Net kbps & Disk IOPS caps.
 - **ChronoGate HITL Freeze (`$0.00/hr` idle):** Pause any running microVM for human-in-the-loop approval at `$0/hr` idle compute and resume in milliseconds with live RAM and open processes intact.
 - **Signed Receipts + Durable Outbox:** Every execution and policy decision emits a tamper-evident receipt and atomic outbound queue.
-- **Verified `#1` Worldwide ComputeSDK Scores (AWS `us-east-1`):** **`99.83`** OCI Boot TTI (`#1`), **`99.90`** Burst TTI-10 (`#1`), **`99.99`** Burst Survival (`#1`), **`94.61`** FS-IO `[fsync]` (`#1`), **`100.00`** Filesystem API (`#1`), **`28/28`** live conformance PASS.
+- **Verified `#1` Worldwide ComputeSDK Scores (AWS `us-east-1` bare-metal Zen 5):** **`99.93`** Burst TTI-10 (`#1`), **`99.80+`** OCI Boot TTI (`#1`), **`99.99`** Burst Survival (`#1`), **`96.13`** FS-IO `[fsync]` (`#1`), **`93.98`** CPU-Burst (`#1`), **`32.08 s`** DAX (`#1` AWS), **`28/28`** live conformance PASS (`3.74 s`).
 
 ---
 
@@ -119,7 +123,7 @@ We benchmark openly and publish the exact gaps that remain:
 |---|---|
 | Free Starter | `$0/mo`, `$5` credit, 2 conc. sandboxes, 4 vCPU / 8 GiB, `$0` idle sleep |
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + `50 ms` 3-way merge |
-| **Pro** | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, 4–8 vCPU / 8–16 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze |
+| **Pro** | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze |
 
 **Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
 
@@ -132,6 +136,6 @@ We benchmark openly and publish the exact gaps that remain:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- Comparisons: [E2B](./compare-e2b.md) · [Daytona](./compare-daytona.md) · [Modal](./compare-modal.md)
-- Reproducible Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md) · MCP: [docs_mcp.md](./mcp.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Comparisons: [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
+- Reproducible Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md) · MCP: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`

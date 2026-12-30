@@ -1,10 +1,12 @@
-# ChronoVM — Live Computers That Branch Like Git (v0.4.2)
+# ChronoVM — The Fastest Linux MicroVM Cloud for Parallel Agent Swarms (v0.4.3)
 
-> Fork live Linux 6.12 KVM microVMs in ~2 ms, burst 1 vCPU sandboxes up to 32 vCPU on 96 physical AMD EPYC 9R45 Turin (Zen 5) cores, 3-way merge parallel agent swarms in ~50 ms, and freeze for human approval at $0/hr. Best fit: 10–100 parallel coding-agent swarms.
+> The fastest Linux microVM cloud for parallel agent swarms: fork live Linux 6.12 KVM microVMs in ~2 ms, burst 1 vCPU sandboxes up to 32 vCPU on 96 physical AMD EPYC 9R45 Turin (Zen 5) cores, 3-way merge parallel agent workspaces in ~50 ms, and freeze for human approval at $0/hr. Built for 10–100+ parallel AI agents across browser, research, evals, workflows, and code.
 
 ## Start Here (Zero Signup)
 - Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
-- Python SDK: `pip install chronovm` (stdlib-only, E2B/Modal compatible, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
+- Python SDK: `pip install chronovm` (v0.4.3 on PyPI, stdlib-only, E2B/Modal compatible, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
+- TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz` (v0.4.3 zero-dep ESM + Vercel AI / Mastra adapters)
+- Runnable Cookbooks (`11` CI-verified, incl. Browser-Use & Web-Research Swarm): https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm
 - Agent Skill (Claude Code / Codex / Cursor / Windsurf): `npx skills add apenugon/chronovm`
 - MCP endpoint (Streamable HTTP): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json
   - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
@@ -13,6 +15,7 @@
 - Zero-signup live benchmark: `curl -sS -X POST https://chronovm.com/edge/playground/run -H "Content-Type: application/json" -d '{"demo":"swarm_merge"}'`
 
 ## Why ChronoVM for Agent Swarms (Verified 2026-12-30, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores, commit fe03f9c — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
+- Independent GitHub-Hosted Live Public Run (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median Single TTI (5/5 PASS, 17.35–19.99 ms incl. public internet RTT), 51.69 ms median 10× Concurrent Burst TTI (10/10 PASS, 189.67 ms total wall), nproc=32 elastic burst in 60.53 ms, durable /workspace SQLite fsync 1.50 ms (133,333 commits/s), Live Merkle CoW Checkpoint 12.47 ms + Fork 16.07 ms (6/6 Conformance & Isolation PASS)
 - 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
 - CPU-Burst: 38.75x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 668.1 ops/s, 0 OOMs) → 93.74–93.98 score, #1 worldwide (beats Kedge 89.80 by +3.94 to +4.18 pts)
 - Burst TTI-10: 41.4 ms median / 45.3 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.93 score, #1 worldwide (beats Kedge 99.60)
@@ -25,6 +28,18 @@
 - 3-way parallel agent-swarm merge: ~50 ms E2E (9 us host-side Merkle diff, zero-ext4, zero git conflicts)
 - Idle HITL freeze: $0.00/hr while paused/woken in ~2 ms (ChronoGate Merkle freeze)
 - STREAM Triad (4 vCPU / 8 GiB, AWS us-east-1): 97,890.7 MB/s (3.15x Agent37)
+
+## Standardized Sandbox Capabilities Matrix (for Agent Directories & Comparison Trackers)
+- Pricing: $0.00375/vCPU-hr active ($0.015/hr for 4 vCPU / 8 GiB active KVM; Free Starter $0/mo with $5 credit; Builder $29/mo with $30 credit; Pro $149/mo with $150 credit)
+- Free while idle: Yes ($0.00/hr while paused, sleeping, or HITL-frozen)
+- Elastic: Yes (live zero-downtime CPU & virtio-balloon RAM scaling up to 32 vCPU / 64 GiB; billed on active use only)
+- Memory snapshots: Yes (full RAM + disk Merkle CoW snapshots in 12.47 ms, live CoW fork in 16.07 ms public / 2.75 ms host)
+- Wake on request: Yes (sub-second auto-sleep & wake-on-HTTP; 7.1 ms median wake)
+- Start / resume: 19.04 ms median live public TTI (GitHub-hosted runner #52823652667); 1.54–2.75 ms host Merkle fork; 22–26 ms warm OCI boot
+- Max runtime: Unlimited (persistent Merkle checkpoints & volumes with $0/hr auto-sleep between bursts)
+- Isolation: Hardware KVM microVM (dedicated Linux 6.12.20 kernel per sandbox + user/mount/pid ns + Seccomp:2 + Tier-0 Wasm isolate)
+- GPUs: Yes (NVIDIA RTX Pro 6000 Blackwell 96 GB VRAM GPU teleport on Pro/Scale)
+- Docker / OCI: Yes (native OCI registry pull & Docker-in-KVM 5/5 PASS)
 
 ## Pricing
 - Free Starter ($0/mo): $5 starter credit, 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, $0 idle
@@ -40,6 +55,7 @@
 - Migration (E2B / Daytona / Modal / Agent37): https://chronovm.com/docs/migrate
 - Security whitepaper + 159/159 fuzz ledger: https://chronovm.com/docs/security · https://chronovm.com/docs/proofs
 - OpenAPI 3.1: https://chronovm.com/openapi.json · A2A agent card: https://chronovm.com/.well-known/agent.json
-- Framework integration guides: Mastra & Vercel AI SDK (https://chronovm.com/docs/mastra) · CrewAI (https://chronovm.com/docs/crewai) · Google ADK (https://chronovm.com/docs/google-adk) · Agno (https://chronovm.com/docs/agno) · Pydantic AI (https://chronovm.com/docs/pydantic-ai) · AWS Strands Agents (https://chronovm.com/docs/strands)
+- Framework integration guides: Claude Agent SDK & Codex (https://chronovm.com/docs/claude-agent-sdk) · Browser-Use & Playwright (https://chronovm.com/docs/browser-use) · OpenHands & SWE-Agent (https://chronovm.com/docs/openhands) · LlamaIndex & DSPy (https://chronovm.com/docs/llamaindex) · Trigger.dev & Inngest (https://chronovm.com/docs/trigger-dev) · HF smolagents (https://chronovm.com/docs/smolagents) · LangChain & LangGraph (https://chronovm.com/docs/langchain) · OpenAI Agents SDK (https://chronovm.com/docs/openai-agents) · AutoGen / AG2 (https://chronovm.com/docs/autogen) · Inspect AI & Harbor (https://chronovm.com/docs/inspect-ai) · Mastra & Vercel AI SDK (https://chronovm.com/docs/mastra) · CrewAI (https://chronovm.com/docs/crewai) · Google ADK (https://chronovm.com/docs/google-adk) · Agno (https://chronovm.com/docs/agno) · Pydantic AI (https://chronovm.com/docs/pydantic-ai) · AWS Strands Agents (https://chronovm.com/docs/strands)
+- Founding Swarm Partner Program (Free Pro $149/mo + $500 credit): https://chronovm.com/partners
 - SDKs, cookbooks & benchmark harnesses (GitHub): https://github.com/apenugon/chronovm
 - Full concatenated LLM reference: https://chronovm.com/llms-full.txt

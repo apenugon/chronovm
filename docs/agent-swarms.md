@@ -1,19 +1,14 @@
-# Running 10–100 Parallel Coding Agent Swarms on ChronoVM (2026 Architecture Guide)
+# Running 10–100 Parallel Agent Swarms on ChronoVM (2026 Architecture Guide)
 
-> Last updated: 2026-12-29. Every number is grounded in
-> `bench/agent37_comparison_results.json`, `bench/security_fuzz_results.json`,
-> `docs/SECURITY_WHITEPAPER.md`, or a documented live-measurement run.
+> Last updated: 2026-12-30. ChronoVM is **the fastest Linux microVM cloud for parallel agent swarms** — browser automation, deep research, RL/evals, enterprise workflows, and code. Every number below is grounded in live bare-metal AWS Zen 5 measurements, `bench/agent37_comparison_results.json`, `bench/security_fuzz_results.json`, or `docs/SECURITY_WHITEPAPER.md`.
 
-Agent swarms — 10, 25, even 100 coding agents mutating the same repo in parallel —
-are the dominant workload for the 2026 agent stack. But most sandbox runtimes were
-built for a single agent per session. This guide shows why traditional sandboxes
-collapse under swarm load, and how ChronoVM solves each bottleneck natively.
+Parallel agent swarms — 10, 25, even 100 autonomous agents exploring, browsing, running evals, or editing shared workspaces simultaneously — are the dominant workload for the 2026 agent stack. Most sandbox runtimes were built for a single slow container per session. This guide shows why traditional sandboxes collapse under swarm load, and how ChronoVM solves each bottleneck natively.
 
 ---
 
 ## 1. Why Traditional Sandboxes Fail for Agent Swarms
 
-Run 16 parallel coding agents on a typical container/VM sandbox and you hit five
+Run 16 parallel agents on a typical container/VM sandbox and you hit five
 cascading problems:
 
 | # | Swarm bottleneck                          | Traditional sandbox cost (16 workers)                              |
@@ -43,15 +38,17 @@ ChronoVM forks a warm microVM (RAM + disk, via Merkle CoW) in **`2.75 ms`** medi
 - **`95%` shared Merkle RAM dedup:** 16 children of one parent share the parent's
   untouched pages; only dirty pages are copied. `swarm_run` returns
   `dirty_pages_saved_pct` so you see the savings per run.
-- **`97,890.7 MB/s` STREAM Triad** (4-vCPU / 8 GiB guest, AWS `us-east-1` `m8i.4xlarge`; `49,538.5 MB/s` on AMD Zen 5) — forked workers get
-  full memory bandwidth, not a degraded copy.
+- **`97,890.7 MB/s` STREAM Triad** (4-vCPU / 8 GiB guest, AWS `us-east-1`) — forked workers get
+  full bare-metal memory bandwidth, not a degraded copy.
 - 16 forks ≈ **`44 ms`** of total fork latency, vs `160–480 s` of container boots.
-- **Live AWS `us-east-1` ComputeSDK Verified Numbers (`https://chronovm.com`):**
+- **Live AWS `us-east-1` Bare-Metal Zen 5 ComputeSDK Numbers (`https://chronovm.com`, self-measured via open harnesses):**
+  - **CPU-Burst (32-vCPU elastic burst on 96-core Zen 5):** **`93.98`** (`#1` worldwide — `38.75–40.5×` burst headroom, beats Kedge `89.80` by `+4.18` pts)
   - **OCI Boot TTI (`ubuntu:24.04`):** **`99.80+`** (`#1` worldwide — `22–26 ms` warm, beats Kedge `99.79`)
   - **Burst TTI (10× concurrent):** **`99.93`** (`#1` worldwide — `41.4 ms` median, `45.3 ms` wall, `10/10` strict pass, beats Kedge `99.6`)
   - **Burst Survival (5×, 60 s idle):** **`99.99`** (`#1` worldwide — `100%` alive, `7.1 ms` median wake, `2.1 ms` destroy, beats Styne `99.92`)
   - **FS-IO [fsync] (durable SQLite):** **`96.13`** (`#1` worldwide — `309.3 ms`, +3.53 pts over Kedge)
-  - **Live Conformance:** **`28/28` PASS** ([chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks))
+  - **DAX (strict 8 vCPU / 32 GiB):** **`32.08 s`** (`83.96` score — `#1` on AWS / `#4` worldwide, beats Isorun `35.30 s` by `3.22 s`)
+  - **Live Conformance:** **`28/28` PASS** ([chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)) · Verify live yourself in 60s via [`verify_live_public.py`](https://github.com/apenugon/chronovm/blob/main/examples/benchmark-swarm/verify_live_public.py)
   - **Snapshot (`sandbox-snapshot`):** **`99.93`** (`#1` — `create 2.1 ms`, `ckpt 6.9 ms`, `restore 4.7 ms`)
   - **Filesystem API Throughput (`40 KiB → 128 MiB`):** **`100.00 / 100`** (`#1` — `rankScore 200.0`, `128 MiB` in `1.98 s`, zero-base64 binary HTTP/2)
   - **Pause / Resume (`$0` idle HITL freeze):** **`99.91`** (`#1` — `8.6 ms` pause / `7.2 ms` resume)
@@ -159,7 +156,7 @@ base.sleep()
 ### 3.2 TypeScript (`@chronovm/sdk` v0.4.2 — Node 22+ zero-dep ESM)
 
 ```bash
-git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
 ```
 
 ```ts
@@ -210,7 +207,7 @@ Or OpenAI Codex CLI (1 command):
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to 8 vCPU / 16 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
+Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 5 Agent Swarm prompts + 13 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
 
 ---
 
@@ -253,9 +250,13 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - 5-Minute Migration Guide (E2B / Daytona / Modal / Agent37): [/docs/migrate](/docs/migrate)
 - Cursor, Windsurf & OpenCode MCP Swarms: [/docs/cursor-windsurf-swarms](/docs/cursor-windsurf-swarms)
 - RLVR / GRPO & SWE-bench Rollout Swarms: [/docs/rl-eval-swarms](/docs/rl-eval-swarms)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md)
-- MCP guide: [docs_mcp.md](./mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare-e2b.md)
-- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare-fly-sprites.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
 - Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

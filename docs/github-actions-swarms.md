@@ -101,7 +101,7 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 ## 4. Economics: Replace `$600+/mo` in CI Runners with `$149/mo` Pro
 
 - **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit):**
-  - 32 concurrent sandboxes, `4–8 vCPU / 8–16 GiB` live SMP forks, live zero-reboot `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, `$0/hr` HITL freeze, and Blackwell GPU teleport.
+  - 32 concurrent sandboxes, `up to 32 vCPU / 64 GiB` live SMP forks, live zero-reboot `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, `$0/hr` HITL freeze, and Blackwell GPU teleport.
   - Running **16 parallel 4-vCPU workers × 25 PR swarms/day** (2,000 active worker-hrs/mo) consumes only **`$30` of your `$150` included credit** -> **`$149/mo` flat** vs **`$403–$1,600+/mo`** on unshared 4-vCPU cloud sandboxes or larger CI runners (**63–91% cheaper**).
 
 ### Free & Builder Tiers for Smaller PR Swarms
@@ -130,3 +130,7 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 - **Connect Claude Code / Cursor / Windsurf via MCP:** [/docs/mcp](/docs/mcp)
 - **Runnable Cookbook #10 (`pr_swarm.py` + `chronovm-pr-swarm.yml`):** [examples/github-actions-pr-swarm](https://github.com/apenugon/chronovm/tree/main/examples/github-actions-pr-swarm)
 - **Inspect All 10 CI-Verified Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

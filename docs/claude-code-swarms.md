@@ -219,7 +219,7 @@ Full live conformance: **28/28 PASS** — [chronovm.com/docs/benchmarks](https:/
 
 ### Pro ($149/mo — Most Popular)
 - **$150/mo included credit**, 32 concurrent sandboxes
-- Up to 8 vCPU / 16 GiB SMP: Full compilers, GPU training, native tools.
+- Up to up to 32 vCPU / 64 GiB SMP: Full compilers, GPU training, native tools.
 - Live dynamic scaling: Hotplug vCPU/RAM, no reboot.
 - **16-worker swarms** with 50 ms merge.
 - **Blackwell GPU teleport:** Fork CPU sandboxes onto Blackwell GPU nodes on demand.
@@ -264,3 +264,7 @@ openai_kit.dispatch("chronovm_exec", {"vm_id": workers[0].vm_id, "cmd": "nproc &
 ```
 
 See runnable cookbooks in [`apenugon/chronovm/examples`](https://github.com/apenugon/chronovm/tree/main/examples).
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

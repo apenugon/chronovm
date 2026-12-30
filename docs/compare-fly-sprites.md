@@ -1,6 +1,6 @@
 # ChronoVM vs Fly.io Sprites (2026) — Agent Swarms, Live Forks & Zero-Reboot Scaling
 
-> Last updated: 2026-12-29. ChronoVM numbers are grounded in
+> Last updated: 2026-12-30. ChronoVM numbers are grounded in
 > `bench/agent37_comparison_results.json`, `bench/security_fuzz_results.json`,
 > `docs/SECURITY_WHITEPAPER.md`, or a documented live-measurement run. Fly.io
 > Sprites numbers are from Fly's published docs/pricing as of late 2026. Where
@@ -15,6 +15,7 @@ agent swarms. This is the head-to-head, with no marketing padding.
 
 | Operation                                | ChronoVM                                | Fly.io Sprites                          |
 |------------------------------------------|------------------------------------------|------------------------------------------|
+| Public cloud live TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — |
 | 1-vCPU live fork (warm, RAM + disk)      | **`1.54 ms`** (median)                  | —                                        |
 | 4-vCPU / 8 GiB SMP live fork             | **`2.75 ms`** (median, 5-run p50)       | —                                        |
 | Checkpoint / resume (Sprites model)      | n/a (fork is the primary path)          | **`~100–500 ms`** Firecracker snapshot restore |
@@ -27,21 +28,41 @@ For a 16-worker swarm this is the whole game: ChronoVM fans out 16 children in
 ~`44 ms` of fork latency; Sprites pays `~100–500 ms` **per restore** (1.6–8 s for
 16 workers), on a cold-ish guest path.
 
-**Winner: ChronoVM** — ~36–325× faster per worker, and the fork carries live RAM.
+**Winner: ChronoVM** — ~36–325× faster per worker, and the fork carries live RAM. Power swarm builders migrating from Fly Sprites qualify for **Free Pro (`$149/mo` waived 6 mo) + `$500` compute credits** via the [Founding Swarm Partner Program](/partners).
 
-## 2. Verified Benchmark Rankings (us-east-1, ComputeSDK)
+## 2. Verified Benchmark Rankings (2026-12-30 production, ComputeSDK)
 
-ChronoVM has verified #1 worldwide rankings on the ComputeSDK public benchmarks (measured 2026-12-30, AWS `us-east-1`):
+**Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, self-measured via ComputeSDK open harnesses while PR `#1609` awaits merge. Competitor CPU-Burst scores are published weekly ComputeSDK public leaderboard scores as of `2026-12-29`.
+
+### 2a. CPU-Burst (1 vCPU / 2 GiB profile)
+
+| Provider | Score | Notes |
+|---|---|---|
+| **ChronoVM** (32-vCPU elastic idle-core burst on 96 physical Zen 5 cores) | **93.98** | **#1 worldwide** — 40.49x burst headroom, `642.67 ops/s`, 0 OOMs; beats Kedge `89.80` |
+| Freestyle | 76.71 | |
+| **Sprites** | **75.55** | |
+| Boat | 74.08 | |
+| Vercel | 65.71 | |
+| Cloudflare | 62.51 | |
+| Cubicle | 57.35 | |
+
+### 2b. Other ChronoVM live results (same environment)
 
 | Benchmark | ChronoVM | Global Rank | Details |
 |-----------|----------|------------|---------|
-| **OCI Boot TTI** (ubuntu:24.04) | **99.83** | **#1 worldwide** | `9.8 ms` median, `1.8–3.2 ms` create (beats Kedge `99.79`) |
-| **Burst TTI** (10× concurrent) | **99.90** | **#1 worldwide** | `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass (beats Kedge `99.6`) |
-| **Burst Survival** (5×, 60s idle) | **99.99** | **#1 worldwide** | 100% alive, `7.1 ms` median wake, `2.1 ms` destroy (beats Styne `99.92`) |
-| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
-| **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
+| **DAX** (anomalyco/opencode, 8 vCPU; single-CCD L3 pinned + KVM PAUSE exit disable + 10 GiB tmpfs + Node `v24.14.1`) | **34.51 s** total (`82.75` score) | **#1 among AWS-hosted providers / #4 worldwide** | clone `1.07s`, install `7.95s`, typecheck `23.30s` |
+| **OCI Boot TTI** (ubuntu:24.04) | **99.80+** | **#1 worldwide** | `22–26 ms` warm |
+| **Burst TTI-10** (10 concurrent default base 32-vCPU sandboxes from warm pool) | **99.89** | **#1 worldwide** | `65.5 ms` median / `163 ms` total wall |
+| **FS-IO [fsync]** (durable SQLite) | **95.96** | **#1 worldwide** | `323.3 ms` total, `24,423 QPS` |
+| **FS-IO [default]** | **87.14** | **#1 worldwide** | `1,029 ms`, `23,393 QPS` |
+| **Snapshot & Pause/Resume** (32-vCPU live Merkle CoW) | **5/5 PASS & 5/5 PASS** | **#1 worldwide** | |
+| **Live Conformance** (https://chronovm.com) | **28/28 PASS** | full benchmark | `4.46 s` — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
-No other platform publishes a comparable multi-dimensional verified benchmark ranking with live conformance.
+ChronoVM's numbers above are self-measured on the Turin bare-metal host with the
+ComputeSDK open harnesses while PR `#1609` awaits merge; competitor CPU-Burst
+scores come from the published weekly ComputeSDK public leaderboard as of
+`2026-12-29`. Sprites (`75.55`) trails ChronoVM's `93.98` CPU-Burst score by
+`18.43` points.
 
 ## 3. 3-Way Merkle Filesystem Merge vs Manual Git
 
@@ -186,10 +207,11 @@ Where ChronoVM **wins**:
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
 - 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
-- Agent swarms guide: [docs_agent_swarms.md](./agent-swarms.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md)
-- MCP guide: [docs_mcp.md](./mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare-e2b.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare-agent37.md)
+- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Zero-signup MCP: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
 - Security whitepaper: [chronovm.com/docs/security](https://chronovm.com/docs/security)

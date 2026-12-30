@@ -1,8 +1,25 @@
 # ChronoVM vs Modal (2026) — Honest Technical Comparison
 
-> Last updated: 2026-12-29. Grounded in `bench/agent37_comparison_results.json`,
+> Last updated: 2026-12-30. Grounded in `bench/agent37_comparison_results.json`,
 > `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, and documented
 > live-measurement runs. Where Modal wins, we say so.
+
+---
+
+## 2026-12-30 Production Benchmark Update
+
+**Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
+
+**Key Results:**
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** **`19.04 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`51.69 ms`** median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · **`12.47 ms`** Live Merkle CoW Checkpoint · **`16.07 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`
+- **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs Modal `73.76`
+- **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs Modal `41.80 s` (`79.10`)
+- **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
+- **OCI Boot TTI (`ubuntu:24.04`):** ChronoVM `22–26 ms` warm (`99.80+`, #1 worldwide)
+- **FS-IO [fsync] (SQLite synchronous=FULL):** ChronoVM `309.3 ms` total (`96.13`, #1 worldwide); [default]: `1,000.0 ms` (`87.50`, #1 worldwide)
+- **Snapshot & Pause/Resume (32-vCPU live Merkle CoW):** 5/5 PASS & 5/5 PASS (#1 worldwide)
+- **ComputeSDK Conformance:** `28/28 PASS` in `3.74 s` (live https://chronovm.com)
+- **Migrating a Swarm from Modal?** Power builders qualify for **Free Pro (`$149/mo` waived 6 mo) + `$500` compute & Blackwell GPU credits** via the [Founding Swarm Partner Program](/partners).
 
 ---
 
@@ -13,17 +30,17 @@
 | Isolation              | **Hardware KVM** (Pure-Rattle) + full Linux rootfs    | **gVisor** serverless functions               | **ChronoVM**    |
 | Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~100-500 ms` (gVisor snapshot)               | **ChronoVM**    |
 | Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A                               | **ChronoVM (`#1`)** |
-| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
-| OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, `1.8-3.2 ms` create)**   | N/A                                           | **ChronoVM (`#1`)** |
-| Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A            | **ChronoVM (`#1`)** |
-| ComputeSDK Live Conformance | **`28/28 PASS`**                             | N/A                                           | **ChronoVM**    |
+| FS-IO [fsync] (durable SQLite) | **`96.13` (#1 worldwide — `309.3 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
+| OCI Boot TTI (`ubuntu:24.04`) | **`99.80+` (#1 worldwide — `22–26 ms` warm)**   | N/A                                           | **ChronoVM (`#1`)** |
+| Burst TTI (10× concurrent) | **`99.93` (#1 worldwide — `41.4 ms` med, `45.3 ms` wall)** | N/A            | **ChronoVM (`#1`)** |
+| ComputeSDK Live Conformance | **`28/28 PASS` (`3.74 s`)**                             | N/A                                           | **ChronoVM**    |
 | Filesystem             | **ChronoFS** (Merkle CoW, zero-ext4, full Linux)      | gVisor filesystem (function-scoped)           | **ChronoVM**    |
 | 3-way swarm merge      | **Yes** (~`50 ms` E2E)                                | No                                            | **ChronoVM**    |
 | GPU support            | **Blackwell GPU teleport** (Pro)                      | **GPU functions** (A100, H100)                | Tie             |
 | Live zero-downtime scale | **Yes** (`5.7 ms` vCPU hotplug, `6.00 GiB` RAM reclaim) | No (cold start)                              | **ChronoVM**    |
 | Pricing (Pro)          | **`$149/mo`**, `$150` credit                          | **`$250/mo`**                                 | **ChronoVM**    |
 | Serverless simplicity  | Requires SDK setup                                    | **`@app.function()` decorator**, zero setup   | **Modal**       |
-| Python ecosystem       | Python SDK v0.4.0 (newer)                             | **Mature Python SDK**, larger community       | **Modal**       |
+| Python ecosystem       | Python SDK v0.4.2 (newer)                             | **Mature Python SDK**, larger community       | **Modal**       |
 | Cold start             | `2.751 ms` fork                                       | `~100-500 ms` (gVisor)                        | **ChronoVM**    |
 | Idle cost              | **`$0`** (ChronoGate freeze)                          | Pay-per-second while idle                     | **ChronoVM**    |
 
@@ -167,7 +184,7 @@ Where ChronoVM **loses** to Modal today:
 1. **Serverless simplicity.** Modal's `@app.function()` decorator is zero-config.
    ChronoVM requires SDK setup and sandbox management.
 2. **Python maturity.** Modal's Python SDK is more mature, larger community, more
-   examples. ChronoVM's Python SDK (v0.4.0) is newer.
+   examples. ChronoVM's Python SDK (v0.4.2) is newer.
 3. **GPU maturity.** Modal's GPU functions (A100, H100) are mature and well-documented.
    ChronoVM's Blackwell GPU teleport is newer.
 4. **Cold-start ecosystem.** Modal has a larger ecosystem of pre-warmed functions,
@@ -193,9 +210,9 @@ Where ChronoVM **wins**:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- Comparison: E2B — [compare_e2b.md](./compare-e2b.md)
-- Comparison: Daytona — [compare_daytona.md](./compare-daytona.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare-agent37.md)
-- Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md)
-- MCP: [docs_mcp.md](./mcp.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)

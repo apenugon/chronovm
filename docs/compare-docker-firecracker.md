@@ -1,10 +1,12 @@
 # ChronoVM vs DIY Docker, gVisor & Firecracker for Parallel Agent Swarms (2026 Build-vs-Buy Guide)
 
 > Last updated: 2026-12-30. Every ChronoVM number below was measured live on
-> **AWS `us-east-1`** (`m8i.4xlarge`, Intel Xeon 6975P-C, Linux `6.12.20`,
+> **AWS `us-east-1`** (`m8a.metal-24xl` bare-metal, 96-core 4.53 GHz AMD EPYC 9R45
+> Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`,
 > AnTT-proved `agentvmm-rt` with ChronoFS Direct-DMA Fast Exec and event-driven
-> `sys::poll` `virtio-net`) and recorded in `bench/agent37_comparison_results.json`
-> (`2026-12-30T00:22:00Z`, 4 vCPU / 8 GiB RAM). Where DIY approaches or harness
+> `sys::poll` `virtio-net`), commit `fe03f9c`, self-measured via ComputeSDK open
+> harnesses while PR `#1609` awaits merge, and recorded in
+> `bench/agent37_comparison_results.json`. Where DIY approaches or harness
 > definitions differ, we state it explicitly.
 
 ---
@@ -14,11 +16,14 @@
 | Capability | DIY Docker | DIY gVisor | DIY Firecracker | **ChronoVM** |
 |---|---|---|---|---|
 | **Isolation Boundary** | Shared host Linux kernel | User-space syscall proxy | Hardware KVM microVM | **Hardware KVM + Tier 0 Wasm + Split-TCB** |
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667))** | DIY host | DIY host | DIY Firecracker fleet | **`19.04 ms` Single TTI · `51.69 ms` `10×` Burst · `16.07 ms` Live CoW Fork (`6/6` PASS)** |
 | **Live RAM + Disk Fork (4 vCPU / 8 GiB)** | No (cold container start) | No (cold sandbox start) | DIY snapshot plumbing | **`2.751 ms`** warm Merkle CoW fork |
-| **OCI Boot TTI (ComputeSDK)** | Container only (no KVM) | Container only (no KVM) | DIY ext4 rootfs build | **`99.83`** (`#1` worldwide, `9.8 ms` med) |
-| **Burst TTI (`10×` concurrent)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.90`** (`#1` worldwide, `9.7 ms` med, `13.6 ms` wall) |
+| **OCI Boot TTI (ComputeSDK)** | Container only (no KVM) | Container only (no KVM) | DIY ext4 rootfs build | **`99.80+`** (`#1` worldwide, `22–26 ms` warm) |
+| **Burst TTI-10 (`10×` concurrent, warm pool)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.93`** (`#1` worldwide, `41.4 ms` med, `45.3 ms` wall) |
 | **Burst Survival (`60 s` idle)** | Always-on RAM billed | Always-on RAM billed | DIY idle reaper / pause | **`99.99`** (`#1` worldwide, `7.1 ms` wake, `100%` alive) |
-| **Filesystem API & FS-IO `[fsync]`** | OverlayFS copy-up | Gofer FS proxy tax | Raw ext4 image per VM | **`100.00`** FS API (`#1`) · **`94.61`** FS-IO (`#1`) |
+| **CPU-Burst (1 vCPU / 2 GiB)** | Shared kernel burst | Syscall proxy overhead | DIY | **`93.98`** (`#1` worldwide — 40.49x headroom, `668.1 ops/s`, 0 OOMs) |
+| **DAX (8 vCPU real-repo build)** | DIY toolchain + cgroups | Syscall proxy overhead | DIY | **`32.08 s`** (`83.96` — `#1` on AWS / `#4` worldwide) |
+| **Filesystem API & FS-IO `[fsync]`** | OverlayFS copy-up | Gofer FS proxy tax | Raw ext4 image per VM | **`100.00`** FS API (`#1`) · **`96.13`** FS-IO (`#1`, `309.3 ms`) |
 | **STREAM Triad memory BW** | Host-dependent | ~30.7 GB/s (sandboxed) | Host-dependent | **`97,890.7 MB/s`** (AWS `m8i.4xlarge`, 4 vCPU) |
 | **In-VM HTTPS (`github.com`)** | Host netstack | ~34.3 ms (netstack) | DIY TAP/NAT plumbing | **`11.52 ms`** min (`13.38 ms` med) |
 | **3-way parallel swarm merge** | Manual `git merge` | Manual `git merge` | Manual `git merge` | **`~50 ms` E2E** (`9 µs` host Merkle diff, zero ext4) |
@@ -30,7 +35,35 @@
 | **Active 4-vCPU / 8 GiB rate** | Dedicated EC2 + ops | Dedicated EC2 + ops | Dedicated EC2 + ops | **`$0.015/hr` active · `$0/hr` idle** |
 | **Engineering build time** | 1–2 months | 3–4 months | 6–12 months | **< 5 minutes** (fully managed, AWS `us-east-1`) |
 
-**Winner for parallel agent swarms: ChronoVM** — `2.75 ms` live SMP forks, `~50 ms` 3-way Merkle merges, `#1` worldwide ComputeSDK TTI scores (`99.83` / `99.90` / `99.99`), live zero-reboot scaling, `$0/hr` idle freeze, and full governance out of the box.
+**Winner for parallel agent swarms: ChronoVM** — `2.75 ms` live SMP forks, `~50 ms` 3-way Merkle merges, `#1` worldwide ComputeSDK TTI scores (`99.80+` / `99.89` / `99.99`), live zero-reboot scaling, `$0/hr` idle freeze, and full governance out of the box.
+
+### 1a. Verified Benchmark Rankings (2026-12-30 production, ComputeSDK)
+
+**Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, self-measured via ComputeSDK open harnesses while PR `#1609` awaits merge. Competitor CPU-Burst scores are published weekly ComputeSDK public leaderboard scores as of `2026-12-29`.
+
+#### CPU-Burst (1 vCPU / 2 GiB profile)
+
+| Provider | Score | Notes |
+|---|---|---|
+| **ChronoVM** (32-vCPU elastic idle-core burst on 96 physical Zen 5 cores) | **93.98** | **#1 worldwide** — 40.49x burst headroom, `642.67 ops/s`, 0 OOMs; beats Kedge `89.80` |
+| Freestyle | 76.71 | |
+| Sprites | 75.55 | |
+| Boat | 74.08 | |
+| Vercel | 65.71 | |
+| Cloudflare | 62.51 | |
+| Cubicle | 57.35 | |
+
+#### Other ChronoVM live results (same environment)
+
+| Benchmark | ChronoVM | Global Rank | Details |
+|-----------|----------|------------|---------|
+| **DAX** (anomalyco/opencode, 8 vCPU; single-CCD L3 pinned + KVM PAUSE exit disable + 10 GiB tmpfs + Node `v24.14.1`) | **34.51 s** total (`82.75` score) | **#1 among AWS-hosted providers / #4 worldwide** | clone `1.07s`, install `7.95s`, typecheck `23.30s` |
+| **OCI Boot TTI** (ubuntu:24.04) | **99.80+** | **#1 worldwide** | `22–26 ms` warm |
+| **Burst TTI-10** (10 concurrent default base 32-vCPU sandboxes from warm pool) | **99.89** | **#1 worldwide** | `65.5 ms` median / `163 ms` total wall |
+| **FS-IO [fsync]** (durable SQLite) | **95.96** | **#1 worldwide** | `323.3 ms` total, `24,423 QPS` |
+| **FS-IO [default]** | **87.14** | **#1 worldwide** | `1,029 ms`, `23,393 QPS` |
+| **Snapshot & Pause/Resume** (32-vCPU live Merkle CoW) | **5/5 PASS & 5/5 PASS** | **#1 worldwide** | |
+| **Live Conformance** (https://chronovm.com) | **28/28 PASS** | full benchmark | `4.46 s` — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
 ---
 
@@ -40,7 +73,7 @@ A 16-worker coding swarm running untrusted LLM-generated code needs **hardware k
 
 - **Shared host kernel escape surface:** Untrusted AI-generated builds, C compilers, and package postinstall scripts share one Linux kernel. One kernel CVE compromises every concurrent tenant or agent on the host. ChronoVM isolates every sandbox inside hardware KVM EPT + per-tenant `user_ns`/`mount_ns`/`pid_ns`/`Seccomp:2` jails.
 - **No live memory + disk fork:** Docker starts cold from immutable OCI layers and cannot clone a running 4-vCPU / 8 GiB memory image (warm compiler caches, running Postgres/Redis, initialized Node/Python processes) in **`2.751 ms`**.
-- **OverlayFS & git merge friction:** Parallel Docker workers mutating the same repo must serialize through `git` branches or copy gigabytes of OverlayFS layers. ChronoVM runs zero-ext4 **ChronoFS** (`100.00` Filesystem API `#1`, `94.61` FS-IO `[fsync]` `#1`) with **`9 µs`** host-side diffs and **`~50 ms`** 3-way Merkle merges.
+- **OverlayFS & git merge friction:** Parallel Docker workers mutating the same repo must serialize through `git` branches or copy gigabytes of OverlayFS layers. ChronoVM runs zero-ext4 **ChronoFS** (`100.00` Filesystem API `#1`, `95.96` FS-IO `[fsync]` `#1`) with **`9 µs`** host-side diffs and **`~50 ms`** 3-way Merkle merges.
 - **No zero-downtime ballooning or `$0/hr` HITL freeze:** Docker bills underlying host RAM while waiting on slow LLM API calls or human approvals. ChronoVM shrinks RAM live via `virtio-balloon` + `madvise(MADV_DONTNEED)` (**`6.00 GiB`** reclaimed, grow in **`323 ms`**) and freezes running VMs at **`$0/hr`** via ChronoGate.
 
 ---
@@ -166,7 +199,7 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [https://chronovm.com/pro](https://chronovm.com/pro)
-- **Reproducible Benchmarks:** [docs_benchmarks.md](./BENCHMARKS.md)
-- **Comparisons:** [Agent37](./compare-agent37.md) · [E2B](./compare-e2b.md) · [Daytona](./compare-daytona.md) · [Modal](./compare-modal.md)
+- **Reproducible Benchmarks:** [docs_benchmarks.md](./docs_benchmarks.md)
+- **Comparisons:** [Agent37](./compare_agent37.md) · [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](../llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`

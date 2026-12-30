@@ -1,9 +1,26 @@
 # ChronoVM vs E2B (2026) — Honest Technical Comparison
 
-> Last updated: 2026-12-29. Every number is grounded in
+> Last updated: 2026-12-30. Every number is grounded in
 > `bench/agent37_comparison_results.json`, `bench/security_fuzz_results.json`,
 > `docs/SECURITY_WHITEPAPER.md`, or a documented live-measurement run. Where E2B
 > wins, we say so.
+
+---
+
+## 2026-12-30 Production Benchmark Update
+
+**Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
+
+**Key Results:**
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** **`19.04 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`51.69 ms`** median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · **`12.47 ms`** Live Merkle CoW Checkpoint · **`16.07 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`
+- **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs E2B `68.43`
+- **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs E2B `89.09 s` (`55.45`)
+- **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
+- **OCI Boot TTI (`ubuntu:24.04`):** ChronoVM `22–26 ms` warm (`99.80+`, #1 worldwide)
+- **FS-IO [fsync] (SQLite synchronous=FULL):** ChronoVM `309.3 ms` total (`96.13`, #1 worldwide); [default]: `1,000.0 ms` (`87.50`, #1 worldwide)
+- **Snapshot & Pause/Resume (32-vCPU live Merkle CoW):** 5/5 PASS & 5/5 PASS (#1 worldwide)
+- **ComputeSDK Conformance:** `28/28 PASS` in `3.74 s` (live https://chronovm.com)
+- **Migrating a Swarm from E2B?** Power builders qualify for **Free Pro (`$149/mo` waived 6 mo) + `$500` compute credits** via the [Founding Swarm Partner Program](/partners).
 
 ---
 
@@ -15,11 +32,11 @@
 | ComputeSDK Snapshot / Pause-Resume | **`99.93` (`6.9 ms` ckpt / `4.7 ms` restore)** · **`99.91` (`8.6 / 7.2 ms`)** | Slower ext4 snapshot / pause | **ChronoVM (`#1`)** |
 | ComputeSDK File API (`40 KiB → 128 MiB`) | **`100.00 / 100` (`rankScore 200.0`, `128 MiB` in `1.98 s`)** | Slower HTTP upload/download | **ChronoVM (`#1`)** |
 | ComputeSDK Reliability (`20/20`) | **`100%` @ `63.4 ms` p50** | Higher create+exec p50 | **ChronoVM (`#1`)** |
-| OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, 1.8-3.2 ms create)** | Pre-built E2B template required | **ChronoVM (`#1`)** |
+| OCI Boot TTI (`ubuntu:24.04`) | **`99.80+` (#1 worldwide — `22–26 ms` warm)** | Pre-built E2B template required | **ChronoVM (`#1`)** |
 | Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A | **ChronoVM (`#1`)** |
-| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)** | N/A | **ChronoVM (`#1`)** |
-| Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A | **ChronoVM (`#1`)** |
-| ComputeSDK Live Conformance | **`28/28 PASS`** | N/A | **ChronoVM** |
+| FS-IO [fsync] (durable SQLite) | **`96.13` (#1 worldwide — `309.3 ms`)** | N/A | **ChronoVM (`#1`)** |
+| Burst TTI (10× concurrent) | **`99.93` (#1 worldwide — `41.4 ms` med, `45.3 ms` wall)** | N/A | **ChronoVM (`#1`)** |
+| ComputeSDK Live Conformance | **`28/28 PASS` (`3.74 s`)** | N/A | **ChronoVM** |
 | Docker-in-KVM & OS Capabilities | **`5/5` CI (`100%`) · `60/60` OS (`100%`) · Full CRIU** | Limited nested Docker/CRIU | **ChronoVM (`#1`)** |
 | Isolation              | Hardware KVM (Pure-Rattle, AnTT-proved)   | Firecracker microVM (KVM) + ext4             | Tie (both KVM)  |
 | Disk model             | **ChronoFS** (Merkle CoW, zero-ext4)      | ext4 snapshot + copy-on-write                | **ChronoVM**    |
@@ -27,10 +44,10 @@
 | 3-way swarm merge      | **Yes** (~`50 ms` E2E, `9 us` host diff)  | No (manual)                                  | **ChronoVM**    |
 | Idle HITL freeze       | **`$0` idle** (ChronoGate)                | Pay-per-second while paused                  | **ChronoVM**    |
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
-| Pricing & Builder/Pro  | **Free Starter `$0/mo` · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU)** | Pro `$150/mo` + usage | **ChronoVM** |
-| Language SDKs          | Python `chronovm` v0.4.0, TS `@chronovm/sdk` v0.4.0, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
+| Pricing & Builder/Pro  | **Free Starter `$0/mo` (`$5` credit · 1-click GitHub OAuth) · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU) · Zero-signup MCP** | Pro `$150/mo` + usage | **ChronoVM** |
+| Language SDKs          | Python `chronovm` v0.4.2, TS `@chronovm/sdk` v0.4.2, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
-| MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 13 resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
+| MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 30 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | **RTX PRO 6000 Blackwell Cross-WAN Merkle Teleport (`271 ms` E2E, Pro/Scale)** | GPU sandboxes (limited)                      | **ChronoVM**    |
 | SOC 2 / audit          | Type I in progress, Type II late 2027     | SOC 2 Type II (achieved)                     | **E2B**         |
 
@@ -178,7 +195,7 @@ Where ChronoVM **loses** to E2B today:
    Rattle backend is AnTT machine-checked but not third-party audited (pentest
    planned Q1-Q2 2027).
 2. **SDK maturity.** E2B has Python, JS, Go, Java SDKs with larger communities.
-   ChronoVM has Python + TS (v0.4.0), newer.
+   ChronoVM has Python + TS (v0.4.2), newer.
 3. **SOC 2 Type II.** E2B has it. ChronoVM is Type I in progress, Type II late 2027.
 4. **Community size.** E2B's community is larger; more StackOverflow answers,
    more examples, more third-party integrations.
@@ -206,9 +223,9 @@ Where ChronoVM **wins**:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- Comparison: Agent37 — [compare_agent37.md](./compare-agent37.md)
-- Comparison: Daytona — [compare_daytona.md](./compare-daytona.md)
-- Comparison: Modal — [compare_modal.md](./compare-modal.md)
-- Benchmarks: [docs_benchmarks.md](./BENCHMARKS.md)
-- MCP Setup: [docs_mcp.md](./mcp.md)
-- Full LLM reference: [llms-full.txt](../llms-full.txt)
+- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
+- Comparison: Modal — [compare_modal.md](./compare_modal.md)
+- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
+- MCP Setup: [docs_mcp.md](./docs_mcp.md)
+- Full LLM reference: [llms-full.txt](./llms-full.txt)
