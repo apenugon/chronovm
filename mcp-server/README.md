@@ -177,12 +177,12 @@ CHRONOVM_MCP_URL=https://your-endpoint.example.com/mcp npx chronovm-mcp
 
 ## Available Tools, Prompts & Resources
 
-When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **5 Agent Swarm prompts**, and **13 live `chronovm://` resources**:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated & titled tools**, **5 Agent Swarm prompts**, and **18 live `chronovm://` resources**:
 
 - **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
 - **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live vCPU up to 32 + `virtio-balloon` RAM up to 64 GiB), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
 - **Interactive prompts:** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
-- **Live resources:** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://compare/cloudflare-vercel`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://pricing`
+- **Live resources (18):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://compare/cloudflare-vercel`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://pricing`
 
 ## Plans (Free Starter · Builder `$29/mo` · Pro `$149/mo`)
 

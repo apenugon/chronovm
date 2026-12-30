@@ -117,10 +117,15 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 - `chronovm://docs/rl-eval-swarms` (`text/markdown`) — SWE-bench, RLVR & GRPO Best-of-N parallel rollout swarms
 - `chronovm://docs/migrate` (`text/markdown`) — 5-Minute Migration Guide from E2B, Daytona, Modal & Agent37 to ChronoVM
 - `chronovm://docs/github-actions-swarms` (`text/markdown`) — Autonomous GitHub Actions PR & CI Agent Swarms workflow guide
+- `chronovm://docs/crewai` (`text/markdown`) — Using ChronoVM with CrewAI (`MCPServerAdapter` & `ChronoVMSandboxTool`)
+- `chronovm://docs/google-adk` (`text/markdown`) — Using ChronoVM with Google ADK (`McpToolset` & `ParallelAgent`)
+- `chronovm://docs/agno` (`text/markdown`) — Using ChronoVM with Agno (`MCPTools` & `ChronoVMTools` Toolkit)
+- `chronovm://docs/pydantic-ai` (`text/markdown`) — Using ChronoVM with Pydantic AI (`MCPServerStreamableHTTP`, SDK & REST)
+- `chronovm://docs/strands` (`text/markdown`) — Using ChronoVM with AWS Strands Agents (MCP & SDK)
 - `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 benchmarks
 - `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & 159/159 fuzz results
 - `chronovm://docs/security` (`text/markdown`) — Candid CISO Security Whitepaper (Split-TCB, 26 PG16 FORCE RLS tables)
-- `chronovm://pricing` (`application/json`) — Live Free / Pro / Scale plan schema & checkout API
+- `chronovm://pricing` (`application/json`) — Live Free / Builder / Pro / Scale plan schema & checkout API
 
 ---
 
@@ -171,7 +176,10 @@ Python SDK: `pip install chronovm`
 
 - Official MCP Registry: [`io.github.apenugon/chronovm@0.4.2`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
+- HOL Plugin Registry: [hol.org/registry/plugins](https://hol.org/registry/plugins) · Agent Skill (`npx skills add apenugon/chronovm`): [skills.sh](https://www.skills.sh/apenugon/chronovm/chronovm-swarm) · [agent-skills.md](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
+- PyPI Python SDK (`pip install chronovm`): [pypi.org/project/chronovm](https://pypi.org/project/chronovm/)
 - TensorBlock MCP Index: [tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649](https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649)
 - SDKs, 10 Runnable Agent Swarm Cookbooks & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
+- Framework Integration Guides: [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands Agents](/docs/strands)
 - Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
 - Comparisons: [vs E2B](./compare_e2b.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
