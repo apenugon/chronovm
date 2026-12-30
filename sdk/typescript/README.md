@@ -1,4 +1,4 @@
-# `chronovm` (v0.4.1)
+# `chronovm` (v0.4.2)
 
 Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.com)** — live bare-metal AMD EPYC Zen 5 Linux 6.12 KVM microVMs that branch like Git in `~2 ms`, built for parallel AI agent swarms.
 
