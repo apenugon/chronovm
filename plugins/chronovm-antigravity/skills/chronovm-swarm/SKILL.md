@@ -28,10 +28,22 @@ Use this skill whenever an agent needs hardware-isolated Linux 6.12 KVM microVMs
 
 ### Claude Code
 ```bash
-# Zero-auth discovery & playground
+# Zero-auth discovery & live playground tools
 claude mcp add --transport http chronovm https://chronovm.com/mcp
-# Authenticated microVMs & swarms (export CHRONOVM_API_KEY first)
-project `.mcp.json` with `"type": "http"`, `"url": "https://chronovm.com/mcp"`, and `"headers": {"Authorization": "Bearer ${CHRONOVM_API_KEY}"}` (or `claude mcp add --transport http chronovm https://chronovm.com/mcp` for zero-auth discovery)
+```
+For authenticated microVMs & swarms, export `CHRONOVM_API_KEY` and add `.mcp.json` to your project root:
+```json
+{
+  "mcpServers": {
+    "chronovm": {
+      "type": "http",
+      "url": "https://chronovm.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CHRONOVM_API_KEY}"
+      }
+    }
+  }
+}
 ```
 
 ### OpenAI Codex CLI
@@ -67,6 +79,7 @@ Call these MCP tools immediately on connect to verify latency, run a live Tier-0
 
 1. Open [https://chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio).
 2. Export `CHRONOVM_API_KEY="cvm_org_..."`.
+3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder](https://chronovm.com/builder) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro](https://chronovm.com/pro).
 
 ## 4. Authenticated Swarm Workflow (MCP or Python SDK)
 
