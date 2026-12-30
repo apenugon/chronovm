@@ -1,0 +1,100 @@
+# Using ChronoVM with CrewAI
+
+[ChronoVM](https://chronovm.com) provides bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [CrewAI](https://github.com/crewAIInc/crewAI) crews and multi-agent flows with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
+
+You can use ChronoVM with CrewAI today in two ways:
+
+1. **Hosted Streamable HTTP MCP (`MCPServerAdapter`)** — works immediately without an API key for read-only benchmark & pricing tools (or pass `CHRONOVM_API_KEY` for full KVM microVM execution).
+2. **Direct Python SDK (`pip install chronovm`)** — custom typed `BaseTool` for isolated KVM microVM execution, parallel crew fan-out, and 3-way merge.
+
+---
+
+## Option 1: Hosted MCP Server (`https://chronovm.com/mcp`)
+
+```python
+import os
+from crewai import Agent, Crew, Task
+from crewai_tools import MCPServerAdapter
+
+api_key = os.environ.get("CHRONOVM_API_KEY", "")
+server_params = {
+    "url": "https://chronovm.com/mcp",
+    "transport": "streamable-http",
+    **({"headers": {"Authorization": f"Bearer {api_key}"}} if api_key else {}),
+}
+
+with MCPServerAdapter(server_params) as chronovm_tools:
+    engineer = Agent(
+        role="Swarm Infrastructure Engineer",
+        goal="Benchmark and execute code safely in ChronoVM KVM microVMs and Tier-0 Wasm isolates",
+        backstory="Specializes in parallel coding-agent swarms with verifiable receipts.",
+        tools=chronovm_tools,
+        verbose=True,
+    )
+    task = Task(
+        description=(
+            "Run a Tier-0 WebAssembly ERP validation check and calculate the monthly "
+            "ChronoVM Builder/Pro savings for an 8-worker coding crew."
+        ),
+        expected_output="Verified Wasm receipt and monthly cost comparison table.",
+        agent=engineer,
+    )
+    result = Crew(agents=[engineer], tasks=[task]).kickoff()
+    print(result)
+```
+
+---
+
+## Option 2: Typed CrewAI `BaseTool` with `chronovm` SDK (`pip install chronovm`)
+
+```python
+import os
+from typing import Type
+from pydantic import BaseModel, Field
+from crewai.tools import BaseTool
+from chronovm import ChronoVMClient
+
+
+class SandboxExecInput(BaseModel):
+    command: str = Field(..., description="Shell command to execute inside the Linux 6.12 microVM")
+    cpus: int = Field(default=4, ge=1, le=32, description="vCPUs to allocate (1-32 on AMD Zen 5)")
+
+
+class ChronoVMSandboxTool(BaseTool):
+    name: str = "chronovm_sandbox_exec"
+    description: str = (
+        "Execute a shell command inside a fresh, hardware-isolated ChronoVM Linux 6.12 KVM microVM."
+    )
+    args_schema: Type[BaseModel] = SandboxExecInput
+
+    def _run(self, command: str, cpus: int = 4) -> str:
+        client = ChronoVMClient(
+            base_url="https://chronovm.com",
+            api_key=os.environ["CHRONOVM_API_KEY"],
+        )
+        vm = client.create_sandbox(template="base", cpus=cpus)
+        try:
+            res = vm.exec(command)
+            return res.stdout or res.stderr or f"exit_code={res.exit_code}"
+        finally:
+            client.stop_vm(vm.vm_id)
+```
+
+---
+
+## Why ChronoVM for CrewAI Multi-Agent Crews
+
+- **Sub-10 ms Snapshot Forking (`2.75 ms` 4-vCPU / 8 GiB SMP):** Fork every specialist agent in your Crew from one warm repo + dependency state with 95% shared Merkle RAM.
+- **50 ms Host-Side 3-Way Merge:** Reconcile parallel edits from researcher/coder/reviewer agents deterministically without Git merge conflicts.
+- **Per-Worker LLM Spend Caps (`cvm_wrk_*`):** Enforce hard HTTP 402 spend budgets per CrewAI agent so runaway loops stop automatically.
+- **$0.00/hr Idle Freeze:** Freeze sandboxes during LLM waits or human approval checkpoints without paying idle compute.
+
+---
+
+## Links & Onboarding
+
+- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder)
+- **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro](https://chronovm.com/pro)
+- **PyPI:** `pip install chronovm` ([pypi.org/project/chronovm](https://pypi.org/project/chronovm/))
+- **Official MCP Registry:** `io.github.apenugon/chronovm` (`https://chronovm.com/mcp`)
