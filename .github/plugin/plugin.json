@@ -1,0 +1,25 @@
+{
+  "name": "chronovm",
+  "description": "Bare-metal AMD Zen 5 KVM microVM and Tier-0 WebAssembly sandboxes for parallel AI coding agent swarms via hosted Streamable HTTP MCP (https://chronovm.com/mcp) and the chronovm-swarm skill.",
+  "version": "0.4.2",
+  "author": {
+    "name": "ChronoVM",
+    "url": "https://chronovm.com"
+  },
+  "homepage": "https://chronovm.com/docs/mcp",
+  "repository": "https://github.com/apenugon/chronovm",
+  "license": "MIT",
+  "keywords": [
+    "chronovm",
+    "microvm",
+    "kvm",
+    "sandbox",
+    "wasm",
+    "mcp",
+    "agent-swarms"
+  ],
+  "skills": [
+    "./skills/chronovm-swarm"
+  ],
+  "mcpServers": "./.mcp.json"
+}
