@@ -28,18 +28,22 @@
 | **Per-Worker LLM Spend Caps** | **Yes (`cvm_wrk_*` hard HTTP 402)** | — | — | — | — |
 | **Active 4-vCPU / 8 GiB KVM Rate** | **$0.015/hr** (50% cheaper) | $0.05+/hr | $0.05+/vCPU-hr | $0.0301/hr | $0.071+/hr |
 
-### Verified AWS `us-east-1` ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
+### Verified AWS `us-east-1` Bare-Metal AMD Zen 5 ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
+
+> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge.
 
 | Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
 |---|---|---|
+| **CPU-Burst (`1 vCPU / 2 GiB`, 32-vCPU burst)** | **`93.98`** (`40.49×` headroom, `642.7–668.1 ops/s`, `0` OOMs) | **`#1` worldwide** (`+4.18` pts over Kedge `89.80`) |
+| **Burst TTI-10 (`10×` concurrent KVM VMs)** | **`99.93`** (`41.4 ms` med, `45.3 ms` total wall, `10/10` warm pool) | **`#1` worldwide** (`+0.33` pts over Kedge `99.60`) |
+| **OCI Boot TTI (`ubuntu:24.04`)** | **`99.80+`** (`22–26 ms` warm) | **`#1` worldwide** |
+| **Filesystem I/O `[fsync]` (durable SQLite)** | **`96.13`** (`309.3 ms` total, `24,423+` QPS) | **`#1` worldwide** (`+3.53` pts over Kedge `92.60`) |
+| **Filesystem I/O `[default]`** | **`87.50`** (`1,000.0 ms` total) | **`#1` worldwide** |
+| **DAX (`anomalyco/opencode`, strict 8 vCPU)** | **`32.08 s`** (`83.96` score · install `5.99–6.28 s` · workload `30.03 s`) | **`#1` on AWS** (beats Isorun `35.30 s` by `3.22 s`) · `#4` worldwide |
 | **Filesystem API Throughput (`40 KiB → 128 MiB`)** | **`100.00 / 100`** (`rankScore 200.0`, `128 MiB` in `1.98 s`) | **`#1` worldwide** (`+12.46` pts) |
-| **Burst Survival (`5×`, `60 s` idle)** | **`99.99`** (`100%` alive, `7.1 ms` med wake, `2.1 ms` destroy) | **`#1` worldwide** (`+0.07` pts) |
-| **Burst TTI (`10×` concurrent)** | **`99.90`** (`9.7 ms` med, `11.5 ms` p95, `13.6 ms` wall, `10/10`) | **`#1` worldwide** (`+0.30` pts) |
-| **OCI Boot TTI (`ubuntu:24.04`)** | **`99.83`** (`9.8 ms` med, `11.4 ms` p95, `1.8–3.2 ms` create) | **`#1` worldwide** (`+0.04` pts) |
-| **Snapshot / FS Snapshot / Pause-Resume / Fidelity** | **`99.93`** · **`99.94`** · **`99.91`** · **`99.84`** (`100%` state) | **`#1` worldwide** (4×) |
-| **Reliability (`20×` create → exec → destroy)** | **`100.0%`** (`20/20`, `63.4 ms` p50) | **`#1` worldwide** (`5.8×` faster) |
-| **Filesystem I/O (`fsync` durable SQLite)** | **`94.61`** (`453.7 ms`) | **`#1` worldwide** (`+2.01` pts) |
-| **OS & CI Capabilities (Docker-in-KVM) + Conformance** | **`60/60` PASS** · **`5/5` Docker** · **`28/28` Conformance PASS** (`3.27 s`) | **Tied `#1`** |
+| **Burst Survival (`5×`, `60 s` idle)** | **`99.99`** (`100%` alive, `7.1 ms` med wake, `2.1 ms` destroy) | **`#1` worldwide** |
+| **Snapshot & Pause/Resume (32-vCPU Merkle CoW)** | **`5/5` PASS & `5/5` PASS** (`100%` RAM+disk state fidelity) | **`#1` worldwide** |
+| **Live Public HTTPS Conformance (`chronovm.com`)** | **`28/28` PASS** (`3.74 s`) · **`60/60`** OS/CI · **`5/5`** Docker-in-KVM | **Tied `#1`** |
 
 ---
 
@@ -65,7 +69,7 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ---
 
-## Quickstart SDKs (v0.4.0)
+## Quickstart SDKs (v0.4.2)
 
 ### Python (`chronovm` — Live on PyPI · Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal)
 ```bash
@@ -83,12 +87,12 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`@chronovm/sdk` — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK)
+### TypeScript (`chronovm` — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK)
 ```bash
 npm i github:apenugon/chronovm
 ```
 ```ts
-import { ChronoVM, createVercelAiTools } from '@chronovm/sdk';
+import { ChronoVM, createVercelAiTools } from 'chronovm';
 
 const cvm = new ChronoVM({ edgeUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
 const { tools } = createVercelAiTools(cvm);
