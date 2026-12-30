@@ -94,7 +94,7 @@ agy plugin enable chronovm-swarm
 ```
 *(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)**.)*
 
-Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`). Exposes **15 annotated tools**, **5 Agent Swarm prompts**, and **30 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
+Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`). Exposes **15 annotated tools**, **6 Agent Swarm prompts**, and **30 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
 ---
 
