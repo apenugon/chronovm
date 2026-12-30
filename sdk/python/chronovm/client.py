@@ -105,7 +105,7 @@ def _request(
 ) -> Dict[str, Any]:
     """Issue an HTTP/HTTPS request and return parsed JSON response."""
     body: Optional[bytes] = json.dumps(payload).encode("utf-8") if payload is not None else None
-    headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.2"}
+    headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.3"}
     api_key = os.environ.get("CHRONOVM_API_KEY", "")
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
@@ -1164,7 +1164,7 @@ class EdgeClient:
         
         def stream_events() -> Any:
             body_bytes = json.dumps(payload).encode("utf-8")
-            headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.2"}
+            headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.3"}
             if self.token:
                 headers["Authorization"] = f"Bearer {self.token}"
             req = urllib.request.Request(url, data=body_bytes, headers=headers, method="POST")

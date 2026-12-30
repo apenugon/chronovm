@@ -78,11 +78,13 @@ for url, out in results:
 
 ## Connect Browser-Use / Claude Code / OpenAI Agents via Native MCP
 
-ChronoVM exposes a zero-install Remote Streamable HTTP MCP server (`https://chronovm.com/mcp`) with 15 tools, 5 prompts, and 23 live resources:
+ChronoVM exposes a zero-install Remote Streamable HTTP MCP server (`https://chronovm.com/mcp`) with 15 tools, 5 prompts, and 30 live resources:
 
 ```bash
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
+
+- **Runnable Cookbook #11 (`mypy --strict`, zero-dep `--dry-run` or live):** [examples/browser-use-swarm](https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm)
 
 ---
 

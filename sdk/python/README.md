@@ -1,6 +1,6 @@
 # chronovm
 
-**ChronoVM Python SDK v0.4.2** — zero-dependency, stdlib-only Python client for **ChronoVM**: bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes built for parallel AI agent swarms (`2.75 ms` 4-vCPU / 8 GiB live SMP forks, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude Agent SDK, OpenAI Agents SDK, LangGraph, Temporal, and PydanticAI.
+**ChronoVM Python SDK v0.4.3** — zero-dependency, stdlib-only Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (`19.04 ms` public GitHub-hosted TTI, `16.07 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude Agent SDK, OpenAI Agents SDK, Browser-Use, LangGraph, Temporal, and PydanticAI.
 
 ```bash
 pip install chronovm
