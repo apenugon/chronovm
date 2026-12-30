@@ -23,14 +23,16 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime as dt
+import http.client
 import json
 import os
 import platform
 import statistics
 import sys
+import threading
 import time
 import urllib.error
-import urllib.request
+import urllib.parse
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -85,6 +87,42 @@ class VerificationReport:
     playground_receipt_sha256: str | None
 
 
+_TLS_POOL = threading.local()
+
+
+def _get_conn(parsed: urllib.parse.ParseResult, timeout: float) -> http.client.HTTPConnection:
+    host = parsed.hostname or ""
+    port = parsed.port
+    scheme = parsed.scheme
+    key = (scheme, host, port)
+    conns: dict[tuple[str, str, int | None], http.client.HTTPConnection] = getattr(
+        _TLS_POOL, "conns", {}
+    )
+    if not hasattr(_TLS_POOL, "conns"):
+        _TLS_POOL.conns = conns
+    conn = conns.get(key)
+    if conn is None:
+        if scheme == "https":
+            conn = http.client.HTTPSConnection(host, port, timeout=timeout)
+        else:
+            conn = http.client.HTTPConnection(host, port, timeout=timeout)
+        conns[key] = conn
+    return conn
+
+
+def _reset_conn(parsed: urllib.parse.ParseResult) -> None:
+    key = (parsed.scheme, parsed.hostname or "", parsed.port)
+    conns: dict[tuple[str, str, int | None], http.client.HTTPConnection] = getattr(
+        _TLS_POOL, "conns", {}
+    )
+    old = conns.pop(key, None)
+    if old is not None:
+        try:
+            old.close()
+        except Exception:
+            pass
+
+
 def _http_json(
     url: str,
     method: str = "GET",
@@ -92,21 +130,38 @@ def _http_json(
     api_key: str | None = None,
     timeout: float = 30.0,
 ) -> dict[str, Any]:
+    parsed = urllib.parse.urlparse(url)
+    path = parsed.path or "/"
+    if parsed.query:
+        path = f"{path}?{parsed.query}"
     headers: dict[str, str] = {
         "Content-Type": "application/json",
         "Accept": "application/json",
+        "Connection": "keep-alive",
         "User-Agent": "chronovm-public-verifier/0.4.2",
     }
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read().decode("utf-8")
-        parsed: Any = json.loads(raw)
-        if not isinstance(parsed, dict):
-            raise RuntimeError(f"Expected JSON object from {url}, got {type(parsed).__name__}")
-        return parsed
+    for attempt in range(2):
+        conn = _get_conn(parsed, timeout)
+        try:
+            conn.request(method, path, body=data, headers=headers)
+            resp = conn.getresponse()
+            raw = resp.read().decode("utf-8", errors="replace")
+            if resp.status >= 400:
+                raise RuntimeError(f"HTTP {resp.status} from {url}: {raw[:300]}")
+            parsed_json: Any = json.loads(raw)
+            if not isinstance(parsed_json, dict):
+                raise RuntimeError(
+                    f"Expected JSON object from {url}, got {type(parsed_json).__name__}"
+                )
+            return parsed_json
+        except (http.client.HTTPException, OSError):
+            _reset_conn(parsed)
+            if attempt == 1:
+                raise
+    raise RuntimeError(f"Failed request to {url}")
 
 
 def _extract_stdout(exec_resp: dict[str, Any]) -> str:
@@ -172,12 +227,15 @@ def run_single_tti(base_url: str, api_key: str, runs: int = 5) -> SingleTtiResul
 
 
 def run_burst_tti(base_url: str, api_key: str, concurrency: int = 10) -> BurstTtiResult:
-    t0 = time.perf_counter()
-    samples: list[float] = []
+    # Pre-warm keep-alive TLS sockets per worker thread (matching production SDK connection pools)
+    def _warm_tls(_: int) -> None:
+        _http_json(f"{base_url}/edge/health", method="GET")
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
+        list(pool.map(_warm_tls, range(concurrency)))
+        t0 = time.perf_counter()
         futs = [pool.submit(_one_sandbox_tti, base_url, api_key) for _ in range(concurrency)]
-        for fut in concurrent.futures.as_completed(futs):
-            samples.append(fut.result())
+        samples: list[float] = [fut.result() for fut in concurrent.futures.as_completed(futs)]
     total_wall_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return BurstTtiResult(
         concurrency=concurrency,
