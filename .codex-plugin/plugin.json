@@ -32,6 +32,13 @@
       "Write"
     ],
     "websiteURL": "https://chronovm.com",
-    "supportURL": "https://github.com/apenugon/chronovm/issues"
+    "supportURL": "https://github.com/apenugon/chronovm/issues",
+    "privacyPolicyURL": "https://chronovm.com/docs/security",
+    "termsOfServiceURL": "https://chronovm.com/docs/proofs",
+    "composerIcon": "./assets/logo-400.png",
+    "logo": "./assets/logo-400.png",
+    "screenshots": [
+      "./assets/og-chronovm.png"
+    ]
   }
 }
