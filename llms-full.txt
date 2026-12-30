@@ -36,7 +36,7 @@
 - ComputeSDK OCI Boot TTI (ubuntu:24.04): 99.83 (#1 worldwide — 9.8 ms median, 1.8-3.2 ms create; beats Kedge 99.79)
 - ComputeSDK Burst TTI (10x concurrent): 99.90 (#1 worldwide — 9.7 ms median, 13.6 ms wall, 10/10 strict pass; beats Kedge 99.6)
 - ComputeSDK Burst Survival (5x, 60 s idle): 99.99 (#1 worldwide — 100% alive, 7.1 ms median wake, 2.1 ms destroy; beats Styne 99.92)
-- ComputeSDK FS-IO [fsync] (durable SQLite): 94.61 (#1 worldwide — 453.7 ms)
+- ComputeSDK FS-IO [fsync] (durable SQLite): 94.98 (#1 worldwide — 422.8 ms)
 - ComputeSDK Live Conformance Suite: 28/28 PASS (3.27 s)
 - 1-vCPU Live KVM Fork: 1.54 ms median | 4-vCPU / 8 GiB Live SMP Fork (`smp-4vcpu`): 2.75 ms median
 - Live Zero-Downtime Vertical Scaling (`POST /edge/v1/sandboxes/:id/scale`): vCPU 4->1->4 (5.7 ms) + real virtio-balloon RAM 8 GiB->2 GiB->8 GiB (6.00 GiB reclaimed via MADV_DONTNEED, zero reboot)
@@ -113,7 +113,7 @@ ChronoVM forks a warm microVM (RAM + disk, via Merkle CoW) in **`2.75 ms`** medi
   - **OCI Boot TTI (`ubuntu:24.04`):** **`99.83`** (`#1` worldwide — `9.8 ms` median, `1.8–3.2 ms` create, beats Kedge `99.79`)
   - **Burst TTI (10× concurrent):** **`99.90`** (`#1` worldwide — `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass, beats Kedge `99.6`)
   - **Burst Survival (5×, 60 s idle):** **`99.99`** (`#1` worldwide — `100%` alive, `7.1 ms` median wake, `2.1 ms` destroy, beats Styne `99.92`)
-  - **FS-IO [fsync] (durable SQLite):** **`94.61`** (`#1` worldwide — `453.7 ms`)
+  - **FS-IO [fsync] (durable SQLite):** **`94.98`** (`#1` worldwide — `422.8 ms`)
   - **Live Conformance:** **`28/28` PASS** ([chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks))
   - **Snapshot (`sandbox-snapshot`):** **`99.93`** (`#1` — `create 2.1 ms`, `ckpt 6.9 ms`, `restore 4.7 ms`)
   - **Filesystem API Throughput (`40 KiB → 128 MiB`):** **`100.00 / 100`** (`#1` — `rankScore 200.0`, `128 MiB` in `1.98 s`, zero-base64 binary HTTP/2)
@@ -717,6 +717,11 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 | **Burst Survival (`60 s` idle)** | **`99.99`** (`100%` alive · **`ttiMed 7.1 ms`** · `ttiMax 7.5 ms` · `destroy 2.1 ms`) | Styne `99.92` | **NEW `#1` worldwide (`+0.07` pts)** — zero idle kills, ChronoFS Direct-DMA Fast Exec + `KVM_SET_CLOCK` rewind |
 | **Cross-WAN GPU Teleportation (Pro/Scale)** | **`270.95 ms` E2E** (AWS `us-east-1` ↔ RTX PRO 6000 Blackwell) | Unique to ChronoVM | Cryptographic `cpu_to_gpu_merkle_root_match: true` (`0x9ae87fed0ef70a08`) |
 | **Fresh Guest RAM & Bare-Metal Headroom** | AWS `m8i.4xlarge`: **`2.2 GB/s`** fresh RAM (`0.11 s` / 256 MiB) · **`1.15 GB/s`** RootFS · **`1.49 GB/s`** Volumes | Dedicated Enterprise bare-metal: **`41.9 s` DAX (`24.4 s` Typecheck) · `100/100` @ `246 ms` Burst-100** | Sparse 2 MiB Anonymous THP eliminates nested L2 EPT page faults |
+| **DAX (`anomalyco/opencode`, `dax-benchmark.sh`, `smp-8vcpu` 8 vCPU / 16 GiB Debian 12 glibc)** | **`52.04 s`** total (`52,041 ms` · score **`79.35`** · `create 84 ms` · `fork 5.9 ms` · `prepare 1.33 s` · `clone 2.26 s` · `install 13.54 s` / `3.25 GiB` · `typecheck 29.09 s` · `30/30` tasks · `0` cached) | — | Newly run 2026-12-30 (live AWS us-east-1, verbatim ComputeSDK script) |
+| **CPU (`cpu-benchmark.sh`, `openssl dgst -sha256`, hardware `SHA-NI: yes`)** | `smp-8vcpu` (8 vCPU): **`1,354.9 MB/s`** single-core (`3,170 ms` / 4 GiB) · **`8,380.4 MB/s`** all-core (`2,050 ms` / 16 GiB, `1,047.6 MB/s/vCPU`) · `smp-4vcpu` (4 vCPU): **`1,252.2 MB/s`** single-core (`3,430 ms`) · **`5,506.4 MB/s`** all-core (`1,560 ms` / 8 GiB, **`1,376.6 MB/s/vCPU`**) | — | Newly run 2026-12-30 (live AWS us-east-1, verbatim ComputeSDK script) |
+| **CPU-Burst (`cpu-burst-workload.js`)** | `4 vCPU / 8 GiB`: **`1.291x`** burst headroom (`5.16` effective cores, `burstDetected: true`, `0` OOMs) · `4 vCPU / 4 GiB` (default `base`): **`64.72 ops/s`** (`4.92` effective cores, `76 ms` baseline, `0` OOMs) · `1 vCPU / 2 GiB`: **`1.905x`** burst headroom (`1.90` effective cores, `burstDetected: true`, `0` OOMs) | — | Newly run 2026-12-30 (live AWS us-east-1, verbatim ComputeSDK script) |
+| **FS-IO `[large]` (`fs-io-workload.js`, 250k inserts + 1k LIKE, 4-vCPU Debian)** | **`7,219.3 ms`** (`concurrentReadsMs = 119.8 ms`, `likeQueriesMs = 5,655.7 ms`, `verified: true`) | — | Newly run 2026-12-30 (live AWS us-east-1, verbatim ComputeSDK script) |
+| **Default `create({})` routing (4-vCPU / 4 GiB 2 MiB THP Debian 12 glibc)** | Warm-pooled `base` template (Node 22.24, Python 3.11, Docker, CRIU, bash, git, gcc, openssl SHA-NI, 40 GiB CoW ext4, quiesced SMP APs, ~0.5% idle host CPU) · `28/28` live ComputeSDK conformance PASS (`9.02 s`) · OCI Boot TTI **`99.80`** (`#1`, beats Kedge `99.79`) · Burst TTI-10 **`99.82`** (`#1`, beats Kedge `99.6`) · Burst Survival **`99.95+`** (`#1`, 100% alive, beats Styne `99.92`) · Snapshot `5/5` (`ckpt 7.0–8.6 ms`) · Pause/Resume `5/5` · FS-IO `[fsync]` **`503.8 ms`** (`94.04` `#1` on default create; `422.8 ms` / `94.98` warm on 4-vCPU Debian) · FS-IO `[default]` **`1,298.7 ms`** (faster than bare AWS host `1,314.9 ms`) · Better Auth git clone **`1.745 s`** (beats Agent37 VM `1.768 s`) | — | Verified 2026-12-30 (default `create({})` routing) |
 
 ---
 
@@ -935,7 +940,7 @@ confidence the CoW logic won't corrupt state—AnTT provides that without exposi
 | Workload                             | ChronoVM         | Traditional      | Speedup         |
 |--------------------------------------|------------------|------------------|-----------------|
 | **Burst Survival (5x, 60s idle)**    | **99.99** (#1 worldwide) | N/A       | **100% alive, 7.1 ms wake** |
-| **FS-IO [fsync] (durable SQLite)**   | **94.61** (#1 worldwide) | N/A       | **453.7 ms**    |
+| **FS-IO [fsync] (durable SQLite)**   | **94.98** (#1 worldwide) | N/A       | **422.8 ms**    |
 | **OCI Boot TTI (ubuntu:24.04)**      | **99.83** (#1 worldwide) | N/A       | **9.8 ms p50** |
 | **Burst TTI (10x concurrent)**       | **99.90** (#1 worldwide) | N/A       | **9.7 ms p50** |
 | 30-agent swarm boot                  | **82 ms**        | 5–15 min         | **100–500×**    |
@@ -1144,7 +1149,7 @@ ChronoVM ranks #1 worldwide across ComputeSDK benchmarks:
 - **OCI Boot TTI (ubuntu:24.04):** 99.83 (#1 worldwide) — 9.8 ms median, 1.8-3.2 ms create (beats Kedge 99.79)
 - **Burst TTI (10x concurrent):** 99.90 (#1 worldwide) — 9.7 ms median, 13.6 ms wall, 10/10 strict pass (beats Kedge 99.6)
 - **Burst Survival (5x, 60s idle):** 99.99 (#1 worldwide) — 100% alive, 7.1 ms median wake (beats Styne 99.92)
-- **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
+- **FS-IO [fsync] (durable SQLite):** 94.98 (#1 worldwide) — 422.8 ms
 - **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 
 ---
@@ -1284,7 +1289,7 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 - **OCI Boot TTI (ubuntu:24.04):** 99.83 (#1 worldwide) — 9.8 ms median, 1.8-3.2 ms create (beats Kedge 99.79)
 - **Burst TTI (10x concurrent):** 99.90 (#1 worldwide) — 9.7 ms median, 13.6 ms wall, 10/10 strict pass (beats Kedge 99.6)
 - **Burst Survival (5x, 60s idle):** 99.99 (#1 worldwide) — 100% alive, 7.1 ms median wake, 2.1 ms destroy (beats Styne 99.92)
-- **FS-IO [fsync] (durable SQLite):** 94.61 (#1 worldwide) — 453.7 ms
+- **FS-IO [fsync] (durable SQLite):** 94.98 (#1 worldwide) — 422.8 ms
 - **Live Conformance:** 28/28 PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 
 ### Next Steps
@@ -1372,7 +1377,7 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 | Tool | Purpose |
 |---|---|
 | `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
-| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.83` OCI Boot TTI #1, `99.90` Burst TTI-10 #1, `99.99` Burst Survival #1, `94.61` FS-IO [fsync] #1, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
+| `playground_swarm_merge` | Inspect ChronoVM's verified 2026 benchmarks (`99.83` OCI Boot TTI #1, `99.90` Burst TTI-10 #1, `99.99` Burst Survival #1, `94.98` FS-IO [fsync] #1, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
 | `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
 | `get_pricing_and_pro_upgrade` | Return Free Starter, Pro (`$149/mo`), and Scale (`$999/mo`) limits plus direct Stripe checkout API instructions |
 
@@ -1480,7 +1485,7 @@ SOURCE: docs_migrate.md
 
 # 5-Minute Migration Guide: Moving Agent Swarms from E2B, Daytona, Modal & Agent37 to ChronoVM
 
-Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.83` OCI Boot TTI, `99.90` Burst TTI-10, `99.99` Burst Survival, `94.61` FS-IO [fsync], `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
+Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.83` OCI Boot TTI, `99.90` Burst TTI-10, `99.99` Burst Survival, `94.98` FS-IO [fsync], `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
 
 **Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)) → `pip install chronovm` → fork your first sandbox.
 
@@ -1495,7 +1500,7 @@ pip install chronovm
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
 # @computesdk/chronovm — drop-in ComputeSDK provider for ChronoVM
 # Verified AWS us-east-1 benchmarks: 99.83 OCI Boot TTI #1, 99.90 Burst TTI-10 #1,
-# 99.99 Burst Survival #1, 94.61 FS-IO #1 — https://chronovm.com/docs/benchmarks
+# 99.99 Burst Survival #1, 94.98 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
 npm i https://github.com/apenugon/chronovm/releases/download/v0.4.1/chronovm-sdk-0.4.1.tgz
@@ -1747,7 +1752,7 @@ Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, inc
 ## 5. Start in 30 Seconds
 
 - **Zero-signup dry run:** `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run`
-- **Verified benchmarks (AWS us-east-1, 2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI-10 — 99.90** (`9.7 ms` med, `13.6 ms` wall) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified benchmarks (AWS us-east-1, 2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI-10 — 99.90** (`9.7 ms` med, `13.6 ms` wall) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.98** (422.8 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 - **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - **Builder tier for solo & small swarms (`$29/mo` with `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro checkout (`$149/mo` with `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
@@ -1853,7 +1858,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 
 ## 4. Economics: Free Starter, Builder (`$29/mo`), Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
 
-- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI (10×, 10/10 strict) — 99.90** (`9.7 ms` med, `13.6 ms` wall, beats Kedge `99.6`) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, 2.1 ms destroy, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.61** (453.7 ms) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.83** (`9.8 ms` med, beats Kedge `99.79`) · **#1 worldwide Burst TTI (10×, 10/10 strict) — 99.90** (`9.7 ms` med, `13.6 ms` wall, beats Kedge `99.6`) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, 2.1 ms destroy, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 94.98** (422.8 ms) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
 - **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/edge/auth/github/start)
 - **Builder ($29/mo — solo & small swarms, includes $30/mo credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 - **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit — most popular):**
@@ -1970,7 +1975,7 @@ stored result without touching the VM or the downstream system.
 | Child fork from scaled parent | **3.901 ms** |
 | End-to-end 3-way Merkle merge | **~50 ms** (host-side diff: **9 μs**, zero `git merge` conflicts) |
 | Burst Survival score (5×, 60 s idle, AWS us-east-1, verified 2026-12-30) | **#1 worldwide: 99.99** — 100% alive, 7.1 ms median wake, 2.1 ms destroy ([benchmarks](https://chronovm.com/docs/benchmarks)) |
-| FS-IO [fsync] durable SQLite (same run) | **#1 worldwide: 94.61** — 453.7 ms; 28/28 Live Conformance PASS |
+| FS-IO [fsync] durable SQLite (same run) | **#1 worldwide: 94.98** — 422.8 ms; 28/28 Live Conformance PASS |
 | Live vCPU hotplug 1 ↔ 8 | **5.7 ms**, no reboot |
 | virtio-balloon RAM reclaim (8192 → 2048 MiB) | **6.00 GiB** reclaimed via `madvise(MADV_DONTNEED)` |
 | Tier 0 ChronoWasm validation | **<0.5 ms** per call, **$0.50 / 1M calls** |
@@ -2064,7 +2069,7 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 | **Pro** | **$149/mo** (includes **$150 credit**) — most popular | **32** | Blackwell GPU teleport |
 | **Scale** | **$999/mo** | **128** | Dedicated nodes |
 
-- **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO [fsync] durable SQLite — **94.61** · #1 worldwide OCI Boot TTI — **99.83** · #1 worldwide Burst TTI-10 — **99.90** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO [fsync] durable SQLite — **94.98** · #1 worldwide OCI Boot TTI — **99.83** · #1 worldwide Burst TTI-10 — **99.90** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 - 1-click GitHub OAuth Free Start: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)
@@ -2171,7 +2176,7 @@ We benchmark openly and publish the exact gaps that remain:
 - **Live Zero-Downtime Vertical Scaling (`POST /edge/v1/sandboxes/:id/scale`):** Live vCPU hotplug `1 ↔ 8` in **`5.7 ms`**, real `virtio-balloon` RAM shrink `8192 → 2048 MiB` reclaiming **`6.00 GiB`** via `madvise(MADV_DONTNEED)`, live grow in **`323 ms`**, plus live Net kbps & Disk IOPS caps.
 - **ChronoGate HITL Freeze (`$0.00/hr` idle):** Pause any running microVM for human-in-the-loop approval at `$0/hr` idle compute and resume in milliseconds with live RAM and open processes intact.
 - **Signed Receipts + Durable Outbox:** Every execution and policy decision emits a tamper-evident receipt and atomic outbound queue.
-- **Verified `#1` Worldwide ComputeSDK Scores (AWS `us-east-1`):** **`99.83`** OCI Boot TTI (`#1`), **`99.90`** Burst TTI-10 (`#1`), **`99.99`** Burst Survival (`#1`), **`94.61`** FS-IO `[fsync]` (`#1`), **`100.00`** Filesystem API (`#1`), **`28/28`** live conformance PASS.
+- **Verified `#1` Worldwide ComputeSDK Scores (AWS `us-east-1`):** **`99.83`** OCI Boot TTI (`#1`), **`99.90`** Burst TTI-10 (`#1`), **`99.99`** Burst Survival (`#1`), **`94.98`** FS-IO `[fsync]` (`#1`), **`100.00`** Filesystem API (`#1`), **`28/28`** live conformance PASS.
 
 ---
 
@@ -2258,7 +2263,7 @@ ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-30, AWS 
 | **OCI Boot TTI** (ubuntu:24.04) | **99.83** | **#1 worldwide** | `9.8 ms` median, `1.8–3.2 ms` create (beats Kedge `99.79`) |
 | **Burst TTI** (10× concurrent) | **99.90** | **#1 worldwide** | `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass (beats Kedge `99.6`) |
 | **Burst Survival** (5×, 60s idle) | **99.99** | **#1 worldwide** | 100% alive, `7.1 ms` median wake, `2.1 ms` destroy (beats Styne `99.92`) |
-| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **FS-IO [fsync]** (durable SQLite) | **94.98** | **#1 worldwide** | `422.8 ms` |
 | **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
 ---
@@ -2377,7 +2382,7 @@ ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-30, AWS 
 | **OCI Boot TTI** (ubuntu:24.04) | **99.83** | **#1 worldwide** | `9.8 ms` median, `1.8–3.2 ms` create (beats Kedge `99.79`) |
 | **Burst TTI** (10× concurrent) | **99.90** | **#1 worldwide** | `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass (beats Kedge `99.6`) |
 | **Burst Survival** (5×, 60s idle) | **99.99** | **#1 worldwide** | 100% alive, `7.1 ms` median wake, `2.1 ms` destroy (beats Styne `99.92`) |
-| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **FS-IO [fsync]** (durable SQLite) | **94.98** | **#1 worldwide** | `422.8 ms` |
 | **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
 ## 3. Multi-Branch Merge — 3-Way Merkle vs Sequential Merge
@@ -2587,7 +2592,7 @@ SOURCE: compare_daytona.md
 | Isolation              | **Hardware KVM** (Pure-Rattle, AnTT-proved) + Split-TCB | **Sysbox containers** (default), optional KVM | **ChronoVM**    |
 | Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~50-100 ms` (container snapshot)             | **ChronoVM**    |
 | Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A                               | **ChronoVM (`#1`)** |
-| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
+| FS-IO [fsync] (durable SQLite) | **`94.98` (#1 worldwide — `422.8 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
 | OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, `1.8-3.2 ms` create)**   | N/A                                           | **ChronoVM (`#1`)** |
 | Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A            | **ChronoVM (`#1`)** |
 | ComputeSDK Live Conformance | **`28/28 PASS`**                             | N/A                                           | **ChronoVM**    |
@@ -2794,7 +2799,7 @@ SOURCE: compare_e2b.md
 | ComputeSDK Reliability (`20/20`) | **`100%` @ `63.4 ms` p50** | Higher create+exec p50 | **ChronoVM (`#1`)** |
 | OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, 1.8-3.2 ms create)** | Pre-built E2B template required | **ChronoVM (`#1`)** |
 | Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A | **ChronoVM (`#1`)** |
-| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)** | N/A | **ChronoVM (`#1`)** |
+| FS-IO [fsync] (durable SQLite) | **`94.98` (#1 worldwide — `422.8 ms`)** | N/A | **ChronoVM (`#1`)** |
 | Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A | **ChronoVM (`#1`)** |
 | ComputeSDK Live Conformance | **`28/28 PASS`** | N/A | **ChronoVM** |
 | Docker-in-KVM & OS Capabilities | **`5/5` CI (`100%`) · `60/60` OS (`100%`) · Full CRIU** | Limited nested Docker/CRIU | **ChronoVM (`#1`)** |
@@ -3035,7 +3040,7 @@ ChronoVM has verified #1 worldwide rankings on the ComputeSDK public benchmarks 
 | **OCI Boot TTI** (ubuntu:24.04) | **99.83** | **#1 worldwide** | `9.8 ms` median, `1.8–3.2 ms` create (beats Kedge `99.79`) |
 | **Burst TTI** (10× concurrent) | **99.90** | **#1 worldwide** | `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass (beats Kedge `99.6`) |
 | **Burst Survival** (5×, 60s idle) | **99.99** | **#1 worldwide** | 100% alive, `7.1 ms` median wake, `2.1 ms` destroy (beats Styne `99.92`) |
-| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **FS-IO [fsync]** (durable SQLite) | **94.98** | **#1 worldwide** | `422.8 ms` |
 | **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
 No other platform publishes a comparable multi-dimensional verified benchmark ranking with live conformance.
@@ -3240,7 +3245,7 @@ ChronoVM verified on the ComputeSDK public benchmarks (measured 2026-12-30, AWS 
 | **OCI Boot TTI** (ubuntu:24.04) | **99.83** | **#1 worldwide** | `9.8 ms` median, `1.8–3.2 ms` create (beats Kedge `99.79`) |
 | **Burst TTI** (10× concurrent) | **99.90** | **#1 worldwide** | `9.7 ms` median, `13.6 ms` wall, `10/10` strict pass (beats Kedge `99.6`) |
 | **Burst Survival** (5×, 60s idle) | **99.99** | **#1 worldwide** | 100% alive, `7.1 ms` median wake, `2.1 ms` destroy (beats Styne `99.92`) |
-| **FS-IO [fsync]** (durable SQLite) | **94.61** | **#1 worldwide** | `453.7 ms` |
+| **FS-IO [fsync]** (durable SQLite) | **94.98** | **#1 worldwide** | `422.8 ms` |
 | **Live Conformance** | **28/28** | full benchmark | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 
 ## 3. Multi-Branch Merge — 3-Way Merkle vs Git Backplanes
@@ -3435,7 +3440,7 @@ SOURCE: compare_modal.md
 | Isolation              | **Hardware KVM** (Pure-Rattle) + full Linux rootfs    | **gVisor** serverless functions               | **ChronoVM**    |
 | Fork latency (p50)     | **`2.751 ms`** (4-vCPU / 8 GiB SMP)                   | `~100-500 ms` (gVisor snapshot)               | **ChronoVM**    |
 | Burst Survival (5×, 60s idle) | **`99.99` (#1 worldwide — 100% alive, `7.1 ms` wake, `2.1 ms` destroy)** | N/A                               | **ChronoVM (`#1`)** |
-| FS-IO [fsync] (durable SQLite) | **`94.61` (#1 worldwide — `453.7 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
+| FS-IO [fsync] (durable SQLite) | **`94.98` (#1 worldwide — `422.8 ms`)**        | N/A                                           | **ChronoVM (`#1`)** |
 | OCI Boot TTI (`ubuntu:24.04`) | **`99.83` (#1 worldwide — `9.8 ms` med, `1.8-3.2 ms` create)**   | N/A                                           | **ChronoVM (`#1`)** |
 | Burst TTI (10× concurrent) | **`99.90` (#1 worldwide — `9.7 ms` med, `13.6 ms` wall, 10/10 strict)** | N/A            | **ChronoVM (`#1`)** |
 | ComputeSDK Live Conformance | **`28/28 PASS`**                             | N/A                                           | **ChronoVM**    |
@@ -3647,7 +3652,7 @@ SOURCE: compare_docker_firecracker.md
 | **OCI Boot TTI (ComputeSDK)** | Container only (no KVM) | Container only (no KVM) | DIY ext4 rootfs build | **`99.83`** (`#1` worldwide, `9.8 ms` med) |
 | **Burst TTI (`10×` concurrent)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.90`** (`#1` worldwide, `9.7 ms` med, `13.6 ms` wall) |
 | **Burst Survival (`60 s` idle)** | Always-on RAM billed | Always-on RAM billed | DIY idle reaper / pause | **`99.99`** (`#1` worldwide, `7.1 ms` wake, `100%` alive) |
-| **Filesystem API & FS-IO `[fsync]`** | OverlayFS copy-up | Gofer FS proxy tax | Raw ext4 image per VM | **`100.00`** FS API (`#1`) · **`94.61`** FS-IO (`#1`) |
+| **Filesystem API & FS-IO `[fsync]`** | OverlayFS copy-up | Gofer FS proxy tax | Raw ext4 image per VM | **`100.00`** FS API (`#1`) · **`94.98`** FS-IO (`#1`) |
 | **STREAM Triad memory BW** | Host-dependent | ~30.7 GB/s (sandboxed) | Host-dependent | **`97,890.7 MB/s`** (AWS `m8i.4xlarge`, 4 vCPU) |
 | **In-VM HTTPS (`github.com`)** | Host netstack | ~34.3 ms (netstack) | DIY TAP/NAT plumbing | **`11.52 ms`** min (`13.38 ms` med) |
 | **3-way parallel swarm merge** | Manual `git merge` | Manual `git merge` | Manual `git merge` | **`~50 ms` E2E** (`9 µs` host Merkle diff, zero ext4) |
@@ -3669,7 +3674,7 @@ A 16-worker coding swarm running untrusted LLM-generated code needs **hardware k
 
 - **Shared host kernel escape surface:** Untrusted AI-generated builds, C compilers, and package postinstall scripts share one Linux kernel. One kernel CVE compromises every concurrent tenant or agent on the host. ChronoVM isolates every sandbox inside hardware KVM EPT + per-tenant `user_ns`/`mount_ns`/`pid_ns`/`Seccomp:2` jails.
 - **No live memory + disk fork:** Docker starts cold from immutable OCI layers and cannot clone a running 4-vCPU / 8 GiB memory image (warm compiler caches, running Postgres/Redis, initialized Node/Python processes) in **`2.751 ms`**.
-- **OverlayFS & git merge friction:** Parallel Docker workers mutating the same repo must serialize through `git` branches or copy gigabytes of OverlayFS layers. ChronoVM runs zero-ext4 **ChronoFS** (`100.00` Filesystem API `#1`, `94.61` FS-IO `[fsync]` `#1`) with **`9 µs`** host-side diffs and **`~50 ms`** 3-way Merkle merges.
+- **OverlayFS & git merge friction:** Parallel Docker workers mutating the same repo must serialize through `git` branches or copy gigabytes of OverlayFS layers. ChronoVM runs zero-ext4 **ChronoFS** (`100.00` Filesystem API `#1`, `94.98` FS-IO `[fsync]` `#1`) with **`9 µs`** host-side diffs and **`~50 ms`** 3-way Merkle merges.
 - **No zero-downtime ballooning or `$0/hr` HITL freeze:** Docker bills underlying host RAM while waiting on slow LLM API calls or human approvals. ChronoVM shrinks RAM live via `virtio-balloon` + `madvise(MADV_DONTNEED)` (**`6.00 GiB`** reclaimed, grow in **`323 ms`**) and freezes running VMs at **`$0/hr`** via ChronoGate.
 
 ---
