@@ -2,6 +2,15 @@
 name: chronovm-swarm
 description: Run parallel coding-agent swarms, untrusted code execution, 3-way workspace merges, and sub-millisecond Wasm isolates on bare-metal Linux 6.12 KVM microVMs via ChronoVM MCP or Python/TypeScript SDKs.
 license: Apache-2.0
+tags:
+  - microvm
+  - sandbox
+  - kvm
+  - wasm
+  - mcp
+  - agent-swarms
+  - claude-code
+  - codex
 metadata:
   author: ChronoVM
   version: "0.4.2"
