@@ -8,9 +8,9 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Features
 
-- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Fork full RAM+disk in `~2 ms`, live zero-reboot scaling up to **32 vCPU / 64 GiB**
+- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Verified `19.04 ms` public Single TTI & `16.07 ms` live Merkle CoW memory+disk fork on Microsoft GitHub-hosted `ubuntu-latest` ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)), live zero-reboot scaling up to **32 vCPU / 64 GiB**
 - **Tier 0 Wasm isolates**: `<0.5 ms` cold start (`$0.50 / 1M` calls)
-- **3-way Merkle swarm merge**: Merge parallel coding agent edits in `~50 ms` (`9 µs` host diff)
+- **3-way Merkle swarm merge**: Merge parallel agent swarm workspaces in `~50 ms` (`9 µs` host diff)
 - **Zero-downtime live scaling**: vCPU hotplug + `virtio-balloon` RAM scaling (`MADV_DONTNEED`) without rebooting
 - **`$0/hr` HITL freeze**: Pause for human-in-the-loop approval at `$0/hr` and wake in `~2 ms`
 
@@ -80,18 +80,19 @@ CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
 
 ## Available Tools, Prompts & Resources
 
-When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **5 Agent Swarm prompts**, and **23 live `chronovm://` resources**:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **5 Agent Swarm prompts**, and **29 live `chronovm://` resources**:
 
 - **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
 - **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live `1..32` vCPU + `256..65536 MiB` `virtio-balloon` RAM), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
 - **Interactive prompts (5):** `launch_coding_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
-- **Live resources (23):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/langchain`, `chronovm://docs/openai-agents`, `chronovm://docs/autogen`, `chronovm://docs/inspect-ai`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://docs/mastra`, `chronovm://compare/cloudflare`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://pricing`
+- **Live resources (29):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/claude-agent-sdk`, `chronovm://docs/browser-use`, `chronovm://docs/openhands`, `chronovm://docs/llamaindex`, `chronovm://docs/smolagents`, `chronovm://docs/langchain`, `chronovm://docs/openai-agents`, `chronovm://docs/autogen`, `chronovm://docs/inspect-ai`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://docs/mastra`, `chronovm://compare/cloudflare`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://partners`, `chronovm://pricing`
 
 ## Plans & Pricing
 
 - **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start), 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, `$0/hr` idle sleep
 - **Builder (`$29/mo` with `$30/mo` included credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms 3-way Merkle merge, live zero-reboot scaling, `$0/hr` HITL freeze · [Start Builder](https://chronovm.com/builder)
 - **Pro (`$149/mo` with `$150/mo` included credit):** 32 concurrent sandboxes, live SMP scaling up to **32 vCPU / 64 GiB** on bare-metal AMD Zen 5, 16-worker parallel swarms, Blackwell GPU teleport, `$0/hr` HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) · [Start Pro](https://chronovm.com/pro)
+- **Founding Swarm Partners (`$0/mo` for 6 mo + `$500` credits):** Free Pro + `$500` bare-metal Zen 5 & Blackwell GPU credits for creators, OSS maintainers & power swarm builders · [chronovm.com/partners](https://chronovm.com/partners)
 
 ## Docker
 
