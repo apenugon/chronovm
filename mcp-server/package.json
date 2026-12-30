@@ -1,6 +1,7 @@
 {
-  "name": "@chronovm/mcp",
+  "name": "chronovm-mcp",
   "version": "0.4.0",
+  "description": "ChronoVM MCP Server — 2 ms live Linux KVM microVMs, 50 ms 3-way swarm merge, live scaling & $0/hr HITL freeze (#1 AWS ComputeSDK OCI Boot 99.83, Burst TTI 99.90, Burst Survival 99.99).",
   "type": "module",
   "license": "MIT",
   "bin": {

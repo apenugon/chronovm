@@ -17,13 +17,13 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 ## Installation
 
 ```bash
-npm install @chronovm/mcp
+npm install chronovm-mcp
 ```
 
 Or run directly without installation:
 
 ```bash
-npx @chronovm/mcp
+npx chronovm-mcp
 ```
 
 ## Configuration
@@ -48,7 +48,7 @@ Or for stdio transport with API key:
   "mcpServers": {
     "chronovm": {
       "command": "npx",
-      "args": ["@chronovm/mcp"],
+      "args": ["chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
@@ -70,7 +70,7 @@ Add to your Claude Desktop config (`claude_desktop_config.json`):
   "mcpServers": {
     "chronovm": {
       "command": "npx",
-      "args": ["@chronovm/mcp"],
+      "args": ["chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
@@ -90,7 +90,7 @@ Create or edit `.cursor/mcp.json` in your project root:
   "mcpServers": {
     "chronovm": {
       "command": "npx",
-      "args": ["@chronovm/mcp"],
+      "args": ["chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
@@ -108,7 +108,7 @@ Add to your Windsurf MCP config:
   "mcpServers": {
     "chronovm": {
       "command": "npx",
-      "args": ["@chronovm/mcp"],
+      "args": ["chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
@@ -126,7 +126,7 @@ Configure in your Codex MCP settings:
   "mcpServers": {
     "chronovm": {
       "command": "npx",
-      "args": ["@chronovm/mcp"],
+      "args": ["chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
@@ -144,7 +144,7 @@ Add to Cline's MCP config:
   "mcpServers": {
     "chronovm": {
       "command": "npx",
-      "args": ["@chronovm/mcp"],
+      "args": ["chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
@@ -158,7 +158,7 @@ Add to Cline's MCP config:
 ### With API Key (Full Access)
 
 ```bash
-CHRONOVM_API_KEY=your-key npx @chronovm/mcp
+CHRONOVM_API_KEY=your-key npx chronovm-mcp
 ```
 
 ### Without API Key (Zero-Signup Playground)
@@ -166,13 +166,13 @@ CHRONOVM_API_KEY=your-key npx @chronovm/mcp
 Playground and pricing tools work without authentication:
 
 ```bash
-npx @chronovm/mcp
+npx chronovm-mcp
 ```
 
 ### Custom Endpoint
 
 ```bash
-CHRONOVM_MCP_URL=https://your-endpoint.example.com/mcp npx @chronovm/mcp
+CHRONOVM_MCP_URL=https://your-endpoint.example.com/mcp npx chronovm-mcp
 ```
 
 ## Available Tools, Prompts & Resources
