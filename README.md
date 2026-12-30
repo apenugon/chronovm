@@ -54,6 +54,16 @@
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
+### OpenAI Codex CLI
+```bash
+codex mcp add chronovm --url https://chronovm.com/mcp
+```
+Or add to `~/.codex/config.toml`:
+```toml
+[mcp_servers.chronovm]
+url = "https://chronovm.com/mcp"
+```
+
 ### Cursor / Windsurf / Claude Desktop (`mcp.json`)
 ```json
 {
