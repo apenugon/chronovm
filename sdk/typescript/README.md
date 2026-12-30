@@ -1,17 +1,21 @@
-# `@chronovm/sdk` (v0.4.0)
+# `chronovm` (v0.4.1)
 
-Zero-dependency TypeScript/JavaScript SDK for **ChronoVM** — live Linux microVMs that branch like Git in `~2 ms` (including `4-vCPU / 8 GiB` SMP), Tier 0 ChronoWasm (`wasmi`) capability isolates (`<0.5 ms`), parallel swarms with 3-way Merkle merge, ChronoGate `$0`-idle HITL freeze, live zero-downtime scaling, and drop-in adapters for **Vercel AI SDK**, **OpenAI Agents SDK**, and **Anthropic Claude Agent SDK**.
+Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.com)** — live bare-metal AMD EPYC Zen 5 Linux 6.12 KVM microVMs that branch like Git in `~2 ms`, built for parallel AI agent swarms.
+
+- **#1 ComputeSDK CPU-Burst (`93.98`)** · **#1 Burst TTI-10 (`41.4 ms` / `99.93`)** · **#1 FS-IO `[fsync]` (`96.13`)** · **#1 AWS DAX (`32.08 s`)** *(self-measured on AWS `us-east-1` `m8a.metal-24xl` while PR `#1609` awaits merge)*
+- **Official MCP Server:** `claude mcp add --transport http chronovm https://chronovm.com/mcp` ([Official MCP Registry `io.github.apenugon/chronovm`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm) · [Glama Verified](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm))
+- **Free Starter (`$0/mo`):** `$5.00` free starter credit, no credit card, instant API key via GitHub OAuth at [chronovm.com/signup](https://chronovm.com/signup).
 
 ## Install
 
 ```bash
-npm i @chronovm/sdk
+npm i chronovm
 ```
 
 ## Quickstart
 
 ```ts
-import { ChronoVM } from '@chronovm/sdk';
+import { ChronoVM } from 'chronovm';
 
 const cvm = new ChronoVM({
   edgeUrl: 'https://chronovm.com',
@@ -38,23 +42,19 @@ import {
   createVercelAiTools,
   createOpenAiAgentTools,
   createClaudeAgentTools,
-} from '@chronovm/sdk';
+} from 'chronovm';
 
 const cvm = new ChronoVM({ edgeUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
 
-// Vercel AI SDK
+// Vercel AI SDK / OpenAI Agents SDK / Anthropic Claude Agent SDK
 const vercel = createVercelAiTools(cvm);
-
-// OpenAI Agents / Responses API
 const openai = createOpenAiAgentTools(cvm);
-
-// Anthropic Claude Agent SDK
 const claude = createClaudeAgentTools(cvm);
 ```
 
-## Build & Live Verification
+## Links
 
-```bash
-npm run build
-node test/v04_live.mjs
-```
+- Website & Free `$5` Credit: [https://chronovm.com](https://chronovm.com)
+- Benchmarks: [https://chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- MCP Docs: [https://chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)
+- GitHub & Cookbooks: [https://github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)

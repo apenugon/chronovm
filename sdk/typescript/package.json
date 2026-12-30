@@ -1,7 +1,7 @@
 {
-  "name": "@chronovm/sdk",
-  "version": "0.4.0",
-  "description": "TypeScript / Node 22 SDK for ChronoVM — deterministic Linux 6.12 microVM cloud with Merkle RAM fork, per-turn time-travel rollback, $0/hr hibernation, tunnel auto-resume, Tier 0 ChronoWasm, Agent Swarms (race / 3-way merge / quorum), ChronoGate HITL freeze + transactional outbox, signed verifiable receipts, proxy-tokens, and Blackwell GPU compute. Zero runtime dependencies.",
+  "name": "chronovm",
+  "version": "0.4.1",
+  "description": "Zero-dependency TypeScript / Node 22 SDK for ChronoVM — bare-metal AMD Zen 5 Linux 6.12 microVMs (#1 ComputeSDK CPU-Burst 93.98, #1 Burst TTI 41.4 ms / 99.93, #1 FS-IO 96.13, #1 AWS DAX 32.08 s), 2 ms Merkle RAM+disk forks, 3-way swarm merge, Tier 0 ChronoWasm, ChronoGate $0/hr HITL freeze, and Official MCP server.",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
@@ -53,10 +53,17 @@
     "claude",
     "swarm",
     "wasm",
-    "hitl"
+    "hitl",
+    "mcp",
+    "model-context-protocol",
+    "agent-swarms",
+    "ai-agents",
+    "kvm"
   ],
+  "homepage": "https://chronovm.com",
   "repository": {
     "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
     "directory": "sdk/typescript"
   },
   "scripts": {
