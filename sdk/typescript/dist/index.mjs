@@ -78,7 +78,7 @@ export class Http {
         });
     }
     async request(method, url, body) {
-        const hdrs = { Accept: 'application/json', ...this.headers };
+        const hdrs = { Accept: 'application/json', 'User-Agent': 'chronovm-ts/0.4.2', ...this.headers };
         if (this.apiKey !== undefined)
             hdrs['Authorization'] = `Bearer ${this.apiKey}`;
         let payload;

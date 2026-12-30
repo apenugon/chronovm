@@ -72,3 +72,65 @@ export declare function createOpenAiAgentTools(client: ChronoVMClientLike, opts?
  * `{ name, description, input_schema }` shape accepted by the Messages API.
  */
 export declare function createClaudeAgentTools(client: ChronoVMClientLike, opts?: AdapterOptions): AgentToolBundle;
+export interface ChronoVMSandboxOptions {
+    /** Logical sandbox identifier (used as label/prefix). */
+    id?: string;
+    /** ChronoVM API key; defaults to `process.env.CHRONOVM_API_KEY`. */
+    apiKey?: string;
+    /** ChronoVM Edge base URL; defaults to `https://chronovm.com`. */
+    baseUrl?: string;
+    /** MicroVM template (e.g. `base`, `smp-4vcpu`, `smp-8vcpu`). */
+    template?: string;
+    /** vCPU count (1..32). */
+    cpus?: number;
+    /** Memory in MiB (e.g. 2048, 8192). */
+    memMib?: number;
+}
+export interface MastraCommandResult {
+    success: boolean;
+    stdout: string;
+    stderr: string;
+    exitCode: number;
+    executionTimeMs: number;
+}
+/**
+ * Mastra `WorkspaceSandbox` adapter backed by bare-metal Linux 6.12 KVM microVMs on ChronoVM.
+ *
+ * ```ts
+ * import { Workspace } from '@mastra/core/workspace';
+ * import { ChronoVMSandbox } from 'chronovm/adapters';
+ *
+ * const workspace = new Workspace({
+ *   sandbox: new ChronoVMSandbox({ id: 'my-project', template: 'smp-4vcpu' }),
+ * });
+ * ```
+ */
+export declare class ChronoVMSandbox {
+    readonly id: string;
+    readonly name = "ChronoVMSandbox";
+    readonly provider = "chronovm";
+    status: 'stopped' | 'running' | 'error';
+    private readonly apiKey;
+    private readonly baseUrl;
+    private readonly template;
+    private readonly cpus?;
+    private readonly memMib?;
+    private vmId;
+    constructor(options?: ChronoVMSandboxOptions);
+    private req;
+    start(): Promise<void>;
+    executeCommand(command: string, args?: string[], options?: {
+        cwd?: string;
+        env?: Record<string, string>;
+        timeout?: number;
+    }): Promise<MastraCommandResult>;
+    stop(): Promise<void>;
+    destroy(): Promise<void>;
+    getInfo(): {
+        id: string;
+        name: string;
+        provider: string;
+        status: string;
+        vmId: string | null;
+    };
+}

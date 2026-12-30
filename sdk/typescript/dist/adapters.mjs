@@ -255,7 +255,13 @@ export class ChronoVMSandbox {
     constructor(options = {}) {
         this.id = options.id ?? `chronovm-${Date.now().toString(36)}`;
         this.apiKey = options.apiKey ?? (typeof process !== 'undefined' ? (process.env['CHRONOVM_API_KEY'] ?? '') : '');
-        this.baseUrl = (options.baseUrl ?? 'https://chronovm.com').replace(/\/+$/, '');
+        const rawBase = (options.baseUrl ?? 'https://chronovm.com').replace(/\/+$/, '');
+        const parsedUrl = new URL(rawBase);
+        const isLocal = parsedUrl.hostname === 'localhost' || parsedUrl.hostname === '127.0.0.1' || parsedUrl.hostname === '::1';
+        if (parsedUrl.protocol !== 'https:' && !isLocal) {
+            throw new Error(`ChronoVMSandbox baseUrl must use https:// (got ${parsedUrl.protocol})`);
+        }
+        this.baseUrl = rawBase;
         this.template = options.template ?? 'base';
         if (options.cpus !== undefined)
             this.cpus = options.cpus;
@@ -268,6 +274,7 @@ export class ChronoVMSandbox {
         }
         const res = await fetch(`${this.baseUrl}${path}`, {
             method: 'POST',
+            redirect: 'error',
             headers: {
                 Authorization: `Bearer ${this.apiKey}`,
                 'Content-Type': 'application/json',
