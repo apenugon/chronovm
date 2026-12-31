@@ -10,6 +10,7 @@
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
 [![langchain-chronovm](https://img.shields.io/pypi/v/langchain-chronovm?label=langchain--chronovm&color=34d399)](https://pypi.org/project/langchain-chronovm/)
 [![llama-index-tools-chronovm](https://img.shields.io/pypi/v/llama-index-tools-chronovm?label=llama--index--tools--chronovm&color=34d399)](https://pypi.org/project/llama-index-tools-chronovm/)
+[![crewai-chronovm](https://img.shields.io/pypi/v/crewai-chronovm?label=crewai--chronovm&color=34d399)](https://pypi.org/project/crewai-chronovm/)
 [![npm](https://img.shields.io/npm/v/chronovm?color=34d399)](https://www.npmjs.com/package/chronovm)
 [![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=badge)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp)
@@ -131,11 +132,12 @@ Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`)
 
 ## Quickstart SDKs (Python `v0.4.10` on PyPI · TypeScript `v0.4.11` on npm)
 
-### Python (`chronovm` v0.4.10 · `langchain-chronovm` v0.1.0 · `llama-index-tools-chronovm` v0.1.0 — All Live on PyPI · PEP 561 Typed · LangChain Deep Agents `ChronoVMSandbox` Live E2E PASS, LlamaIndex `ChronoVMToolSpec` Live E2E PASS, Drop-In DSPy `ChronoVMDSPyInterpreter` Live E2E PASS, Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
+### Python (`chronovm` v0.4.10 · `langchain-chronovm` v0.1.0 · `llama-index-tools-chronovm` v0.1.0 · `crewai-chronovm` v0.1.0 — All Live on PyPI · PEP 561 Typed · LangChain Deep Agents `ChronoVMSandbox`, LlamaIndex `ChronoVMToolSpec`, CrewAI `ChronoVMCodeInterpreterTool`/`ChronoVMSandboxTool`, DSPy `ChronoVMDSPyInterpreter`, Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents, Google ADK, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
 pip install chronovm                    # Core Python SDK + Inspect AI, DSPy & Prime verifiers
 pip install langchain-chronovm          # LangChain Deep Agents BaseSandbox backend (live E2E verified)
 pip install llama-index-tools-chronovm  # LlamaIndex BaseToolSpec (6 microVM tools, 240 ms live E2E)
+pip install crewai-chronovm             # CrewAI BaseTool code interpreter & sandbox (220 ms live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
