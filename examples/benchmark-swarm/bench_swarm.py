@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ChronoVM Agent Swarm self-benchmark harness (v0.4.3 Python SDK).
+"""ChronoVM Agent Swarm self-benchmark harness (v0.4.4 Python SDK).
 
 Times the six numbers the ChronoVM 2026 benchmark report is built on, against
 the live edge gateway, and puts them next to E2B / Agent37 / Daytona / Modal
@@ -601,7 +601,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Command line for the self-benchmark harness."""
     parser: argparse.ArgumentParser = argparse.ArgumentParser(
         prog="bench_swarm.py",
-        description="ChronoVM Agent Swarm self-benchmark (v0.4.3 Python SDK).",
+        description="ChronoVM Agent Swarm self-benchmark (v0.4.4 Python SDK).",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(

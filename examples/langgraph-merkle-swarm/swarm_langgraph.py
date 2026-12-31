@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ChronoVM x LangGraph Merkle Swarm cookbook — checkpoint, fork, merge, gate.
 
-Demonstrates the v0.4.3 Agent Swarm superpowers from the LangGraph side:
+Demonstrates the v0.4.4 Agent Swarm superpowers from the LangGraph side:
 
 * ``2.75 ms`` 4-vCPU SMP Merkle fork fan-out — one base checkpoint, N workers
 * ``MerkleCheckpoint`` state tokens persisted straight into LangGraph state

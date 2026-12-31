@@ -729,7 +729,7 @@
         },
         "/mcp": {
             "get": {
-                "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.3, Glama Verified Connector)"
+                "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.4, Glama Verified Connector)"
             },
             "post": {
                 "summary": "Public & Bearer-authenticated Streamable HTTP MCP endpoint (15 MCP 2025-03-26 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 5 Agent Swarm prompts, 23 live chronovm:// resources)"

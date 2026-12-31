@@ -29,7 +29,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 
 ## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
 
-Install the official typed Python SDK from PyPI (`chronovm 0.4.3`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
+Install the official typed Python SDK from PyPI (`chronovm 0.4.4`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
 
 ```bash
 pip install chronovm

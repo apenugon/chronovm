@@ -1,4 +1,4 @@
-# `chronovm` TypeScript SDK (v0.4.3)
+# `chronovm` TypeScript SDK (v0.4.4)
 
 Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.com)** — the fastest Linux microVM cloud for parallel agent swarms (bare-metal AMD EPYC Zen 5 Linux 6.12 KVM microVMs, live Merkle CoW forks, 32-vCPU burst, and `$0/hr` HITL freeze).
 
@@ -12,7 +12,7 @@ Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.co
 Zero transitive dependencies. Works in Node 22+, Bun, Deno, Trigger.dev, Inngest, Mastra, and Vercel AI SDK:
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
 ```
 
 ## Quickstart
