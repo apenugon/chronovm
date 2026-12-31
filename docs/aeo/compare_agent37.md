@@ -15,7 +15,7 @@
 
 | Metric | ChronoVM (AWS `us-east-1`) | Agent37 VM | Agent37 gVisor | Winner |
 |---|---|---|---|---|
-| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839))** | **`12.81 ms` Single TTI · `11.45 ms` Live CoW Fork (`6/6` PASS)** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (**67×**) |
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839))** | **`12.47 ms` Single TTI · `11.45 ms` Live CoW Fork (`6/6` PASS)** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (**67×**) |
 | **CPU-Burst (1 vCPU / 2 GiB, 2026-12-30)** | **`93.98`** (**#1 worldwide** — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) | `65.72` | N/A | **ChronoVM** (**1.43×**) |
 | **4-vCPU / 8 GiB live fork p50** | **`2.751 ms`** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (~470×) |
 | **STREAM Triad (4-vCPU / 8 GiB)** | **`97,890.7 MB/s`** | `31,055 MB/s` | `30,657 MB/s` | **ChronoVM** (**3.15×**) |

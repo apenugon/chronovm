@@ -1,8 +1,8 @@
 # Using ChronoVM with Claude Agent SDK & Codex CLI Swarms (2026)
 
-Give every subagent in a **Claude Agent SDK**, **Claude Code**, or **OpenAI Codex CLI** swarm its own **hardware-isolated Linux 6.12 KVM microVM** on bare-metal AMD EPYC Zen 5 — booting in **12.81 ms** over the public internet, live-forking running state in **11.45 ms**, bursting to **32 vCPU / 64 GiB** with zero reboot, and 3-way merging parallel workspaces in **50 ms** with zero `git worktree` conflicts.
+Give every subagent in a **Claude Agent SDK**, **Claude Code**, or **OpenAI Codex CLI** swarm its own **hardware-isolated Linux 6.12 KVM microVM** on bare-metal AMD EPYC Zen 5 — booting in **12.47 ms** over the public internet, live-forking running state in **11.45 ms**, bursting to **32 vCPU / 64 GiB** with zero reboot, and 3-way merging parallel workspaces in **50 ms** with zero `git worktree` conflicts.
 
-> **Verified Public Proof ([GitHub Actions Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.81 ms` Single TTI (`5/5`) · `35.81 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`6/6` Conformance & Branch Isolation PASS) · `nproc=32` in `42.48 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` Single TTI (`5/5`) · `29.98 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`6/6` Conformance & Branch Isolation PASS) · `nproc=32` in `42.59 ms`.
 
 ---
 

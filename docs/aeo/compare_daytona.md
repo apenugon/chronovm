@@ -11,7 +11,7 @@
 **Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
 
 **Key Results:**
-- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.81 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`35.81 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.44 ms`** Live Merkle CoW Checkpoint · **`11.45 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `42.48 ms`
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.47 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.44 ms`** Live Merkle CoW Checkpoint · **`11.45 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`
 - **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs Daytona `71.33`
 - **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs Daytona `45.91 s` (`77.04`)
 - **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)

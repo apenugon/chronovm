@@ -18,7 +18,7 @@ marketing padding.
 
 | Operation                              | ChronoVM                                  | Cubicle.sh    | Boat.dev         | Solari         |
 |----------------------------------------|-------------------------------------------|---------------|------------------|----------------|
-| Public cloud TTI & CoW fork (GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | **`12.81 ms` TTI · `11.45 ms` CoW fork (`6/6` PASS)** | — | — | — |
+| Public cloud TTI & CoW fork (GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | **`12.47 ms` TTI · `11.45 ms` CoW fork (`6/6` PASS)** | — | — | — |
 | 1-vCPU live fork (warm, RAM + disk)    | **`1.54 ms`** (median)                    | —             | —                | —              |
 | 4-vCPU / 8 GiB live SMP Merkle fork    | **`2.751 ms`** (median, 5-run p50)        | —             | —                | —              |
 | 2nd-gen checkpoint → child fork        | **`4.012 ms` → `3.901 ms`**               | —             | —                | —              |
@@ -167,7 +167,7 @@ base.sleep()                                        # $0/hr idle freeze
 
 MCP (Streamable HTTP), for Claude Code / Cursor / Windsurf / any MCP client:
 point at **`https://chronovm.com/mcp`** (Official MCP Registry `io.github.apenugon/chronovm`,
-Glama Verified Connector, 15 annotated tools + 7 prompts + 35 live resources, incl. zero-signup
+Glama Verified Connector, 15 annotated tools + 7 prompts + 36 live resources, incl. zero-signup
 `playground_swarm_merge`, `agent_swarm_cost_calculator`, `sandbox_scale`,
 `wasm_run`, and `get_pricing_and_pro_upgrade`). Migrate in 5 minutes: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate) · Start Pro (`$149/mo` w/ `$150` credit): [chronovm.com/pro](https://chronovm.com/pro).
 

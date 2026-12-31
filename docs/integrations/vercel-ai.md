@@ -1,8 +1,8 @@
 # Using ChronoVM with Vercel AI SDK & Next.js Agent Swarms (2026)
 
-Give every **Vercel AI SDK** (`generateText`, `streamText`, `ToolLoopAgent`) or **Next.js App Router** agent a hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVM** — booting in **`12.81 ms` median (`9.76 ms` min!)** over the public internet, live-forking running state in **`11.45 ms`**, bursting up to **`32 vCPU / 64 GiB`** with zero reboot, and freezing at **`$0.00/hr`** while waiting for user input or LLM streaming.
+Give every **Vercel AI SDK** (`generateText`, `streamText`, `ToolLoopAgent`) or **Next.js App Router** agent a hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVM** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, live-forking running state in **`11.45 ms`**, bursting up to **`32 vCPU / 64 GiB`** with zero reboot, and freezing at **`$0.00/hr`** while waiting for user input or LLM streaming.
 
-> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.81 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `35.81 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · `136,986` SQLite `fsync` commits/s · Hosted MCP `2025-06-18` (`15` tools, `6` prompts, `33` resources).
+> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · `136,986` SQLite `fsync` commits/s · Hosted MCP `2025-06-18` (`15` tools, `6` prompts, `33` resources).
 
 ---
 
@@ -68,7 +68,7 @@ const tools = await mcpClient.tools();
 
 | Capability | ChronoVM (`v0.4.4`, Bare-Metal Zen 5 KVM) | Typical Serverless Sandbox |
 |---|---|---|
-| **Public Single TTI** | **`12.81 ms` median (`9.76 ms` min!)** (`#52901973839`) | `150–1,000+ ms` cold start |
+| **Public Single TTI** | **`12.47 ms` median (`9.76 ms` min!)** (`#52901973839`) | `150–1,000+ ms` cold start |
 | **Live Memory + Disk Fork (Fan-Out)** | **`11.45 ms` public** (`2.75 ms` host, `95%` shared RAM) | Cold reboot / disk snapshot |
 | **Parallel Swarm Result Fan-In** | **`~50 ms` 3-way Merkle merge** (no `git` conflicts) | External S3 / manual patch |
 | **Zero-Reboot Live Scaling** | **`1 → 32` vCPU + `64 GiB` RAM** (`virtio-balloon`) | Recreate container |

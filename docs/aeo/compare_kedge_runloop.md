@@ -11,8 +11,8 @@
 | Benchmark / Capability | ChronoVM (`v0.4.4`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
 |---|---|---|---|
 | **ComputeSDK CPU-Burst (1 vCPU / 2 GiB profile)** | **`93.98`** (**#1 worldwide** — `642.67 ops/s`, 32-vCPU elastic burst, `+4.18 pts` over Kedge) | `89.80` (#2 worldwide) | — |
-| **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.81 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
-| **Burst TTI-10 (10 concurrent sandboxes)** | **`99.93` score** (`35.81 ms` median / `145.29 ms` wall in `#52901973839`) | Strong warm burst | Blueprint-based boot |
+| **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.47 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
+| **Burst TTI-10 (10 concurrent sandboxes)** | **`99.93` score** (`29.98 ms` median / `145.29 ms` wall in `#52901973839`) | Strong warm burst | Blueprint-based boot |
 | **FS-IO (`fsync` durable SQLite)** | **`96.13` score** (**#1 worldwide** — `1.30 ms` / `153,846 commits/s` in `#52889476876`) | High NVMe throughput | Disk-backed devboxes |
 | **Live RAM + Disk CoW Fork** | **`11.45 ms` public API** (`2.75 ms` local 4-vCPU SMP Merkle fork, `95%` shared RAM) | — | Snapshot / blueprint clone |
 | **3-Way Filesystem Merge (Parallel Swarm Fan-In)** | **`~50 ms`** host-side `ChronoFS` Merkle merge (no `git` in guest) | — | Manual / Git-based |

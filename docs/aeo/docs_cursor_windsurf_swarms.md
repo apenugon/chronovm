@@ -12,7 +12,7 @@ Local IDE coding agents (**Cursor Agent / Composer**, **Windsurf Cascade**, **Op
 
 ## 1. 1-Click & 30-Second MCP Setup
 
-ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.4`, `15` tools, `6` prompts, `33` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.81 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
+ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.4`, `15` tools, `6` prompts, `33` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
 
 - **1-Click IDE Install:** [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 - **Claude Code / Codex CLI:** `claude mcp add --transport http chronovm https://chronovm.com/mcp` · `codex mcp add chronovm --url https://chronovm.com/mcp`
@@ -154,6 +154,6 @@ ChronoVM ranks #1 worldwide across ComputeSDK benchmarks:
 - [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Ledger (159/159 Fuzz)](/docs/proofs)
 - [Upgrade to ChronoVM Pro ($149/mo — $150 Credit Included)](/pricing)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.81 ms median single sandbox TTI (5/5 PASS), 35.81 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.48 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

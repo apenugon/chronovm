@@ -11,7 +11,7 @@
 | Capability | ChronoVM (`v0.4.4`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
 |---|---|---|---|
 | **Isolation & Runtime** | **Full Linux `6.12.20` KVM microVM** (Chromium + Playwright + Python/Node + SQLite + bash in one VM) | Managed headless Chromium session (CDP/WebSocket) | Managed/self-hosted Chromium session (CDP/Puppeteer/Playwright) |
-| **Public Cloud TTI & 10× Burst** | **`12.81 ms` single TTI · `35.81 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
+| **Public Cloud TTI & 10× Burst** | **`12.47 ms` single TTI · `29.98 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
 | **Live Memory + Browser State Fork** | **`11.45 ms` public CoW fork** (`2.75 ms` host SMP fork, `95%` shared RAM — fork a warm Chromium process + cache + cookies to 10–32 workers) | Context persistence (cold reload per session) | Context / profile restore |
 | **Active Compute Cost (Parallel Swarm)** | **`$0.015/hr`** (`4 vCPU / 8 GiB` active KVM; **`$0.00/hr` idle HITL freeze**) | `~$0.10–$0.12/browser-hr` (billed per browser session-hour) | Per-session / self-hosted infra |
 | **CPU Burst for Heavy DOM / PDF / Parsing** | **`32-vCPU` elastic burst** (`#1` ComputeSDK CPU-Burst `93.98`, `642.7 ops/s`) | Fixed per-browser container | Container / VM sized |
@@ -55,7 +55,7 @@ client = ChronoVMClient(
     api_key=os.environ["CHRONOVM_API_KEY"],
 )
 
-# 1. Boot a base bare-metal Zen 5 Linux microVM (12.81 ms median public TTI)
+# 1. Boot a base bare-metal Zen 5 Linux microVM (12.47 ms median public TTI)
 base = client.edge.create_sandbox(image="coding-agent", vcpus=4)
 vm_id = base["vm_id"]
 

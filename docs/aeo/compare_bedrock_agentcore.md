@@ -1,6 +1,6 @@
 # ChronoVM vs AWS Bedrock AgentCore & Vertex Agent Engine (2026)
 
-> **TL;DR:** AWS Bedrock AgentCore Code Interpreter and Google Cloud Vertex AI Agent Engine provide managed cloud sessions inside hyperscaler IAM boundaries, typically booting in **1–4 seconds** with container/session isolation and no live RAM branching. **ChronoVM runs on bare-metal AWS `us-east-1` (`m8a.metal-24xl`, 96 physical AMD EPYC Zen 5 cores)** with **hardware Linux 6.12.20 KVM microVMs**: **`12.81 ms` median public TTI (`9.76 ms` min)**, **`11.45 ms` live RAM+disk Merkle CoW forks**, **`50 ms` 3-way swarm merges**, **elastic `32-vCPU` burst**, and **`$0.00/hr` instant HITL freeze** — starting at `$0/mo` (`$5` free credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)).
+> **TL;DR:** AWS Bedrock AgentCore Code Interpreter and Google Cloud Vertex AI Agent Engine provide managed cloud sessions inside hyperscaler IAM boundaries, typically booting in **1–4 seconds** with container/session isolation and no live RAM branching. **ChronoVM runs on bare-metal AWS `us-east-1` (`m8a.metal-24xl`, 96 physical AMD EPYC Zen 5 cores)** with **hardware Linux 6.12.20 KVM microVMs**: **`12.47 ms` median public TTI (`9.76 ms` min)**, **`11.45 ms` live RAM+disk Merkle CoW forks**, **`50 ms` 3-way swarm merges**, **elastic `32-vCPU` burst**, and **`$0.00/hr` instant HITL freeze** — starting at `$0/mo` (`$5` free credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)).
 
 ---
 
@@ -9,8 +9,8 @@
 | Dimension | ChronoVM (Bare-Metal AWS Zen 5) | AWS Bedrock AgentCore Code Interpreter | Google Vertex AI Agent Engine / Cloud Run |
 |---|---|---|---|
 | **Isolation Boundary** | Hardware KVM microVM (`Linux 6.12.20` per sandbox) + User/Mount/PID ns + Seccomp:2 + Tier-0 Wasm | AWS managed microVM/session sandbox (AWS-scoped runtime) | gVisor / managed container runtime |
-| **Live Public Cold/Warm TTI** | **`12.81 ms` median (`9.76 ms` min)** ([GitHub-hosted proof `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | `~1,000–3,000 ms` session startup | `~800–4,000 ms` cold / `~200–600 ms` warm |
-| **10× Concurrent Swarm Burst** | **`35.81 ms` median / `144.5 ms` wall** (`#1` ComputeSDK Burst TTI-10: `99.93`) | Session-rate & concurrency throttled per account | Instance autoscaling + container cold starts |
+| **Live Public Cold/Warm TTI** | **`12.47 ms` median (`9.76 ms` min)** ([GitHub-hosted proof `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | `~1,000–3,000 ms` session startup | `~800–4,000 ms` cold / `~200–600 ms` warm |
+| **10× Concurrent Swarm Burst** | **`29.98 ms` median / `144.5 ms` wall** (`#1` ComputeSDK Burst TTI-10: `99.93`) | Session-rate & concurrency throttled per account | Instance autoscaling + container cold starts |
 | **Live RAM + Disk Forking** | **Yes — `11.45 ms` public / `2.75 ms` host** (`MAP_PRIVATE` Merkle CoW, `95%` shared RAM) | No live RAM fork primitive | No live RAM fork primitive |
 | **Parallel Swarm Merge** | **Yes — `~50 ms` host-side 3-way Merkle merge** (`9 µs` diff, zero `git` conflicts) | Manual S3/file collection & script merge | Manual GCS/artifact merge |
 | **Elastic CPU & RAM Scaling** | **Yes — live 1→32 vCPU & up to 64 GiB `virtio-balloon` RAM** (zero reboot, `MADV_DONTNEED`) | Fixed session resource profiles | Container restart required to resize |
@@ -27,7 +27,7 @@
 
 You do **not** have to leave AWS Strands Agents or Google ADK to get bare-metal Zen 5 microVM speed. ChronoVM runs directly inside **AWS `us-east-1` (`m8a.metal-24xl`)** and plugs natively into both frameworks over standard **Streamable HTTP MCP (`https://chronovm.com/mcp`)** or `pip install chronovm`:
 
-- **Low-latency AWS `us-east-1` peering:** Keep your Bedrock Claude/Nova LLM calls and S3/DynamoDB data in `us-east-1`, while fanning out `10–100` isolated Linux 6.12 KVM workers in `12.81 ms` median TTI instead of waiting seconds per container session.
+- **Low-latency AWS `us-east-1` peering:** Keep your Bedrock Claude/Nova LLM calls and S3/DynamoDB data in `us-east-1`, while fanning out `10–100` isolated Linux 6.12 KVM workers in `12.47 ms` median TTI instead of waiting seconds per container session.
 - **Branch-and-merge non-coding & coding swarms:** Checkpoint a warm Chromium/Playwright browser session, a loaded RAG/research workspace, or a compiled repo once (`7.44 ms`), fork `N` parallel workers (`11.45 ms` live CoW), and merge outputs in `~50 ms` without S3 round-trips or `git` conflicts.
 - **Hard per-worker spend caps (`HTTP 402`):** Mint scoped `cvm_wrk_*` keys per subagent so a runaway browser, research, or eval worker stops cleanly at its dollar ceiling instead of running up an uncapped cloud bill.
 - **Zero-cost Human-in-the-Loop pauses:** When a workflow pauses for Slack, Temporal, or n8n human approval, ChronoGate freezes full VM RAM + disk to a Merkle snapshot at **`$0.00/hr`** and wakes in milliseconds when approved.

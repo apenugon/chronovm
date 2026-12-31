@@ -4,7 +4,7 @@
 > Codex, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.5` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 annotated tools + 7 Agent Swarm prompts + 35 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
+> **15 annotated tools + 7 Agent Swarm prompts + 36 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
 
 ---
 
@@ -114,13 +114,13 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 |---|---|---|
 | `launch_coding_swarm` | `num_agents`, `task` | Fork `smp-4vcpu` base, fan out parallel child branches, live-scale heavy workers, 3-way merge via `chronofs_merge`, freeze at `$0/hr` for HITL review |
 | `launch_browser_research_swarm` | `num_workers`, `goal` | Checkpoint warm Chromium/Playwright VM, fan out isolated KVM browser/research workers (`11.45 ms` CoW fork), SSRF firewall + per-worker spend caps |
-| `run_deep_research_or_n8n_swarm` | `topic`, `num_workers`, `orchestrator` | Fan out a non-coding deep-research, data-extraction, or n8n/Dify workflow swarm across isolated Linux 6.12 KVM workers (`12.81 ms` TTI, `$0/hr` HITL freeze) |
+| `run_deep_research_or_n8n_swarm` | `topic`, `num_workers`, `orchestrator` | Fan out a non-coding deep-research, data-extraction, or n8n/Dify workflow swarm across isolated Linux 6.12 KVM workers (`12.47 ms` TTI, `$0/hr` HITL freeze) |
 | `estimate_swarm_pro_roi` | `num_agents`, `active_hours_per_day` | Call `agent_swarm_cost_calculator` + `get_pricing_and_pro_upgrade` and produce a head-to-head cost breakdown |
 | `audit_open_proof_security` | *(none)* | Read `chronovm://docs/proofs` and summarize Split-TCB, AnTT syscall contracts, and the 159/159 fuzz report |
 | `migrate_from_e2b_or_daytona` | `current_provider` (`e2b` \| `daytona` \| `modal` \| `agent37`) | Read `chronovm://docs/migrate`, run `agent_swarm_cost_calculator`, and generate a drop-in 5-minute migration diff + Builder/Pro ROI breakdown |
 | `design_spend_capped_swarm` | `framework`, `budget_usd`, `num_workers` | Architect a PydanticAI / CrewAI / Claude / OpenAI multi-agent swarm with per-worker `cvm_wrk_*` HTTP 402 spend caps, Tier-0 Wasm pre-flight, and 2 ms KVM forks |
 
-### 3.2 Live MCP Resources (`resources/list`, `resources/read` — 35 Total)
+### 3.2 Live MCP Resources (`resources/list`, `resources/read` — 36 Total)
 
 - `chronovm://docs/agent-swarms` (`text/markdown`) — 10–100+ parallel AI agent swarms architecture (browser, research, evals, workflows & code)
 - `chronovm://docs/claude-code-swarms` (`text/markdown`) — Claude Code, LangGraph & OpenAI Agents multi-framework guide
@@ -151,7 +151,8 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 - `chronovm://partners` (`text/markdown`) — Founding Swarm Partner Program (`$500` free Pro credits)
 - `chronovm://compare/kedge-runloop` (`text/markdown`) — ChronoVM vs Kedge & Runloop (bare-metal Zen 5 benchmark & swarm economics breakdown)
 - `chronovm://compare/browserbase-steel` (`text/markdown`) — ChronoVM vs Browserbase & Steel.dev (parallel KVM browser & research swarms at `$0.015/hr`)
-- `chronovm://compare/bedrock-agentcore` (`text/markdown`) — ChronoVM vs AWS Bedrock AgentCore & Vertex Agent Engine (`12.81 ms` bare-metal AWS Zen 5 swarms)
+- `chronovm://compare/bedrock-agentcore` (`text/markdown`) — ChronoVM vs AWS Bedrock AgentCore & Vertex Agent Engine (`12.47 ms` bare-metal AWS Zen 5 swarms)
+- `chronovm://compare/morph-koyeb` (`text/markdown`) — ChronoVM vs Morph Cloud (Infinibranch) & Koyeb Sandboxes (`12.47 ms` TTI, `29.98 ms` `10×` burst, `11.45 ms` live CoW forks, `50 ms` 3-way merge)
 - `chronovm://compare/cloudflare-vercel` (`text/markdown`) — ChronoVM vs Cloudflare Sandboxes & Vercel Sandbox
 - `chronovm://docs/benchmarks` (`text/markdown`) — Reproducible 2026 bare-metal AMD Zen 5 benchmarks
 - `chronovm://docs/proofs` (`text/markdown`) — Open-Proof AnTT verification ledger & 159/159 fuzz results
@@ -215,8 +216,8 @@ Python SDK: `pip install chronovm`
 - Machine Discovery Manifests: [`/.well-known/mcp.json`](https://chronovm.com/.well-known/mcp.json) · [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) (A2A v0.3) · [`/openapi.json`](https://chronovm.com/openapi.json) (`76` paths) · [`/llms.txt`](https://chronovm.com/llms.txt) · [`/AGENTS.md`](https://chronovm.com/AGENTS.md) · [`/context7.json`](https://chronovm.com/context7.json)
 - Framework Integration Guides (**18 total**): [Vercel AI SDK & Next.js](/docs/vercel-ai) · [n8n & Dify Workflows](/docs/n8n) · [Browser-Use & Playwright](/docs/browser-use) · [Claude Agent SDK & Codex](/docs/claude-agent-sdk) · [HF smolagents](/docs/smolagents) · [OpenHands & SWE-Agent](/docs/openhands) · [LlamaIndex & DSPy](/docs/llamaindex) · [Trigger.dev & Inngest](/docs/trigger-dev) · [LangChain & LangGraph](/docs/langchain) · [OpenAI Agents SDK](/docs/openai-agents) · [AutoGen (AG2)](/docs/autogen) · [Inspect AI & Harbor](/docs/inspect-ai) · [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands Agents](/docs/strands) · [Mastra](/docs/mastra)
 - Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
-- Comparisons: [vs E2B](./compare_e2b.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md) · [vs Browserbase & Steel](./compare_browserbase_steel.md) · [vs Bedrock AgentCore](./compare_bedrock_agentcore.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
+- Comparisons: [vs E2B](./compare_e2b.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md) · [vs Morph & Koyeb](./compare_morph_koyeb.md) · [vs Browserbase & Steel](./compare_browserbase_steel.md) · [vs Bedrock AgentCore](./compare_bedrock_agentcore.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted, 2026-12-31):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) (`12.81 ms` median single TTI / **`9.76 ms` min** `5/5`, `35.81 ms` `10×` burst `10/10`, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance + FORCE-RLS `GET`/`DELETE`, `nproc=32` in `42.48 ms`, `1.46 ms` SQLite `fsync`, live MCP `2025-06-18` `OPTIONS`/`DELETE` CORS — now serving `15` tools / `7` prompts / `35` resources / `2` templates).
+**Public Third-Party Proof (Microsoft GitHub-Hosted, 2026-12-31):** [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722) (**`12.47 ms`** median single TTI / `11.33 ms` min `5/5`, **`9.76 ms`** all-time min on `#52901973839`, **`29.98 ms`** `10×` burst median `10/10` / `142.08 ms` wall, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance + FORCE-RLS `GET`/`DELETE`, `nproc=32` in `42.59 ms`, **`1.23 ms` (`162,601` commits/s)** SQLite `fsync`, `1.25 ms` zero-auth playground, live MCP `v0.4.5` `2025-06-18` `OPTIONS`/`DELETE` CORS — now serving `15` tools / `7` prompts / `36` resources / `2` templates).
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

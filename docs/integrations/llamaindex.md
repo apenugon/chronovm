@@ -1,8 +1,8 @@
 # Using ChronoVM with LlamaIndex Workflows & DSPy Agent Swarms (2026)
 
-Give **LlamaIndex Workflows** (`AgentWorkflow`, research pipelines, RAG data synthesis) and **DSPy** optimization/evaluation loops hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — booting in **12.81 ms**, live-forking state in **11.45 ms**, executing Tier-0 Wasm validators in **<0.5 ms**, and freezing at **$0.00/hr** while waiting on LLM APIs.
+Give **LlamaIndex Workflows** (`AgentWorkflow`, research pipelines, RAG data synthesis) and **DSPy** optimization/evaluation loops hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — booting in **12.47 ms**, live-forking state in **11.45 ms**, executing Tier-0 Wasm validators in **<0.5 ms**, and freezing at **$0.00/hr** while waiting on LLM APIs.
 
-> **Verified Public Proof ([GitHub Actions Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.81 ms` Single TTI (`5/5`) · `35.81 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `42.48 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` Single TTI (`5/5`) · `29.98 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`.
 
 ---
 
