@@ -1,12 +1,30 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apenugon/chronovm",
-  "description": "Fastest Linux microVM sandbox cloud for agent swarms: 12.47ms TTI, 29.98ms 10x burst, 32-vCPU.",
-  "version": "0.4.6",
+  "description": "Fastest Linux microVM cloud for agent swarms: 12.47ms TTI, 32-vCPU Zen 5, zero-browser trial.",
+  "version": "0.4.13",
   "repository": {
     "url": "https://github.com/apenugon/chronovm",
     "source": "github"
   },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "chronovm-mcp",
+      "version": "0.4.13",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CHRONOVM_API_KEY",
+          "description": "Optional API key (or call zero-auth tool mint_agent_trial_key for an instant $0.25 24h trial key)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
