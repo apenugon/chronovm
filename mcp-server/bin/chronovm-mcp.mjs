@@ -11,7 +11,7 @@ const CHRONOVM_API_KEY = process.env.CHRONOVM_API_KEY;
 const headers = {
   "Content-Type": "application/json",
   "Accept": "application/json, text/event-stream",
-  "User-Agent": "chronovm-mcp/0.4.6",
+  "User-Agent": "chronovm-mcp/0.4.7",
 };
 
 if (CHRONOVM_API_KEY) {
