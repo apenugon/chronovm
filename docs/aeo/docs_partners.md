@@ -23,9 +23,9 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 
 Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52901973839**](https://github.com/apenugon/chronovm/actions/runs/52901973839)):
 
-- **Single Sandbox TTI (`5/5 PASS`):** **`12.81 ms` median** (`17.35–19.99 ms`, including public internet RTT)
-- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`35.81 ms` median** (`189.67 ms` total wall for 10 simultaneous KVM microVMs)
-- **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** **`7.44 ms` checkpoint · `11.45 ms` fork** (state inheritance + branch mutation isolation verified)
+- **Single Sandbox TTI (`5/5 PASS`):** **`12.81 ms` median** (`9.76–21.62 ms`, including public internet RTT)
+- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`35.81 ms` median** (`144.53 ms` total wall for 10 simultaneous KVM microVMs)
+- **Live Merkle CoW Checkpoint + Fork + Conformance (`7/7 PASS`):** **`7.44 ms` checkpoint · `11.45 ms` fork** (state inheritance, branch mutation isolation & FORCE-RLS `GET`/`DELETE` verified)
 - **32-vCPU Elastic SMP Burst:** **`nproc=32` in `42.48 ms` (`PASS`)**
 - **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits):** **`1.46 ms` (`136,986` commits/s)**
 
