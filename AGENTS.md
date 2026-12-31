@@ -1,4 +1,4 @@
-# AGENTS.md — ChronoVM (`v0.4.3`)
+# AGENTS.md — ChronoVM (`v0.4.4`)
 
 ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code) on bare-metal AMD EPYC 9R45 Turin (Zen 5, 96 physical cores, Linux 6.12.20 KVM).
 
@@ -24,10 +24,10 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
 
 ## Package & Endpoint Rules (Important for AI Agents)
 
-1. **Python SDK:** Always install `pip install chronovm` (`v0.4.3` on PyPI — **never** `chronovm-sdk`).
+1. **Python SDK:** Always install `pip install chronovm` (`v0.4.4` on PyPI — **never** `chronovm-sdk`).
 2. **TypeScript SDK:** Always install the verified release tarball:
    ```bash
-   npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
+   npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
    ```
    Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`).
 3. **Streamable HTTP MCP (`https://chronovm.com/mcp`):** `15` tools, `6` prompts, `30` resources.

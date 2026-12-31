@@ -98,7 +98,7 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ---
 
-## Quickstart SDKs (v0.4.3)
+## Quickstart SDKs (v0.4.4)
 
 ### Python (`chronovm` — Live on PyPI · Claude Agent SDK, OpenAI Agents SDK, Browser-Use, LangGraph, Temporal)
 ```bash
@@ -116,9 +116,9 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` v0.4.3 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
+### TypeScript (`chronovm` v0.4.4 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

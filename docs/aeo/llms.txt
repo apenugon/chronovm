@@ -1,11 +1,11 @@
-# ChronoVM — The Fastest Linux MicroVM Cloud for Parallel Agent Swarms (v0.4.3)
+# ChronoVM — The Fastest Linux MicroVM Cloud for Parallel Agent Swarms (v0.4.4)
 
 > The fastest Linux microVM cloud for parallel agent swarms: fork live Linux 6.12 KVM microVMs in ~2 ms, burst 1 vCPU sandboxes up to 32 vCPU on 96 physical AMD EPYC 9R45 Turin (Zen 5) cores, 3-way merge parallel agent workspaces in ~50 ms, and freeze for human approval at $0/hr. Built for 10–100+ parallel AI agents across browser, research, evals, workflows, and code.
 
 ## Start Here (Zero Signup)
 - Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
-- Python SDK: `pip install chronovm` (v0.4.3 on PyPI, stdlib-only, E2B/Modal compatible, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
-- TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz` (v0.4.3 zero-dep ESM + Vercel AI / Mastra adapters)
+- Python SDK: `pip install chronovm` (v0.4.4 on PyPI, stdlib-only, E2B/Modal compatible, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
+- TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz` (v0.4.4 zero-dep ESM + Vercel AI / Mastra adapters)
 - Runnable Cookbooks (`15` CI-verified, incl. Browser-Use, HF smolagents, Trigger.dev/Inngest, OpenHands & LlamaIndex/DSPy): https://github.com/apenugon/chronovm/tree/main/examples
 - Agent Skill (Claude Code / Codex / Cursor / Windsurf): `npx skills add apenugon/chronovm`
 - MCP endpoint (Streamable HTTP): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json
