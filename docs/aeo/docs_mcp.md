@@ -4,7 +4,7 @@
 > Codex, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.4` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 annotated tools + 6 Agent Swarm prompts + 33 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
+> **15 annotated tools + 6 Agent Swarm prompts + 34 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
 
 ---
 
