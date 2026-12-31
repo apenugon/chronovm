@@ -309,6 +309,15 @@ For high-paying enterprise customers:
 - Per-tenant DEK: AES-256-GCM, zero plaintext tokens stored
 - Argon2id password KDF, zero plaintext passwords
 
+### Anti-Sybil Free-Tier Protection (Multi-Account & Agent Credit-Farming Defense)
+
+To keep the Free Starter tier (`$5` credit, no credit card) open to real developers while preventing automated scripts or AI agents from farming multiple free accounts:
+
+- **1-Click GitHub OAuth Gate:** Free `$5` starter credits require verified GitHub OAuth (`>= 30 days` account age + `< 90 days` Sybil reputation check requiring followers, following, bio, company, or `> 3` public repos; returning users sign in directly without friction).
+- **Disposable & Alias Hardening:** `437+` disposable/burner email domains blocked at the edge, RFC 1035 UDP DNS MX verification, and canonical email deduplication (`+tag` stripping and Gmail/Proton dot normalization).
+- **Network & CLI Rate Limits:** Atomic PostgreSQL `auth_self_register_guarded` caps free signups to `1` account per IP and `2` per `/24` IPv4 (or `/48` IPv6) subnet per 24 hours; non-browser CLI user agents (`curl`, `wget`, `python-requests`) are rejected (`403`) on OAuth initiation.
+- **Zero-Credit Corporate Paid Path:** Corporate teams registering with work email + password for Builder (`$29/mo`), Pro (`$149/mo`), or Scale (`$999/mo`) proceed straight to Stripe Checkout with `$0.00` free compute credit until Stripe activates the subscription.
+
 ### Responsible Disclosure
 
 - **Security email:** `security@chronovm.com`
