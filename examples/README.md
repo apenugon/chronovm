@@ -1,4 +1,4 @@
-# ChronoVM Agent Swarm Cookbooks (18 CI-Verified Examples)
+# ChronoVM Agent Swarm Cookbooks (19 CI-Verified Examples)
 
 Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict`) and dry-run verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
 
@@ -38,6 +38,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 | # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
 |---|---|---|---|---|
+| **19** | [`mastra-workspace-swarm/`](./mastra-workspace-swarm/) | Mastra `WorkspaceSandbox` (Node 22+ ESM) | Parallel 3-branch Mastra workspace fan-out (`7.44 ms` checkpoint + `11.45 ms` CoW forks, `$0/hr` idle freeze) | `node examples/mastra-workspace-swarm/swarm_mastra.mjs --dry-run` |
 | **13** | [`trigger-dev-inngest-swarm/`](./trigger-dev-inngest-swarm/) | Trigger.dev & Inngest (Node 22+ ESM) | Idempotent `exec` keys across workflow retries, `16.1 ms` step forks, `$0/hr` sleep on `wait.forToken()` | `node examples/trigger-dev-inngest-swarm/swarm_workflow.mjs --dry-run` |
 | **5** | [`temporal-durable-swarm/`](./temporal-durable-swarm/) | Temporal (`TemporalIdempotentActivity`) | Crash-safe durable workflows, Idempotent Action Outbox dedupe, `$0/hr` HITL freeze | `PYTHONPATH=sdk/python python3 examples/temporal-durable-swarm/swarm_temporal.py --dry-run` |
 | **10** | [`github-actions-pr-swarm/`](./github-actions-pr-swarm/) | GitHub Actions PR CI | Parallel 4-vCPU fork-PR tests/lint/security swarm, `50 ms` 3-way merge, signed receipts | `PYTHONPATH=sdk/python python3 examples/github-actions-pr-swarm/pr_swarm.py --dry-run` |
