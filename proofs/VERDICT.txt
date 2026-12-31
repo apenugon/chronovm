@@ -1,7 +1,8 @@
 ChronoVM AgentVMM 2.0 — Open-Proof AnTT Machine-Checked Verdict
-Timestamp: 2026-12-29T07:35:00Z
-Deployed Binary: agentvmm-rt (x86_64-unknown-linux-gnu, -O3 native)
-Binary SHA-256:  bfdcb2fce64338cbc1ef3c3822dea0fe2ba32cc0abe0b56fc32e2ffac504c454
+Timestamp: 2026-12-31T18:35:15Z
+Deployed Binary: agentvmm-rt (x86_64-unknown-linux-gnu, rattle verdict -O3 native)
+Build SHA-256 (raw verdict output):       60b93c4ad371bb440110828ca4908f7ba1c87f76e7e0e7ba1ccfbf707ca9e637
+Deployed SHA-256 (AWS Ubuntu 24.04 ELF):  558da59933058d0ffa23c61636192008dc5373de4e0e95d176b8461e5ea80e0c
 Policy:          Open Proof, Closed Source (proprietary VMM runtime source is NOT published; formal contracts, AnTT verdict, and reproducible live adversarial fuzz harness ARE public)
 
 note: this verdict is conditional: the program's MIR keeps main's contract if these axioms hold:
@@ -26,7 +27,7 @@ axiom agentvmm_rt::sys::madvise
     pub fn madvise(addr: usize, len: usize, advice: c_int) -> c_int
         requires { (0 < addr) * (0 < len) * (len <= 2_147_483_648) * (pos 4 <=Z advice) * (advice <=Z pos 14) };
 
-axiom agentvmm_rt::sys::open   // Anti-SyncJack (CVE-2026-138002): forces Linux O_NOFOLLOW (0x20000 = 131072)
+axiom agentvmm_rt::sys::open   // Anti-SyncJack (CVE-2026-138002): forces Linux O_NOFOLLOW (0x20000 = 131072) across OCI ext4, virtio-blk CVMCOW01, and ChronoFS CVMCFS01 durable checkpoints
     pub fn open(path: usize, flags: u32, mode: u32) -> c_int
         requires { (0 < path) * ((flags / 131_072) % 2 == 1) };
 
@@ -37,6 +38,18 @@ axiom agentvmm_rt::sys::pthread_sigmask
 axiom agentvmm_rt::sys::tgkill
     pub fn tgkill(tgid: c_int, tid: c_int, sig: c_int) -> c_int
         requires { (pos 0 <Z tgid) * (pos 0 <Z tid) * (sig == pos 10) };
+
+axiom agentvmm_rt::sys::lseek
+    pub fn lseek(fd: c_int, offset: i64, whence: c_int) -> i64
+        requires { (pos 0 <=Z fd) * (pos 0 <=Z whence) * (whence <=Z pos 4) };
+
+axiom agentvmm_rt::sys::poll
+    pub fn poll(fds: usize, nfds: usize, timeout: c_int) -> c_int
+        requires { (0 < fds) * (nfds <= 256) * (pos 0 <=Z timeout) * (timeout <=Z pos 100) };
+
+axiom agentvmm_rt::sys::sched_setaffinity
+    pub fn sched_setaffinity(pid: c_int, cpusetsize: usize, mask: usize) -> c_int
+        requires { (pid == pos 0) * (cpusetsize == 128) * (0 < mask) };
 
 Candid TCB Disclosure:
 No theorem covers the executable binary, Rattle compiler backend, linker, glibc, host Linux kernel/KVM, or CPU microcode.
