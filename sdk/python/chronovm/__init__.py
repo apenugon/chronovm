@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Final
 
-__version__: Final[str] = "0.4.6"
+__version__: Final[str] = "0.4.7"
 
 __all__: list[str] = [
     "__version__",
