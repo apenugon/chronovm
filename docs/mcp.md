@@ -2,7 +2,7 @@
 
 > Drop-in Remote Streamable HTTP MCP server (`2025-06-18` / `2025-11-25` / `2025-03-26`, full browser CORS + `DELETE /mcp`) for Claude Code, Claude Desktop, Cursor, Windsurf,
 > Codex, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
-> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.4` ·
+> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.5` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
 > **15 annotated tools + 7 Agent Swarm prompts + 35 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
 
@@ -206,7 +206,7 @@ Python SDK: `pip install chronovm`
 
 ## 6. Links & Verification
 
-- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.4`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- Official MCP Registry: [`io.github.apenugon/chronovm@0.4.5`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - Glama Verified Connector: [glama.ai/mcp/connectors/io.github.apenugon/chronovm](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm)
 - HOL Plugin Registry: [hol.org/registry/plugins](https://hol.org/registry/plugins) · Agent Skill (`npx skills add apenugon/chronovm`): [skills.sh](https://www.skills.sh/apenugon/chronovm/chronovm-swarm) · [agent-skills.md](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
 - PyPI Python SDK (`pip install chronovm`): [pypi.org/project/chronovm](https://pypi.org/project/chronovm/)

@@ -757,7 +757,7 @@
         "summary": "MCP 2025-06-18 Streamable HTTP session termination (returns 204 No Content)"
       },
       "get": {
-        "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.4, Glama Verified Connector)"
+        "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.5, Glama Verified Connector)"
       },
       "post": {
         "summary": "Public & Bearer-authenticated Streamable HTTP MCP 2025-06-18 / 2025-11-25 endpoint (full browser CORS, 15 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 7 Agent Swarm prompts, 35 live chronovm:// resources, 2 URI templates)"
