@@ -2,9 +2,29 @@
 
 Give your **n8n AI Agent** and **Dify** workflow automations real hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, executing Python, Playwright, DuckDB, FFmpeg, PDF parsers, or SQLite inside a secure sandbox (`136,986` `fsync` commits/s), and costing **`$0.00/hr` while idle** between webhook or schedule triggers.
 
-> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`15` tools, `7` prompts, `38` resources).
+> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`16` tools, `7` prompts, `39` resources) · Native n8n Community Node [`n8n-nodes-chronovm@0.1.0`](https://www.npmjs.com/package/n8n-nodes-chronovm) (`227.6 ms` live E2E create→exec→delete).
 
 **1-Click Importable Workflow Template (Cookbook #17):** Download [`chronovm_parallel_swarm.n8n.json`](https://raw.githubusercontent.com/apenugon/chronovm/main/examples/n8n-dify-swarm/chronovm_parallel_swarm.n8n.json) and import directly via **n8n → Workflows → Import from File** ([full cookbook README](https://github.com/apenugon/chronovm/tree/main/examples/n8n-dify-swarm)).
+
+---
+
+## Option 0: Native n8n Community Node (`n8n-nodes-chronovm` — `usableAsTool: true`)
+
+Install ChronoVM directly inside n8n (**Settings → Community Nodes → Install**):
+
+```text
+n8n-nodes-chronovm
+```
+
+Or install via npm on self-hosted n8n:
+
+```bash
+npm install n8n-nodes-chronovm
+```
+
+- **AI Agent Tool-ready (`usableAsTool: true`):** Attach the **ChronoVM** node directly as a Tool to any n8n **AI Agent** node, or use it in regular workflows.
+- **8 Built-In Operations:** `Create Sandbox`, `Execute Command`, `Scale Sandbox` (up to `32 vCPU / 64 GiB`), `Sleep Sandbox ($0/hr Idle)`, `Wake Sandbox`, `Delete Sandbox`, `Mint Agent Trial Key (No Auth)` (`$0.25` 24h key), and `Run Live Playground (No Auth)`.
+- **Free `$5` Starter Key (1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n) · [Builder `$29/mo`](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro `$149/mo`](https://chronovm.com/pro?utm_source=docs_n8n).
 
 ---
 
@@ -14,10 +34,10 @@ n8n natively supports **Streamable HTTP MCP** via the **MCP Client Tool** node a
 
 1. In your n8n workflow, attach an **MCP Client Tool** node to your **AI Agent** node.
 2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to `https://chronovm.com/mcp`.
-3. Set **Authentication** to **Header Auth** (optional for ChronoVM's 4 zero-signup benchmark & cost tools; required to launch live microVMs) with Header Name `Authorization` and Header Value `Bearer {{ $env.CHRONOVM_API_KEY }}`.
-4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)**.
+3. Set **Authentication** to **Header Auth** (optional for ChronoVM's 5 zero-signup tools including `mint_agent_trial_key`; required to launch live microVMs) with Header Name `Authorization` and Header Value `Bearer {{ $env.CHRONOVM_API_KEY }}`.
+4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n)**.
 
-Your n8n AI Agent immediately discovers ChronoVM's `15` annotated MCP tools (`vm_fork`, `vm_exec`, `vm_checkpoint`, `sandbox_scale`, `chronofs_merge`, `wasm_run`, `vm_stop`, etc.).
+Your n8n AI Agent immediately discovers ChronoVM's `16` annotated MCP tools (`mint_agent_trial_key`, `vm_fork`, `vm_exec`, `vm_checkpoint`, `sandbox_scale`, `chronofs_merge`, `wasm_run`, `vm_stop`, etc.).
 
 ---
 
