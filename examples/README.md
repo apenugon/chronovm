@@ -7,11 +7,11 @@ Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dr
 ## 10-Second Setup
 
 ```bash
-# Python SDK (v0.4.4 on PyPI — zero external dependencies)
+# Python SDK (v0.4.5 on PyPI — zero external dependencies, PEP 561 typed)
 pip install chronovm
 
-# TypeScript / Node 22+ SDK (v0.4.4 zero-dep ESM tarball)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
+# TypeScript / Node 22+ SDK (v0.4.5 zero-dep ESM tarball)
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
 
 # Hosted Streamable HTTP MCP v0.4.5 (15 tools · 7 swarm prompts · 36 live resources)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
