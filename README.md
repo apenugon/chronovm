@@ -23,6 +23,7 @@
 [![UK AISI Inspect AI](https://img.shields.io/badge/UK_AISI_Inspect_AI-Official_Extension-34d399)](https://inspect.aisi.org.uk/extensions.html#sandboxes)
 [![Prime Verifiers](https://img.shields.io/badge/Prime_verifiers-22%2F22_Contract_PASS-34d399)](https://github.com/apenugon/chronovm/tree/main/examples/prime-verifiers-rlvr)
 [![DSPy CodeInterpreter](https://img.shields.io/badge/DSPy_CodeInterpreter-Live_E2E_PASS-34d399)](https://chronovm.com/docs/dspy)
+[![Sandcastle Provider](https://img.shields.io/npm/v/sandcastle-chronovm?label=sandcastle--chronovm&color=34d399)](https://www.npmjs.com/package/sandcastle-chronovm)
 [![Agent Skills RFC](https://img.shields.io/badge/Agent_Skills_RFC-v0.2.0-34d399)](https://chronovm.com/.well-known/agent-skills/index.json)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
 [![Agent-Skills.md](https://img.shields.io/badge/agent--skills.md-listed-34d399)](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
@@ -141,11 +142,11 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` v0.4.10 — Live on npm · Zero-Dep ESM · Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
+### TypeScript (`chronovm` v0.4.10 · `chronovm-mcp` v0.4.12 · `sandcastle-chronovm` v0.1.0 — All Live on npm · Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`, `@ai-hero/sandcastle`)
 ```bash
-npm install chronovm
-# Or run the stdio MCP bridge directly via npx:
-npx -y chronovm-mcp
+npm install chronovm               # TypeScript SDK (zero-dep ESM)
+npx -y chronovm-mcp                # Official MCP Registry verified stdio bridge
+npm install sandcastle-chronovm    # @ai-hero/sandcastle IsolatedSandboxProvider (549 ms live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
