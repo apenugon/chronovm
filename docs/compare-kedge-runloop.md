@@ -1,6 +1,6 @@
-# ChronoVM vs Kedge & Runloop (2026) — Bare-Metal Zen 5 MicroVMs, 13.4 ms Public TTI & Parallel Agent Swarms
+# ChronoVM vs Kedge & Runloop (2026) — Bare-Metal Zen 5 MicroVMs, 12.8 ms Public TTI & Parallel Agent Swarms
 
-> Last updated: 2026-12-31. Every ChronoVM figure below is grounded in live AWS `us-east-1` bare-metal Zen 5 (`m8a.metal-24xl`) runs or reproducible Microsoft GitHub-hosted Actions proofs ([Run `#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816) and [Run `#52889476876`](https://github.com/apenugon/chronovm/actions/runs/52889476876)). Competitor benchmark scores reference the public ComputeSDK weekly sandbox leaderboard as of late December 2026; where Kedge or Runloop do not publish a metric, we mark `—` instead of guessing.
+> Last updated: 2026-12-31. Every ChronoVM figure below is grounded in live AWS `us-east-1` bare-metal Zen 5 (`m8a.metal-24xl`) runs or reproducible Microsoft GitHub-hosted Actions proofs ([Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) and [Run `#52889476876`](https://github.com/apenugon/chronovm/actions/runs/52889476876)). Competitor benchmark scores reference the public ComputeSDK weekly sandbox leaderboard as of late December 2026; where Kedge or Runloop do not publish a metric, we mark `—` instead of guessing.
 
 **Kedge** is one of the fastest cloud sandboxes on the ComputeSDK public leaderboard (especially on burst CPU and single-box TTI). **Runloop** is a well-engineered managed devbox platform built for enterprise AI coding agents, blueprints, and evaluation harnesses. **ChronoVM** is the fastest Linux microVM cloud engineered specifically for **parallel agent swarms** — browser automation, deep research, RL/eval rollouts, multi-agent workflows, and coding — where dozens of agents fork live RAM + disk in milliseconds, burst to 32 physical AMD Zen 5 cores, and merge back in 50 ms.
 
@@ -11,10 +11,10 @@
 | Benchmark / Capability | ChronoVM (`v0.4.4`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
 |---|---|---|---|
 | **ComputeSDK CPU-Burst (1 vCPU / 2 GiB profile)** | **`93.98`** (**#1 worldwide** — `642.67 ops/s`, 32-vCPU elastic burst, `+4.18 pts` over Kedge) | `89.80` (#2 worldwide) | — |
-| **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`13.44 ms` median** (`5/5 PASS`, [Run `#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | Fast warm pool | Managed devbox spin-up |
-| **Burst TTI-10 (10 concurrent sandboxes)** | **`99.93` score** (`30.41 ms` median / `145.29 ms` wall in `#52873932816`) | Strong warm burst | Blueprint-based boot |
+| **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.81 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
+| **Burst TTI-10 (10 concurrent sandboxes)** | **`99.93` score** (`35.81 ms` median / `145.29 ms` wall in `#52901973839`) | Strong warm burst | Blueprint-based boot |
 | **FS-IO (`fsync` durable SQLite)** | **`96.13` score** (**#1 worldwide** — `1.30 ms` / `153,846 commits/s` in `#52889476876`) | High NVMe throughput | Disk-backed devboxes |
-| **Live RAM + Disk CoW Fork** | **`12.64 ms` public API** (`2.75 ms` local 4-vCPU SMP Merkle fork, `95%` shared RAM) | — | Snapshot / blueprint clone |
+| **Live RAM + Disk CoW Fork** | **`11.45 ms` public API** (`2.75 ms` local 4-vCPU SMP Merkle fork, `95%` shared RAM) | — | Snapshot / blueprint clone |
 | **3-Way Filesystem Merge (Parallel Swarm Fan-In)** | **`~50 ms`** host-side `ChronoFS` Merkle merge (no `git` in guest) | — | Manual / Git-based |
 | **Live Zero-Reboot CPU & RAM Scaling** | **Yes** (`1 → 32` vCPU hotplug + `virtio-balloon` up to `64 GiB`, zero reboot) | Elastic burst | Pre-sized devbox tiers |
 | **Idle Cost (Human-in-the-Loop Freeze)** | **`$0/hr`** (Merkle checkpoint freeze + instant thaw) | Per-active billing | Suspend/snapshot tiers |
@@ -26,7 +26,7 @@
 
 ### Where ChronoVM Wins
 1. **#1 Burst Compute & Durable I/O on Bare-Metal Zen 5:** ChronoVM runs native `/dev/kvm` on 96-core 4.53 GHz AMD EPYC 9R45 (Turin, Zen 5) with 32-vCPU elastic idle-core burst, beating Kedge (`93.98` vs `89.80` on ComputeSDK CPU-Burst) and hitting `153,846` durable SQLite `fsync` commits/s.
-2. **True Parallel Swarm Primitives (Fork + Merge + Spend Caps):** Fork a running Linux microVM (RAM + open sockets/processes + disk) into 10–100 parallel swarm branches in `12.64 ms` over the public internet, enforce per-worker `cvm_wrk_*` LLM spend caps, and 3-way merge winning diffs in `~50 ms` without running `git` inside guests.
+2. **True Parallel Swarm Primitives (Fork + Merge + Spend Caps):** Fork a running Linux microVM (RAM + open sockets/processes + disk) into 10–100 parallel swarm branches in `11.45 ms` over the public internet, enforce per-worker `cvm_wrk_*` LLM spend caps, and 3-way merge winning diffs in `~50 ms` without running `git` inside guests.
 3. **Zero-Install Agent Discovery & Open Proofs:** Native Streamable HTTP MCP `2025-06-18` (`https://chronovm.com/mcp`, `15` tools, `6` prompts, `30` resources, Official MCP Registry `io.github.apenugon/chronovm@0.4.4`), Google A2A v0.3 (`/.well-known/agent-card.json`), and daily public GitHub Actions verification runs anyone can inspect.
 4. **Blackwell GPU Teleport (Pro/Scale):** Attach physical NVIDIA RTX PRO 6000 Blackwell (`96 GiB` VRAM) nodes to swarm sandboxes when workloads jump from CPU research/scraping/coding to GPU inference or RL training.
 

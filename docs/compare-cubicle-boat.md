@@ -18,7 +18,7 @@ marketing padding.
 
 | Operation                              | ChronoVM                                  | Cubicle.sh    | Boat.dev         | Solari         |
 |----------------------------------------|-------------------------------------------|---------------|------------------|----------------|
-| Public cloud TTI & CoW fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | **`13.44 ms` TTI · `12.64 ms` CoW fork (`6/6` PASS)** | — | — | — |
+| Public cloud TTI & CoW fork (GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | **`12.81 ms` TTI · `11.45 ms` CoW fork (`6/6` PASS)** | — | — | — |
 | 1-vCPU live fork (warm, RAM + disk)    | **`1.54 ms`** (median)                    | —             | —                | —              |
 | 4-vCPU / 8 GiB live SMP Merkle fork    | **`2.751 ms`** (median, 5-run p50)        | —             | —                | —              |
 | 2nd-gen checkpoint → child fork        | **`4.012 ms` → `3.901 ms`**               | —             | —                | —              |

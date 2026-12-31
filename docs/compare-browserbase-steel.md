@@ -1,8 +1,8 @@
-# ChronoVM vs Browserbase & Steel.dev (2026) — Parallel Browser Agent Swarms, 12.6 ms Live CoW Forks & 6–8× Lower Compute Cost
+# ChronoVM vs Browserbase & Steel.dev (2026) — Parallel Browser Agent Swarms, 11.4 ms Live CoW Forks & 6–8× Lower Compute Cost
 
-> Last updated: 2026-12-31. All ChronoVM performance figures are grounded in live AWS `us-east-1` bare-metal Zen 5 (`m8a.metal-24xl`) measurements or reproducible Microsoft GitHub-hosted Actions proofs ([Run `#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816) and [Run `#52889476876`](https://github.com/apenugon/chronovm/actions/runs/52889476876)). Browserbase and Steel.dev characteristics reflect their public documentation and published pricing as of late 2026.
+> Last updated: 2026-12-31. All ChronoVM performance figures are grounded in live AWS `us-east-1` bare-metal Zen 5 (`m8a.metal-24xl`) measurements or reproducible Microsoft GitHub-hosted Actions proofs ([Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) and [Run `#52889476876`](https://github.com/apenugon/chronovm/actions/runs/52889476876)). Browserbase and Steel.dev characteristics reflect their public documentation and published pricing as of late 2026.
 
-**Browserbase** and **Steel.dev** are purpose-built headless browser clouds designed to give AI agents managed CDP/Playwright browser sessions with built-in proxies and session recordings. **ChronoVM** is the fastest Linux microVM cloud for **parallel agent swarms** — giving every Browser-Use, Playwright, Stagehand, or research agent a full hardware-isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVM (browser + Python/Node + SQLite + filesystem) at `$0.015/hr`, with `12.64 ms` live memory+disk forks and `50 ms` 3-way Merkle merges.
+**Browserbase** and **Steel.dev** are purpose-built headless browser clouds designed to give AI agents managed CDP/Playwright browser sessions with built-in proxies and session recordings. **ChronoVM** is the fastest Linux microVM cloud for **parallel agent swarms** — giving every Browser-Use, Playwright, Stagehand, or research agent a full hardware-isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVM (browser + Python/Node + SQLite + filesystem) at `$0.015/hr`, with `11.45 ms` live memory+disk forks and `50 ms` 3-way Merkle merges.
 
 ---
 
@@ -11,8 +11,8 @@
 | Capability | ChronoVM (`v0.4.4`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
 |---|---|---|---|
 | **Isolation & Runtime** | **Full Linux `6.12.20` KVM microVM** (Chromium + Playwright + Python/Node + SQLite + bash in one VM) | Managed headless Chromium session (CDP/WebSocket) | Managed/self-hosted Chromium session (CDP/Puppeteer/Playwright) |
-| **Public Cloud TTI & 10× Burst** | **`13.44 ms` single TTI · `30.41 ms` 10× burst** (GitHub-hosted [Run `#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
-| **Live Memory + Browser State Fork** | **`12.64 ms` public CoW fork** (`2.75 ms` host SMP fork, `95%` shared RAM — fork a warm Chromium process + cache + cookies to 10–32 workers) | Context persistence (cold reload per session) | Context / profile restore |
+| **Public Cloud TTI & 10× Burst** | **`12.81 ms` single TTI · `35.81 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
+| **Live Memory + Browser State Fork** | **`11.45 ms` public CoW fork** (`2.75 ms` host SMP fork, `95%` shared RAM — fork a warm Chromium process + cache + cookies to 10–32 workers) | Context persistence (cold reload per session) | Context / profile restore |
 | **Active Compute Cost (Parallel Swarm)** | **`$0.015/hr`** (`4 vCPU / 8 GiB` active KVM; **`$0.00/hr` idle HITL freeze**) | `~$0.10–$0.12/browser-hr` (billed per browser session-hour) | Per-session / self-hosted infra |
 | **CPU Burst for Heavy DOM / PDF / Parsing** | **`32-vCPU` elastic burst** (`#1` ComputeSDK CPU-Burst `93.98`, `642.7 ops/s`) | Fixed per-browser container | Container / VM sized |
 | **Parallel Result Fan-In (Swarm Merge)** | **`~50 ms` 3-way `ChronoFS` Merkle merge** (`9 µs` host diff across scraped JSON/SQLite/files) | External DB / S3 required | External DB / storage required |
@@ -27,7 +27,7 @@
 ### Choose ChronoVM When You Are Running Parallel Browser + Compute Swarms
 1. **6–8× Lower Swarm Compute Cost:** Running `20` parallel browser agents for `4 hrs/day` (`2,400` agent-hours/month) costs **`$36/mo`** in active ChronoVM compute (`$0.015/hr`, covered by **Builder `$29/mo`** + overage or easily inside **Pro `$149/mo`** with `$150` credit) — versus `$240–$288+/mo` at `$0.10–$0.12/browser-hr`, before even paying for separate Python/Node worker containers!
 2. **Browser + Code + Parsing in One Isolated MicroVM:** Research, scraping, QA, and Browser-Use agents rarely *only* click buttons — they download PDFs, run Python/Pandas/DuckDB/Playwright scripts, execute OCR, write SQLite artifacts, and verify outputs. Putting headless Chromium and the agent runtime inside one hardware-isolated KVM microVM eliminates network round-trips and cross-container plumbing.
-3. **Fork Once, Fan Out to 10–32 Workers in Milliseconds:** Warm a base microVM with Chromium + Playwright + target assets loaded, capture a **`7.77 ms`** Merkle CoW checkpoint, and fork `10–32` parallel browser workers in **`12.64 ms`** each (`95%` shared RAM dedup). Merge all workers' `/workspace/output/*.json` artifacts in **`~50 ms`** with `chronofs_merge`.
+3. **Fork Once, Fan Out to 10–32 Workers in Milliseconds:** Warm a base microVM with Chromium + Playwright + target assets loaded, capture a **`7.44 ms`** Merkle CoW checkpoint, and fork `10–32` parallel browser workers in **`11.45 ms`** each (`95%` shared RAM dedup). Merge all workers' `/workspace/output/*.json` artifacts in **`~50 ms`** with `chronofs_merge`.
 4. **`$0/hr` Human-in-the-Loop Pause:** Freeze a live browser microVM mid-workflow while waiting for an LLM reasoning step or human approval at **`$0.00/hr`**, then wake in milliseconds.
 
 ### Choose Browserbase or Steel.dev When You Need Turnkey Anti-Bot Proxy Infrastructure
@@ -55,7 +55,7 @@ client = ChronoVMClient(
     api_key=os.environ["CHRONOVM_API_KEY"],
 )
 
-# 1. Boot a base bare-metal Zen 5 Linux microVM (13.44 ms median public TTI)
+# 1. Boot a base bare-metal Zen 5 Linux microVM (12.81 ms median public TTI)
 base = client.edge.create_sandbox(image="coding-agent", vcpus=4)
 vm_id = base["vm_id"]
 

@@ -2,7 +2,7 @@
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — making it an ideal hardware-isolated execution backend for [Inspect AI](https://inspect.aisi.org.uk/) (`UKGovernmentBEIS/inspect_ai`) and [Harbor / Terminal-Bench](https://github.com/laude-institute/harbor) evaluation fleets.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839): 12.81 ms median single-sandbox TTI (5/5 PASS), 35.81 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.48 ms, 6/6 conformance PASS.
 
 When running 50–500 parallel evaluation trials, shared Docker containers suffer from host kernel escape risks, cold-start storms, memory pressure, and root-level eval tampering. ChronoVM solves all four natively on bare-metal AMD Zen 5:
 

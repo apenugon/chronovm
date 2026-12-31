@@ -56,4 +56,4 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 | # | Cookbook | Stack | What It Verifies | Quick Dry Run |
 |---|---|---|---|---|
-| **7** | [`benchmark-swarm/`](./benchmark-swarm/) | Zero-Dep Public Verifier (`verify_live_public.py`) | Exact script powering GitHub-hosted Runs `#52873932816` & `#52889476876`: live Single TTI, `10×` Burst, Merkle CoW Checkpoint + Fork, 32-vCPU SMP & `7/7` Conformance + REST CRUD | `python3 examples/benchmark-swarm/verify_live_public.py --dry-run` |
+| **7** | [`benchmark-swarm/`](./benchmark-swarm/) | Zero-Dep Public Verifier (`verify_live_public.py`) | Exact script powering GitHub-hosted Runs `#52901973839` & `#52889476876`: live Single TTI, `10×` Burst, Merkle CoW Checkpoint + Fork, 32-vCPU SMP & `7/7` Conformance + REST CRUD | `python3 examples/benchmark-swarm/verify_live_public.py --dry-run` |

@@ -13,7 +13,7 @@ tags:
   - codex
 metadata:
   author: ChronoVM
-  version: "0.4.3"
+  version: "0.4.4"
   homepage: "https://chronovm.com"
   repository: "https://github.com/apenugon/chronovm"
   mcp_endpoint: "https://chronovm.com/mcp"
@@ -52,7 +52,10 @@ codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` under `[mcp_servers.chronovm]` in `~/.codex/config.toml`.
 
-### Cursor / Windsurf (for Cline, add `"type": "streamableHttp"` and use `"Bearer ${env:CHRONOVM_API_KEY}"`) / Hermes (`mcp.json`)
+### Cursor / Windsurf / VS Code / Cline / Hermes (`mcp.json`)
+
+1-Click IDE Install: **[Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ==)** · **[Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)**
+
 ```json
 {
   "mcpServers": {
@@ -65,13 +68,14 @@ For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` und
   }
 }
 ```
+*(For Cline, add `"type": "streamableHttp"` and use `"Bearer ${env:CHRONOVM_API_KEY}"`.)*
 
 ## 2. Zero-Auth Discovery Tools (Work Immediately Without an API Key)
 
 Call these MCP tools immediately on connect to verify latency, run a live Tier-0 Wasm isolate, or estimate swarm savings:
 
 - `playground_wasm_erp` — runs a real fuel-metered Tier-0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) with signed receipt.
-- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Run `#52873932816` on `2026-12-31`: `13.44 ms` Single TTI, `30.41 ms` `10×` Burst, `7.77 ms` Checkpoint / `12.64 ms` Live Merkle CoW Fork `6/6` PASS, `nproc=32` in `45.02 ms`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
+- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Run `#52901973839` on `2026-12-31`: `12.81 ms` median / `9.76 ms` min Single TTI, `35.81 ms` `10×` Burst, `7.44 ms` Checkpoint / `11.45 ms` Live Merkle CoW Fork, `7/7` PASS, `nproc=32` in `42.48 ms`, `1.46 ms` SQLite `fsync`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
 - `agent_swarm_cost_calculator` — computes exact monthly savings vs E2B, Daytona, Modal, and Agent37 for your worker count.
 - `get_pricing_and_pro_upgrade` — returns Free Starter (`$5` credit, no credit card), Builder (`$29/mo`, `$30` credit), Pro (`$149/mo`, `$150` credit + Blackwell GPU teleport), and Scale (`$999/mo`).
 
@@ -80,7 +84,7 @@ Call these MCP tools immediately on connect to verify latency, run a live Tier-0
 1. Open [https://chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio).
 2. Export `CHRONOVM_API_KEY="cvm_org_..."`.
 3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder](https://chronovm.com/builder) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro](https://chronovm.com/pro).
-4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners](https://chronovm.com/partners) (`6` swarm prompts & `30` live `chronovm://` MCP resources on connect; `11` CI-verified cookbooks incl. `examples/browser-use-swarm/`).
+4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners](https://chronovm.com/partners) (`15` tools · `7` swarm prompts · `35` live `chronovm://` MCP resources on connect; `16` CI-verified cookbooks incl. `examples/deep-research-swarm/` & `examples/browser-use-swarm/`; `18` framework integration guides incl. Vercel AI SDK & n8n/Dify).
 
 ## 4. Authenticated Swarm Workflow (MCP or Python SDK)
 

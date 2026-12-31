@@ -11,9 +11,9 @@ on bare-metal AMD Zen 5 KVM microVMs:
   3. Collect structured JSON findings + SHA-256 verification receipts
   4. Shrink or sleep to $0/hr between research waves with zero leaked VMs
 
-Public Third-Party Proof (Microsoft GitHub-hosted Run #52873932816):
-  https://github.com/apenugon/chronovm/actions/runs/52873932816
-  13.44 ms single TTI · 30.41 ms 10x burst · 12.64 ms live CoW fork · 6/6 PASS
+Public Third-Party Proof (Microsoft GitHub-hosted Run #52901973839):
+  https://github.com/apenugon/chronovm/actions/runs/52901973839
+  12.81 ms single TTI · 35.81 ms 10x burst · 11.45 ms live CoW fork · 7/7 PASS
 
 Zero-dependency dry run:
   python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run --json
@@ -147,7 +147,7 @@ def run_dry_run(workers: int, cap_usd: float) -> dict[str, Any]:
     ).hexdigest()[:16]
     return {
         "mode": "dry-run",
-        "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52873932816",
+        "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52901973839",
         "base_checkpoint_ms": 12.47,
         "workers": [asdict(o) for o in outcomes],
         "aggregated_merkle_root": f"0x{merged_root}",
@@ -230,7 +230,7 @@ def main() -> None:
         )
         if use_dry:
             print(
-                f"  Forked {len(result['workers'])} isolated KVM workers from 7.77 ms checkpoint "
+                f"  Forked {len(result['workers'])} isolated KVM workers from 7.44 ms checkpoint "
                 f"(merkle_root={result['aggregated_merkle_root']}, SSRF firewall=ON)"
             )
             print("  Get $5 free credit via GitHub OAuth: https://chronovm.com/edge/auth/github/start")

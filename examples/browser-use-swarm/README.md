@@ -2,7 +2,7 @@
 
 Run isolated headless browser and web-research swarms (**Browser-Use**, **Playwright**, **Stagehand**, or custom extraction loops) on bare-metal AMD Zen 5 KVM microVMs — with **zero cookie/session cross-contamination**, hardware **KVM EPT isolation**, VMM-level **virtio-net SSRF firewall** (blocking `169.254.169.254` and private RFC 1918 ranges), and **hard per-worker LLM spend caps**.
 
-> **Public Third-Party Proof (Microsoft GitHub-Hosted Run `#52873932816`):** [View Live CI Run](https://github.com/apenugon/chronovm/actions/runs/52873932816) — `13.44 ms` median single-sandbox TTI (`5/5 PASS`), `30.41 ms` `10x` burst TTI (`10/10 PASS`), `7.77 ms` Merkle CoW checkpoint + `12.64 ms` live CoW fork, `32-vCPU` SMP in `45.02 ms`, `6/6` conformance PASS.
+> **Public Third-Party Proof (Microsoft GitHub-Hosted Run `#52901973839`):** [View Live CI Run](https://github.com/apenugon/chronovm/actions/runs/52901973839) — `12.81 ms` median single-sandbox TTI (`5/5 PASS`), `35.81 ms` `10x` burst TTI (`10/10 PASS`), `7.44 ms` Merkle CoW checkpoint + `11.45 ms` live CoW fork, `32-vCPU` SMP in `42.48 ms`, `6/6` conformance PASS.
 
 ## Quickstart
 

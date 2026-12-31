@@ -3,16 +3,16 @@
 Demonstrates how to run parallel OpenHands / SWE-Agent issue solvers inside
 hardware-isolated AMD Zen 5 KVM microVMs on ChronoVM:
   1. Warm one base repo sandbox (dependencies + build cache pre-loaded) and take
-     a live Merkle CoW checkpoint (~7.77 ms)
-  2. Fan out N competing candidate solvers via live CoW fork (~12.64 ms each)
+     a live Merkle CoW checkpoint (~7.44 ms)
+  2. Fan out N competing candidate solvers via live CoW fork (~11.45 ms each)
      with 95% shared RAM deduplication and per-solver LLM spend caps (`cvm_wrk_*`)
   3. Live-scale test/build bursts up to 32 vCPU / 64 GiB with zero reboot
   4. Verify candidate patches in parallel, 3-way Merkle merge winning disjoint edits
      in ~50 ms, and sleep at $0/hr awaiting maintainer review
 
-Public Third-Party Proof (Microsoft GitHub-hosted Run #52873932816):
-  https://github.com/apenugon/chronovm/actions/runs/52873932816
-  13.44 ms single TTI · 30.41 ms 10x burst · 12.64 ms live CoW fork · 6/6 PASS
+Public Third-Party Proof (Microsoft GitHub-hosted Run #52901973839):
+  https://github.com/apenugon/chronovm/actions/runs/52901973839
+  12.81 ms single TTI · 35.81 ms 10x burst · 11.45 ms live CoW fork · 7/7 PASS
 
 Zero-dependency dry run:
   python3 examples/openhands-swe-swarm/swarm_openhands.py --dry-run --json
@@ -140,7 +140,7 @@ def run_dry_run(solvers: int, cap_usd: float) -> dict[str, Any]:
     ).hexdigest()[:16]
     return {
         "mode": "dry-run",
-        "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52873932816",
+        "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52901973839",
         "repo_checkpoint_ms": 12.47,
         "three_way_merge_ms": 50.0,
         "outcomes": [asdict(o) for o in outcomes],
@@ -220,7 +220,7 @@ def main() -> None:
         )
         if use_dry:
             print(
-                f"  Forked {len(result['outcomes'])} isolated solver VMs from 7.77 ms checkpoint "
+                f"  Forked {len(result['outcomes'])} isolated solver VMs from 7.44 ms checkpoint "
                 f"(merge=50.0 ms, merkle_root={result['merged_merkle_root']})"
             )
             print("  Free $5 starter API key (GitHub OAuth): https://chronovm.com/edge/auth/github/start")

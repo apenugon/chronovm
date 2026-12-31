@@ -1,6 +1,6 @@
 # ChronoVM vs Cloudflare Sandboxes & Vercel Sandbox (2026)
 
-> Choosing a sandbox cloud for **parallel agent swarms** (browser, research, evals, workflows, or code)? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live public TTI (`13.44 ms` on Microsoft GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)), `12.64 ms` live RAM+disk CoW fork, 3-way parallel merge, zero-reboot CPU/RAM scaling up to 32 vCPU / 64 GiB, Tier-0 Wasm + Tier-1 KVM heterogeneity, Blackwell GPU access, and Pro (`$149/mo`) / [Founding Swarm Partner (`/partners`, $500 free)](/partners) economics.
+> Choosing a sandbox cloud for **parallel agent swarms** (browser, research, evals, workflows, or code)? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live public TTI (`12.81 ms` on Microsoft GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)), `11.45 ms` live RAM+disk CoW fork, 3-way parallel merge, zero-reboot CPU/RAM scaling up to 32 vCPU / 64 GiB, Tier-0 Wasm + Tier-1 KVM heterogeneity, Blackwell GPU access, and Pro (`$149/mo`) / [Founding Swarm Partner (`/partners`, $500 free)](/partners) economics.
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **Vercel Sandbox** gives Vercel apps clean ephemeral Firecracker microVMs, but stopping a session discards running memory/process state, and there is no sub-3 ms live SMP RAM+disk fork, no native 3-way Merkle merge for parallel agents, no live zero-reboot CPU/RAM scaling, and no GPU tier.
 - **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `97.9 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
-- **ChronoVM** is the fastest Linux microVM cloud for **10–100 parallel agent swarms** (browser, research, evals, workflows, and code): verified **`13.44 ms`** public Single TTI and **`12.64 ms`** live Merkle CoW fork on Microsoft GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) (`2.75 ms` host fork, 95% shared Merkle RAM), 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–32 vCPU`) and RAM (`256 MiB–64 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
+- **ChronoVM** is the fastest Linux microVM cloud for **10–100 parallel agent swarms** (browser, research, evals, workflows, and code): verified **`12.81 ms`** public Single TTI and **`11.45 ms`** live Merkle CoW fork on Microsoft GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) (`2.75 ms` host fork, 95% shared Merkle RAM), 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–32 vCPU`) and RAM (`256 MiB–64 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
 
 ---
 

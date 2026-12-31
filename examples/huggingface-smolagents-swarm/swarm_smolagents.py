@@ -10,9 +10,9 @@ fan-out with:
   4. Per-worker revocable LLM spend-cap proxy tokens (`cvm_wrk_*`, hard HTTP 402)
   5. $0/hr idle sleep between evaluation batches
 
-Public Third-Party Proof (Microsoft GitHub-hosted Run #52873932816):
-  https://github.com/apenugon/chronovm/actions/runs/52873932816
-  13.44 ms single TTI · 30.41 ms 10x burst · 12.64 ms live CoW fork · 6/6 PASS
+Public Third-Party Proof (Microsoft GitHub-hosted Run #52901973839):
+  https://github.com/apenugon/chronovm/actions/runs/52901973839
+  12.81 ms single TTI · 35.81 ms 10x burst · 11.45 ms live CoW fork · 7/7 PASS
 
 Zero-dependency dry run:
   python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run --json
@@ -134,7 +134,7 @@ def run_dry_run(workers: int, cap_usd: float) -> dict[str, Any]:
     ).hexdigest()[:16]
     return {
         "mode": "dry-run",
-        "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52873932816",
+        "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52901973839",
         "warm_dataset_checkpoint_ms": 12.47,
         "outcomes": [asdict(o) for o in outcomes],
         "merged_merkle_root": f"0x{merged_root}",
@@ -213,7 +213,7 @@ def main() -> None:
         )
         if use_dry:
             print(
-                f"  Forked {len(result['outcomes'])} KVM-isolated CodeAgents from 7.77 ms checkpoint "
+                f"  Forked {len(result['outcomes'])} KVM-isolated CodeAgents from 7.44 ms checkpoint "
                 f"(merkle_root={result['merged_merkle_root']})"
             )
             print("  Free $5 starter API key (GitHub OAuth): https://chronovm.com/edge/auth/github/start")
