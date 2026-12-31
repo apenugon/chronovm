@@ -1,14 +1,67 @@
-# Using ChronoVM with LlamaIndex Workflows & DSPy Agent Swarms (2026)
+# Using ChronoVM with DSPy (`ChronoVMDSPyInterpreter`) & LlamaIndex Agent Swarms (2026)
 
-Give **LlamaIndex Workflows** (`AgentWorkflow`, research pipelines, RAG data synthesis) and **DSPy** optimization/evaluation loops hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — booting in **12.47 ms**, live-forking state in **11.45 ms**, executing Tier-0 Wasm validators in **<0.5 ms**, and freezing at **$0.00/hr** while waiting on LLM APIs.
+Give **DSPy** (`dspy.RLM`, `dspy.ProgramOfThought`, `MIPROv2`, `GEPA`) and **LlamaIndex Workflows** (`AgentWorkflow`, research pipelines, RAG data synthesis) hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — booting in **12.47 ms**, live-forking state in **11.45 ms** (`2.75 ms` host Merkle CoW), executing Tier-0 Wasm validators in **<0.5 ms**, surviving Spot preemption via `CVMCFS01` durable checkpoints, and freezing at **$0.00/hr** while waiting on LLM APIs.
 
-> **Verified Public Proof ([GitHub Actions Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` Single TTI (`5/5`) · `29.98 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`.
+> **Live Verified (`chronovm 0.4.10` on PyPI):** `ChronoVMDSPyInterpreter` implements DSPy's `CodeInterpreter` protocol natively with **zero upstream DSPy fork** — verified `mypy --strict` (`0` errors), `17/17` unit tests PASS, and **live E2E PASS in `2.97 s` against `https://chronovm.com`** (stateful variable persistence, `variables` injection, CoW `checkpoint()` + isolated `fork()`, `SUBMIT()` → `FinalOutput`, `SyntaxError`, `CodeExecutionError`). Public GitHub-hosted proof ([Run #53016884032](https://github.com/apenugon/chronovm/actions/runs/53016884032) · [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715)): `12.47 ms` Single TTI · `29.98 ms` `10×` Burst TTI · `7.44 ms` Checkpoint · `11.45 ms` CoW Fork · `nproc=32`.
 
 ---
 
-## Option 1: LlamaIndex `BasicMCPClient` + `McpToolSpec` (Zero-Install Remote HTTP)
+## Option 1: Drop-In DSPy `CodeInterpreter` (`pip install chronovm==0.4.10`)
 
-Connect LlamaIndex directly to ChronoVM's hosted Streamable HTTP MCP server (`https://chronovm.com/mcp` — 15 annotated tools, 5 prompts, 29 live resources):
+Replace Deno/Pyodide or local `PythonInterpreter` in **`dspy.RLM`**, **`dspy.ProgramOfThought`**, or custom DSPy modules with a real hardware-isolated KVM Linux microVM — full C-extension / NumPy / shell / SQLite support, persistent state across `execute()` calls, and millisecond CoW branching:
+
+```bash
+pip install "chronovm>=0.4.10" dspy
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key via GitHub OAuth: https://chronovm.com/edge/auth/github/start
+```
+
+```python
+from __future__ import annotations
+
+import dspy
+from chronovm.adapters import ChronoVMDSPyInterpreter
+
+# Drop-in replacement for dspy.PythonInterpreter — works with dspy.RLM out of the box
+with ChronoVMDSPyInterpreter(template="base", vcpus=4, mem_mib=4096) as interp:
+    rlm = dspy.RLM("context, query -> answer", interpreter=interp)
+    pred = rlm(
+        context="Sales by quarter: Q1=120, Q2=155, Q3=190, Q4=240",
+        query="Compute YoY Q4/Q1 growth percentage and total revenue.",
+    )
+    print(pred.answer)
+```
+
+### Millisecond Merkle CoW Rollout Branching for DSPy Optimizers (`MIPROv2` / `GEPA`)
+
+Warm your dataset, packages, and Python interpreter state **once**, take a **7.44 ms Merkle CoW `checkpoint()`**, and **`fork()`** dozens of isolated candidate evaluations in parallel without duplicating RAM or mutating shared state:
+
+```python
+from __future__ import annotations
+
+from chronovm.adapters import ChronoVMDSPyInterpreter
+
+with ChronoVMDSPyInterpreter(template="base") as base:
+    base.execute("dataset = [10, 20, 30, 40]\nimport statistics")
+    ckpt_id = base.checkpoint()  # ~7.44 ms live Merkle CoW snapshot
+
+    # Fork isolated candidate microVMs from the warm state
+    with base.fork(ckpt_id) as branch_a, base.fork(ckpt_id) as branch_b:
+        res_a = branch_a.execute("SUBMIT(result=statistics.mean(dataset))")
+        res_b = branch_b.execute("SUBMIT(result=sum(dataset))")
+        print(res_a.output, res_b.output)  # {'result': 25} {'result': 100}
+```
+
+### Key `ChronoVMDSPyInterpreter` Capabilities
+* **Full `dspy.CodeInterpreter` parity:** `start()`, `execute(code, variables=...)`, `shutdown()`, context manager (`with ... as interp:`), `SUBMIT(...)` → `FinalOutput(output=...)`, typed `SyntaxError` and `CodeExecutionError` propagation.
+* **Stateful across turns:** Picklable user variables persist cleanly inside the microVM across sequential `execute()` calls (filtering unpicklable callables/builtins automatically).
+* **Custom DSPy `tools` injection:** Pass Python callables via `tools={...}` for structured agent tool loops.
+* **Zero idle billing:** Call `interp.sleep()` (`$0.00/hr`) while waiting on LLM API calls or human review, and resume in milliseconds.
+
+---
+
+## Option 2: LlamaIndex `BasicMCPClient` + `McpToolSpec` (Zero-Install Remote HTTP)
+
+Connect LlamaIndex directly to ChronoVM's hosted Streamable HTTP MCP server (`https://chronovm.com/mcp` — **15 annotated tools, 7 prompts, 38 live resources**):
 
 ```python
 from __future__ import annotations
@@ -35,40 +88,6 @@ if __name__ == "__main__":
 
 ---
 
-## Option 2: Parallel DSPy Eval / Optimization Swarms (`pip install chronovm`)
-
-DSPy optimizers (`MIPROv2`, `GEPA`, `BootstrapFewShot`) evaluate dozens of candidate programs concurrently. Warm your dataset/dependencies **once**, checkpoint in **12.5 ms**, and **fork 10–32 isolated KVM microVMs in 16 ms** so candidate code never mutates host state or leaks credentials:
-
-```bash
-pip install chronovm dspy
-export CHRONOVM_API_KEY="cvm_..."
-```
-
-```python
-from __future__ import annotations
-
-import os
-from chronovm import ChronoVMClient
-
-client = ChronoVMClient(
-    base_url="https://chronovm.com",
-    api_key=os.environ["CHRONOVM_API_KEY"],
-)
-
-
-def sandboxed_metric(ckpt_id: str, candidate_script: str) -> float:
-    sbx = client.create_sandbox(template=ckpt_id)
-    vm_id = str(sbx["vm_id"])
-    try:
-        res = client.exec_cmd(vm_id, f"python3 -c {candidate_script!r}")
-        daemon = res.get("daemon", {})
-        return 1.0 if int(daemon.get("exit_code", 1)) == 0 else 0.0
-    finally:
-        client.stop_sandbox(vm_id)
-```
-
----
-
 ## Pricing for Research, Workflow & Eval Swarms
 
 * **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](/edge/auth/github/start)
@@ -76,4 +95,5 @@ def sandboxed_metric(ckpt_id: str, candidate_script: str) -> float:
 * **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [/pro](/pro)
 * **Founding Swarm Partner:** Free Pro (6 mo) + `$500` credits → [/partners](/partners)
 
-- **Runnable Cookbook #15 (`mypy --strict`, zero-dep `--dry-run` or live):** [examples/llamaindex-dspy-swarm](https://github.com/apenugon/chronovm/tree/main/examples/llamaindex-dspy-swarm)
+- **Runnable Cookbook (`mypy --strict`, zero-dep `--dry-run` or live):** [examples/llamaindex-dspy-swarm](https://github.com/apenugon/chronovm/tree/main/examples/llamaindex-dspy-swarm)
+- **Adapter Source & Tests (`17/17` PASS):** [sdk/python/chronovm/adapters/dspy_interpreter.py](https://github.com/apenugon/chronovm/blob/main/sdk/python/chronovm/adapters/dspy_interpreter.py)

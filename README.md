@@ -21,6 +21,7 @@
 [![HOL Codex Plugins](https://img.shields.io/badge/HOL_Codex_Plugins-Merged-34d399)](https://github.com/hashgraph-online/awesome-codex-plugins)
 [![UK AISI Inspect AI](https://img.shields.io/badge/UK_AISI_Inspect_AI-Official_Extension-34d399)](https://inspect.aisi.org.uk/extensions.html#sandboxes)
 [![Prime Verifiers](https://img.shields.io/badge/Prime_verifiers-22%2F22_Contract_PASS-34d399)](https://github.com/apenugon/chronovm/tree/main/examples/prime-verifiers-rlvr)
+[![DSPy CodeInterpreter](https://img.shields.io/badge/DSPy_CodeInterpreter-Live_E2E_PASS-34d399)](https://chronovm.com/docs/dspy)
 [![Agent Skills RFC](https://img.shields.io/badge/Agent_Skills_RFC-v0.2.0-34d399)](https://chronovm.com/.well-known/agent-skills/index.json)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
 [![Agent-Skills.md](https://img.shields.io/badge/agent--skills.md-listed-34d399)](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
@@ -121,9 +122,9 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ---
 
-## Quickstart SDKs (Python `v0.4.9` · TypeScript `v0.4.7`)
+## Quickstart SDKs (Python `v0.4.10` · TypeScript `v0.4.7`)
 
-### Python (`chronovm` v0.4.9 — Live on PyPI · PEP 561 Typed · Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
+### Python (`chronovm` v0.4.10 — Live on PyPI · PEP 561 Typed · Drop-In DSPy `ChronoVMDSPyInterpreter` Live E2E PASS, Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
 pip install chronovm
 ```
@@ -182,7 +183,7 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 | [`examples/huggingface-smolagents-swarm/`](./examples/huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`swarm_smolagents.py`) | Hardware KVM-isolated `CodeAgent` data/eval fan-out (`7.44 ms` dataset checkpoint + `11.45 ms` CoW fork), per-agent LLM spend caps & ROI |
 | [`examples/trigger-dev-inngest-swarm/`](./examples/trigger-dev-inngest-swarm/) | Trigger.dev & Inngest (`swarm_workflow.mjs`) | Zero-dep Node 22+ ESM durable workflow swarm: idempotent `exec` across retries, `11.45 ms` CoW fork, `$0/hr` sleep on `wait.forToken()` & ROI |
 | [`examples/openhands-swe-swarm/`](./examples/openhands-swe-swarm/) | OpenHands & SWE-Agent (`swarm_openhands.py`) | Parallel candidate solver fan-out (`7.44 ms` repo checkpoint → `11.45 ms` CoW fork), 32-vCPU test burst, 50 ms 3-way merge, per-solver spend caps & ROI |
-| [`examples/llamaindex-dspy-swarm/`](./examples/llamaindex-dspy-swarm/) | LlamaIndex & DSPy (`swarm_llamaindex_dspy.py`) | Parallel RAG/eval & prompt-optimization fan-out (`7.44 ms` corpus checkpoint → `11.45 ms` CoW fork), 50 ms 3-way prompt merge, per-branch spend caps & ROI |
+| [`examples/llamaindex-dspy-swarm/`](./examples/llamaindex-dspy-swarm/) | DSPy (`ChronoVMDSPyInterpreter`, **`17/17` + Live E2E PASS**) & LlamaIndex (`swarm_llamaindex_dspy.py`) | Drop-in `dspy.RLM` / `CodeInterpreter` KVM microVM (`pip install chronovm==0.4.10`), stateful persistence, `SUBMIT()` → `FinalOutput`, `7.44 ms` CoW checkpoint → `11.45 ms` fork, 50 ms 3-way merge |
 
 Full multi-framework guides (`18` ecosystems): **[Vercel AI SDK & Next.js](./docs/integrations/vercel-ai.md)** · **[n8n & Dify Workflows](./docs/integrations/n8n.md)** · **[Claude Agent SDK & Codex](./docs/integrations/claude-agent-sdk.md)** · **[Browser-Use & Playwright](./docs/integrations/browser-use.md)** · **[OpenHands & SWE-Agent](./docs/integrations/openhands.md)** · **[LlamaIndex & DSPy](./docs/integrations/llamaindex.md)** · **[Trigger.dev & Inngest](./docs/integrations/trigger-dev.md)** · **[HF smolagents](./docs/integrations/smolagents.md)** · **[LangChain & LangGraph](./docs/integrations/langchain.md)** · **[OpenAI Agents SDK](./docs/integrations/openai-agents.md)** · **[AutoGen (AG2)](./docs/integrations/autogen.md)** · **[Inspect AI & Harbor](./docs/integrations/inspect-ai.md)** · **[Mastra (TS)](./docs/integrations/mastra.md)** · **[CrewAI (MCP & BaseTool)](./docs/integrations/crewai.md)** · **[Google ADK (MCP & SDK)](./docs/integrations/google-adk.md)** · **[Agno (MCP & Toolkit)](./docs/integrations/agno.md)** · **[AWS Strands Agents](./docs/integrations/strands.md)** · **[Pydantic AI (MCP, SDK & REST)](./docs/integrations/pydantic-ai.md)**.
 
