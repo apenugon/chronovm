@@ -1,6 +1,6 @@
 {
   "name": "chronovm-swarm",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Bare-metal Linux 6.12 KVM microVM sandboxes for parallel coding-agent swarms: ~2 ms Merkle RAM+disk forks, 3-way filesystem merge, Tier 0 ChronoWasm isolates, and $0/hr HITL approval freeze via remote Streamable HTTP MCP.",
   "author": "ChronoVM",
   "license": "Apache-2.0",

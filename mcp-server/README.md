@@ -121,7 +121,7 @@ jq . server.json
 
 - **Docs**: https://chronovm.com/docs/mcp
 - **Repository & 6 Swarm Cookbooks**: https://github.com/apenugon/chronovm
-- **Official MCP Registry**: [`io.github.apenugon/chronovm@0.4.0`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
+- **Official MCP Registry**: [`io.github.apenugon/chronovm@0.4.3`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - **Glama Verified Connector**: https://glama.ai/mcp/connectors/io.github.apenugon/chronovm
 - **TensorBlock MCP Index**: https://www.tensorblock.co/mcp/servers/github-apenugon-chronovm-7d86f649
 
