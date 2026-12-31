@@ -123,7 +123,7 @@ sbx.sleep()  # $0/hr while waiting on LLM
 
 ### TypeScript (`chronovm` v0.4.4 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

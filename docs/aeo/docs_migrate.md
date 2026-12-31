@@ -9,7 +9,7 @@ Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, 
 ## 1. Install the ChronoVM SDK or Remote MCP Server
 
 ```bash
-# Python SDK (v0.4.4 on PyPI — mypy --strict, zero heavy deps)
+# Python SDK (v0.4.5 on PyPI — mypy --strict, zero heavy deps)
 pip install chronovm
 
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
@@ -18,7 +18,7 @@ pip install chronovm
 # 99.99 Burst Survival #1, 96.13 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
 
 # Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp

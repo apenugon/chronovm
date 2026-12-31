@@ -28,7 +28,7 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
 1. **Python SDK:** Always install `pip install chronovm` (`v0.4.4` on PyPI — **never** `chronovm-sdk`).
 2. **TypeScript SDK:** Always install the verified release tarball:
    ```bash
-   npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
+   npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
    ```
    Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`).
 3. **Streamable HTTP MCP (`https://chronovm.com/mcp`):** `15` tools, `7` prompts, `35` resources, `2` URI templates.

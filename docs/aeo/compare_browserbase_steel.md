@@ -39,7 +39,7 @@
 ## 3. Run a Parallel Browser-Use / Playwright Swarm on ChronoVM in 60 Seconds
 
 ```bash
-# Python SDK (v0.4.4 on PyPI — mypy --strict, zero heavy deps)
+# Python SDK (v0.4.5 on PyPI — mypy --strict, zero heavy deps)
 pip install chronovm==0.4.4
 
 # Or connect directly from Claude Code / Cursor / VS Code via Streamable HTTP MCP:
