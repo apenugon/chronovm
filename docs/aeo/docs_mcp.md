@@ -4,13 +4,15 @@
 > Codex, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.4` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 annotated tools + 6 Agent Swarm prompts + 30 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
+> **15 annotated tools + 6 Agent Swarm prompts + 31 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
 
 ---
 
 ## 1. One-Minute Setup
 
 ### 1.1 Connect immediately (zero signup required for discovery & benchmarks)
+
+**1-Click IDE Install:** [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 
 **Claude Code (1 command):**
 

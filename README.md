@@ -9,6 +9,8 @@
 [![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
 [![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start)
+[![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/Install_in_VS_Code-MCP_1--Click-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 [![Live Playground](https://img.shields.io/badge/Try_Live_30s-chronovm.com-34d399)](https://chronovm.com/#playground)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
@@ -36,7 +38,7 @@
 
 ### Verified AWS `us-east-1` Bare-Metal AMD Zen 5 ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
 
-> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners** ([latest public run `#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816), `2026-12-31`: **`13.44 ms`** med Single TTI `5/5`, **`30.41 ms`** med `10×` Concurrent Burst TTI `10/10` [`145.3 ms` wall], **`7.77 ms`** Checkpoint + **`12.64 ms`** Live Merkle CoW Fork [`6/6` Conformance & Isolation PASS], `nproc=32` in `45.0 ms`, durable `/workspace` `fsync` `1.50 ms` [`133,333` commits/s], Zero-Auth Playground `7.54 ms`, live MCP `15` tools / `6` prompts / `30` resources).
+> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners** ([latest public run `#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816), `2026-12-31`: **`13.44 ms`** med Single TTI `5/5`, **`30.41 ms`** med `10×` Concurrent Burst TTI `10/10` [`145.3 ms` wall], **`7.77 ms`** Checkpoint + **`12.64 ms`** Live Merkle CoW Fork [`6/6` Conformance & Isolation PASS], `nproc=32` in `45.0 ms`, durable `/workspace` `fsync` `1.50 ms` [`133,333` commits/s], Zero-Auth Playground `7.54 ms`, live MCP `15` tools / `6` prompts / `31` resources).
 
 | Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
 |---|---|---|

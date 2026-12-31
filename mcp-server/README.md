@@ -16,7 +16,10 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Zero-Install Remote Streamable HTTP (Recommended)
 
-ChronoVM hosts a production MCP `2025-03-26` Streamable HTTP endpoint at **`https://chronovm.com/mcp`** — no local npm package or Docker container required. **4 read-only benchmark & ROI tools work immediately without an API key.**
+ChronoVM hosts a production MCP `2025-06-18` / `2025-11-25` Streamable HTTP endpoint (full browser CORS + `DELETE /mcp`) at **`https://chronovm.com/mcp`** — no local npm package or Docker container required. **4 read-only benchmark & ROI tools work immediately without an API key.**
+
+[![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/Install_in_VS_Code-MCP_1--Click-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 
 Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint an API key for live KVM microVMs.
 
