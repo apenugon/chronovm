@@ -8,7 +8,7 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Features
 
-- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Verified `19.04 ms` public Single TTI & `16.07 ms` live Merkle CoW memory+disk fork on Microsoft GitHub-hosted `ubuntu-latest` ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)), live zero-reboot scaling up to **32 vCPU / 64 GiB**
+- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Verified `13.44 ms` public Single TTI & `12.64 ms` live Merkle CoW memory+disk fork on Microsoft GitHub-hosted `ubuntu-latest` ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816), `2026-12-31`), live zero-reboot scaling up to **32 vCPU / 64 GiB**
 - **Tier 0 Wasm isolates**: `<0.5 ms` cold start (`$0.50 / 1M` calls)
 - **3-way Merkle swarm merge**: Merge parallel agent swarm workspaces in `~50 ms` (`9 µs` host diff)
 - **Zero-downtime live scaling**: vCPU hotplug + `virtio-balloon` RAM scaling (`MADV_DONTNEED`) without rebooting

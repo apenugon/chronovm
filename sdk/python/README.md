@@ -1,6 +1,6 @@
 # chronovm
 
-**ChronoVM Python SDK v0.4.3** — zero-dependency, stdlib-only Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (`19.04 ms` public GitHub-hosted TTI, `16.07 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude Agent SDK, OpenAI Agents SDK, Browser-Use, LangGraph, Temporal, and PydanticAI.
+**ChronoVM Python SDK v0.4.3** — zero-dependency, stdlib-only Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (`13.44 ms` public GitHub-hosted TTI, `12.64 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude Agent SDK, OpenAI Agents SDK, Browser-Use, LangGraph, Temporal, and PydanticAI.
 
 ```bash
 pip install chronovm
@@ -19,7 +19,7 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 
 ## Verified Public & Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
 
-> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Run ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI (`5/5 PASS`, incl. public internet RTT) · `51.69 ms` median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · **`16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS)** · `nproc=32` in `60.53 ms` · durable `/workspace` SQLite `fsync` `1.50 ms` (`133,333` commits/s).
+> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Run ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816), `2026-12-31`):** `13.44 ms` median Single TTI (`5/5 PASS`, incl. public internet RTT) · `30.41 ms` median `10×` Concurrent Burst (`10/10`, `145.3 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · **`12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS)** · `nproc=32` in `45.02 ms` · durable `/workspace` SQLite `fsync` `1.50 ms` (`133,333` commits/s).
 
 | Benchmark (`https://chronovm.com`, `m8a.metal-24xl` Zen 5) | Measured Result | Standing |
 |---|---|---|

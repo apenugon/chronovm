@@ -71,7 +71,7 @@ For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` und
 Call these MCP tools immediately on connect to verify latency, run a live Tier-0 Wasm isolate, or estimate swarm savings:
 
 - `playground_wasm_erp` — runs a real fuel-metered Tier-0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) with signed receipt.
-- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Run `#52823652667`: `19.04 ms` Single TTI, `51.69 ms` `10×` Burst, `16.07 ms` Live Merkle CoW Fork `6/6` PASS, `nproc=32` in `60.53 ms`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
+- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Run `#52873932816` on `2026-12-31`: `13.44 ms` Single TTI, `30.41 ms` `10×` Burst, `7.77 ms` Checkpoint / `12.64 ms` Live Merkle CoW Fork `6/6` PASS, `nproc=32` in `45.02 ms`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
 - `agent_swarm_cost_calculator` — computes exact monthly savings vs E2B, Daytona, Modal, and Agent37 for your worker count.
 - `get_pricing_and_pro_upgrade` — returns Free Starter (`$5` credit, no credit card), Builder (`$29/mo`, `$30` credit), Pro (`$149/mo`, `$150` credit + Blackwell GPU teleport), and Scale (`$999/mo`).
 
