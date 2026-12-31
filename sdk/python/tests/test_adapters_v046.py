@@ -15,6 +15,7 @@ from typing import Any
 from unittest.mock import patch
 
 from chronovm.adapters.google_adk import ChronoVMEnvironment
+from chronovm.adapters.inspect_ai_plugin import build_inspect_sandbox_class
 from chronovm.adapters.openai_agents_sandbox import (
     ChronoVMSandboxClient,
     ChronoVMSandboxClientOptions,
@@ -65,7 +66,7 @@ class TestOpenAIAgentsSandboxAdapter(unittest.TestCase):
         calls: list[tuple[str, str]] = []
         stored_b64 = base64.b64encode(b"hello-chronovm").decode("ascii")
 
-        def fake_urlopen(req: Any, timeout: float = 30.0) -> _FakeHTTPResponse:
+        def fake_urlopen(req: Any, timeout: float = 30.0, context: Any = None) -> _FakeHTTPResponse:
             method = str(req.get_method())
             url = str(req.full_url)
             calls.append((method, url))
@@ -112,7 +113,7 @@ class TestGoogleADKEnvironmentAdapter(unittest.TestCase):
         stored_b64 = base64.b64encode(b"adk-payload-12345").decode("ascii")
         fork_count = 0
 
-        def fake_urlopen(req: Any, timeout: float = 30.0) -> _FakeHTTPResponse:
+        def fake_urlopen(req: Any, timeout: float = 30.0, context: Any = None) -> _FakeHTTPResponse:
             nonlocal fork_count
             method = str(req.get_method())
             url = str(req.full_url)
@@ -132,7 +133,7 @@ class TestGoogleADKEnvironmentAdapter(unittest.TestCase):
                 if "base64" in cmd:
                     return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": stored_b64, "stderr": ""}})
                 return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": "ADK_OK\n", "stderr": ""}})
-            if method == "DELETE":
+            if method == "DELETE" or url.endswith("/stop"):
                 return _FakeHTTPResponse({"ok": True})
             raise AssertionError(f"Unexpected request: {method} {url}")
 
@@ -166,6 +167,70 @@ class TestGoogleADKEnvironmentAdapter(unittest.TestCase):
                     await child.close()
 
         asyncio.run(run_flow())
+
+
+class TestInspectAIEntryPointPlugin(unittest.TestCase):
+    def test_entry_point_registration_and_async_lifecycle(self) -> None:
+        registered: dict[str, Any] = {}
+
+        class _FakeBase:
+            pass
+
+        class _FakeExecResult:
+            def __init__(self, success: bool, returncode: int, stdout: str, stderr: str) -> None:
+                self.success = success
+                self.returncode = returncode
+                self.stdout = stdout
+                self.stderr = stderr
+
+        def _fake_sandboxenv(*, name: str) -> Any:
+            def decorator(cls: Any) -> Any:
+                registered[name] = cls
+                return cls
+
+            return decorator
+
+        class _FakeInspectUtil:
+            SandboxEnvironment = _FakeBase
+            ExecResult = _FakeExecResult
+            sandboxenv = staticmethod(_fake_sandboxenv)
+
+        sandbox_cls = build_inspect_sandbox_class(_FakeInspectUtil)
+        self.assertIs(registered.get("chronovm"), sandbox_cls)
+
+        stored_b64 = base64.b64encode(b"inspect-eval-bytes").decode("ascii")
+
+        def fake_urlopen(req: Any, timeout: float = 30.0, context: Any = None) -> _FakeHTTPResponse:
+            method = str(req.get_method())
+            url = str(req.full_url)
+            if method == "POST" and url.endswith("/edge/v1/sandboxes"):
+                return _FakeHTTPResponse({"vm_id": "sbx-inspect-1"})
+            if method == "POST" and url.endswith("/exec"):
+                body = json.loads(req.data.decode("utf-8"))
+                cmd = str(body.get("cmd", ""))
+                if "base64 <" in cmd:
+                    return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": stored_b64, "stderr": ""}})
+                return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": "EVAL_OK\n", "stderr": ""}})
+            if method == "DELETE" or url.endswith("/stop"):
+                return _FakeHTTPResponse({"ok": True})
+            raise AssertionError(f"Unexpected request: {method} {url}")
+
+        async def run_eval() -> None:
+            with patch.dict("os.environ", {"CHRONOVM_API_KEY": "cvm_test_key"}), patch(
+                "urllib.request.urlopen", side_effect=fake_urlopen
+            ):
+                envs = await sandbox_cls.sample_init("bench-task", None, {"chronovm_cpus": "4"})
+                sb = envs["default"]
+                self.assertEqual(sb.vm_id, "sbx-inspect-1")
+                res = await sb.exec(["echo", "EVAL_OK"], cwd="/workspace", env={"FOO": "bar"}, input="hi")
+                self.assertTrue(res.success)
+                self.assertEqual(res.stdout.strip(), "EVAL_OK")
+                await sb.write_file("/workspace/test.bin", b"inspect-eval-bytes")
+                self.assertEqual(await sb.read_file("/workspace/test.bin", text=True), "inspect-eval-bytes")
+                self.assertEqual(await sb.read_file("/workspace/test.bin", text=False), b"inspect-eval-bytes")
+                await sandbox_cls.sample_cleanup("bench-task", None, envs, False)
+
+        asyncio.run(run_eval())
 
 
 if __name__ == "__main__":

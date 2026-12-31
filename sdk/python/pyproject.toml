@@ -31,5 +31,8 @@ Issues = "https://github.com/apenugon/chronovm/issues"
 [project.scripts]
 chronovm = "chronovm.cli:main"
 
+[project.entry-points."inspect_ai"]
+chronovm = "chronovm.adapters.inspect_ai_plugin"
+
 [tool.hatch.build.targets.wheel]
 packages = ["chronovm", "chronovm.adapters"]

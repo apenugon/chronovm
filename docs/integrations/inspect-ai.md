@@ -2,7 +2,9 @@
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — making it an ideal hardware-isolated execution backend for [Inspect AI](https://inspect.aisi.org.uk/) (`UKGovernmentBEIS/inspect_ai`) and [Harbor / Terminal-Bench](https://github.com/laude-institute/harbor) evaluation fleets.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839): 12.81 ms median single-sandbox TTI (5/5 PASS), 35.81 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.48 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): **`12.47 ms`** median single-sandbox TTI (`5/5 PASS`), **`29.98 ms`** `10×` concurrent burst TTI (`10/10 PASS`), `7.44 ms` Merkle CoW checkpoint + `11.45 ms` live CoW fork, `32-vCPU` SMP burst in `42.59 ms`, `1.23 ms` (`162,601` commits/s) SQLite `fsync`, `7/7` conformance PASS.
+>
+> **Runnable Zero-Dep Cookbook #18:** [`examples/inspect-ai-eval-swarm/`](https://github.com/apenugon/chronovm/tree/main/examples/inspect-ai-eval-swarm) (`python3 eval_swarm.py --dry-run` or live with `CHRONOVM_API_KEY`; CI-verified `mypy --strict`).
 
 When running 50–500 parallel evaluation trials, shared Docker containers suffer from host kernel escape risks, cold-start storms, memory pressure, and root-level eval tampering. ChronoVM solves all four natively on bare-metal AMD Zen 5:
 
@@ -13,11 +15,17 @@ When running 50–500 parallel evaluation trials, shared Docker containers suffe
 
 ---
 
-## Option 1: Inspect AI Custom `SandboxEnvironment` Plugin (`pip install chronovm`)
+## Option 1: Built-In Inspect AI Entry-Point Plugin (`--sandbox chronovm`)
+
+The `chronovm` Python package registers `[project.entry-points."inspect_ai"]` (`chronovm.adapters.inspect_ai_plugin`) with `@sandboxenv(name="chronovm")` while keeping zero mandatory runtime dependencies:
 
 ```bash
 pip install chronovm inspect-ai
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start
+inspect eval my_eval.py --sandbox chronovm
 ```
+
+Or subclass/customize `SandboxEnvironment` directly with host FUSE grading-path protection:
 
 ```python
 from __future__ import annotations
