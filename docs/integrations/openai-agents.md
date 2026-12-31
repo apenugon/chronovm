@@ -2,9 +2,11 @@
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots for human-in-the-loop approvals.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 1.23 ms SQLite fsync (162,601 commits/s), 7/7 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52992769458](https://github.com/apenugon/chronovm/actions/runs/52992769458) & [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 1.23 ms SQLite fsync (162,601 commits/s), 7/7 conformance PASS.
 >
-> **External Sandbox Provider Ready:** `chronovm.adapters.ChronoVMSandboxClient` implements the OpenAI Agents SDK external provider lifecycle (`create` / `resume` / `delete` / `persist_workspace` / `hydrate_workspace` / credential-free `ChronoVMSandboxSessionState`) with zero transitive dependencies.
+> **External Sandbox Provider Ready (`chronovm==0.4.7`):** `chronovm.adapters.ChronoVMSandboxClient` implements the OpenAI Agents SDK external provider lifecycle (`create` / `resume` / `delete` / `persist_workspace` / `hydrate_workspace` / credential-free `ChronoVMSandboxSessionState`) with zero transitive dependencies.
+>
+> **Start in 5 Seconds:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/edge/auth/github/start) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder) · [Pro ($149/mo)](https://chronovm.com/pro)
 
 You can connect the OpenAI Agents SDK to ChronoVM in three ways:
 
