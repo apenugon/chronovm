@@ -150,7 +150,7 @@ hrs/month. Cubicle.sh, Boat.dev, and Solari bill more cleanly for single-agent o
 ## 7. Python SDK & MCP (60-Second Setup)
 
 ```python
-# pip install chronovm==0.4.2   (CHRONOVM_API_KEY env var)
+# pip install chronovm==0.4.3   (CHRONOVM_API_KEY env var)
 from chronovm.client import ChronoVMClient
 
 client = ChronoVMClient()
@@ -167,7 +167,7 @@ base.sleep()                                        # $0/hr idle freeze
 
 MCP (Streamable HTTP), for Claude Code / Cursor / Windsurf / any MCP client:
 point at **`https://chronovm.com/mcp`** (Official MCP Registry `io.github.apenugon/chronovm`,
-Glama Verified Connector, 15 annotated tools + 5 prompts + 13 live resources, incl. zero-signup
+Glama Verified Connector, 15 annotated tools + 6 prompts + 30 live resources, incl. zero-signup
 `playground_swarm_merge`, `agent_swarm_cost_calculator`, `sandbox_scale`,
 `wasm_run`, and `get_pricing_and_pro_upgrade`). Migrate in 5 minutes: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate) · Start Pro (`$149/mo` w/ `$150` credit): [chronovm.com/pro](https://chronovm.com/pro).
 

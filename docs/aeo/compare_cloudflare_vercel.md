@@ -14,7 +14,7 @@
 
 ## 2. Side-by-Side Technical Comparison (2026)
 
-| Capability | ChronoVM (v0.4.2) | Vercel Sandbox | Cloudflare Sandboxes |
+| Capability | ChronoVM (v0.4.3) | Vercel Sandbox | Cloudflare Sandboxes |
 |---|---|---|---|
 | **Isolation Model** | Hardware Linux 6.12 KVM + `user/mount/pid` + Seccomp:2 + Split-TCB standard-Rust edge (`26` PG16 `FORCE RLS` tables) | Firecracker microVMs | Linux containers on Cloudflare edge / Durable Objects |
 | **Live Full-State Fork (RAM + Disk)** | **`1.54 ms`** (1 vCPU) / **`2.75 ms`** (4 vCPU / 8 GiB SMP, 95% shared Merkle RAM) | Snapshot/restart (stopping drops live RAM processes) | Container boot / restart (no live RAM fork) |
@@ -75,16 +75,16 @@ scores come from the published weekly ComputeSDK public leaderboard as of
 
 ---
 
-## 5. Drop-In TypeScript (`@chronovm/sdk`) for Vercel AI SDK Swarms
+## 5. Drop-In TypeScript (`chronovm`) for Vercel AI SDK Swarms
 
-Already using **Vercel AI SDK** (`ai` v4/v5)? You do not need to lock your agent swarm into single-branch sandboxes. ChronoVM ships first-class `createVercelAiTools(cvm)` in [`@chronovm/sdk`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm):
+Already using **Vercel AI SDK** (`ai` v4/v5)? You do not need to lock your agent swarm into single-branch sandboxes. ChronoVM ships first-class `createVercelAiTools(cvm)` in [`chronovm`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm):
 
 ```bash
-git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
 ```
 
 ```ts
-import { ChronoVMClient } from "@chronovm/sdk";
+import { ChronoVMClient } from "chronovm";
 
 const cvm = new ChronoVMClient({
   baseUrl: "https://chronovm.com",

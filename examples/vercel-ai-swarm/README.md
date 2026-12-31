@@ -60,7 +60,8 @@ The Vercel side never touches the VMM: `createVercelAiTools(cvm)` returns plain 
 ## Key SDK calls used
 
 ```ts
-import { ChronoVM, createVercelAiTools } from '@chronovm/sdk';
+import { ChronoVM } from 'chronovm';
+import { createVercelAiTools } from 'chronovm/adapters';
 import { generateText } from 'ai';
 
 const cvm = new ChronoVM({ baseUrl: 'https://chronovm.com', apiKey: process.env.CHRONOVM_API_KEY });

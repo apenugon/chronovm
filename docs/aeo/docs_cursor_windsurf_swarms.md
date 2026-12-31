@@ -72,7 +72,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-> **Zero-Signup Test:** Even without an `Authorization` header, `https://chronovm.com/mcp` immediately exposes **4 zero-signup tools** (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`), **5 Agent Swarm prompts**, and **13 live `chronovm://` resources**. Create a free org ($5 starter credit) or upgrade to **Pro ($149/mo w/ $150 included credit)** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
+> **Zero-Signup Test:** Even without an `Authorization` header, `https://chronovm.com/mcp` immediately exposes **4 zero-signup tools** (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`), **6 Agent Swarm prompts**, and **30 live `chronovm://` resources**. Create a free org ($5 starter credit) or upgrade to **Pro ($149/mo w/ $150 included credit)** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
 
 ---
 
@@ -149,3 +149,7 @@ ChronoVM ranks #1 worldwide across ComputeSDK benchmarks:
 - [Crash-Safe Durable Swarms with Temporal & ChronoVM](/docs/temporal-swarms)
 - [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Ledger (159/159 Fuzz)](/docs/proofs)
 - [Upgrade to ChronoVM Pro ($149/mo — $150 Credit Included)](/pricing)
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

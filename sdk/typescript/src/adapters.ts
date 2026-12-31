@@ -1,5 +1,5 @@
 /**
- * @chronovm/sdk — zero-dependency agent-framework adapters.
+ * chronovm — zero-dependency agent-framework adapters.
  *
  * Bridges the ChronoVM Edge gateway (Tracks A/B/C) into popular agent
  * tool-calling frameworks. Every adapter is pure data-in/data-out:
@@ -321,8 +321,8 @@ function chronoTools(client: ChronoVMClientLike, opts: AdapterOptions): AgentToo
  *
  * ```ts
  * import { generateText } from 'ai';
- * import { ChronoVMClient } from '@chronovm/sdk';
- * import { createVercelAiTools } from '@chronovm/sdk/adapters';
+ * import { ChronoVMClient } from 'chronovm';
+ * import { createVercelAiTools } from 'chronovm/adapters';
  *
  * const client = new ChronoVMClient({ edgeBaseUrl: 'http://127.0.0.1:8825' });
  * const { tools } = createVercelAiTools(client, {});
@@ -427,7 +427,7 @@ export class ChronoVMSandbox {
       headers: {
         Authorization: `Bearer ${this.apiKey}`,
         'Content-Type': 'application/json',
-        'User-Agent': 'chronovm-ts/0.4.2 (mastra-sandbox)',
+        'User-Agent': 'chronovm-ts/0.4.3 (mastra-sandbox)',
       },
       body: JSON.stringify(body ?? {}),
     });

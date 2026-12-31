@@ -39,7 +39,38 @@ Newly verified live production results on **AWS us-east-1** `m8a.metal-24xl` (ba
 
 **18/19 #1 or tied #1** worldwide, plus **#1 on AWS (#4 worldwide)** on DAX.
 
-> [!NOTE] Official third-party ComputeSDK leaderboard listing pending PR #1609 merge. All results above were **self-measured using ComputeSDK open harnesses** and verbatim scoring formulas from [`computesdk/benchmarks`](https://github.com/computesdk/benchmarks).
+> Official third-party ComputeSDK leaderboard listing pending PR #1609 merge. All results above were **self-measured using ComputeSDK open harnesses** and verbatim scoring formulas from [`computesdk/benchmarks`](https://github.com/computesdk/benchmarks).
+
+### 0.5 Verify Live Yourself in 60 Seconds (Zero-Dependency Public CLI)
+
+Don't take our word for it — run our zero-dependency stdlib verifier ([`examples/benchmark-swarm/verify_live_public.py`](https://github.com/apenugon/chronovm/blob/main/examples/benchmark-swarm/verify_live_public.py)) from your own laptop or CI runner against live public `https://chronovm.com`:
+
+```bash
+# 1. Zero-signup live smoke check (hits public /edge/playground/run in ~7 ms):
+curl -sLO https://raw.githubusercontent.com/apenugon/chronovm/main/examples/benchmark-swarm/verify_live_public.py
+python3 verify_live_public.py --dry-run
+
+# 2. Full live KVM verification (Single TTI, 10x Concurrent Burst, 32-vCPU nproc, durable /workspace fsync):
+# Grab a free $5 API key in 5s via 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
+CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
+```
+
+Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `2025-03-26` audit against public `https://chronovm.com` (latest verified public run: [**GitHub Actions Run #52823652667**](https://github.com/apenugon/chronovm/actions/runs/52823652667) — **`19.04 ms`** median Single TTI `5/5` [`17.35–19.99 ms` incl. public internet RTT!], **`51.69 ms`** median `10×` Concurrent Burst TTI `10/10` [`189.67 ms` total wall], `nproc=32` elastic burst in `60.53 ms` `PASS`, durable `/workspace` SQLite `fsync` `1.50 ms` / `133,333` commits/s, **Live Merkle CoW Checkpoint `12.47 ms` + Live CoW Fork `16.07 ms` (`6/6` Conformance & Branch Isolation PASS)**, and live MCP `15` tools / `5` prompts / `23` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
+
+### 0.6 Standardized Agent Sandbox Capabilities Summary
+
+| Field | ChronoVM (`https://chronovm.com`) |
+|---|---|
+| **Headline Pricing** | **`$0.00375/vCPU-hr`** active (`$0.015/hr` 4 vCPU / 8 GiB active KVM · Free `$0/mo` + `$5` credit · Builder `$29/mo` · Pro `$149/mo`) |
+| **Free while idle** | **Yes** (`$0.00/hr` while paused, sleeping, or HITL-frozen) |
+| **Elastic** | **Yes** (live zero-downtime CPU & `virtio-balloon` RAM scaling up to 32 vCPU / 64 GiB; billed on active use only) |
+| **Memory snapshots** | **Yes** (full RAM + disk Merkle CoW checkpoint `12.47 ms`, live CoW fork `16.07 ms` public / `2.75 ms` host) |
+| **Wake on request** | **Yes** (auto-sleep & wake-on-HTTP, `7.1 ms` median wake) |
+| **Start / resume** | **`19.04 ms` median** live public TTI (GitHub-hosted `#52823652667`) · `51.69 ms` `10×` burst · `22–26 ms` warm OCI boot |
+| **Max runtime** | **Unlimited** (persistent Merkle checkpoints & volumes + `$0/hr` auto-sleep) |
+| **Isolation** | **Hardware KVM microVM** (dedicated Linux `6.12.20` kernel + user/mount/pid ns + `Seccomp:2` + Tier-0 Wasm) |
+| **GPUs** | **Yes** (NVIDIA RTX Pro 6000 Blackwell 96 GB VRAM GPU teleport) |
+| **Docker / OCI** | **Yes** (native OCI registry image pull + Docker-in-KVM `5/5 PASS`) |
 
 ---
 

@@ -2,7 +2,7 @@
 /**
  * ChronoVM x Vercel AI SDK Agent Swarm cookbook — fork, fan out, merge, gate.
  *
- * Demonstrates the v0.4.2 Agent Swarm superpowers from the Vercel AI SDK side
+ * Demonstrates the v0.4.3 Agent Swarm superpowers from the Vercel AI SDK side
  * via the zero-dependency `createVercelAiTools(cvm)` adapter:
  *
  *   - `2.75 ms` fork of a 4-vCPU / 8 GiB SMP Merkle base sandbox (95% shared RAM)
@@ -16,7 +16,7 @@
  *     auto-sleeps at $0.00/hr between turns with a $0-fee ~2 ms wake
  *
  * ZERO external npm dependencies for `--dry-run` (native Node 22+ ESM only).
- * Live mode uses `@chronovm/sdk` from npm: `git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build`.
+ * Live mode uses `chronovm` v0.4.3: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz`.
  *
  * Usage:
  *
@@ -120,7 +120,8 @@ function runDryRun() {
 
   console.log('Key SDK calls (live mode):');
   console.log(`
-  const { ChronoVM, createVercelAiTools } = await import('@chronovm/sdk');
+  const { ChronoVM } = await import('chronovm');
+  const { createVercelAiTools } = await import('chronovm/adapters');
   const cvm = new ChronoVM({ baseUrl: '${EDGE_URL}', apiKey: process.env.CHRONOVM_API_KEY });
   const { tools } = createVercelAiTools(cvm);
   // tools: { wasm_run, sandbox_exec, sandbox_scale, sandbox_sleep, sandbox_wake,
@@ -143,7 +144,8 @@ async function runLive() {
   console.log(ARCHITECTURE);
 
   // Dynamic import so --dry-run works with zero npm packages installed.
-  const { ChronoVM, createVercelAiTools } = await import('@chronovm/sdk');
+  const { ChronoVM } = await import('chronovm');
+  const { createVercelAiTools } = await import('chronovm/adapters');
 
   const cvm = new ChronoVM({
     baseUrl: EDGE_URL,

@@ -1,5 +1,5 @@
 /**
- * @chronovm/sdk — TypeScript / Node 22 SDK for ChronoVM.
+ * chronovm — TypeScript / Node 22 SDK for ChronoVM.
  *
  * Zero-dependency ESM: native `fetch` only (Node >= 22). Publish-ready.
  *
@@ -753,7 +753,7 @@ export class Http {
   }
 
   async request<T>(method: string, url: string, body?: unknown): Promise<{ status: number; data: T }> {
-    const hdrs: Record<string, string> = { Accept: 'application/json', 'User-Agent': 'chronovm-ts/0.4.2', ...this.headers };
+    const hdrs: Record<string, string> = { Accept: 'application/json', 'User-Agent': 'chronovm-ts/0.4.3', ...this.headers };
     if (this.apiKey !== undefined) hdrs['Authorization'] = `Bearer ${this.apiKey}`;
     let payload: string | undefined;
     if (body !== undefined) {
@@ -1787,7 +1787,7 @@ export class Edge {
  * Top-level ChronoVM client.
  *
  * ```ts
- * import { ChronoVMClient } from '@chronovm/sdk';
+ * import { ChronoVMClient } from 'chronovm';
  *
  * const client = new ChronoVMClient();
  * const sandbox = await client.sandboxes.create({ template: 'coding-agent' });

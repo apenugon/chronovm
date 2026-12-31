@@ -9,7 +9,7 @@ Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, 
 ## 1. Install the ChronoVM SDK or Remote MCP Server
 
 ```bash
-# Python SDK (v0.4.2 on PyPI — mypy --strict, zero heavy deps)
+# Python SDK (v0.4.3 on PyPI — mypy --strict, zero heavy deps)
 pip install chronovm
 
 # ComputeSDK Provider Adapter (PR #1609 — 28/28 live conformance tests passing)
@@ -18,7 +18,7 @@ pip install chronovm
 # 99.99 Burst Survival #1, 96.13 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
-git clone https://github.com/apenugon/chronovm.git && cd chronovm/sdk/typescript && npm run build
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
 
 # Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
@@ -135,7 +135,7 @@ finally:
 ## 5. Migrating from Agent37 (TypeScript / Node 22)
 
 ```ts
-import { ChronoVMClient } from "@chronovm/sdk";
+import { ChronoVMClient } from "chronovm";
 
 const cvm = new ChronoVMClient({
   baseUrl: "https://chronovm.com",
@@ -165,3 +165,7 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
 3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro](https://chronovm.com/pro). · **Free Start (1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
+
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+
+**Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

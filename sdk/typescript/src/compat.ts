@@ -1,16 +1,16 @@
 /**
- * @chronovm/sdk/compat — 1-line drop-in compatibility shims.
+ * chronovm/compat — 1-line drop-in compatibility shims.
  *
  * Replace your import and nothing else changes:
  *
  *   // E2B:       import { Sandbox } from 'e2b';
- *   import { Sandbox } from '@chronovm/sdk/compat';            // E2B drop-in
+ *   import { Sandbox } from 'chronovm/compat';            // E2B drop-in
  *
  *   // Daytona:   import { Sandbox as DaytonaSandbox } from '@daytona/sdk';
- *   import { DaytonaSandbox } from '@chronovm/sdk/compat';     // Daytona drop-in
+ *   import { DaytonaSandbox } from 'chronovm/compat';     // Daytona drop-in
  *
  *   // Fly.io Sprites:
- *   import { Sprite } from '@chronovm/sdk/compat';             // Fly Sprite drop-in
+ *   import { Sprite } from 'chronovm/compat';             // Fly Sprite drop-in
  *
  * Zero runtime dependencies — native fetch on Node >= 22.
  */
@@ -57,7 +57,7 @@ function sharedClient(options?: ChronoVMClientOptions): ChronoVMClient {
 }
 
 // ---------------------------------------------------------------------------
-// 1. E2B drop-in: `import { Sandbox } from '@chronovm/sdk/compat'`
+// 1. E2B drop-in: `import { Sandbox } from 'chronovm/compat'`
 // ---------------------------------------------------------------------------
 
 /** E2B-compatible command runner: `sbx.commands.run('ls')`. */
@@ -145,7 +145,7 @@ export class Sandbox {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Daytona drop-in: `import { DaytonaSandbox } from '@chronovm/sdk/compat'`
+// 2. Daytona drop-in: `import { DaytonaSandbox } from 'chronovm/compat'`
 // ---------------------------------------------------------------------------
 
 /** Daytona-style process handle: `sbx.process.exec('ls')`. */
@@ -223,7 +223,7 @@ export class Daytona {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Fly.io Sprite drop-in: `import { Sprite } from '@chronovm/sdk/compat'`
+// 3. Fly.io Sprite drop-in: `import { Sprite } from 'chronovm/compat'`
 // ---------------------------------------------------------------------------
 
 /** Sprite-style exec handle with awaited result. */
