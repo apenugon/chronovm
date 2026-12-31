@@ -58,10 +58,28 @@ jobs:
           assert r["sqlite_fsync"]["passed"] is True
           PY
 
-      - name: Verify live MCP 2025-03-26 endpoint (tools, prompts, resources, zero-auth tool calls)
+      - name: Verify live MCP 2025-06-18 Streamable HTTP endpoint (CORS, DELETE, tools, prompts, resources, templates)
         run: |
           python3 - <<'PY'
           import json, urllib.request
+
+          # 1. Browser MCP Inspector CORS preflight (OPTIONS /mcp -> 204) & session termination (DELETE /mcp -> 204)
+          opt_req = urllib.request.Request(
+              "https://chronovm.com/mcp",
+              headers={"Origin": "https://inspector.modelcontextprotocol.io", "Access-Control-Request-Method": "POST", "User-Agent": "chronovm-public-verifier/0.4.3"},
+              method="OPTIONS",
+          )
+          with urllib.request.urlopen(opt_req, timeout=20) as opt_resp:
+              assert opt_resp.status == 204, opt_resp.status
+              assert opt_resp.headers.get("Access-Control-Allow-Origin") == "*"
+
+          del_req = urllib.request.Request(
+              "https://chronovm.com/mcp",
+              headers={"User-Agent": "chronovm-public-verifier/0.4.3"},
+              method="DELETE",
+          )
+          with urllib.request.urlopen(del_req, timeout=20) as del_resp:
+              assert del_resp.status == 204, del_resp.status
 
           def rpc(method, params=None):
               req = urllib.request.Request(
@@ -75,17 +93,23 @@ jobs:
                   method="POST",
               )
               with urllib.request.urlopen(req, timeout=20) as resp:
+                  assert resp.headers.get("Access-Control-Allow-Origin") == "*"
                   return json.loads(resp.read())["result"]
 
+          init = rpc("initialize", {"protocolVersion": "2025-06-18"})
+          assert init["protocolVersion"] == "2025-06-18"
           tools = rpc("tools/list")["tools"]
           prompts = rpc("prompts/list")["prompts"]
           resources = rpc("resources/list")["resources"]
+          templates = rpc("resources/templates/list")["resourceTemplates"]
+          rpc("logging/setLevel", {"level": "info"})
           roi = rpc("tools/call", {"name": "agent_swarm_cost_calculator", "arguments": {"num_agents": 16, "active_hours_per_day": 4}})
           assert len(tools) >= 15
-          assert len(prompts) >= 5
-          assert len(resources) >= 23
+          assert len(prompts) >= 6
+          assert len(resources) >= 30
+          assert len(templates) >= 2
           assert not roi.get("isError", False)
-          print(f"LIVE_MCP_VERIFIED: {len(tools)} tools, {len(prompts)} prompts, {len(resources)} resources, ROI tool OK")
+          print(f"LIVE_MCP_VERIFIED: 2025-06-18 CORS+DELETE OK, {len(tools)} tools, {len(prompts)} prompts, {len(resources)} resources, {len(templates)} templates, ROI tool OK")
           PY
 
       - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
