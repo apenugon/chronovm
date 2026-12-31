@@ -33,6 +33,7 @@
 [![n8n Community Node](https://img.shields.io/npm/v/n8n-nodes-chronovm?label=n8n--nodes--chronovm&color=34d399)](https://www.npmjs.com/package/n8n-nodes-chronovm)
 [![Mastra Sandbox](https://img.shields.io/npm/v/mastra-chronovm?label=mastra--chronovm&color=34d399)](https://www.npmjs.com/package/mastra-chronovm)
 [![Vercel AI SDK](https://img.shields.io/npm/v/ai-sdk-chronovm?label=ai--sdk--chronovm&color=34d399)](https://www.npmjs.com/package/ai-sdk-chronovm)
+[![OpenAI Agents SDK](https://img.shields.io/npm/v/openai-agents-chronovm?label=openai--agents--chronovm&color=34d399)](https://www.npmjs.com/package/openai-agents-chronovm)
 [![Agent Skills RFC](https://img.shields.io/badge/Agent_Skills_RFC-v0.2.0-34d399)](https://chronovm.com/.well-known/agent-skills/index.json)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
 [![Agent-Skills.md](https://img.shields.io/badge/agent--skills.md-listed-34d399)](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
@@ -156,14 +157,15 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` v0.4.11 · `chronovm-mcp` v0.4.13 · `sandcastle-chronovm` v0.1.0 · `n8n-nodes-chronovm` v0.1.0 · `mastra-chronovm` v0.1.0 · `ai-sdk-chronovm` v0.1.0 — All Live on npm · Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`, `@ai-hero/sandcastle`, n8n Community Node)
+### TypeScript (`chronovm` v0.4.11 · `chronovm-mcp` v0.4.13 · `sandcastle-chronovm` v0.1.0 · `n8n-nodes-chronovm` v0.1.0 · `mastra-chronovm` v0.1.0 · `ai-sdk-chronovm` v0.1.0 · `openai-agents-chronovm` v0.1.0 — All Live on npm · Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`, `@ai-hero/sandcastle`, n8n Community Node)
 ```bash
-npm install chronovm               # TypeScript SDK (zero-dep ESM)
-npx -y chronovm-mcp                # Official MCP Registry verified stdio bridge
-npm install sandcastle-chronovm    # @ai-hero/sandcastle IsolatedSandboxProvider (549 ms live E2E)
-npm install n8n-nodes-chronovm     # n8n Community Node (usableAsTool: true, 227 ms live E2E)
-npm install mastra-chronovm        # Zero-dep Mastra WorkspaceSandbox provider (250 ms live E2E)
-npm install ai-sdk-chronovm        # Zero-dep Vercel AI SDK 7-tool bundle (260 ms live E2E)
+npm install chronovm                # TypeScript SDK (zero-dep ESM)
+npx -y chronovm-mcp                 # Official MCP Registry verified stdio bridge
+npm install sandcastle-chronovm     # @ai-hero/sandcastle IsolatedSandboxProvider (549 ms live E2E)
+npm install n8n-nodes-chronovm      # n8n Community Node (usableAsTool: true, 227 ms live E2E)
+npm install mastra-chronovm         # Zero-dep Mastra WorkspaceSandbox provider (250 ms live E2E)
+npm install ai-sdk-chronovm         # Zero-dep Vercel AI SDK 7-tool bundle (260 ms live E2E)
+npm install openai-agents-chronovm  # Zero-dep @openai/agents 7-tool bundle + client (261 ms live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
