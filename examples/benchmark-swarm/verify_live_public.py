@@ -354,9 +354,9 @@ def run_sqlite_fsync(base_url: str, api_key: str, inserts: int = 200) -> FsIoRes
 
 
 def run_conformance_and_fork(base_url: str, api_key: str) -> ConformanceForkResult:
-    """Verify exit codes, workspace persistence, live Merkle CoW checkpoint+fork, and branch isolation."""
+    """Verify exit codes, workspace persistence, live Merkle CoW checkpoint+fork, branch isolation, and REST CRUD."""
     passed = 0
-    total = 6
+    total = 7
     ckpt_id = f"verify-cow-{int(time.time())}"
     vm_a = ""
     vm_b = ""
@@ -453,6 +453,25 @@ def run_conformance_and_fork(base_url: str, api_key: str) -> ConformanceForkResu
         )
         if _extract_stdout(ex_a_check) != token:
             raise RuntimeError(f"Parent VM A state leaked from child mutation: {ex_a_check}")
+        passed += 1
+
+        # 7/7: FORCE-RLS GET /edge/v1/sandboxes/{id} inspect + REST DELETE /edge/v1/sandboxes/{id}
+        time.sleep(0.15)
+        inspected = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_a}",
+            method="GET",
+            api_key=api_key,
+        )
+        if not inspected.get("ok") or inspected.get("vm_id") != vm_a or not inspected.get("rls_enforced"):
+            raise RuntimeError(f"FORCE-RLS GET sandbox failed: {inspected}")
+        deleted_b = _http_json(
+            f"{base_url}/edge/v1/sandboxes/{vm_b}",
+            method="DELETE",
+            api_key=api_key,
+        )
+        if not deleted_b.get("ok"):
+            raise RuntimeError(f"REST DELETE sandbox failed: {deleted_b}")
+        vm_b = ""
         passed += 1
     finally:
         for vid in (vm_b, vm_a):
