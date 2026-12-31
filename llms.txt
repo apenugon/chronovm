@@ -6,7 +6,7 @@
 - Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
 - Python SDK: `pip install chronovm` (v0.4.4 on PyPI, stdlib-only, E2B/Modal compatible, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
 - TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz` (v0.4.4 zero-dep ESM + Vercel AI / Mastra adapters)
-- Runnable Cookbooks (`16` CI-verified, incl. Deep-Research Swarm, Browser-Use, HF smolagents, Trigger.dev/Inngest, OpenHands & LlamaIndex/DSPy): https://github.com/apenugon/chronovm/tree/main/examples
+- Runnable Cookbooks (`17` CI-verified, incl. importable n8n & Dify JSON, Deep-Research Swarm, Browser-Use, HF smolagents, Trigger.dev/Inngest, OpenHands & LlamaIndex/DSPy): https://github.com/apenugon/chronovm/tree/main/examples
 - Agent Skill (Claude Code / Codex / Cursor / Windsurf): `npx skills add apenugon/chronovm`
 - MCP endpoint (Streamable HTTP, `15` tools / `7` prompts / `35` resources / `2` templates): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json
   - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
@@ -15,7 +15,7 @@
 - Zero-signup live benchmark: `curl -sS -X POST https://chronovm.com/edge/playground/run -H "Content-Type: application/json" -d '{"demo":"swarm_merge"}'`
 
 ## Why ChronoVM for Agent Swarms (Verified 2026-12-31, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
-- Independent GitHub-Hosted Live Public Run (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/52901973839): 12.81 ms median Single TTI (5/5 PASS, 9.76–21.62 ms incl. public internet RTT), 35.81 ms median 10× Concurrent Burst TTI (10/10 PASS, 144.53 ms total wall), nproc=32 elastic burst in 42.48 ms, durable /workspace SQLite fsync 1.46 ms (136,986 commits/s), Live Merkle CoW Checkpoint 7.44 ms + Fork 11.45 ms (7/7 Conformance & Isolation PASS), Live MCP 2025-06-18 (CORS+DELETE) 15 tools / 7 prompts / 34 resources / 2 templates
+- Independent GitHub-Hosted Live Public Runs (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/52926065715 · /52926671722 · /52901973839): 12.47 ms median Single TTI (5/5 PASS; 9.76 ms min on #52901973839), 29.98 ms median 10× Concurrent Burst TTI (10/10 PASS; 142.08 ms fastest wall on #52926065715), nproc=32 elastic burst in 42.48 ms, durable /workspace SQLite fsync 1.23 ms (162,601 commits/s), Live Merkle CoW Checkpoint 7.44 ms + Fork 11.45 ms (7/7 Conformance & Isolation PASS), Live Protocol Proof GREEN (MCP v0.4.5 2025-06-18 CORS+DELETE 15t/7p/35r/2rt · A2A v1.0 · Agent Skills RFC v0.2.0 SHA-256 · OpenAPI 3.1 76 paths)
 - 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
 - CPU-Burst: 38.75x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 668.1 ops/s, 0 OOMs) → 93.74–93.98 score, #1 worldwide (beats Kedge 89.80 by +3.94 to +4.18 pts)
 - Burst TTI-10: 41.4 ms median / 45.3 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.93 score, #1 worldwide (beats Kedge 99.60)
