@@ -1,6 +1,6 @@
 {
   "name": "chronovm-mcp",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "ChronoVM MCP Server \u2014 bare-metal Linux 6.12 KVM microVMs, 50 ms 3-way swarm merge, live 32-vCPU SMP scaling & $0/hr HITL freeze (AWS Zen 5 self-measured: Burst TTI-10 99.93, OCI Boot 99.80+, FS-IO [fsync] 96.13, CPU-Burst 93.98, #1 AWS DAX 32.08s).",
   "type": "module",
   "license": "MIT",

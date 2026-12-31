@@ -2,7 +2,7 @@
 
 All notable releases of **ChronoVM** SDKs, MCP server, cookbooks, and verified public proofs.
 
-## [Unreleased] — 2026-12-31
+## [0.4.4] — 2026-12-31
 
 ### Verified Public Proofs & Agent Discovery
 - **Faster Dec 31 Microsoft GitHub-Hosted Public Proof ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` median Single TTI (`5/5 PASS`), `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.3 ms` wall), `7.77 ms` Merkle CoW Checkpoint + `12.64 ms` Live CoW Fork, `nproc=32` in `45.02 ms`, `1.50 ms` durable `/workspace` SQLite `fsync` (`133,333` commits/s), and `7.54 ms` zero-auth Playground.
