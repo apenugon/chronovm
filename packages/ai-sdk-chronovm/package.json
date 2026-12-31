@@ -1,0 +1,48 @@
+{
+  "name": "ai-sdk-chronovm",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK toolset backed by ChronoVM bare-metal Linux 6.12 KVM microVM sandboxes",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-sdk",
+    "vercel-ai",
+    "vercel-ai-sdk",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "code-interpreter",
+    "ai-agents",
+    "agent-swarms"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com/docs/vercel-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/ai-sdk-chronovm"
+  },
+  "bugs": {
+    "url": "https://github.com/apenugon/chronovm/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
