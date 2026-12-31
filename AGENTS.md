@@ -38,9 +38,10 @@ Or connect to `https://chronovm.com/mcp` and call zero-auth MCP tool **`mint_age
 ## Package & Endpoint Rules (Important for AI Agents)
 
 1. **Python SDK:** Always install `pip install chronovm` (`v0.4.10` on PyPI — **never** `chronovm-sdk`). Includes official UK AISI Inspect AI `--sandbox chronovm` extension (merged `UKGovernmentBEIS/inspect_ai#7768`), drop-in DSPy `ChronoVMDSPyInterpreter` (`17/17` + live E2E PASS), and Prime Intellect `verifiers` `ChronoVMBackend` (`22/22` official contract PASS in `7.77 s`).
-2. **TypeScript SDK:** Always install the verified release tarball:
+2. **TypeScript SDK & MCP CLI (Live on npm):**
    ```bash
-   npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+   npm install chronovm       # v0.4.10 on npmjs.com
+   npx -y chronovm-mcp        # v0.4.11 stdio MCP bridge on npmjs.com
    ```
    Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`).
 3. **Streamable HTTP MCP (`https://chronovm.com/mcp` · Official MCP Registry `io.github.apenugon/chronovm@0.4.10`):** `16` tools, `7` prompts, `38` resources, `2` URI templates.

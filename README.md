@@ -8,6 +8,7 @@
 [![Live Public Benchmarks](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml)
 [![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
+[![npm](https://img.shields.io/npm/v/chronovm?color=34d399)](https://www.npmjs.com/package/chronovm)
 [![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=badge)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp)
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
@@ -122,7 +123,7 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ---
 
-## Quickstart SDKs (Python `v0.4.10` · TypeScript `v0.4.7`)
+## Quickstart SDKs (Python `v0.4.10` on PyPI · TypeScript `v0.4.10` on npm)
 
 ### Python (`chronovm` v0.4.10 — Live on PyPI · PEP 561 Typed · Drop-In DSPy `ChronoVMDSPyInterpreter` Live E2E PASS, Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
@@ -140,9 +141,11 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` v0.4.7 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
+### TypeScript (`chronovm` v0.4.10 — Live on npm · Zero-Dep ESM · Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
+# Or run the stdio MCP bridge directly via npx:
+npx -y chronovm-mcp
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

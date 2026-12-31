@@ -1,15 +1,15 @@
 {
   "name": "chronovm-mcp",
-  "version": "0.4.6",
-  "description": "ChronoVM MCP Server \u2014 bare-metal Linux 6.12 KVM microVMs, 50 ms 3-way swarm merge, live 32-vCPU SMP scaling & $0/hr HITL freeze (AWS Zen 5 self-measured: Burst TTI-10 99.93, OCI Boot 99.80+, FS-IO [fsync] 96.13, CPU-Burst 93.98, #1 AWS DAX 32.08s).",
+  "version": "0.4.11",
+  "description": "ChronoVM MCP Server (v0.4.10) — bare-metal AMD Zen 5 Linux 6.12 KVM microVMs, 16 tools incl. zero-browser mint_agent_trial_key ($0.25 trial), 50 ms 3-way swarm merge, live 32-vCPU SMP scaling & $0/hr HITL freeze.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "chronovm-mcp": "./bin/chronovm-mcp.mjs"
+    "chronovm-mcp": "bin/chronovm-mcp.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/apenugon/chronovm"
+    "url": "git+https://github.com/apenugon/chronovm.git"
   },
   "homepage": "https://chronovm.com/docs/mcp",
   "keywords": [
@@ -33,6 +33,14 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "start": "node ./bin/chronovm-mcp.mjs"
-  }
+    "start": "node ./bin/chronovm-mcp.js"
+  },
+  "files": [
+    "bin/chronovm-mcp.js",
+    "bin/chronovm-mcp.mjs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "server.json"
+  ]
 }
