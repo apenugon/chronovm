@@ -373,6 +373,14 @@
                     }
                 ],
                 "summary": "Stop & destroy calling tenant's sandbox (REST alias for POST /stop)"
+            },
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "summary": "Inspect status & metadata for a single sandbox (PostgreSQL 16 FORCE RLS)"
             }
         },
         "/edge/v1/sandboxes/{vm_id}/checkpoint": {
