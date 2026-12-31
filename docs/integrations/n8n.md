@@ -11,13 +11,8 @@ Give your **n8n AI Agent** and **Dify** workflow automations real hardware-isola
 n8n natively supports **Streamable HTTP MCP** via the **MCP Client Tool** node attached to any **AI Agent** node:
 
 1. In your n8n workflow, attach an **MCP Client Tool** node to your **AI Agent** node.
-2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to:
-   ```text
-   https://chronovm.com/mcp
-   ```
-3. Set **Authentication** to **Header Auth** (optional for ChronoVM's 4 zero-signup benchmark & cost tools; required to launch live microVMs):
-   - Header Name: `Authorization`
-   - Header Value: `Bearer {{ $env.CHRONOVM_API_KEY }}`
+2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to `https://chronovm.com/mcp`.
+3. Set **Authentication** to **Header Auth** (optional for ChronoVM's 4 zero-signup benchmark & cost tools; required to launch live microVMs) with Header Name `Authorization` and Header Value `Bearer {{ $env.CHRONOVM_API_KEY }}`.
 4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)**.
 
 Your n8n AI Agent immediately discovers ChronoVM's `15` annotated MCP tools (`vm_fork`, `vm_exec`, `vm_checkpoint`, `sandbox_scale`, `chronofs_merge`, `wasm_run`, `vm_stop`, etc.).
