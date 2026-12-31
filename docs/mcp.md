@@ -4,7 +4,7 @@
 > Codex, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
 > Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.4` ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 annotated tools + 6 Agent Swarm prompts + 31 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
+> **15 annotated tools + 6 Agent Swarm prompts + 32 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
 
 ---
 
@@ -209,7 +209,7 @@ Python SDK: `pip install chronovm`
 - Machine Discovery Manifests: [`/.well-known/mcp.json`](https://chronovm.com/.well-known/mcp.json) · [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) (A2A v0.3) · [`/openapi.json`](https://chronovm.com/openapi.json) · [`/llms.txt`](https://chronovm.com/llms.txt) · [`/AGENTS.md`](https://chronovm.com/AGENTS.md) · [`/context7.json`](https://chronovm.com/context7.json)
 - Framework Integration Guides (16 total): [Browser-Use & Playwright](/docs/browser-use) · [Claude Agent SDK & Codex](/docs/claude-agent-sdk) · [HF smolagents](/docs/smolagents) · [OpenHands & SWE-Agent](/docs/openhands) · [LlamaIndex & DSPy](/docs/llamaindex) · [Trigger.dev & Inngest](/docs/trigger-dev) · [LangChain & LangGraph](/docs/langchain) · [OpenAI Agents SDK](/docs/openai-agents) · [AutoGen (AG2)](/docs/autogen) · [Inspect AI & Harbor](/docs/inspect-ai) · [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands Agents](/docs/strands) · [Mastra & Vercel AI](/docs/mastra)
 - Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
-- Comparisons: [vs E2B](./compare_e2b.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
+- Comparisons: [vs E2B](./compare_e2b.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md) · [vs Browserbase & Steel](./compare_browserbase_steel.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted, 2026-12-31):** [Latency Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) (`13.44 ms` median single TTI `5/5`, `30.41 ms` `10×` burst `10/10`, `7.77 ms` checkpoint + `12.64 ms` live CoW fork, `nproc=32` in `45.02 ms`, `1.50 ms` SQLite `fsync`) · [7/7 + MCP 2025-06-18 Run #52889476876](https://github.com/apenugon/chronovm/actions/runs/52889476876) (`7/7` conformance + FORCE-RLS `GET`/`DELETE`, `1.30 ms` SQLite `fsync`, `OPTIONS`/`DELETE` MCP CORS, `15` tools / `6` prompts / `30` resources / `2` templates).
 
