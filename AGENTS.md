@@ -8,8 +8,9 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
   ```bash
   python3 examples/benchmark-swarm/verify_live_public.py --dry-run
   ```
-- **Run any of the 15 CI-verified swarm cookbooks offline (`--dry-run`, no install needed on a fresh clone):**
+- **Run any of the 16 CI-verified swarm cookbooks offline (`--dry-run`, no install needed on a fresh clone):**
   ```bash
+  PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run
   PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run
   PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run
   PYTHONPATH=sdk/python python3 examples/openhands-swe-swarm/swarm_openhands.py --dry-run
@@ -30,7 +31,7 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
    npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
    ```
    Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`).
-3. **Streamable HTTP MCP (`https://chronovm.com/mcp`):** `15` tools, `6` prompts, `30` resources.
+3. **Streamable HTTP MCP (`https://chronovm.com/mcp`):** `15` tools, `7` prompts, `34` resources, `2` URI templates.
    - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
    - OpenAI Codex CLI: `codex mcp add chronovm --url https://chronovm.com/mcp`
    - Agent Skill: `npx skills add apenugon/chronovm`
@@ -45,8 +46,8 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
 
 - `sdk/python/` — Stdlib-only Python SDK (`ChronoVMClient`, `swarm_run`, `checkpoint`, `fork`, `scale`, `sleep`, E2B/Modal compat shims).
 - `sdk/typescript/` — Zero-dependency ESM TypeScript SDK + Vercel AI SDK / Mastra adapters.
-- `examples/` — 15 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
-- `docs/` — Benchmarks (`docs/BENCHMARKS.md`), MCP setup (`docs/mcp.md`), 16 framework guides (`docs/integrations/README.md`), OpenAPI 3.1 (`docs/openapi.json`).
+- `examples/` — 16 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
+- `docs/` — Benchmarks (`docs/BENCHMARKS.md`), MCP setup (`docs/mcp.md`), 18 framework guides (`docs/integrations/README.md`), OpenAPI 3.1 (`docs/openapi.json`, `76` paths).
 - `proofs/` — Open-Proof, Closed-Source verification suite (AnTT syscall contracts, Split-TCB, 159/159 fuzz ledger, live GitHub-hosted proof [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839): `12.81 ms` single TTI, `35.81 ms` 10× burst, `7.44 ms` checkpoint / `11.45 ms` fork, `1.46 ms` SQLite fsync).
 - `skills/chronovm-swarm/SKILL.md` — Cross-agent skill (`skills.sh`, `agent-skills.md`, `agentskill.sh`).
 - `context7.json` — Upstash Context7 documentation indexing configuration.
