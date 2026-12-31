@@ -19,6 +19,8 @@
 [![A2A Pages](https://img.shields.io/badge/A2A_Pages-Merged-34d399)](https://a2apages.com)
 [![llms.txt Hub](https://img.shields.io/badge/llms.txt_Hub-Listed-34d399)](https://llmstxthub.com/websites/chronovm-llms-txt)
 [![HOL Codex Plugins](https://img.shields.io/badge/HOL_Codex_Plugins-Merged-34d399)](https://github.com/hashgraph-online/awesome-codex-plugins)
+[![UK AISI Inspect AI](https://img.shields.io/badge/UK_AISI_Inspect_AI-Official_Extension-34d399)](https://inspect.aisi.org.uk/extensions.html#sandboxes)
+[![Prime Verifiers](https://img.shields.io/badge/Prime_verifiers-22%2F22_Contract_PASS-34d399)](https://github.com/apenugon/chronovm/tree/main/examples/prime-verifiers-rlvr)
 [![Agent Skills RFC](https://img.shields.io/badge/Agent_Skills_RFC-v0.2.0-34d399)](https://chronovm.com/.well-known/agent-skills/index.json)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
 [![Agent-Skills.md](https://img.shields.io/badge/agent--skills.md-listed-34d399)](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
@@ -119,9 +121,9 @@ Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`
 
 ---
 
-## Quickstart SDKs (v0.4.7)
+## Quickstart SDKs (Python `v0.4.9` · TypeScript `v0.4.7`)
 
-### Python (`chronovm` v0.4.7 — Live on PyPI · PEP 561 Typed · Inspect AI `--sandbox chronovm` Entry-Point Plugin, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
+### Python (`chronovm` v0.4.9 — Live on PyPI · PEP 561 Typed · Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
 pip install chronovm
 ```
@@ -154,10 +156,11 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 
 ---
 
-## Runnable Agent Swarm Cookbooks (`22` CI-Verified — `mypy --strict`, zero-dep `--dry-run` or live)
+## Runnable Agent Swarm Cookbooks (`23` CI-Verified — `mypy --strict`, zero-dep `--dry-run` or live)
 
 | Cookbook | Framework | Superpowers Demonstrated |
 |---|---|---|
+| [`examples/prime-verifiers-rlvr/`](./examples/prime-verifiers-rlvr/) | Prime Intellect `verifiers` v1 (`ChronoVMBackend`, **`22/22` contract PASS in `7.77 s`**) | Native `CustomRuntimeConfig` with `SUPPORTS_MEMORY_SNAPSHOTS=True`, `71.1 ms` Merkle CoW `snapshot()`, `75.6 ms` fork, `10×` isolated 32-vCPU RLVR rollouts, live `python:3.12-alpine` OCI boot |
 | [`examples/claude-code-agent-swarm/`](./examples/claude-code-agent-swarm/) | Claude Agent SDK (`ClaudeAgentToolkit`) | 2.75 ms SMP fan-out, spend-capped worker proxy tokens, live `scale()`, 50 ms 3-way merge, `$0/hr` HITL freeze |
 | [`examples/openai-agents-swarm/`](./examples/openai-agents-swarm/) | OpenAI Agents SDK (`OpenAIAgentsToolkit`) | Idempotent `chronovm_exec` + `auto_sleep`, Tier 0 Wasm dispatch, live `scale()`, 50 ms 3-way merge |
 | [`examples/langgraph-merkle-swarm/`](./examples/langgraph-merkle-swarm/) | LangGraph (`LangGraphSandboxNode`, `MerkleCheckpoint`) | Merkle-root state tokens in graph state, ~2.75 ms branch forks, live `scale()`, 3-way merge |
