@@ -564,9 +564,24 @@ class ChronoVMClient:
         """POST /edge/v1/sandboxes/<vm_id>/stop."""
         return self._post(f"/edge/v1/sandboxes/{vm_id}/stop", {})
 
+    def delete_sandbox(self, vm_id: str) -> Dict[str, Any]:
+        """Stop & destroy a sandbox (alias for ``stop_vm``)."""
+        return self.stop_vm(vm_id)
+
+    def get_sandbox(self, vm_id: str) -> Dict[str, Any]:
+        """GET /edge/v1/sandboxes/<vm_id> — inspect status & metadata (FORCE RLS)."""
+        return self._get(f"/edge/v1/sandboxes/{vm_id}")
+
     def list_sandboxes(self) -> Dict[str, Any]:
         """GET /edge/v1/sandboxes."""
         return self._get("/edge/v1/sandboxes")
+
+    def redeem_promo(self, code: str) -> Dict[str, Any]:
+        """POST /edge/v1/promo/redeem — redeem a Founding Swarm Partner or launch promo code."""
+        cleaned = code.strip()
+        if not cleaned:
+            raise ChronoVMError("redeem_promo called with empty code")
+        return self._post("/edge/v1/promo/redeem", {"code": cleaned})
 
     def scale_sandbox(
         self,
