@@ -1,6 +1,6 @@
 version: 1
 display: chronovm
-description: Live Linux microVMs that fork RAM+disk in 2 ms (up to 32 vCPU / 64 GiB), Tier 0 Wasm isolates (<0.5 ms), 3-way swarm merge, zero-downtime live scaling, and $0/hr HITL freeze.
+description: The fastest Linux microVM cloud for parallel agent swarms (GitHub-hosted proof #52823652667: 19ms public TTI, 16ms live Merkle CoW forks, 32-vCPU burst, 50ms 3-way merge, $0/hr HITL freeze).
 startCommand:
   type: stdio
   command: node
@@ -11,7 +11,7 @@ configSchema:
   properties:
     chronovmApiKey:
       type: string
-      description: Optional ChronoVM API key for authenticated tools. Without a key, playground and pricing tools work zero-signup.
+      description: Optional ChronoVM API key (get $5 free via 1-click GitHub OAuth at https://chronovm.com/edge/auth/github/start, or $500 free Pro at https://chronovm.com/partners). Without a key, 4 playground/pricing tools, 6 prompts & 30 live resources work zero-signup.
 commandFunction: |-
   (config) => ({
     type: "stdio",
