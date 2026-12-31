@@ -18,6 +18,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 [![Global A2A Registry](https://img.shields.io/badge/A2A_Registry-Listed-34d399)](https://api.a2a-registry.org/public/agents/e5d6f570-b129-4d66-bafe-21417f5e7b70)
 [![A2A Pages](https://img.shields.io/badge/A2A_Pages-Merged-34d399)](https://a2apages.com)
+[![Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f)](https://github.com/LF3551/awesome-webmcp-sites)
 [![llms.txt Hub](https://img.shields.io/badge/llms.txt_Hub-Listed-34d399)](https://llmstxthub.com/websites/chronovm-llms-txt)
 [![HOL Codex Plugins](https://img.shields.io/badge/HOL_Codex_Plugins-Merged-34d399)](https://github.com/hashgraph-online/awesome-codex-plugins)
 [![UK AISI Inspect AI](https://img.shields.io/badge/UK_AISI_Inspect_AI-Official_Extension-34d399)](https://inspect.aisi.org.uk/extensions.html#sandboxes)
@@ -115,8 +116,9 @@ agy plugin enable chronovm-swarm
 
 Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`). Exposes **16 annotated tools** (including **5 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision an instant `$0.25` 24h trial key via MCP or `POST https://chronovm.com/edge/v1/agent/trial` with zero browser click!), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
-### Protocol-First Agent Discovery (5 Open Standards Verified Live in CI — [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658))
+### Protocol-First Agent Discovery (6 Open Standards Verified Live in CI — [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658))
 - **MCP `v0.4.12` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.12` (Streamable HTTP + verified npm `chronovm-mcp`) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
+- **W3C WebMCP (`document.modelContext` + `navigator.modelContext`):** 4 live browser-agent tools registered on load at [`https://chronovm.com/`](https://chronovm.com/) (`mint_agent_trial_key`, `run_live_playground`, `estimate_swarm_cost`, `get_pricing_and_benchmarks`) · Verified & merged on [Awesome WebMCP Sites (`LF3551/awesome-webmcp-sites#83`)](https://github.com/LF3551/awesome-webmcp-sites)
 - **ARD 1.0 + IETF DAWN (`application/ard+json` + `Link:` header):** [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) · **Grade `A` LIVE `#1`** on [WellKnown Open ARD Registry](https://wellknownhq.com/registry?q=chronovm) & [Neuronto](https://neuronto.com)
 - **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org` & `a2apages.com`
 - **Agent Skills Discovery RFC v0.2.0 (SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json)
