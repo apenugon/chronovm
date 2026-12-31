@@ -2,7 +2,7 @@
 
 **ChronoVM** is the fastest Linux microVM cloud for parallel agent swarms — bare-metal AMD EPYC Zen 5 KVM microVMs & Tier-0 WebAssembly isolates for browser, research, eval, workflow, and coding agents.
 
-> **Public Third-Party Proof ([Dec 31 Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) · [7/7 + MCP 2025-06-18 Run #52889476876](https://github.com/apenugon/chronovm/actions/runs/52889476876)):** `13.44 ms` median Single TTI (`5/5 PASS`) · `30.41 ms` `10×` Concurrent Burst (`10/10 PASS`) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `45.02 ms`.
+> **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.81 ms` median (`9.76 ms` min!)** Single TTI (`5/5 PASS`) · `35.81 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `42.48 ms` · `1.46 ms` SQLite `fsync` (`136,986` commits/s).
 
 - **Interactive Web Docs & Benchmarks:** [chronovm.com/?view=resources](https://chronovm.com/?view=resources)
 - **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
@@ -15,7 +15,7 @@
 
 | Guide | Local File | Live Web Page |
 |---|---|---|
-| **MCP Setup (15 Tools · 6 Prompts · 30 Resources)** | [mcp.md](./mcp.md) | [chronovm.com/docs/mcp](https://chronovm.com/docs/mcp) |
+| **MCP Setup (15 Tools · 7 Prompts · 35 Resources)** | [mcp.md](./mcp.md) | [chronovm.com/docs/mcp](https://chronovm.com/docs/mcp) |
 | **Parallel Agent Swarms Architecture** | [agent-swarms.md](./agent-swarms.md) | [chronovm.com/docs/agent-swarms](https://chronovm.com/docs/agent-swarms) |
 | **Reproducible 2026 Benchmarks** | [BENCHMARKS.md](./BENCHMARKS.md) | [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) |
 | **5-Minute Migration (E2B / Daytona / Modal / Agent37)** | [migrate.md](./migrate.md) | [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate) |
@@ -29,12 +29,12 @@
 
 ---
 
-## 16 Agent Framework Integrations
+## 18 Agent Framework Integrations
 
-See **[docs/integrations/README.md](./integrations/README.md)** for drop-in guides across Browser-Use/Playwright, Claude Agent SDK/Codex, HuggingFace `smolagents`, OpenHands/SWE-Agent, LlamaIndex/DSPy, Trigger.dev/Inngest, LangChain/LangGraph, OpenAI Agents SDK, AutoGen (AG2), Inspect AI/Harbor, Mastra/Vercel AI SDK, CrewAI, Google ADK, Agno, Pydantic AI, and AWS Strands Agents.
+See **[docs/integrations/README.md](./integrations/README.md)** for drop-in guides across Vercel AI SDK & Next.js, n8n & Dify Workflows, Browser-Use/Playwright, Claude Agent SDK/Codex, HuggingFace `smolagents`, OpenHands/SWE-Agent, LlamaIndex/DSPy, Trigger.dev/Inngest, LangChain/LangGraph, OpenAI Agents SDK, AutoGen (AG2), Inspect AI/Harbor, Mastra, CrewAI, Google ADK, Agno, Pydantic AI, and AWS Strands Agents.
 
 ---
 
 ## Head-to-Head Comparisons
 
-[vs E2B](./compare-e2b.md) · [vs Kedge & Runloop](./compare-kedge-runloop.md) · [vs Browserbase & Steel.dev](./compare-browserbase-steel.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md) · [vs Cubicle, Boat & Solari](./compare-cubicle-boat.md) · [vs Cloudflare & Vercel](./compare-cloudflare-vercel.md) · [vs Docker & Firecracker](./compare-docker-firecracker.md)
+[vs E2B](./compare-e2b.md) · [vs Kedge & Runloop](./compare-kedge-runloop.md) · [vs Browserbase & Steel.dev](./compare-browserbase-steel.md) · [vs AWS Bedrock AgentCore & Vertex](./compare-bedrock-agentcore.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md) · [vs Cubicle, Boat & Solari](./compare-cubicle-boat.md) · [vs Cloudflare & Vercel](./compare-cloudflare-vercel.md) · [vs Docker & Firecracker](./compare-docker-firecracker.md)

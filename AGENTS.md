@@ -31,7 +31,7 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
    npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
    ```
    Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`).
-3. **Streamable HTTP MCP (`https://chronovm.com/mcp`):** `15` tools, `7` prompts, `34` resources, `2` URI templates.
+3. **Streamable HTTP MCP (`https://chronovm.com/mcp`):** `15` tools, `7` prompts, `35` resources, `2` URI templates.
    - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
    - OpenAI Codex CLI: `codex mcp add chronovm --url https://chronovm.com/mcp`
    - Agent Skill: `npx skills add apenugon/chronovm`
