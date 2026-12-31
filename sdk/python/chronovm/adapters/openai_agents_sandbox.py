@@ -194,8 +194,14 @@ class ChronoVMSandboxSessionState:
         Raises:
             ValueError: If unknown keys are present or malformed.
         """
+        data: dict[str, Any]
         if isinstance(raw, str):
-            raw = json.loads(raw)
+            parsed = json.loads(raw)
+            if not isinstance(parsed, dict):
+                raise ValueError("ChronoVMSandboxSessionState: expected JSON object")
+            data = parsed
+        else:
+            data = raw
 
         known_keys: Final[set[str]] = {
             "type",
@@ -204,16 +210,16 @@ class ChronoVMSandboxSessionState:
             "ckpt_id",
             "working_dir",
         }
-        unknown = set(raw.keys()) - known_keys
+        unknown = set(data.keys()) - known_keys
         if unknown:
             raise ValueError(f"ChronoVMSandboxSessionState: unknown keys {sorted(unknown)}")
 
         return cls(
-            type=raw.get("type", "chronovm"),
-            backend_id=raw.get("backend_id", "chronovm"),
-            vm_id=raw.get("vm_id", ""),
-            ckpt_id=raw.get("ckpt_id"),
-            working_dir=raw.get("working_dir", "/workspace"),
+            type=data.get("type", "chronovm"),
+            backend_id=data.get("backend_id", "chronovm"),
+            vm_id=data.get("vm_id", ""),
+            ckpt_id=data.get("ckpt_id"),
+            working_dir=data.get("working_dir", "/workspace"),
         )
 
 
