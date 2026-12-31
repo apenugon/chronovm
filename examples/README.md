@@ -1,4 +1,4 @@
-# ChronoVM Agent Swarm Cookbooks (16 CI-Verified Examples)
+# ChronoVM Agent Swarm Cookbooks (17 CI-Verified Examples)
 
 Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict`) and dry-run verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
 
@@ -27,6 +27,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 | # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
 |---|---|---|---|---|
 | **16** | [`deep-research-swarm/`](./deep-research-swarm/) | Zero-Dep Python Deep-Research Swarm | Parallel 4-track web/evidence synthesis in isolated Zen 5 KVM VMs, durable SQLite (`136,986` commits/s), `$0/hr` synthesis pause | `PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run` |
+| **17** | [`n8n-dify-swarm/`](./n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI | 1-click importable n8n parallel microVM swarm template (`12.81 ms` TTI, `$0/hr` HITL freeze) + Dify `openapi.json` (`76` paths) | `python3 examples/n8n-dify-swarm/validate_n8n_workflow.py --dry-run` |
 | **11** | [`browser-use-swarm/`](./browser-use-swarm/) | Browser-Use / Playwright / Stagehand | `11.45 ms` isolated KVM browser fan-out, zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps | `PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run` |
 | **12** | [`huggingface-smolagents-swarm/`](./huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`CodeAgent`) | Hardware KVM isolation replacing local `exec()`, `12.5 ms` dataset checkpoints, per-agent spend caps | `PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run` |
 | **15** | [`llamaindex-dspy-swarm/`](./llamaindex-dspy-swarm/) | LlamaIndex & DSPy | Parallel RAG eval & prompt-optimization branches, `12.5 ms` corpus checkpoint → `16.1 ms` forks, `50 ms` 3-way prompt merge | `PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run` |

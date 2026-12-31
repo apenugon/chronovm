@@ -8,7 +8,7 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
   ```bash
   python3 examples/benchmark-swarm/verify_live_public.py --dry-run
   ```
-- **Run any of the 16 CI-verified swarm cookbooks offline (`--dry-run`, no install needed on a fresh clone):**
+- **Run any of the 17 CI-verified swarm cookbooks offline (`--dry-run`, no install needed on a fresh clone):**
   ```bash
   PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run
   PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run
@@ -46,7 +46,7 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
 
 - `sdk/python/` — Stdlib-only Python SDK (`ChronoVMClient`, `swarm_run`, `checkpoint`, `fork`, `scale`, `sleep`, E2B/Modal compat shims).
 - `sdk/typescript/` — Zero-dependency ESM TypeScript SDK + Vercel AI SDK / Mastra adapters.
-- `examples/` — 16 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
+- `examples/` — 17 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
 - `docs/` — Benchmarks (`docs/BENCHMARKS.md`), MCP setup (`docs/mcp.md`), 18 framework guides (`docs/integrations/README.md`), OpenAPI 3.1 (`docs/openapi.json`, `76` paths).
 - `proofs/` — Open-Proof, Closed-Source verification suite (AnTT syscall contracts, Split-TCB, 159/159 fuzz ledger, live GitHub-hosted proof [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839): `12.81 ms` single TTI, `35.81 ms` 10× burst, `7.44 ms` checkpoint / `11.45 ms` fork, `1.46 ms` SQLite fsync).
 - `skills/chronovm-swarm/SKILL.md` — Cross-agent skill (`skills.sh`, `agent-skills.md`, `agentskill.sh`).
