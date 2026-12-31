@@ -19,14 +19,15 @@ Mint a free `$5` starter API key in 1 click (no credit card): **[chronovm.com/ed
 ```ts
 import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
-import { ChronoVMClient, createVercelAiTools } from "chronovm";
+import { ChronoVMClient } from "chronovm";
+import { createVercelAiTools } from "chronovm/adapters";
 
 const chronovm = new ChronoVMClient({
-  baseUrl: "https://chronovm.com",
+  edgeBaseUrl: "https://chronovm.com",
   apiKey: process.env.CHRONOVM_API_KEY!,
 });
 
-const tools = createVercelAiTools(chronovm);
+const { tools } = createVercelAiTools(chronovm);
 
 const result = await generateText({
   model: openai("gpt-4.1"),

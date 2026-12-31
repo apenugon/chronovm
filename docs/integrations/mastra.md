@@ -85,7 +85,7 @@ import { createVercelAiTools } from './chronovm/sdk/typescript/dist/adapters.mjs
 
 const client = new ChronoVMClient({
   edgeBaseUrl: 'https://chronovm.com',
-  token: process.env.CHRONOVM_API_KEY,
+  apiKey: process.env.CHRONOVM_API_KEY,
 });
 
 const { tools } = createVercelAiTools(client);

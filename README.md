@@ -152,7 +152,7 @@ npm install sandcastle-chronovm    # @ai-hero/sandcastle IsolatedSandboxProvider
 import { ChronoVMClient } from 'chronovm';
 import { createVercelAiTools, ChronoVMSandbox } from 'chronovm/adapters';
 
-const cvm = new ChronoVMClient({ edgeBaseUrl: 'https://chronovm.com', token: process.env.CHRONOVM_API_KEY });
+const cvm = new ChronoVMClient({ edgeBaseUrl: 'https://chronovm.com', apiKey: process.env.CHRONOVM_API_KEY });
 const { tools } = createVercelAiTools(cvm);
 
 // Or drop directly into Mastra Workspace:
