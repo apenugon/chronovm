@@ -2,6 +2,17 @@
 
 All notable releases of **ChronoVM** SDKs, MCP server, cookbooks, and verified public proofs.
 
+## [Unreleased] — 2026-12-31
+
+### Verified Public Proofs & Agent Discovery
+- **Faster Dec 31 Microsoft GitHub-Hosted Public Proof ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` median Single TTI (`5/5 PASS`), `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.3 ms` wall), `7.77 ms` Merkle CoW Checkpoint + `12.64 ms` Live CoW Fork, `nproc=32` in `45.02 ms`, `1.50 ms` durable `/workspace` SQLite `fsync` (`133,333` commits/s), and `7.54 ms` zero-auth Playground.
+- **Upgraded Public Verifier to `7/7` Conformance ([Run #52884394109](https://github.com/apenugon/chronovm/actions/runs/52884394109)):** Added PostgreSQL 16 FORCE-RLS `GET /edge/v1/sandboxes/{vm_id}` inspect + REST `DELETE /edge/v1/sandboxes/{vm_id}` verification (`7/7 PASS`, `1.46 ms` / `136,986` commits/s SQLite `fsync`, `15` tools / `6` prompts / `30` resources).
+- **AI Agent & Docs Discovery:** Shipped [`context7.json`](./context7.json) (Upstash Context7 schema), [`AGENTS.md`](./AGENTS.md), and [`CLAUDE.md`](./CLAUDE.md) for autonomous coding agents cloning the repository.
+
+### REST Edge API & SDK Ergonomics
+- **Full REST Sandbox CRUD:** Added `GET /edge/v1/sandboxes/{vm_id}` (FORCE RLS single-sandbox status inspect), `DELETE /edge/v1/sandboxes/{vm_id}` (REST destroy alias), `"command"` fallback alias for `"cmd"` on `/exec`, and unlocked full `32`-vCPU / `64`-GiB REST `create` & `scale` limits with Pro `402` upsell gating.
+- **Python & TypeScript SDK Parity:** Fixed cloud `edgeBaseUrl` routing in `sdk/typescript` (`new ChronoVMClient({ baseUrl: 'https://chronovm.com', apiKey }).edge`), refreshed `chronovm-0.4.3.tgz` on GitHub Release `v0.4.3`, exported `chronovm.__version__`, and added `get_sandbox`/`getSandbox`, `delete_sandbox`/`deleteSandbox`, and `redeem_promo`/`redeemPromo` across both SDKs.
+
 ## [0.4.3] — 2026-12-30
 
 ### Highlights
