@@ -1,4 +1,4 @@
-# ChronoVM Agent Swarm Cookbooks (19 CI-Verified Examples)
+# ChronoVM Agent Swarm Cookbooks (20 CI-Verified Examples)
 
 Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict`) and dry-run verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
 
@@ -27,6 +27,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 | # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
 |---|---|---|---|---|
 | **16** | [`deep-research-swarm/`](./deep-research-swarm/) | Zero-Dep Python Deep-Research Swarm | Parallel 4-track web/evidence synthesis in isolated Zen 5 KVM VMs, durable SQLite (`136,986` commits/s), `$0/hr` synthesis pause | `PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run` |
+| **20** | [`agno-autogen-swarm/`](./agno-autogen-swarm/) | Agno Toolkit & AutoGen (AG2) (zero-dep stdlib) | 3-role parallel specialist swarm (`researcher`/`verifier`/`synthesizer`) forked from 1 live Merkle CoW checkpoint, SHA-256 receipts, `$0/hr` idle | `python3 examples/agno-autogen-swarm/swarm_agno_autogen.py --dry-run --json` |
 | **18** | [`inspect-ai-eval-swarm/`](./inspect-ai-eval-swarm/) | Inspect AI (`SandboxEnvironment` zero-dep stdlib) | Parallel eval swarm adapter (`sample_init`/`exec`/`read_file`/`write_file`/`checkpoint`/`fork`/`sample_cleanup`), SHA-256 receipts, `$0/hr` idle | `python3 examples/inspect-ai-eval-swarm/eval_swarm.py --dry-run` |
 | **17** | [`n8n-dify-swarm/`](./n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI | 1-click importable n8n parallel microVM swarm template (`12.47 ms` TTI, `$0/hr` HITL freeze) + Dify `openapi.json` (`76` paths) | `python3 examples/n8n-dify-swarm/validate_n8n_workflow.py --dry-run` |
 | **11** | [`browser-use-swarm/`](./browser-use-swarm/) | Browser-Use / Playwright / Stagehand | `11.45 ms` isolated KVM browser fan-out, zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps | `PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run` |

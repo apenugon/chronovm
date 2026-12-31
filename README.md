@@ -145,7 +145,7 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 
 ---
 
-## Runnable Agent Swarm Cookbooks (`19` CI-Verified — `mypy --strict`, zero-dep `--dry-run` or live)
+## Runnable Agent Swarm Cookbooks (`20` CI-Verified — `mypy --strict`, zero-dep `--dry-run` or live)
 
 | Cookbook | Framework | Superpowers Demonstrated |
 |---|---|---|
@@ -164,6 +164,7 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 | [`examples/n8n-dify-swarm/`](./examples/n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI (`chronovm_parallel_swarm.n8n.json`) | 1-click importable n8n parallel microVM workflow + Dify `openapi.json` (`76` paths), `$0/hr` HITL freeze & MCP Client Tool setup |
 | [`examples/inspect-ai-eval-swarm/`](./examples/inspect-ai-eval-swarm/) | Inspect AI (`eval_swarm.py` — zero-dep stdlib, live 4/4 verified) | Parallel `SandboxEnvironment` eval swarm (`sample_init`/`exec`/`read_file`/`write_file`/`checkpoint`/`fork`/`sample_cleanup`), SHA-256 receipts, `$0/hr` idle |
 | [`examples/mastra-workspace-swarm/`](./examples/mastra-workspace-swarm/) | Mastra `WorkspaceSandbox` (`swarm_mastra.mjs` — Node 22+ ESM, live 3/3 verified) | Parallel 3-branch Mastra workspace fan-out (`7.44 ms` checkpoint + `11.45 ms` CoW forks, `$0/hr` idle freeze) |
+| [`examples/agno-autogen-swarm/`](./examples/agno-autogen-swarm/) | Agno & AutoGen/AG2 (`swarm_agno_autogen.py` — zero-dep stdlib, live 3/3 verified) | 3-role specialist swarm (`researcher`/`verifier`/`synthesizer`) forked from 1 live Merkle CoW checkpoint, SHA-256 receipts, `$0/hr` idle |
 | [`examples/huggingface-smolagents-swarm/`](./examples/huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`swarm_smolagents.py`) | Hardware KVM-isolated `CodeAgent` data/eval fan-out (`7.44 ms` dataset checkpoint + `11.45 ms` CoW fork), per-agent LLM spend caps & ROI |
 | [`examples/trigger-dev-inngest-swarm/`](./examples/trigger-dev-inngest-swarm/) | Trigger.dev & Inngest (`swarm_workflow.mjs`) | Zero-dep Node 22+ ESM durable workflow swarm: idempotent `exec` across retries, `11.45 ms` CoW fork, `$0/hr` sleep on `wait.forToken()` & ROI |
 | [`examples/openhands-swe-swarm/`](./examples/openhands-swe-swarm/) | OpenHands & SWE-Agent (`swarm_openhands.py`) | Parallel candidate solver fan-out (`7.44 ms` repo checkpoint → `11.45 ms` CoW fork), 32-vCPU test burst, 50 ms 3-way merge, per-solver spend caps & ROI |
