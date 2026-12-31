@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from typing import Final
 
-__version__: Final[str] = "0.4.4"
+__version__: Final[str] = "0.4.5"
 
 __all__: list[str] = [
     "__version__",
@@ -39,6 +39,7 @@ __all__: list[str] = [
     "LangGraphSandboxNode",
     "MerkleCheckpoint",
     "TemporalIdempotentActivity",
+    "InspectAISandboxAdapter",
 ]
 
 _CLIENT_NAMES: Final[tuple[str, ...]] = (
@@ -48,7 +49,7 @@ _CLIENT_NAMES: Final[tuple[str, ...]] = (
 )
 _ADAPTER_NAMES: Final[tuple[str, ...]] = (
     "ClaudeAgentToolkit", "OpenAIAgentsToolkit", "LangGraphSandboxNode",
-    "MerkleCheckpoint", "TemporalIdempotentActivity",
+    "MerkleCheckpoint", "TemporalIdempotentActivity", "InspectAISandboxAdapter",
 )
 
 
@@ -77,7 +78,7 @@ def __getattr__(name: str) -> object:
     if name in _ADAPTER_NAMES:
         from chronovm.adapters import (
             ClaudeAgentToolkit, OpenAIAgentsToolkit, LangGraphSandboxNode,
-            MerkleCheckpoint, TemporalIdempotentActivity,
+            MerkleCheckpoint, TemporalIdempotentActivity, InspectAISandboxAdapter,
         )
         return {
             "ClaudeAgentToolkit": ClaudeAgentToolkit,
@@ -85,5 +86,6 @@ def __getattr__(name: str) -> object:
             "LangGraphSandboxNode": LangGraphSandboxNode,
             "MerkleCheckpoint": MerkleCheckpoint,
             "TemporalIdempotentActivity": TemporalIdempotentActivity,
+            "InspectAISandboxAdapter": InspectAISandboxAdapter,
         }[name]
     raise AttributeError(f"module 'chronovm' has no attribute {name!r}")

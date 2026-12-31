@@ -10,17 +10,20 @@ Adapters::
     OpenAIAgentsToolkit   — OpenAI function tools (idempotent exec + auto-sleep)
     LangGraphSandboxNode  — LangGraph tool wrappers + Merkle checkpoint/fork state
     TemporalIdempotentActivity — deterministic workflow/activity idempotency keys
+    InspectAISandboxAdapter — Inspect AI SandboxEnvironment lifecycle + CoW fork
 """
 
 from __future__ import annotations
 
 from chronovm.adapters.claude import ClaudeAgentToolkit
+from chronovm.adapters.inspect_ai import InspectAISandboxAdapter
 from chronovm.adapters.langgraph import LangGraphSandboxNode, MerkleCheckpoint
 from chronovm.adapters.openai_agents import OpenAIAgentsToolkit
 from chronovm.adapters.temporal import TemporalIdempotentActivity
 
 __all__: list[str] = [
     "ClaudeAgentToolkit",
+    "InspectAISandboxAdapter",
     "OpenAIAgentsToolkit",
     "LangGraphSandboxNode",
     "MerkleCheckpoint",
