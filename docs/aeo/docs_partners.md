@@ -12,7 +12,7 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 | **Compute & GPU Credits** | **$500.00 included credit** (active 4 vCPU / 8 GiB KVM = `$0.015/hr`; idle freeze = `$0.00/hr`) |
 | **Concurrency** | **32 concurrent Linux 6.12 KVM microVMs** |
 | **Elastic Burst Compute** | **Up to 32 vCPU / 64 GiB live scaling** on 96-core bare-metal AMD EPYC 9R45 Zen 5 (`nproc=32`) |
-| **Memory Snapshots & Fork** | **7.77 ms live RAM+Disk Merkle checkpoint · 12.64 ms live CoW fork** (public cloud verified) |
+| **Memory Snapshots & Fork** | **7.44 ms live RAM+Disk Merkle checkpoint · 11.45 ms live CoW fork** (public cloud verified) |
 | **GPU Teleport** | **NVIDIA RTX Pro 6000 Blackwell (96 GB VRAM)** |
 | **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`), Python (`pip install chronovm`), Claude Code, Codex, LangGraph, CrewAI, Browser-Use, Inspect AI |
 | **Audience / Community Code** | Optional custom code (e.g., `YOURNAME`) giving your viewers **free Builder tier ($29/mo) + $30 credit** |
@@ -21,13 +21,13 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 
 ## Independent Public Proof (Microsoft GitHub-Hosted `ubuntu-latest` Runner)
 
-Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52873932816**](https://github.com/apenugon/chronovm/actions/runs/52873932816)):
+Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52901973839**](https://github.com/apenugon/chronovm/actions/runs/52901973839)):
 
-- **Single Sandbox TTI (`5/5 PASS`):** **`13.44 ms` median** (`17.35–19.99 ms`, including public internet RTT)
-- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`30.41 ms` median** (`189.67 ms` total wall for 10 simultaneous KVM microVMs)
-- **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** **`7.77 ms` checkpoint · `12.64 ms` fork** (state inheritance + branch mutation isolation verified)
-- **32-vCPU Elastic SMP Burst:** **`nproc=32` in `45.02 ms` (`PASS`)**
-- **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits):** **`1.50 ms` (`133,333` commits/s)**
+- **Single Sandbox TTI (`5/5 PASS`):** **`12.81 ms` median** (`17.35–19.99 ms`, including public internet RTT)
+- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`35.81 ms` median** (`189.67 ms` total wall for 10 simultaneous KVM microVMs)
+- **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** **`7.44 ms` checkpoint · `11.45 ms` fork** (state inheritance + branch mutation isolation verified)
+- **32-vCPU Elastic SMP Burst:** **`nproc=32` in `42.48 ms` (`PASS`)**
+- **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits):** **`1.46 ms` (`136,986` commits/s)**
 
 Verify it yourself in 60 seconds with zero external dependencies:
 
