@@ -88,7 +88,7 @@ CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
 
 ## Available Tools, Prompts & Resources
 
-When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **7 Agent Swarm prompts**, **36 live `chronovm://` resources**, and **2 URI templates**:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **7 Agent Swarm prompts**, **37 live `chronovm://` resources**, and **2 URI templates**:
 
 - **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
 - **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live `1..32` vCPU + `256..65536 MiB` `virtio-balloon` RAM), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`

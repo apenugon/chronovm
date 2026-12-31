@@ -13,7 +13,7 @@ pip install chronovm
 # TypeScript / Node 22+ SDK (v0.4.5 zero-dep ESM tarball)
 npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
 
-# Hosted Streamable HTTP MCP v0.4.5 (15 tools · 7 swarm prompts · 36 live resources)
+# Hosted Streamable HTTP MCP v0.4.5 (15 tools · 7 swarm prompts · 37 live resources)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
