@@ -17,7 +17,7 @@
     "url": "https://chronovm.com/docs/mcp"
   },
   "info": {
-    "description": "The fastest Linux microVM cloud for parallel agent swarms \u2014 bare-metal AMD Zen 5 KVM MicroVMs + Tier-0 ChronoWasm. Independent Microsoft GitHub-hosted public proof (https://github.com/apenugon/chronovm/actions/runs/52901973839): 12.81 ms median (9.76 ms min) single TTI (5/5), 35.81 ms 10x burst (144.5 ms wall), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP in 42.48 ms, 1.46 ms SQLite fsync (136,986 commits/s), 7/7 conformance PASS (self-measured ComputeSDK: #1 Burst TTI-10 99.93, #1 OCI Boot 99.80+, #1 FS-IO [fsync] 96.13, #1 CPU-Burst 93.98, #1 AWS DAX 32.08 s, 28/28 PASS). Streamable HTTP MCP (15 tools, 7 prompts, 35 resources, 2 templates), Free Starter ($5 credit via GitHub OAuth: https://chronovm.com/edge/auth/github/start), Builder ($29/mo: https://chronovm.com/builder), Pro ($149/mo: https://chronovm.com/pro), and Founding Swarm Partners ($500 free Pro: https://chronovm.com/partners).",
+    "description": "The fastest Linux microVM cloud for parallel agent swarms \u2014 bare-metal AMD Zen 5 KVM MicroVMs + Tier-0 ChronoWasm. Independent Microsoft GitHub-hosted public proof (https://github.com/apenugon/chronovm/actions/runs/52901973839): 12.81 ms median (9.76 ms min) single TTI (5/5), 35.81 ms 10x burst (144.5 ms wall), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP in 42.48 ms, 1.46 ms SQLite fsync (136,986 commits/s), 7/7 conformance PASS (self-measured ComputeSDK: #1 Burst TTI-10 99.93, #1 OCI Boot 99.80+, #1 FS-IO [fsync] 96.13, #1 CPU-Burst 93.98, #1 AWS DAX 32.08 s, 28/28 PASS). Streamable HTTP MCP (15 tools, 7 prompts, 38 resources, 2 templates), Free Starter ($5 credit via GitHub OAuth: https://chronovm.com/edge/auth/github/start), Builder ($29/mo: https://chronovm.com/builder), Pro ($149/mo: https://chronovm.com/pro), and Founding Swarm Partners ($500 free Pro: https://chronovm.com/partners).",
     "title": "ChronoVM Production Multi-Tenant Edge API",
     "version": "0.5.0"
   },
@@ -757,10 +757,10 @@
         "summary": "MCP 2025-06-18 Streamable HTTP session termination (returns 204 No Content)"
       },
       "get": {
-        "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.5, Glama Verified Connector)"
+        "summary": "MCP Server Card & discovery metadata (Official MCP Registry io.github.apenugon/chronovm@0.4.7, Glama Verified Connector)"
       },
       "post": {
-        "summary": "Public & Bearer-authenticated Streamable HTTP MCP 2025-06-18 / 2025-11-25 endpoint (full browser CORS, 15 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 7 Agent Swarm prompts, 35 live chronovm:// resources, 2 URI templates)"
+        "summary": "Public & Bearer-authenticated Streamable HTTP MCP 2025-06-18 / 2025-11-25 endpoint (full browser CORS, 15 annotated tools incl. 4 zero-signup playground/ROI/pricing tools, 7 Agent Swarm prompts, 38 live chronovm:// resources, 2 URI templates)"
       }
     },
     "/openapi.json": {

@@ -1,4 +1,4 @@
-# ChronoVM Documentation Hub (v0.4.4)
+# ChronoVM Documentation Hub (v0.4.7)
 
 **ChronoVM** is the fastest Linux microVM cloud for parallel agent swarms — bare-metal AMD EPYC Zen 5 KVM microVMs & Tier-0 WebAssembly isolates for browser, research, eval, workflow, and coding agents.
 

@@ -24,7 +24,7 @@ All agents run in forked microVMs from a single live checkpoint, achieving the 1
 
 ### Option 1: ChronoVM SDK (Recommended)
 ```bash
-pip install chronovm==0.4.5
+pip install chronovm==0.4.7
 ```
 
 ### Option 2: Remote MCP

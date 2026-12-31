@@ -280,7 +280,7 @@ function runDry(opts) {
     parallelBranches: 3,
     passedCount: outcomes.filter((o) => o.passed).length,
     outcomes,
-    installCmd: 'npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz',
+    installCmd: 'npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz',
     partnersUrl: 'https://chronovm.com/partners',
   };
 }
@@ -388,7 +388,7 @@ async function main() {
       console.log('    - https://github.com/apenugon/chronovm/actions/runs/52926065715');
       console.log('    - https://github.com/apenugon/chronovm/actions/runs/52926671722');
       console.log('\n  Install TS SDK:');
-      console.log('    npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz');
+      console.log('    npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz');
       console.log('\n  Founding Swarm Partners (claim $500 free Pro credit):');
       console.log('    https://chronovm.com/partners');
     }

@@ -15,7 +15,7 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 | **Live Merkle CoW Checkpoint + Fork (`7/7 PASS`)** | **`7.44 ms` checkpoint / `11.45 ms` live RAM+disk fork** (`2.75 ms` host-side) |
 | **Elastic `32-vCPU` SMP Burst** | **`nproc=32` in `42.59 ms`** (zero reboot via live vCPU/RAM scaling) |
 | **Durable `/workspace` SQLite `fsync` (200 commits)** | **`1.23 ms` (`162,601` commits/s)** |
-| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.6`** (`15` tools, `7` prompts, `38` resources) · **ARD 1.0 Grade A** · **A2A v1.0** · **OpenAPI 3.1** (`78` paths) |
+| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.7`** (`15` tools, `7` prompts, `38` resources) · **ARD 1.0 Grade A** · **A2A v1.0** · **OpenAPI 3.1** (`78` paths) |
 
 ---
 
@@ -47,7 +47,7 @@ If you run those verifier rollouts on always-on **GPU pods**, you pay **`$1.50�
 | **Multi-Agent Reconciliation** | **Native `50 ms` host-side 3-way Merkle merge** | Manual `git` / shared network volume | Custom orchestrator | N/A |
 | **GPU Access** | **On-demand RTX Pro 6000 Blackwell (96 GB VRAM) teleport** (Pro/Scale) | **Always-on** A100/H100/L40S/B200 | **Always-on** multi-node GPU clusters | **Managed inference** (no raw microVM GPU) |
 | **Kernel Isolation** | **Dedicated Linux 6.12 KVM microVM per worker** | Container / VM | Container / VM on GPU host | Managed sandbox |
-| **Open Agent Protocols** | **MCP `v0.4.6` (`https://chronovm.com/mcp`) · ARD 1.0 · A2A v1.0 · OpenAPI 3.1** | REST / GraphQL API | SDK / CLI | OpenAI-compatible REST API |
+| **Open Agent Protocols** | **MCP `v0.4.7` (`https://chronovm.com/mcp`) · ARD 1.0 · A2A v1.0 · OpenAPI 3.1** | REST / GraphQL API | SDK / CLI | OpenAI-compatible REST API |
 
 ---
 
@@ -64,17 +64,17 @@ If you run those verifier rollouts on always-on **GPU pods**, you pay **`$1.50�
 
 ---
 
-## Quickstart: Python (`v0.4.6`) + Hosted MCP in 10 Seconds
+## Quickstart: Python (`v0.4.7`) + Hosted MCP in 10 Seconds
 
 ```bash
 # 1. Hosted Streamable HTTP MCP (Claude Code — zero install)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 
-# 2. Zero-dependency Python SDK (PyPI v0.4.6, PEP 561 typed)
-pip install chronovm==0.4.6
+# 2. Zero-dependency Python SDK (PyPI v0.4.7, PEP 561 typed)
+pip install chronovm==0.4.7
 
-# 3. Zero-dependency TypeScript / Node 22+ ESM SDK (v0.4.6)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
+# 3. Zero-dependency TypeScript / Node 22+ ESM SDK (v0.4.7)
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
 ```
 
 ```python

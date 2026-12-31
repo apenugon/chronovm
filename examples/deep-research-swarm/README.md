@@ -11,7 +11,7 @@ Run **4+ specialist research agents in parallel** inside hardware-isolated **Lin
 PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run
 
 # 2. Live cloud swarm (mint free $5 API key in 1 click: https://chronovm.com/edge/auth/github/start)
-pip install chronovm==0.4.4
+pip install chronovm==0.4.7
 export CHRONOVM_API_KEY="cvm_..."
 python3 examples/deep-research-swarm/swarm_deep_research.py --topic "parallel AI agent sandboxes"
 ```

@@ -11,7 +11,7 @@ A production-grade, `mypy --strict`-clean cookbook showing how a **Temporal dura
 
 ## Install
 
-One-line pip install from PyPI (`v0.4.4`, zero runtime dependencies):
+One-line pip install from PyPI (`v0.4.7`, zero runtime dependencies):
 
 ```bash
 pip install chronovm

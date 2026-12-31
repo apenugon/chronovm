@@ -52,7 +52,7 @@ node swarm_mastra.mjs
 ## Install TypeScript SDK
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
 ```
 
 Use in Mastra agent workflows:
@@ -152,7 +152,7 @@ Free for builders, researchers, and creators running parallel agent swarms.
 
 ## Links
 
-- **ChronoVM SDK v0.4.5**: [Download](https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz)
+- **ChronoVM SDK v0.4.7**: [Download](https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz)
 - **ChronoVM Edge Docs**: [chronovm.com/docs](https://chronovm.com/docs)
 - **Pro Plan ($149/mo)**: [chronovm.com/pro](https://chronovm.com/pro)
 - **GitHub**: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)

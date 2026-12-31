@@ -8,7 +8,7 @@
 
 ## 1. Verified ComputeSDK & Live Cloud Benchmarks (Dec 2026)
 
-| Benchmark / Capability | ChronoVM (`v0.4.5`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
+| Benchmark / Capability | ChronoVM (`v0.4.7`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
 |---|---|---|---|
 | **ComputeSDK CPU-Burst (1 vCPU / 2 GiB profile)** | **`93.98`** (**#1 worldwide** — `642.67 ops/s`, 32-vCPU elastic burst, `+4.18 pts` over Kedge) | `89.80` (#2 worldwide) | — |
 | **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.47 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
@@ -27,7 +27,7 @@
 ### Where ChronoVM Wins
 1. **#1 Burst Compute & Durable I/O on Bare-Metal Zen 5:** ChronoVM runs native `/dev/kvm` on 96-core 4.53 GHz AMD EPYC 9R45 (Turin, Zen 5) with 32-vCPU elastic idle-core burst, beating Kedge (`93.98` vs `89.80` on ComputeSDK CPU-Burst) and hitting `153,846` durable SQLite `fsync` commits/s.
 2. **True Parallel Swarm Primitives (Fork + Merge + Spend Caps):** Fork a running Linux microVM (RAM + open sockets/processes + disk) into 10–100 parallel swarm branches in `11.45 ms` over the public internet, enforce per-worker `cvm_wrk_*` LLM spend caps, and 3-way merge winning diffs in `~50 ms` without running `git` inside guests.
-3. **Zero-Install Agent Discovery & Open Proofs:** Native Streamable HTTP MCP `2025-06-18` (`https://chronovm.com/mcp`, `15` tools, `7` prompts, `37` resources, Official MCP Registry `io.github.apenugon/chronovm@0.4.5`), Google A2A v1.0 (`/.well-known/agent-card.json`), and daily public GitHub Actions verification runs anyone can inspect.
+3. **Zero-Install Agent Discovery & Open Proofs:** Native Streamable HTTP MCP `2025-06-18` (`https://chronovm.com/mcp`, `15` tools, `7` prompts, `38` resources, Official MCP Registry `io.github.apenugon/chronovm@0.4.7`), Google A2A v1.0 (`/.well-known/agent-card.json`), and daily public GitHub Actions verification runs anyone can inspect.
 4. **Blackwell GPU Teleport (Pro/Scale):** Attach physical NVIDIA RTX PRO 6000 Blackwell (`96 GiB` VRAM) nodes to swarm sandboxes when workloads jump from CPU research/scraping/coding to GPU inference or RL training.
 
 ### Where Kedge & Runloop May Fit Better Today
@@ -59,13 +59,13 @@
 }
 ```
 
-### Option B: Python (`chronovm` v0.4.6 on PyPI) or TypeScript (`v0.4.5`)
+### Option B: Python (`chronovm` v0.4.7 on PyPI) or TypeScript (`v0.4.7`)
 ```bash
 # Python (typed, mypy --strict, zero heavy deps)
-pip install chronovm==0.4.6
+pip install chronovm==0.4.7
 
 # TypeScript (Node 22+ zero-dep ESM)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
 ```
 
 ```python

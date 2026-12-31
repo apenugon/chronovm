@@ -12,7 +12,7 @@ Local IDE coding agents (**Cursor Agent / Composer**, **Windsurf Cascade**, **Op
 
 ## 1. 1-Click & 30-Second MCP Setup
 
-ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.4`, `15` tools, `6` prompts, `33` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.81 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
+ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.7`, `15` tools, `6` prompts, `33` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.81 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
 
 - **1-Click IDE Install:** [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 - **Claude Code / Codex CLI:** `claude mcp add --transport http chronovm https://chronovm.com/mcp` · `codex mcp add chronovm --url https://chronovm.com/mcp`

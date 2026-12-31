@@ -7,13 +7,13 @@ Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dr
 ## 10-Second Setup
 
 ```bash
-# Python SDK (v0.4.5 on PyPI — zero external dependencies, PEP 561 typed)
+# Python SDK (v0.4.7 on PyPI — zero external dependencies, PEP 561 typed)
 pip install chronovm
 
-# TypeScript / Node 22+ SDK (v0.4.5 zero-dep ESM tarball)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
+# TypeScript / Node 22+ SDK (v0.4.7 zero-dep ESM tarball)
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
 
-# Hosted Streamable HTTP MCP v0.4.5 (15 tools · 7 swarm prompts · 37 live resources)
+# Hosted Streamable HTTP MCP v0.4.7 (15 tools · 7 swarm prompts · 37 live resources)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
@@ -31,7 +31,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 | **21** | [`crewai-google-adk-swarm/`](./crewai-google-adk-swarm/) | CrewAI `BaseTool` & Google ADK `FunctionTool` (zero-dep stdlib) | 3-role parallel specialist swarm (`researcher`/`verifier`/`synthesizer`) forked from 1 live Merkle CoW checkpoint, SHA-256 receipts, `$0/hr` idle | `python3 examples/crewai-google-adk-swarm/swarm_crewai_adk.py --dry-run` |
 | **20** | [`agno-autogen-swarm/`](./agno-autogen-swarm/) | Agno Toolkit & AutoGen (AG2) (zero-dep stdlib) | 3-role parallel specialist swarm (`researcher`/`verifier`/`synthesizer`) forked from 1 live Merkle CoW checkpoint, SHA-256 receipts, `$0/hr` idle | `python3 examples/agno-autogen-swarm/swarm_agno_autogen.py --dry-run --json` |
 | **18** | [`inspect-ai-eval-swarm/`](./inspect-ai-eval-swarm/) | Inspect AI (`SandboxEnvironment` zero-dep stdlib) | Parallel eval swarm adapter (`sample_init`/`exec`/`read_file`/`write_file`/`checkpoint`/`fork`/`sample_cleanup`), SHA-256 receipts, `$0/hr` idle | `python3 examples/inspect-ai-eval-swarm/eval_swarm.py --dry-run` |
-| **17** | [`n8n-dify-swarm/`](./n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI | 1-click importable n8n parallel microVM swarm template (`12.47 ms` TTI, `$0/hr` HITL freeze) + Dify `openapi.json` (`76` paths) | `python3 examples/n8n-dify-swarm/validate_n8n_workflow.py --dry-run` |
+| **17** | [`n8n-dify-swarm/`](./n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI | 1-click importable n8n parallel microVM swarm template (`12.47 ms` TTI, `$0/hr` HITL freeze) + Dify `openapi.json` (`78` paths) | `python3 examples/n8n-dify-swarm/validate_n8n_workflow.py --dry-run` |
 | **11** | [`browser-use-swarm/`](./browser-use-swarm/) | Browser-Use / Playwright / Stagehand | `11.45 ms` isolated KVM browser fan-out, zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps | `PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run` |
 | **12** | [`huggingface-smolagents-swarm/`](./huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`CodeAgent`) | Hardware KVM isolation replacing local `exec()`, `12.5 ms` dataset checkpoints, per-agent spend caps | `PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run` |
 | **15** | [`llamaindex-dspy-swarm/`](./llamaindex-dspy-swarm/) | LlamaIndex & DSPy | Parallel RAG eval & prompt-optimization branches, `12.5 ms` corpus checkpoint → `16.1 ms` forks, `50 ms` 3-way prompt merge | `PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run` |

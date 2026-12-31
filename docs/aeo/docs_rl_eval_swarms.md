@@ -12,7 +12,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 
 ## 1. Why ChronoVM Dominates Best-of-N Rollouts & SWE-bench Evals
 
-| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.5) |
+| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.7) |
 | --- | --- | --- | --- | --- |
 | **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
 | **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **97,890.7 MB/s** (STREAM Triad, AWS `us-east-1`) |
@@ -42,9 +42,9 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ---
 
-## 3. Runnable Python SDK & MCP Examples (v0.4.5)
+## 3. Runnable Python SDK & MCP Examples (v0.4.7)
 
-### Via Python SDK (`chronovm` v0.4.6)
+### Via Python SDK (`chronovm` v0.4.7)
 
 No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start):
 

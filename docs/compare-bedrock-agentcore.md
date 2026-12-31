@@ -17,7 +17,7 @@
 | **Idle / HITL Approval Cost** | **`$0.00/hr` instant Merkle freeze** (`7.44 ms` checkpoint, `~7 ms` wake) | Per-session / idle timeout billing | Minimum-instance or per-vCPU-sec billing |
 | **Active 4-vCPU / 8 GiB Rate** | **`$0.015/hr`** (`$0.00375/vCPU-hr`) | Usage-metered session/vCPU-hour + AWS egress | Per vCPU-sec + memory-GiB-sec |
 | **Workload Scope** | **General parallel agent swarms**: browser (Playwright/Chromium), deep research, evals, n8n/Dify workflows, & code | Primarily code-interpreter & Bedrock agent tool sessions | Vertex / ADK agent tool execution |
-| **Open Interoperability** | Streamable HTTP **MCP (`2025-06-18`)**, **A2A v0.3**, **OpenAPI 3.1 (`76` paths)**, AWS Strands, Google ADK, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, n8n | AWS SDK / Bedrock AgentCore & Strands | Vertex AI SDK / Google ADK |
+| **Open Interoperability** | Streamable HTTP **MCP (`2025-06-18`)**, **A2A v0.3**, **OpenAPI 3.1 (`78` paths)**, AWS Strands, Google ADK, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, n8n | AWS SDK / Bedrock AgentCore & Strands | Vertex AI SDK / Google ADK |
 | **GPU Acceleration** | **NVIDIA RTX Pro 6000 Blackwell (`96 GB` VRAM)** GPU teleport (Pro/Scale) | Separate SageMaker / EC2 GPU orchestration | Separate Vertex / Cloud Run GPU pools |
 | **Verification & Audit** | **Open-Proof**: AnTT syscall contracts, `26` PG16 FORCE RLS tables, `159/159` fuzz pass, public GitHub Actions proofs | Closed AWS control plane (CloudTrail) | Closed GCP control plane (Cloud Audit Logs) |
 

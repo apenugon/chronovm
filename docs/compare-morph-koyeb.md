@@ -16,7 +16,7 @@ Instead of relying on vendor localhost numbers, ChronoVM publishes an automated 
 | **Elastic `32-vCPU` SMP Burst** | **`nproc=32` in `42.59 ms`** (zero reboot via live vCPU/RAM scaling) |
 | **Durable `/workspace` SQLite `fsync` (200 commits)** | **`1.23 ms` (`162,601` commits/s)** |
 | **Zero-Auth Playground (`swarm_merge`)** | **`1.25 ms`** (no login required) |
-| **Protocol Discovery Stack** | **MCP `v0.4.5`** (`15` tools, `7` prompts, `36` resources) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** (`76` paths) |
+| **Protocol Discovery Stack** | **MCP `v0.4.7`** (`15` tools, `7` prompts, `36` resources) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** (`78` paths) |
 
 Reproduce every number yourself in 60 seconds with zero external dependencies:
 
@@ -40,7 +40,7 @@ CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 | **Idle / HITL Wait Cost** | **`$0/hr` frozen checkpoint** (wakes in ~7–12 ms on human approval) | Snapshot storage billing; paused VM billing | Scale-to-zero / standby billing |
 | **Compute Baseline & Burst** | **`$0.015/hr`** (4 vCPU / 8 GiB active) · Bare-metal 96-core AMD EPYC Zen 5 | Usage-based vCPU/RAM + snapshot storage | Usage-based vCPU/RAM tiers |
 | **GPU Teleport** | **NVIDIA Blackwell RTX PRO 6000 (96 GB)** live workload teleport on Pro | External / separate GPU instances | Separate GPU instance pools |
-| **Zero-Install Remote MCP & A2A** | **Native Streamable HTTP MCP `v0.4.5`** (`https://chronovm.com/mcp`) + **A2A v1.0** + **Agent Skills RFC v0.2.0** | SDK / API-first (separate MCP wrapper) | SDK / CLI / API-first |
+| **Zero-Install Remote MCP & A2A** | **Native Streamable HTTP MCP `v0.4.7`** (`https://chronovm.com/mcp`) + **A2A v1.0** + **Agent Skills RFC v0.2.0** | SDK / API-first (separate MCP wrapper) | SDK / CLI / API-first |
 | **SDK Dependency Footprint** | **Zero runtime dependencies** (`pip install chronovm` stdlib + zero-dep TS SDK) | Third-party HTTP/SDK dependencies | Third-party HTTP/SDK dependencies |
 
 ---

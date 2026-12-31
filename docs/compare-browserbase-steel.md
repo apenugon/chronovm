@@ -8,7 +8,7 @@
 
 ## 1. Head-to-Head for Parallel Browser & Research Swarms
 
-| Capability | ChronoVM (`v0.4.4`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
+| Capability | ChronoVM (`v0.4.7`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
 |---|---|---|---|
 | **Isolation & Runtime** | **Full Linux `6.12.20` KVM microVM** (Chromium + Playwright + Python/Node + SQLite + bash in one VM) | Managed headless Chromium session (CDP/WebSocket) | Managed/self-hosted Chromium session (CDP/Puppeteer/Playwright) |
 | **Public Cloud TTI & 10× Burst** | **`12.81 ms` single TTI · `35.81 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
@@ -39,8 +39,8 @@
 ## 3. Run a Parallel Browser-Use / Playwright Swarm on ChronoVM in 60 Seconds
 
 ```bash
-# Python SDK (v0.4.5 on PyPI — mypy --strict, zero heavy deps)
-pip install chronovm==0.4.4
+# Python SDK (v0.4.7 on PyPI — mypy --strict, zero heavy deps)
+pip install chronovm==0.4.7
 
 # Or connect directly from Claude Code / Cursor / VS Code via Streamable HTTP MCP:
 claude mcp add --transport http chronovm https://chronovm.com/mcp
