@@ -93,6 +93,37 @@ root_agent = LlmAgent(
 
 ---
 
+## Option 3: Async `ChronoVMEnvironment` (`BaseEnvironment` for `EnvironmentToolset` & `ParallelAgent`)
+
+`chronovm.adapters.ChronoVMEnvironment` implements Google ADK's async `BaseEnvironment` lifecycle (`initialize`, `execute`, `read_file`, `read_file_stream`, `write_file`, `checkpoint`, `fork`, `close`) using `asyncio.to_thread` with zero third-party dependencies and strict `working_dir` path-traversal guards:
+
+```python
+import asyncio, os
+from chronovm.adapters import ChronoVMEnvironment
+
+
+async def run_parallel_adk_swarm() -> None:
+    async with ChronoVMEnvironment(
+        base_url="https://chronovm.com",
+        api_key=os.environ["CHRONOVM_API_KEY"],
+        vcpus=4,
+        memory_mb=2048,
+    ) as env:
+        await env.write_file("brief.json", '{"task":"adk-parallel-eval"}')
+        ckpt = await env.checkpoint()  # 7.44 ms Merkle CoW snapshot
+        child_a, child_b = await asyncio.gather(env.fork(ckpt), env.fork(ckpt))
+        try:
+            res_a, res_b = await asyncio.gather(
+                child_a.read_file("brief.json"),
+                child_b.execute("echo ADK_OK:$(nproc)"),
+            )
+            print(res_a.decode(), res_b.stdout.strip())
+        finally:
+            await asyncio.gather(child_a.close(), child_b.close())
+```
+
+---
+
 ## Why ChronoVM for Google ADK `ParallelAgent` Swarms
 
 - **Sub-10 ms Snapshot Forking (`2.75 ms` 4-vCPU / 8 GiB SMP):** Fork an entire `ParallelAgent` fan-out from one warm repository + dependency state with 95% shared Merkle RAM.
