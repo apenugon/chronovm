@@ -21,8 +21,13 @@
     "kvm",
     "wasm",
     "ai-agents",
+    "agent-swarms",
     "claude",
-    "cursor"
+    "cursor",
+    "codex",
+    "n8n",
+    "browser-use",
+    "vercel-ai-sdk"
   ],
   "engines": {
     "node": ">=18.0.0"

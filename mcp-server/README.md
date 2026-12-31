@@ -8,7 +8,7 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Features
 
-- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Verified `12.81 ms` public Single TTI & `11.45 ms` live Merkle CoW memory+disk fork on Microsoft GitHub-hosted `ubuntu-latest` ([Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839), `2026-12-31`), live zero-reboot scaling up to **32 vCPU / 64 GiB**
+- **Live Linux 6.12 KVM microVMs on bare-metal AMD Zen 5**: Verified `12.81 ms` median (`9.76 ms` min!) public Single TTI & `11.45 ms` live Merkle CoW memory+disk fork on Microsoft GitHub-hosted `ubuntu-latest` ([Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839), `2026-12-31`), live zero-reboot scaling up to **32 vCPU / 64 GiB**
 - **Tier 0 Wasm isolates**: `<0.5 ms` cold start (`$0.50 / 1M` calls)
 - **3-way Merkle swarm merge**: Merge parallel agent swarm workspaces in `~50 ms` (`9 µs` host diff)
 - **Zero-downtime live scaling**: vCPU hotplug + `virtio-balloon` RAM scaling (`MADV_DONTNEED`) without rebooting
@@ -35,7 +35,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-### Cursor / Windsurf / Claude Desktop / Cline (`mcp.json`)
+### Cursor / Windsurf / Claude Desktop / Cline / Roo Code (`mcp.json`)
 
 ```json
 {
@@ -49,6 +49,11 @@ codex mcp add chronovm --url https://chronovm.com/mcp
   }
 }
 ```
+
+### Block Goose (`~/.config/goose/config.yaml`) & n8n (`MCP Client Tool`)
+
+- **Goose:** Add a `streamable_http` extension pointing to `https://chronovm.com/mcp` with `Authorization: Bearer ${CHRONOVM_API_KEY}`.
+- **n8n:** Attach **MCP Client Tool** (Transport: `HTTP Streamable`, Endpoint: `https://chronovm.com/mcp`) to any AI Agent node — or import our ready-to-run workflow [`examples/n8n-dify-swarm/chronovm_parallel_swarm.n8n.json`](../examples/n8n-dify-swarm/chronovm_parallel_swarm.n8n.json).
 
 *(Omit `"headers"` to test the 4 zero-signup playground, benchmark, and ROI tools immediately.)*
 
@@ -83,12 +88,12 @@ CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
 
 ## Available Tools, Prompts & Resources
 
-When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **6 Agent Swarm prompts**, and **30 live `chronovm://` resources**:
+When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated tools**, **7 Agent Swarm prompts**, **35 live `chronovm://` resources**, and **2 URI templates**:
 
 - **Zero-signup tools (no API key):** `playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
 - **Authenticated compute & swarm tools:** `vm_fork`, `vm_exec`, `vm_checkpoint`, `vm_stop`, `sandbox_scale` (live `1..32` vCPU + `256..65536 MiB` `virtio-balloon` RAM), `wasm_run`, `chronofs_diff`, `chronofs_merge`, `simulation_run`, `rl_rollout`, `gpu_status`
-- **Interactive prompts (6):** `launch_coding_swarm`, `launch_browser_research_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
-- **Live resources (30):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/claude-agent-sdk`, `chronovm://docs/browser-use`, `chronovm://docs/openhands`, `chronovm://docs/llamaindex`, `chronovm://docs/trigger-dev`, `chronovm://docs/smolagents`, `chronovm://docs/langchain`, `chronovm://docs/openai-agents`, `chronovm://docs/autogen`, `chronovm://docs/inspect-ai`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://docs/mastra`, `chronovm://compare/cloudflare`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://partners`, `chronovm://pricing`
+- **Interactive prompts (7):** `launch_coding_swarm`, `launch_browser_research_swarm`, `run_deep_research_or_n8n_swarm`, `estimate_swarm_pro_roi`, `audit_open_proof_security`, `migrate_from_e2b_or_daytona`, `design_spend_capped_swarm`
+- **Live resources (35):** `chronovm://docs/agent-swarms`, `chronovm://docs/claude-code-swarms`, `chronovm://docs/temporal-swarms`, `chronovm://docs/cursor-windsurf-swarms`, `chronovm://docs/rl-eval-swarms`, `chronovm://docs/migrate`, `chronovm://docs/github-actions-swarms`, `chronovm://docs/pydantic-ai-crewai-swarms`, `chronovm://docs/vercel-ai`, `chronovm://docs/n8n`, `chronovm://docs/claude-agent-sdk`, `chronovm://docs/browser-use`, `chronovm://docs/openhands`, `chronovm://docs/llamaindex`, `chronovm://docs/trigger-dev`, `chronovm://docs/smolagents`, `chronovm://docs/langchain`, `chronovm://docs/openai-agents`, `chronovm://docs/autogen`, `chronovm://docs/inspect-ai`, `chronovm://docs/crewai`, `chronovm://docs/google-adk`, `chronovm://docs/agno`, `chronovm://docs/pydantic-ai`, `chronovm://docs/strands`, `chronovm://docs/mastra`, `chronovm://compare/kedge-runloop`, `chronovm://compare/browserbase-steel`, `chronovm://compare/bedrock-agentcore`, `chronovm://compare/cloudflare-vercel`, `chronovm://docs/benchmarks`, `chronovm://docs/proofs`, `chronovm://docs/security`, `chronovm://partners`, `chronovm://pricing`
 
 ## Plans & Pricing
 
