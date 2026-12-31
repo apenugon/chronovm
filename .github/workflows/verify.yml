@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Type-check Python SDK & all 19 Python Agent Swarm cookbooks (mypy --strict)
+      - name: Type-check Python SDK & all 20 Python Agent Swarm cookbooks (mypy --strict)
         run: |
           pip install --quiet mypy
           MYPYPATH=sdk/python mypy --strict \
@@ -44,7 +44,8 @@ jobs:
             examples/n8n-dify-swarm/validate_n8n_workflow.py \
             examples/inspect-ai-eval-swarm/eval_swarm.py \
             examples/agno-autogen-swarm/swarm_agno_autogen.py \
-            examples/crewai-google-adk-swarm/swarm_crewai_adk.py
+            examples/crewai-google-adk-swarm/swarm_crewai_adk.py \
+            examples/aws-strands-swarm/swarm_strands.py
 
       - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
         run: |
@@ -67,6 +68,7 @@ jobs:
           python3 examples/inspect-ai-eval-swarm/eval_swarm.py --dry-run > /dev/null
           python3 examples/agno-autogen-swarm/swarm_agno_autogen.py --dry-run --json > /dev/null
           python3 examples/crewai-google-adk-swarm/swarm_crewai_adk.py --dry-run > /dev/null
+          python3 examples/aws-strands-swarm/swarm_strands.py --dry-run > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
           node --check examples/trigger-dev-inngest-swarm/swarm_workflow.mjs
