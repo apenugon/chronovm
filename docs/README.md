@@ -37,4 +37,4 @@ See **[docs/integrations/README.md](./integrations/README.md)** for drop-in guid
 
 ## Head-to-Head Comparisons
 
-[vs E2B](./compare-e2b.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md) · [vs Cubicle, Boat & Solari](./compare-cubicle-boat.md) · [vs Cloudflare & Vercel](./compare-cloudflare-vercel.md) · [vs Docker & Firecracker](./compare-docker-firecracker.md)
+[vs E2B](./compare-e2b.md) · [vs Kedge & Runloop](./compare-kedge-runloop.md) · [vs Daytona](./compare-daytona.md) · [vs Modal](./compare-modal.md) · [vs Agent37](./compare-agent37.md) · [vs Fly.io Sprites](./compare-fly-sprites.md) · [vs Freestyle & Blaxel](./compare-freestyle.md) · [vs Cubicle, Boat & Solari](./compare-cubicle-boat.md) · [vs Cloudflare & Vercel](./compare-cloudflare-vercel.md) · [vs Docker & Firecracker](./compare-docker-firecracker.md)
