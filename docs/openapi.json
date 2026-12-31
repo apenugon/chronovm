@@ -365,6 +365,16 @@
                 "summary": "Fork/boot a Linux 6.12 KVM sandbox (1-8 SMP vCPUs, 256 MiB-16 GiB RAM, smp-4vcpu 2.75 ms live fork, Alpine or Debian 12 glibc, custom OCI templates)"
             }
         },
+        "/edge/v1/sandboxes/{vm_id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "summary": "Stop & destroy calling tenant's sandbox (REST alias for POST /stop)"
+            }
+        },
         "/edge/v1/sandboxes/{vm_id}/checkpoint": {
             "post": {
                 "security": [
