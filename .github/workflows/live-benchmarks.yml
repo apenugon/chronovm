@@ -118,8 +118,14 @@ jobs:
           assert sk_idx["skills"][0]["digest"] == "sha256:" + hashlib.sha256(sk_md).hexdigest()
           oa = json.loads(get_bytes("https://chronovm.com/openapi.json"))
           assert len(oa.get("paths", {})) >= 76
+          with urllib.request.urlopen(urllib.request.Request("https://chronovm.com/.well-known/ard.json", headers={"User-Agent": ua}), timeout=20) as r:
+              assert r.status == 200 and "application/ard+json" in (r.headers.get("Content-Type") or "")
+              ard = json.loads(r.read())
+              assert ard.get("specVersion") == "1.0" and len(ard.get("entries", [])) >= 4
+          with urllib.request.urlopen(urllib.request.Request("https://chronovm.com/", headers={"User-Agent": ua}, method="HEAD"), timeout=20) as r:
+              assert 'rel="ard"' in (r.headers.get("Link") or "")
 
-          summary = f"LIVE_PROTOCOLS_VERIFIED: MCP {srv_ver} (2025-06-18 CORS+DELETE, {len(tools)}t/{len(prompts)}p/{len(resources)}r/{len(templates)}rt), A2A v1.0 ({len(card['supportedInterfaces'])} interfaces), Agent Skills RFC v0.2.0 (SHA-256 PASS), OpenAPI 3.1 ({len(oa['paths'])} paths)"
+          summary = f"LIVE_PROTOCOLS_VERIFIED: MCP {srv_ver} (2025-06-18 CORS+DELETE, {len(tools)}t/{len(prompts)}p/{len(resources)}r/{len(templates)}rt), A2A v1.0 ({len(card['supportedInterfaces'])} interfaces), Agent Skills RFC v0.2.0 (SHA-256 PASS), ARD 1.0 ({len(ard['entries'])} entries + IETF Link), OpenAPI 3.1 ({len(oa['paths'])} paths)"
           print(summary)
           with open("/tmp/protocol_summary.txt", "w") as f:
               f.write(summary + "\n")
