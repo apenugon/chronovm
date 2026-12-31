@@ -6,14 +6,15 @@ Reproduce ChronoVM's Agent Swarm benchmarks directly from your own terminal agai
 
 ### 1. Independent 60-Second Public Live Verification CLI (`verify_live_public.py` — zero dependencies)
 
-Run this from any external laptop or CI runner against live public `https://chronovm.com` to independently verify Single TTI, `10×` Concurrent Burst TTI, `32`-vCPU elastic burst (`nproc=32`), durable `/workspace` SQLite `fsync` commits, and **6/6 Conformance + Live Merkle CoW Checkpoint & Fork** (exit codes, workspace inheritance, and branch isolation) — and print a copy-pasteable Markdown verification report:
+Run this from any external laptop or CI runner against live public `https://chronovm.com` to independently verify Single TTI, `10×` Concurrent Burst TTI, `32`-vCPU elastic burst (`nproc=32`), durable `/workspace` SQLite `fsync` commits, and **7/7 Conformance + Live Merkle CoW Checkpoint & Fork + REST CRUD** (exit codes, workspace inheritance, branch isolation, PostgreSQL 16 FORCE-RLS `GET /sandboxes/{id}`, and REST `DELETE /sandboxes/{id}`) — and print a copy-pasteable Markdown verification report:
 
-> **Latest Verified Microsoft GitHub-Hosted `ubuntu-latest` Public Run ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):**
-> - **Single Sandbox TTI (`5/5 PASS`):** `19.04 ms` median (`17.35–19.99 ms`, incl. public internet RTT)
-> - **`10×` Concurrent Burst TTI (`10/10 PASS`):** `51.69 ms` median (`189.67 ms` total wall)
-> - **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** checkpoint `12.47 ms` · fork `16.07 ms` (branch isolation verified)
-> - **32-vCPU Elastic SMP Burst:** `nproc=32` in `60.53 ms` (`PASS`)
-> - **Durable `/workspace` SQLite `fsync` (`200` commits):** `1.50 ms` (`133,333` commits/s)
+> **Latest Verified Microsoft GitHub-Hosted `ubuntu-latest` Public Runs ([Dec 31 Latency Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) · [7/7 Conformance Run #52884394109](https://github.com/apenugon/chronovm/actions/runs/52884394109)):**
+> - **Single Sandbox TTI (`5/5 PASS`):** `13.44 ms` median (`12.50–21.69 ms`, incl. public internet RTT)
+> - **`10×` Concurrent Burst TTI (`10/10 PASS`):** `30.41 ms` median (`145.29 ms` total wall)
+> - **Live Merkle CoW Checkpoint + Fork + Conformance (`7/7 PASS`):** checkpoint `7.77 ms` · fork `12.64 ms` (branch isolation + FORCE-RLS `GET` & REST `DELETE` verified)
+> - **32-vCPU Elastic SMP Burst:** `nproc=32` in `45.02 ms` (`PASS`)
+> - **Durable `/workspace` SQLite `fsync` (`200` commits):** `1.46–1.50 ms` (`133,333–136,986` commits/s)
+> - **Live Streamable HTTP MCP Wire (`/mcp`):** `15` tools, `6` prompts, `30` resources (`PASS`)
 
 ```bash
 # Zero-signup smoke check against live /edge/playground/run:
