@@ -59,9 +59,32 @@ with ChronoVMDSPyInterpreter(template="base") as base:
 
 ---
 
-## Option 2: LlamaIndex `BasicMCPClient` + `McpToolSpec` (Zero-Install Remote HTTP)
+## Option 2: Drop-In LlamaIndex `BaseToolSpec` (`pip install llama-index-tools-chronovm`)
 
-Connect LlamaIndex directly to ChronoVM's hosted Streamable HTTP MCP server (`https://chronovm.com/mcp` — **15 annotated tools, 7 prompts, 38 live resources**):
+Install the published out-of-tree PyPI package ([`pypi.org/project/llama-index-tools-chronovm`](https://pypi.org/project/llama-index-tools-chronovm/), `mypy --strict`, live E2E verified in `240.3 ms` against `https://chronovm.com`):
+
+```bash
+pip install llama-index-tools-chronovm
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 key: https://chronovm.com/edge/auth/github/start?utm_source=docs_llamaindex (or zero-browser POST /edge/v1/agent/trial)
+```
+
+```python
+from llama_index.core.agent.workflow import FunctionAgent
+from llama_index_tools_chronovm import ChronoVMToolSpec
+
+tool_spec = ChronoVMToolSpec()  # exposes create_sandbox, exec_command, scale_sandbox, sleep_sandbox, wake_sandbox, delete_sandbox
+agent = FunctionAgent(
+    tools=tool_spec.to_tool_list(),
+    llm=llm,
+    system_prompt="Execute untrusted code and parallel tasks inside ChronoVM KVM microVMs.",
+)
+```
+
+---
+
+## Option 3: LlamaIndex `BasicMCPClient` + `McpToolSpec` (Zero-Install Remote HTTP)
+
+Connect LlamaIndex directly to ChronoVM's hosted Streamable HTTP MCP server (`https://chronovm.com/mcp` — **16 annotated tools incl. `mint_agent_trial_key`, 7 prompts, 39 live resources**):
 
 ```python
 from __future__ import annotations
