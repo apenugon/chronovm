@@ -1,5 +1,5 @@
 /**
- * @chronovm/sdk — TypeScript / Node 22 SDK for ChronoVM.
+ * chronovm — TypeScript / Node 22 SDK for ChronoVM.
  *
  * Zero-dependency ESM: native `fetch` only (Node >= 22). Publish-ready.
  *
@@ -815,8 +815,14 @@ export declare class Edge {
     wake(vmId: string): Promise<WakeResult>;
     /** GET /edge/app/&lt;port&gt;-&lt;vmId&gt;/&lt;subpath&gt; — derivable URL with ~2ms auto-wake. */
     appUrl(vmId: string, port: number, subpath?: string): Promise<AppUrlResult>;
+    /** GET /edge/v1/sandboxes/&lt;id&gt; — inspect status &amp; metadata (FORCE RLS). */
+    getSandbox(vmId: string): Promise<Json>;
     /** POST /edge/v1/sandboxes/&lt;id&gt;/stop */
     stop(vmId: string): Promise<Json>;
+    /** DELETE /edge/v1/sandboxes/&lt;id&gt; — stop &amp; destroy a sandbox. */
+    deleteSandbox(vmId: string): Promise<Json>;
+    /** POST /edge/v1/promo/redeem — redeem a Founding Swarm Partner or launch promo code. */
+    redeemPromo(code: string): Promise<Json>;
     /** GET /edge/v1/wasm/modules */
     wasmModules(): Promise<WasmModulesResult>;
     /** POST /edge/v1/wasm/run */
@@ -870,7 +876,7 @@ export declare class Edge {
  * Top-level ChronoVM client.
  *
  * ```ts
- * import { ChronoVMClient } from '@chronovm/sdk';
+ * import { ChronoVMClient } from 'chronovm';
  *
  * const client = new ChronoVMClient();
  * const sandbox = await client.sandboxes.create({ template: 'coding-agent' });

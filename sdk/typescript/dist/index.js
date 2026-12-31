@@ -1,5 +1,5 @@
 /**
- * @chronovm/sdk — TypeScript / Node 22 SDK for ChronoVM.
+ * chronovm — TypeScript / Node 22 SDK for ChronoVM.
  *
  * Zero-dependency ESM: native `fetch` only (Node >= 22). Publish-ready.
  *
@@ -78,7 +78,7 @@ export class Http {
         });
     }
     async request(method, url, body) {
-        const hdrs = { Accept: 'application/json', 'User-Agent': 'chronovm-ts/0.4.2', ...this.headers };
+        const hdrs = { Accept: 'application/json', 'User-Agent': 'chronovm-ts/0.4.3', ...this.headers };
         if (this.apiKey !== undefined)
             hdrs['Authorization'] = `Bearer ${this.apiKey}`;
         let payload;
@@ -800,9 +800,25 @@ export class Edge {
             body: d['body'] ?? d,
         };
     }
+    /** GET /edge/v1/sandboxes/&lt;id&gt; — inspect status &amp; metadata (FORCE RLS). */
+    async getSandbox(vmId) {
+        return (await this.http.request('GET', `${this.http.baseUrl}/edge/v1/sandboxes/${encodeURIComponent(vmId)}`)).data;
+    }
     /** POST /edge/v1/sandboxes/&lt;id&gt;/stop */
     async stop(vmId) {
-        return (await this.http.request('POST', `${this.http.baseUrl}/edge/v1/sandboxes/${vmId}/stop`, {})).data;
+        return (await this.http.request('POST', `${this.http.baseUrl}/edge/v1/sandboxes/${encodeURIComponent(vmId)}/stop`, {})).data;
+    }
+    /** DELETE /edge/v1/sandboxes/&lt;id&gt; — stop &amp; destroy a sandbox. */
+    async deleteSandbox(vmId) {
+        return (await this.http.request('DELETE', `${this.http.baseUrl}/edge/v1/sandboxes/${encodeURIComponent(vmId)}`)).data;
+    }
+    /** POST /edge/v1/promo/redeem — redeem a Founding Swarm Partner or launch promo code. */
+    async redeemPromo(code) {
+        const cleaned = code.trim();
+        const url = `${this.http.baseUrl}/edge/v1/promo/redeem`;
+        if (!cleaned)
+            throw new ChronoVMError('redeemPromo called with empty code', 400, url, null);
+        return (await this.http.request('POST', url, { code: cleaned })).data;
     }
     // -- Track C: Tier 0 ChronoWasm -------------------------------------------
     /** GET /edge/v1/wasm/modules */
@@ -1059,7 +1075,7 @@ export class Edge {
  * Top-level ChronoVM client.
  *
  * ```ts
- * import { ChronoVMClient } from '@chronovm/sdk';
+ * import { ChronoVMClient } from 'chronovm';
  *
  * const client = new ChronoVMClient();
  * const sandbox = await client.sandboxes.create({ template: 'coding-agent' });
@@ -1082,10 +1098,11 @@ export class ChronoVMClient {
         this.simulations = new Simulations(this.http);
         this.rl = new RLRollout(this.http);
         this.gpu = new GpuBridge(this.http);
-        // The Edge gateway (:8825) lives on a different port than the control plane
-        // (:8820) unless the caller explicitly targets the Edge gateway with `baseUrl`.
-        const isEdge = this.http.baseUrl.includes(':8825') || this.http.baseUrl.includes('/edge');
-        const edgeBase = options.edgeBaseUrl ?? (isEdge ? this.http.baseUrl : 'http://127.0.0.1:8825');
+        // The local Edge gateway (:8825) lives on a separate port only when targeting the
+        // local control plane (:8820); for cloud HTTPS URLs (e.g. https://chronovm.com),
+        // the edge routes live directly on `baseUrl`.
+        const isLocalControlPlane = this.http.baseUrl.includes(':8820');
+        const edgeBase = options.edgeBaseUrl ?? (isLocalControlPlane ? 'http://127.0.0.1:8825' : this.http.baseUrl);
         this.edge = new Edge(this.http.withOverrides({
             baseUrl: edgeBase,
             ...(options.edgeApiKey !== undefined ? { apiKey: options.edgeApiKey } : {}),
