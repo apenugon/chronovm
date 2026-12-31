@@ -1,7 +1,7 @@
 {
   "name": "chronovm-mcp",
-  "version": "0.4.11",
-  "description": "ChronoVM MCP Server (v0.4.10) — bare-metal AMD Zen 5 Linux 6.12 KVM microVMs, 16 tools incl. zero-browser mint_agent_trial_key ($0.25 trial), 50 ms 3-way swarm merge, live 32-vCPU SMP scaling & $0/hr HITL freeze.",
+  "version": "0.4.12",
+  "description": "ChronoVM MCP Server (v0.4.10) \u2014 bare-metal AMD Zen 5 Linux 6.12 KVM microVMs, 16 tools incl. zero-browser mint_agent_trial_key ($0.25 trial), 50 ms 3-way swarm merge, live 32-vCPU SMP scaling & $0/hr HITL freeze.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -42,5 +42,6 @@
     "LICENSE",
     "SECURITY.md",
     "server.json"
-  ]
+  ],
+  "mcpName": "io.github.apenugon/chronovm"
 }
