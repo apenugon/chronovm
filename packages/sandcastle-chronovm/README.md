@@ -40,6 +40,7 @@ Built directly on `createIsolatedSandboxProvider()` from `@ai-hero/sandcastle`:
 
 ## Links
 
+- Sandcastle Integration Guide: https://chronovm.com/docs/sandcastle
 - ChronoVM Docs & Benchmarks: https://chronovm.com/docs/benchmarks
 - ChronoVM Public Repo: https://github.com/apenugon/chronovm
 - Free Starter ($5 credit): https://chronovm.com/edge/auth/github/start?utm_source=sandcastle
