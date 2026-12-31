@@ -1,0 +1,58 @@
+# ChronoVM Agent Swarm Cookbooks (15 CI-Verified Examples)
+
+Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict`) and dry-run verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
+
+> **Public Third-Party Proof ([Microsoft GitHub-Hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI (`5/5 PASS`) · `51.69 ms` `10×` Concurrent Burst (`10/10 PASS`) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `32-vCPU` SMP in `60.53 ms`.
+
+## 10-Second Setup
+
+```bash
+# Python SDK (v0.4.3 on PyPI — zero external dependencies)
+pip install chronovm
+
+# TypeScript / Node 22+ SDK (v0.4.3 zero-dep ESM tarball)
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz
+
+# Hosted Streamable HTTP MCP (15 tools · 6 swarm prompts · 30 live resources)
+claude mcp add --transport http chronovm https://chronovm.com/mcp
+```
+
+- **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+- **Founding Swarm Partners (`$500` free Pro credits for builders & researchers):** [chronovm.com/partners](https://chronovm.com/partners)
+
+---
+
+## Browser, Web Research & Evaluation Swarms
+
+| # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
+|---|---|---|---|---|
+| **11** | [`browser-use-swarm/`](./browser-use-swarm/) | Browser-Use / Playwright / Stagehand | `16.1 ms` isolated KVM browser fan-out, zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps | `PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run` |
+| **12** | [`huggingface-smolagents-swarm/`](./huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`CodeAgent`) | Hardware KVM isolation replacing local `exec()`, `12.5 ms` dataset checkpoints, per-agent spend caps | `PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run` |
+| **15** | [`llamaindex-dspy-swarm/`](./llamaindex-dspy-swarm/) | LlamaIndex & DSPy | Parallel RAG eval & prompt-optimization branches, `12.5 ms` corpus checkpoint → `16.1 ms` forks, `50 ms` 3-way prompt merge | `PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run` |
+| **8** | [`rlvr-swe-bench-swarm/`](./rlvr-swe-bench-swarm/) | RLVR / GRPO & SWE-bench | Best-of-N 4-vCPU SMP rollouts, verifiable DPO preference pairs, live `scale()`, `$0/hr` sleep | `PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run` |
+
+## Durable Background Workflows & CI Swarms
+
+| # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
+|---|---|---|---|---|
+| **13** | [`trigger-dev-inngest-swarm/`](./trigger-dev-inngest-swarm/) | Trigger.dev & Inngest (Node 22+ ESM) | Idempotent `exec` keys across workflow retries, `16.1 ms` step forks, `$0/hr` sleep on `wait.forToken()` | `node examples/trigger-dev-inngest-swarm/swarm_workflow.mjs --dry-run` |
+| **5** | [`temporal-durable-swarm/`](./temporal-durable-swarm/) | Temporal (`TemporalIdempotentActivity`) | Crash-safe durable workflows, Idempotent Action Outbox dedupe, `$0/hr` HITL freeze | `PYTHONPATH=sdk/python python3 examples/temporal-durable-swarm/swarm_temporal.py --dry-run` |
+| **10** | [`github-actions-pr-swarm/`](./github-actions-pr-swarm/) | GitHub Actions PR CI | Parallel 4-vCPU fork-PR tests/lint/security swarm, `50 ms` 3-way merge, signed receipts | `PYTHONPATH=sdk/python python3 examples/github-actions-pr-swarm/pr_swarm.py --dry-run` |
+
+## Multi-Agent Frameworks & Autonomous Coding Swarms
+
+| # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
+|---|---|---|---|---|
+| **1** | [`claude-code-agent-swarm/`](./claude-code-agent-swarm/) | Claude Agent SDK (`ClaudeAgentToolkit`) | Spend-capped worker proxy tokens (`cvm_wrk_*`), live `scale()`, `50 ms` 3-way merge, `$0/hr` HITL | `PYTHONPATH=sdk/python python3 examples/claude-code-agent-swarm/swarm_claude.py --dry-run` |
+| **2** | [`openai-agents-swarm/`](./openai-agents-swarm/) | OpenAI Agents SDK (`OpenAIAgentsToolkit`) | Idempotent `chronovm_exec`, Tier-0 Wasm dispatch, live `scale()`, `50 ms` 3-way merge | `PYTHONPATH=sdk/python python3 examples/openai-agents-swarm/swarm_openai.py --dry-run` |
+| **3** | [`langgraph-merkle-swarm/`](./langgraph-merkle-swarm/) | LangGraph (`LangGraphSandboxNode`) | Merkle-root state tokens in graph state, `16.1 ms` branch forks, `50 ms` 3-way merge | `PYTHONPATH=sdk/python python3 examples/langgraph-merkle-swarm/swarm_langgraph.py --dry-run` |
+| **4** | [`vercel-ai-swarm/`](./vercel-ai-swarm/) | TypeScript / Vercel AI SDK (`createVercelAiTools`) | Zero-dep Node 22+ ESM swarm tools, Tier-0 Wasm, live `scale()`, `50 ms` merge | `node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run` |
+| **9** | [`pydantic-ai-swarm/`](./pydantic-ai-swarm/) | PydanticAI & CrewAI | Hard HTTP 402 per-worker spend caps (`cvm_wrk_*`), Tier-0 Wasm pre-flight, `$0/hr` ChronoGate | `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run` |
+| **14** | [`openhands-swe-swarm/`](./openhands-swe-swarm/) | OpenHands & SWE-Agent | Competing candidate patch solvers from `12.5 ms` repo checkpoint, 32-vCPU test bursts, `50 ms` merge | `PYTHONPATH=sdk/python python3 examples/openhands-swe-swarm/swarm_openhands.py --dry-run` |
+| **6** | [`agent-swarm-3way-merge/`](./agent-swarm-3way-merge/) | Core SDK (`ChronoVMClient`) | End-to-end 3-way parallel workspace merge without `git merge` conflict loops | `PYTHONPATH=sdk/python python3 examples/agent-swarm-3way-merge/swarm_merge.py --dry-run` |
+
+## Reproducible Live Benchmarks
+
+| # | Cookbook | Stack | What It Verifies | Quick Dry Run |
+|---|---|---|---|---|
+| **7** | [`benchmark-swarm/`](./benchmark-swarm/) | Zero-Dep Public Verifier (`verify_live_public.py`) | Exact script powering GitHub-hosted Run `#52823652667`: live Single TTI, `10×` Burst, Merkle CoW Checkpoint + Fork, 32-vCPU SMP & `6/6` Conformance | `python3 examples/benchmark-swarm/verify_live_public.py --dry-run` |
