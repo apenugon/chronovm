@@ -101,11 +101,18 @@ agy plugin enable chronovm-swarm
 
 Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`). Exposes **15 annotated tools**, **7 Agent Swarm prompts**, and **36 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
+### Protocol-First Agent Discovery (5 Open Standards Verified Live in CI — [Run #52940527969](https://github.com/apenugon/chronovm/actions/runs/52940527969))
+- **MCP `v0.4.5` (`2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.5`
+- **ARD 1.0 + IETF DAWN (`application/ard+json` + `Link:` header):** [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) · **Grade `A` LIVE `#1`** on [WellKnown Open ARD Registry](https://wellknownhq.com/registry?q=chronovm) & Neuronto Federated Search
+- **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org` & `a2apages.com`
+- **Agent Skills Discovery RFC v0.2.0 (SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json)
+- **OpenAPI 3.1 (`76` paths) & `/apis.json` (`v0.19`):** [`/openapi.json`](https://chronovm.com/openapi.json) · [`/apis.json`](https://chronovm.com/apis.json)
+
 ---
 
-## Quickstart SDKs (v0.4.4)
+## Quickstart SDKs (v0.4.5)
 
-### Python (`chronovm` — Live on PyPI · Claude Agent SDK, OpenAI Agents SDK, Browser-Use, LangGraph, Temporal)
+### Python (`chronovm` v0.4.5 — Live on PyPI · PEP 561 Typed · Claude Agent SDK, OpenAI Agents SDK, Inspect AI, Browser-Use, LangGraph, Temporal)
 ```bash
 pip install chronovm
 ```
@@ -121,7 +128,7 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` v0.4.4 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
+### TypeScript (`chronovm` v0.4.5 — Vercel AI SDK, OpenAI Agents SDK, Claude Agent SDK, Mastra `WorkspaceSandbox`)
 ```bash
 npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
 ```
@@ -138,7 +145,7 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 
 ---
 
-## Runnable Agent Swarm Cookbooks (`mypy --strict`, zero-dep `--dry-run` or live)
+## Runnable Agent Swarm Cookbooks (`19` CI-Verified — `mypy --strict`, zero-dep `--dry-run` or live)
 
 | Cookbook | Framework | Superpowers Demonstrated |
 |---|---|---|
@@ -153,8 +160,10 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 | [`examples/pydantic-ai-swarm/`](./examples/pydantic-ai-swarm/) | PydanticAI & CrewAI (`swarm_pydantic_ai.py`) | Spend-capped worker proxy tokens (`cvm_wrk_*`), Tier-0 Wasm pre-flight, 2.75 ms SMP 3-way merge, `$0/hr` ChronoGate HITL |
 | [`examples/github-actions-pr-swarm/`](./examples/github-actions-pr-swarm/) | GitHub Actions PR CI (`pr_swarm.py` + `.yml`) | Parallel 4-vCPU fork-PR tests/lint/security/fix swarm, 50 ms 3-way merge, `$GITHUB_STEP_SUMMARY` signed receipt & CI ROI |
 | [`examples/browser-use-swarm/`](./examples/browser-use-swarm/) | Browser-Use / Playwright / Web Research (`swarm_browser_use.py`) | Isolated KVM browser/research fan-out (`11.45 ms` CoW fork), zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps & ROI |
-| [`examples/deep-research-swarm/`](./examples/deep-research-swarm/) | Deep-Research & Evidence Synthesis (`swarm_deep_research.py`) | 4-track parallel research fan-out in isolated Zen 5 KVM microVMs (`12.81 ms` TTI), durable SQLite (`136,986` commits/s), `$0/hr` synthesis pause |
+| [`examples/deep-research-swarm/`](./examples/deep-research-swarm/) | Deep-Research & Evidence Synthesis (`swarm_deep_research.py`) | 4-track parallel research fan-out in isolated Zen 5 KVM microVMs (`12.47 ms` TTI), durable SQLite (`162,601` commits/s), `$0/hr` synthesis pause |
 | [`examples/n8n-dify-swarm/`](./examples/n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI (`chronovm_parallel_swarm.n8n.json`) | 1-click importable n8n parallel microVM workflow + Dify `openapi.json` (`76` paths), `$0/hr` HITL freeze & MCP Client Tool setup |
+| [`examples/inspect-ai-eval-swarm/`](./examples/inspect-ai-eval-swarm/) | Inspect AI (`eval_swarm.py` — zero-dep stdlib, live 4/4 verified) | Parallel `SandboxEnvironment` eval swarm (`sample_init`/`exec`/`read_file`/`write_file`/`checkpoint`/`fork`/`sample_cleanup`), SHA-256 receipts, `$0/hr` idle |
+| [`examples/mastra-workspace-swarm/`](./examples/mastra-workspace-swarm/) | Mastra `WorkspaceSandbox` (`swarm_mastra.mjs` — Node 22+ ESM, live 3/3 verified) | Parallel 3-branch Mastra workspace fan-out (`7.44 ms` checkpoint + `11.45 ms` CoW forks, `$0/hr` idle freeze) |
 | [`examples/huggingface-smolagents-swarm/`](./examples/huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`swarm_smolagents.py`) | Hardware KVM-isolated `CodeAgent` data/eval fan-out (`7.44 ms` dataset checkpoint + `11.45 ms` CoW fork), per-agent LLM spend caps & ROI |
 | [`examples/trigger-dev-inngest-swarm/`](./examples/trigger-dev-inngest-swarm/) | Trigger.dev & Inngest (`swarm_workflow.mjs`) | Zero-dep Node 22+ ESM durable workflow swarm: idempotent `exec` across retries, `11.45 ms` CoW fork, `$0/hr` sleep on `wait.forToken()` & ROI |
 | [`examples/openhands-swe-swarm/`](./examples/openhands-swe-swarm/) | OpenHands & SWE-Agent (`swarm_openhands.py`) | Parallel candidate solver fan-out (`7.44 ms` repo checkpoint → `11.45 ms` CoW fork), 32-vCPU test burst, 50 ms 3-way merge, per-solver spend caps & ROI |
