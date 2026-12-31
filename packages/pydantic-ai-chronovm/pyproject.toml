@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-chronovm"
+version = "0.1.0"
+description = "ChronoVM bare-metal Linux 6.12 KVM microVM FunctionToolset for Pydantic AI agents & swarms"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<4.0"
+authors = [{ name = "ChronoVM Contributors", email = "akul@medexfinance.com" }]
+keywords = [
+    "pydantic-ai",
+    "pydantic",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "toolset",
+    "ai-agents",
+    "agent-swarms",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic-ai-slim>=1.0.0",
+    "chronovm>=0.4.10",
+]
+
+[project.urls]
+Homepage = "https://chronovm.com/docs/pydantic-ai"
+Repository = "https://github.com/apenugon/chronovm"
+Documentation = "https://chronovm.com/docs/pydantic-ai"
+Issues = "https://github.com/apenugon/chronovm/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pydantic_ai_chronovm"]
