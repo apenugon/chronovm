@@ -1,8 +1,8 @@
-# ChronoVM Framework Integration Guides (16 Ecosystems)
+# ChronoVM Framework Integration Guides (17 Ecosystems)
 
 Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.4`), **`npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
 
-> **Public Third-Party Proof ([Dec 31 Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) · [7/7 + MCP 2025-06-18 Run #52889476876](https://github.com/apenugon/chronovm/actions/runs/52889476876)):** `13.44 ms` Single TTI · `30.41 ms` `10×` Burst · `7.77 ms` Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork · `32-vCPU` SMP in `45.02 ms` · `7/7` Conformance & REST CRUD PASS.
+> **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.81 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `35.81 ms` `10×` Burst (`144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `32-vCPU` SMP in `42.48 ms` · `7/7` Conformance & REST CRUD PASS · `33` live MCP resources.
 
 | Framework | Guide | Live Web Route | Runnable Cookbook |
 |---|---|---|---|
@@ -16,7 +16,8 @@ Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM mic
 | **OpenAI Agents SDK** | [openai-agents.md](./openai-agents.md) | [/docs/openai-agents](https://chronovm.com/docs/openai-agents) | [Cookbook #2](../../examples/openai-agents-swarm/) |
 | **Pydantic AI** | [pydantic-ai.md](./pydantic-ai.md) | [/docs/pydantic-ai](https://chronovm.com/docs/pydantic-ai) | [Cookbook #9](../../examples/pydantic-ai-swarm/) |
 | **CrewAI** | [crewai.md](./crewai.md) | [/docs/crewai](https://chronovm.com/docs/crewai) | [Cookbook #9](../../examples/pydantic-ai-swarm/) |
-| **Mastra & Vercel AI SDK (TypeScript)** | [mastra.md](./mastra.md) | [/docs/mastra](https://chronovm.com/docs/mastra) | [Cookbook #4](../../examples/vercel-ai-swarm/) |
+| **Vercel AI SDK & Next.js (TypeScript)** | [vercel-ai.md](./vercel-ai.md) | [/docs/vercel-ai](https://chronovm.com/docs/vercel-ai) | [Cookbook #4](../../examples/vercel-ai-swarm/) |
+| **Mastra (TypeScript)** | [mastra.md](./mastra.md) | [/docs/mastra](https://chronovm.com/docs/mastra) | [Cookbook #4](../../examples/vercel-ai-swarm/) |
 | **Inspect AI & Harbor (Evals)** | [inspect-ai.md](./inspect-ai.md) | [/docs/inspect-ai](https://chronovm.com/docs/inspect-ai) | [Cookbook #8](../../examples/rlvr-swe-bench-swarm/) |
 | **AutoGen (AG2)** | [autogen.md](./autogen.md) | [/docs/autogen](https://chronovm.com/docs/autogen) | [Cookbook #6](../../examples/agent-swarm-3way-merge/) |
 | **Google ADK** | [google-adk.md](./google-adk.md) | [/docs/google-adk](https://chronovm.com/docs/google-adk) | [MCP Quickstart](../mcp.md) |
