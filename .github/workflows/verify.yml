@@ -61,6 +61,7 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run --json > /dev/null
           python3 examples/n8n-dify-swarm/validate_n8n_workflow.py --dry-run --json > /dev/null
+          python3 examples/inspect-ai-eval-swarm/eval_swarm.py --dry-run > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
           node --check examples/trigger-dev-inngest-swarm/swarm_workflow.mjs
