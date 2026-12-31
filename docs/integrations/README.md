@@ -1,0 +1,27 @@
+# ChronoVM Framework Integration Guides (16 Ecosystems)
+
+Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.3`), **`npm install https://github.com/apenugon/chronovm/releases/download/v0.4.3/chronovm-0.4.3.tgz`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
+
+> **Public Third-Party Proof ([Microsoft GitHub-Hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI · `51.69 ms` `10×` Burst · `12.47 ms` Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork · `32-vCPU` SMP in `60.53 ms` · `6/6` Conformance PASS.
+
+| Framework | Guide | Live Web Route | Runnable Cookbook |
+|---|---|---|---|
+| **Browser-Use, Playwright & Stagehand** | [browser-use.md](./browser-use.md) | [/docs/browser-use](https://chronovm.com/docs/browser-use) | [Cookbook #11](../../examples/browser-use-swarm/) |
+| **Claude Agent SDK & OpenAI Codex** | [claude-agent-sdk.md](./claude-agent-sdk.md) | [/docs/claude-agent-sdk](https://chronovm.com/docs/claude-agent-sdk) | [Cookbook #1](../../examples/claude-code-agent-swarm/) |
+| **HuggingFace `smolagents`** | [smolagents.md](./smolagents.md) | [/docs/smolagents](https://chronovm.com/docs/smolagents) | [Cookbook #12](../../examples/huggingface-smolagents-swarm/) |
+| **OpenHands & SWE-Agent** | [openhands.md](./openhands.md) | [/docs/openhands](https://chronovm.com/docs/openhands) | [Cookbook #14](../../examples/openhands-swe-swarm/) |
+| **LlamaIndex & DSPy** | [llamaindex.md](./llamaindex.md) | [/docs/llamaindex](https://chronovm.com/docs/llamaindex) | [Cookbook #15](../../examples/llamaindex-dspy-swarm/) |
+| **Trigger.dev & Inngest (TypeScript)** | [trigger-dev.md](./trigger-dev.md) | [/docs/trigger-dev](https://chronovm.com/docs/trigger-dev) | [Cookbook #13](../../examples/trigger-dev-inngest-swarm/) |
+| **LangChain & LangGraph** | [langchain.md](./langchain.md) | [/docs/langchain](https://chronovm.com/docs/langchain) | [Cookbook #3](../../examples/langgraph-merkle-swarm/) |
+| **OpenAI Agents SDK** | [openai-agents.md](./openai-agents.md) | [/docs/openai-agents](https://chronovm.com/docs/openai-agents) | [Cookbook #2](../../examples/openai-agents-swarm/) |
+| **Pydantic AI** | [pydantic-ai.md](./pydantic-ai.md) | [/docs/pydantic-ai](https://chronovm.com/docs/pydantic-ai) | [Cookbook #9](../../examples/pydantic-ai-swarm/) |
+| **CrewAI** | [crewai.md](./crewai.md) | [/docs/crewai](https://chronovm.com/docs/crewai) | [Cookbook #9](../../examples/pydantic-ai-swarm/) |
+| **Mastra & Vercel AI SDK (TypeScript)** | [mastra.md](./mastra.md) | [/docs/mastra](https://chronovm.com/docs/mastra) | [Cookbook #4](../../examples/vercel-ai-swarm/) |
+| **Inspect AI & Harbor (Evals)** | [inspect-ai.md](./inspect-ai.md) | [/docs/inspect-ai](https://chronovm.com/docs/inspect-ai) | [Cookbook #8](../../examples/rlvr-swe-bench-swarm/) |
+| **AutoGen (AG2)** | [autogen.md](./autogen.md) | [/docs/autogen](https://chronovm.com/docs/autogen) | [Cookbook #6](../../examples/agent-swarm-3way-merge/) |
+| **Google ADK** | [google-adk.md](./google-adk.md) | [/docs/google-adk](https://chronovm.com/docs/google-adk) | [MCP Quickstart](../mcp.md) |
+| **Agno** | [agno.md](./agno.md) | [/docs/agno](https://chronovm.com/docs/agno) | [MCP Quickstart](../mcp.md) |
+| **AWS Strands Agents** | [strands.md](./strands.md) | [/docs/strands](https://chronovm.com/docs/strands) | [MCP Quickstart](../mcp.md) |
+
+- **Start Free (`$5` credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)
