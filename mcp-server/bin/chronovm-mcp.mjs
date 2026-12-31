@@ -7,9 +7,10 @@
 const CHRONOVM_URL = process.env.CHRONOVM_MCP_URL || "https://chronovm.com/mcp";
 const CHRONOVM_API_KEY = process.env.CHRONOVM_API_KEY;
 
-// Build standard headers (Bearer token optional)
+// Build standard Streamable HTTP MCP 2025-06-18 headers (Bearer token optional)
 const headers = {
   "Content-Type": "application/json",
+  "Accept": "application/json, text/event-stream",
   "User-Agent": "chronovm-mcp/0.4.3",
 };
 
@@ -80,9 +81,12 @@ async function handleMessage(message) {
 
   try {
     if (method === "initialize") {
-      // Initialize is special: we can handle it locally or forward
-      // For simplicity, forward to ChronoVM cloud
+      // Forward to ChronoVM cloud and propagate negotiated MCP-Protocol-Version header
       const forwarded = await forwardRequest(message);
+      const pv = forwarded?.result?.protocolVersion;
+      if (typeof pv === "string" && pv.length > 0) {
+        headers["MCP-Protocol-Version"] = pv;
+      }
       if (!isNotification) {
         sendResponse(forwarded);
       }
