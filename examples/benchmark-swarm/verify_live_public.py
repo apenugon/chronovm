@@ -149,7 +149,7 @@ def _http_json(
         "Content-Type": "application/json",
         "Accept": "application/json",
         "Connection": "keep-alive",
-        "User-Agent": "chronovm-public-verifier/0.4.2",
+        "User-Agent": "chronovm-public-verifier/0.4.3",
     }
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"

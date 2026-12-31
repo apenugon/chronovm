@@ -70,7 +70,7 @@ jobs:
                   headers={
                       "Content-Type": "application/json",
                       "Accept": "application/json, text/event-stream",
-                      "User-Agent": "chronovm-public-verifier/0.4.2",
+                      "User-Agent": "chronovm-public-verifier/0.4.3",
                   },
                   method="POST",
               )

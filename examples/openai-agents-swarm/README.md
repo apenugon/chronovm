@@ -11,7 +11,7 @@ A production-grade, `mypy --strict`-clean cookbook showing how an **OpenAI Agent
 
 ## Install
 
-One-line pip install from PyPI (`v0.4.2`, zero runtime dependencies):
+One-line pip install from PyPI (`v0.4.3`, zero runtime dependencies):
 
 ```bash
 pip install chronovm
