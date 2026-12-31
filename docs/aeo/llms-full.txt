@@ -7,7 +7,7 @@
 ## Start Here (Zero Signup)
 - Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
 - Python SDK: `pip install chronovm` (v0.4.7 on PyPI, stdlib-only, PEP 561 typed, E2B/Modal/Inspect AI adapters, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
-- TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz` (v0.4.7 zero-dep ESM + Vercel AI / Mastra adapters)
+- TypeScript SDK: `npm install chronovm` (v0.4.7 zero-dep ESM + Vercel AI / Mastra adapters)
 - Runnable Cookbooks (`17` CI-verified, incl. importable n8n & Dify JSON, Deep-Research Swarm, Browser-Use, HF smolagents, Trigger.dev/Inngest, OpenHands & LlamaIndex/DSPy): https://github.com/apenugon/chronovm/tree/main/examples
 - Agent Skill (Claude Code / Codex / Cursor / Windsurf): `npx skills add apenugon/chronovm`
 - MCP endpoint (Streamable HTTP, `15` tools / `7` prompts / `38` resources / `2` templates): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json
@@ -739,7 +739,7 @@ base.sleep()
 ### 3.2 TypeScript (`chronovm` v0.4.7 — Node 22+ zero-dep ESM)
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 ```ts
@@ -1154,7 +1154,7 @@ pip install chronovm
 # 99.99 Burst Survival #1, 96.13 FS-IO #1 — https://chronovm.com/docs/benchmarks
 
 # TypeScript / Node 22+ SDK (zero-dependency ESM)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 
 # Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
@@ -3537,7 +3537,7 @@ export const swarmAgent = new Agent({
 Install the zero-dependency TypeScript SDK (`v0.4.7`):
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 Drop `ChronoVMSandbox` directly into Mastra:
@@ -4332,7 +4332,7 @@ Give every **Vercel AI SDK** (`generateText`, `streamText`, `ToolLoopAgent`) or 
 Install ChronoVM `v0.4.7` (Node 22+ zero-dep ESM with built-in `createVercelAiTools`):
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 Mint a free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)**
@@ -4804,7 +4804,7 @@ scores come from the published weekly ComputeSDK public leaderboard as of
 Already using **Vercel AI SDK** (`ai` v4/v5)? You do not need to lock your agent swarm into single-branch sandboxes. ChronoVM ships first-class `createVercelAiTools(cvm)` in [`chronovm`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm):
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 ```ts
@@ -6321,7 +6321,7 @@ Where ChronoVM **wins**:
 pip install chronovm==0.4.7
 
 # TypeScript (Node 22+ zero-dep ESM)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 ```python

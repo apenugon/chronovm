@@ -56,7 +56,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 pip install chronovm
 
 # 3. Zero-dependency TypeScript / Node 22+ ESM SDK (v0.4.7)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 - **Free Starter (`$0/mo` + `$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)

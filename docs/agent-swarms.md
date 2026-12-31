@@ -156,7 +156,7 @@ base.sleep()
 ### 3.2 TypeScript (`chronovm` v0.4.7 — Node 22+ zero-dep ESM)
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 ```ts

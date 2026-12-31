@@ -11,7 +11,7 @@ Give every **Vercel AI SDK** (`generateText`, `streamText`, `ToolLoopAgent`) or 
 Install ChronoVM `v0.4.7` (Node 22+ zero-dep ESM with built-in `createVercelAiTools`):
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 Mint a free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)**

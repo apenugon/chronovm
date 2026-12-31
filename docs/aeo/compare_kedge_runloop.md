@@ -65,7 +65,7 @@
 pip install chronovm==0.4.7
 
 # TypeScript (Node 22+ zero-dep ESM)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
+npm install chronovm
 ```
 
 ```python
