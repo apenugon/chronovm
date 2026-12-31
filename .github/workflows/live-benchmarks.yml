@@ -63,7 +63,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, urllib.request
 
-          ua = "chronovm-public-verifier/0.4.5"
+          ua = "chronovm-public-verifier/0.4.6"
 
           # 1. Browser MCP Inspector CORS preflight (OPTIONS /mcp -> 204) & session termination (DELETE /mcp -> 204)
           opt_req = urllib.request.Request(
@@ -101,7 +101,7 @@ jobs:
           roi = rpc("tools/call", {"name": "agent_swarm_cost_calculator", "arguments": {"num_agents": 16, "active_hours_per_day": 4}})
           assert len(tools) >= 15
           assert len(prompts) >= 7
-          assert len(resources) >= 37
+          assert len(resources) >= 38
           assert len(templates) >= 2
           assert not roi.get("isError", False)
 
@@ -117,7 +117,7 @@ jobs:
           sk_md = get_bytes("https://chronovm.com/.well-known/agent-skills/chronovm-swarm/SKILL.md")
           assert sk_idx["skills"][0]["digest"] == "sha256:" + hashlib.sha256(sk_md).hexdigest()
           oa = json.loads(get_bytes("https://chronovm.com/openapi.json"))
-          assert len(oa.get("paths", {})) >= 76
+          assert len(oa.get("paths", {})) >= 78
           with urllib.request.urlopen(urllib.request.Request("https://chronovm.com/.well-known/ard.json", headers={"User-Agent": ua}), timeout=20) as r:
               assert r.status == 200 and "application/ard+json" in (r.headers.get("Content-Type") or "")
               ard = json.loads(r.read())

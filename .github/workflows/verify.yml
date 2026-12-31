@@ -45,7 +45,12 @@ jobs:
             examples/inspect-ai-eval-swarm/eval_swarm.py \
             examples/agno-autogen-swarm/swarm_agno_autogen.py \
             examples/crewai-google-adk-swarm/swarm_crewai_adk.py \
-            examples/aws-strands-swarm/swarm_strands.py
+            examples/aws-strands-swarm/swarm_strands.py \
+            sdk/python/tests/test_adapters_v046.py
+
+      - name: Run Python SDK v0.4.6 adapter unit tests (OpenAI Agents SDK & Google ADK)
+        run: |
+          PYTHONPATH=sdk/python python3 -m unittest discover -s sdk/python/tests -v
 
       - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
         run: |
@@ -98,7 +103,7 @@ jobs:
           assert len(by_id[2]['result']['tools']) >= 15
           assert all('annotations' in t for t in by_id[2]['result']['tools'])
           assert len(by_id[3]['result']['prompts']) >= 7
-          assert len(by_id[4]['result']['resources']) >= 37
+          assert len(by_id[4]['result']['resources']) >= 38
           print('CI_MCP_OK:', len(by_id[2]['result']['tools']), 'tools,', len(by_id[3]['result']['prompts']), 'prompts,', len(by_id[4]['result']['resources']), 'resources')
           "
 

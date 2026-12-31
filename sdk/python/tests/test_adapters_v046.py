@@ -1,0 +1,172 @@
+"""Offline unit tests for ChronoVM v0.4.6 adapters (OpenAI Agents SDK & Google ADK).
+
+Zero third-party dependencies (stdlib ``unittest`` + ``unittest.mock``), ``mypy --strict`` clean.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import base64
+import io
+import json
+import unittest
+import urllib.error
+from typing import Any
+from unittest.mock import patch
+
+from chronovm.adapters.google_adk import ChronoVMEnvironment
+from chronovm.adapters.openai_agents_sandbox import (
+    ChronoVMSandboxClient,
+    ChronoVMSandboxClientOptions,
+    ChronoVMSandboxSessionState,
+)
+
+
+class _FakeHTTPResponse:
+    def __init__(self, payload: dict[str, Any], status: int = 200) -> None:
+        self._body = json.dumps(payload).encode("utf-8")
+        self.status = status
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self) -> _FakeHTTPResponse:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+
+class TestOpenAIAgentsSandboxAdapter(unittest.TestCase):
+    def test_options_roundtrip_and_unknown_key_rejection(self) -> None:
+        opts = ChronoVMSandboxClientOptions(vcpus=8, memory_mb=4096, working_dir="/workspace")
+        d = opts.to_dict()
+        self.assertEqual(d["vcpus"], 8)
+        self.assertEqual(d["memory_mb"], 4096)
+        restored = ChronoVMSandboxClientOptions.from_dict(d)
+        self.assertEqual(restored, opts)
+        with self.assertRaises(ValueError):
+            ChronoVMSandboxClientOptions.from_dict({"vcpus": 4, "unexpected_key": True})
+
+    def test_state_is_credential_free(self) -> None:
+        state = ChronoVMSandboxSessionState(
+            vm_id="sbx-1234",
+            ckpt_id="ckpt-5678",
+            working_dir="/workspace",
+        )
+        serialized = state.to_json()
+        self.assertNotIn("api_key", serialized)
+        self.assertNotIn("Authorization", serialized)
+        restored = ChronoVMSandboxSessionState.from_json(serialized)
+        self.assertEqual(restored.vm_id, "sbx-1234")
+        self.assertEqual(restored.ckpt_id, "ckpt-5678")
+
+    def test_create_write_read_traversal_guard_and_idempotent_404_delete(self) -> None:
+        calls: list[tuple[str, str]] = []
+        stored_b64 = base64.b64encode(b"hello-chronovm").decode("ascii")
+
+        def fake_urlopen(req: Any, timeout: float = 30.0) -> _FakeHTTPResponse:
+            method = str(req.get_method())
+            url = str(req.full_url)
+            calls.append((method, url))
+            if method == "POST" and url.endswith("/edge/v1/sandboxes"):
+                return _FakeHTTPResponse({"vm_id": "sbx-test1"})
+            if method == "POST" and url.endswith("/edge/v1/sandboxes/sbx-test1/exec"):
+                body = json.loads(req.data.decode("utf-8"))
+                cmd = str(body.get("cmd", ""))
+                if "base64 -d" in cmd:
+                    return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": "", "stderr": ""}})
+                return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": stored_b64, "stderr": ""}})
+            if method == "DELETE" and url.endswith("/edge/v1/sandboxes/sbx-test1"):
+                raise urllib.error.HTTPError(
+                    url=url,
+                    code=404,
+                    msg="Not Found",
+                    hdrs=None,  # type: ignore[arg-type]
+                    fp=io.BytesIO(b'{"error":"not_found"}'),
+                )
+            raise AssertionError(f"Unexpected request: {method} {url}")
+
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            client = ChronoVMSandboxClient(base_url="https://chronovm.com", api_key="cvm_test_key")
+            session = client.create(ChronoVMSandboxClientOptions(vcpus=4, memory_mb=2048))
+            session.write("nested/probe.txt", "hello-chronovm")
+            self.assertEqual(session.read("nested/probe.txt"), "hello-chronovm")
+
+            # Strict path traversal guards (including sibling prefix /workspace_evil)
+            with self.assertRaises(ValueError):
+                session.read("../etc/passwd")
+            with self.assertRaises(ValueError):
+                session.write("/workspace_evil/pwn.txt", "nope")
+            with self.assertRaises(ValueError):
+                session.read("/etc/shadow")
+
+            # Idempotent delete on HTTP 404 must not raise
+            client.delete(session)
+
+        self.assertTrue(any(m == "DELETE" for m, _ in calls))
+
+
+class TestGoogleADKEnvironmentAdapter(unittest.TestCase):
+    def test_async_lifecycle_io_checkpoint_fork_and_traversal_guard(self) -> None:
+        stored_b64 = base64.b64encode(b"adk-payload-12345").decode("ascii")
+        fork_count = 0
+
+        def fake_urlopen(req: Any, timeout: float = 30.0) -> _FakeHTTPResponse:
+            nonlocal fork_count
+            method = str(req.get_method())
+            url = str(req.full_url)
+            if method == "POST" and url.endswith("/edge/v1/sandboxes"):
+                body = json.loads(req.data.decode("utf-8"))
+                if "template" in body:
+                    fork_count += 1
+                    return _FakeHTTPResponse({"vm_id": f"sbx-fork-{fork_count}"})
+                return _FakeHTTPResponse({"vm_id": "sbx-root"})
+            if method == "POST" and url.endswith("/checkpoint"):
+                return _FakeHTTPResponse({"ckpt_id": "ckpt-root-1"})
+            if method == "POST" and url.endswith("/exec"):
+                body = json.loads(req.data.decode("utf-8"))
+                cmd = str(body.get("cmd", ""))
+                if "base64 -d" in cmd:
+                    return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": "", "stderr": ""}})
+                if "base64" in cmd:
+                    return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": stored_b64, "stderr": ""}})
+                return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": "ADK_OK\n", "stderr": ""}})
+            if method == "DELETE":
+                return _FakeHTTPResponse({"ok": True})
+            raise AssertionError(f"Unexpected request: {method} {url}")
+
+        async def run_flow() -> None:
+            with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+                async with ChronoVMEnvironment(
+                    base_url="https://chronovm.com",
+                    api_key="cvm_test_key",
+                    vcpus=4,
+                    memory_mb=2048,
+                ) as env:
+                    self.assertEqual(env.vm_id, "sbx-root")
+                    res = await env.execute("echo ADK_OK")
+                    self.assertTrue(res.success)
+                    self.assertEqual(res.stdout.strip(), "ADK_OK")
+
+                    await env.write_file("out.txt", "adk-payload-12345")
+                    self.assertEqual(await env.read_file("out.txt"), b"adk-payload-12345")
+                    chunks = [c async for c in env.read_file_stream("out.txt", chunk_size=5)]
+                    self.assertEqual(b"".join(chunks), b"adk-payload-12345")
+
+                    with self.assertRaises(ValueError):
+                        await env.read_file("/workspace_evil/secret")
+                    with self.assertRaises(ValueError):
+                        await env.write_file("../../etc/passwd", "x")
+
+                    ckpt_id = await env.checkpoint()
+                    self.assertTrue(ckpt_id.startswith("adk-sbx-root-"))
+                    child = await env.fork(ckpt_id)
+                    self.assertEqual(child.vm_id, "sbx-fork-1")
+                    await child.close()
+
+        asyncio.run(run_flow())
+
+
+if __name__ == "__main__":
+    unittest.main()
