@@ -8,6 +8,7 @@
 [![Live Public Benchmarks](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml)
 [![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
+[![langchain-chronovm](https://img.shields.io/pypi/v/langchain-chronovm?label=langchain--chronovm&color=34d399)](https://pypi.org/project/langchain-chronovm/)
 [![npm](https://img.shields.io/npm/v/chronovm?color=34d399)](https://www.npmjs.com/package/chronovm)
 [![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=badge)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp)
@@ -117,7 +118,7 @@ agy plugin enable chronovm-swarm
 Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`). Exposes **16 annotated tools** (including **5 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision an instant `$0.25` 24h trial key via MCP or `POST https://chronovm.com/edge/v1/agent/trial` with zero browser click!), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
 ### Protocol-First Agent Discovery (6 Open Standards Verified Live in CI — [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658))
-- **MCP `v0.4.12` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.12` (Streamable HTTP + verified npm `chronovm-mcp`) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
+- **MCP `v0.4.13` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.13` (Streamable HTTP + verified npm `chronovm-mcp@0.4.13`) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
 - **W3C WebMCP (`document.modelContext` + `navigator.modelContext`):** 4 live browser-agent tools registered on load at [`https://chronovm.com/`](https://chronovm.com/) (`mint_agent_trial_key`, `run_live_playground`, `estimate_swarm_cost`, `get_pricing_and_benchmarks`) · Verified & merged on [Awesome WebMCP Sites (`LF3551/awesome-webmcp-sites#83`)](https://github.com/LF3551/awesome-webmcp-sites)
 - **ARD 1.0 + IETF DAWN (`application/ard+json` + `Link:` header):** [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) · **Grade `A` LIVE `#1`** on [WellKnown Open ARD Registry](https://wellknownhq.com/registry?q=chronovm) & [Neuronto](https://neuronto.com)
 - **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org` & `a2apages.com`
@@ -128,9 +129,10 @@ Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`)
 
 ## Quickstart SDKs (Python `v0.4.10` on PyPI · TypeScript `v0.4.11` on npm)
 
-### Python (`chronovm` v0.4.10 — Live on PyPI · PEP 561 Typed · Drop-In DSPy `ChronoVMDSPyInterpreter` Live E2E PASS, Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
+### Python (`chronovm` v0.4.10 · `langchain-chronovm` v0.1.0 — Both Live on PyPI · PEP 561 Typed · LangChain Deep Agents `ChronoVMSandbox` Live E2E PASS, Drop-In DSPy `ChronoVMDSPyInterpreter` Live E2E PASS, Official UK AISI Inspect AI `--sandbox chronovm` Extension, Prime Intellect `verifiers` `ChronoVMBackend` `22/22` Contract PASS, OpenAI Agents `ChronoVMSandboxClient`, Google ADK `ChronoVMEnvironment`, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
-pip install chronovm
+pip install chronovm               # Core Python SDK + Inspect AI, DSPy & Prime verifiers
+pip install langchain-chronovm     # LangChain Deep Agents BaseSandbox backend (live E2E verified)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python

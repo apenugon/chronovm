@@ -1,14 +1,43 @@
-# Using ChronoVM with LangChain & LangGraph
+# Using ChronoVM with LangChain, Deep Agents & LangGraph
 
-[ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [LangChain](https://python.langchain.com) and [LangGraph](https://langchain-ai.github.io/langgraph/) agents with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during LangGraph `interrupt()` human approvals.
+[ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [LangChain Deep Agents](https://github.com/langchain-ai/deepagents), [LangChain](https://python.langchain.com), and [LangGraph](https://langchain-ai.github.io/langgraph/) agents with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during LangGraph `interrupt()` human approvals.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
-You can connect LangChain and LangGraph to ChronoVM in three ways:
+You can connect LangChain Deep Agents, LangChain, and LangGraph to ChronoVM in four ways:
 
-1. **Hosted Streamable HTTP MCP (`https://chronovm.com/mcp`) via `langchain-mcp-adapters`** — zero custom wrappers; 4 read-only benchmark & swarm ROI tools work immediately without an API key.
-2. **LangGraph `Send()` Map-Reduce Swarms (`pip install chronovm`)** — fan out `N` parallel graph workers from a single live checkpoint in `~2.75 ms` each and 3-way merge their filesystem edits in `~50 ms` without Git conflicts.
-3. **LangChain `BaseTool` (`ChronoVMSandboxTool`)** — drop-in sandbox tool for any `create_react_agent` or LCEL chain.
+1. **Drop-In LangChain Deep Agents Sandbox (`pip install langchain-chronovm`)** — published PyPI `BaseSandbox` backend (`mypy --strict`, live E2E verified with `deepagents==0.7.58` against `https://chronovm.com`).
+2. **Hosted Streamable HTTP MCP (`https://chronovm.com/mcp`) via `langchain-mcp-adapters`** — zero custom wrappers; 5 zero-signup tools (including `mint_agent_trial_key`) work immediately without an API key.
+3. **LangGraph `Send()` Map-Reduce Swarms (`pip install chronovm`)** — fan out `N` parallel graph workers from a single live checkpoint in `~2.75 ms` each and 3-way merge their filesystem edits in `~50 ms` without Git conflicts.
+4. **LangChain `BaseTool` (`ChronoVMSandboxTool`)** — drop-in sandbox tool for any `create_react_agent` or LCEL chain.
+
+---
+
+## Option 0: Drop-In LangChain Deep Agents Backend (`pip install langchain-chronovm`)
+
+Install the published PyPI package ([`pypi.org/project/langchain-chronovm`](https://pypi.org/project/langchain-chronovm/)):
+
+```bash
+pip install langchain-chronovm
+```
+
+Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/edge/auth/github/start?utm_source=docs_langchain](https://chronovm.com/edge/auth/github/start?utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+
+```python
+from deepagents import create_deep_agent
+from langchain_chronovm import ChronoVMSandbox
+
+with ChronoVMSandbox.create(vcpus=4, mem_mib=4096) as sandbox:
+    agent = create_deep_agent(
+        model="anthropic:claude-sonnet-4-5-20250929",
+        backend=sandbox,
+    )
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": "Run pytest and fix any failing test."}]}
+    )
+```
+
+`ChronoVMSandbox` subclasses `deepagents.backends.sandbox.BaseSandbox` (`id`, `execute`, binary chunked `upload_files`, `download_files`, plus inherited `read`, `write`, `edit`, `ls`, `grep`, `glob`) and adds ChronoVM-native `scale(vcpus=..., mem_mib=...)`, `$0/hr` `sleep()`, and `wake()`.
 
 ---
 
