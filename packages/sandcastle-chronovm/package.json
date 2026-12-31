@@ -1,0 +1,47 @@
+{
+  "name": "sandcastle-chronovm",
+  "version": "0.1.0",
+  "description": "Sandcastle IsolatedSandboxProvider backed by ChronoVM microVMs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "chronovm": "^0.4.10"
+  },
+  "peerDependencies": {
+    "@ai-hero/sandcastle": ">=0.20.0"
+  },
+  "devDependencies": {
+    "@ai-hero/sandcastle": "^0.21.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "sandcastle",
+    "chronovm",
+    "sandbox",
+    "microvm"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/sandcastle-chronovm"
+  }
+}
