@@ -131,6 +131,6 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 - **Runnable Cookbook #10 (`pr_swarm.py` + `chronovm-pr-swarm.yml`):** [examples/github-actions-pr-swarm](https://github.com/apenugon/chronovm/tree/main/examples/github-actions-pr-swarm)
 - **Inspect All 10 CI-Verified Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

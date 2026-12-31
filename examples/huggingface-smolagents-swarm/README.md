@@ -1,8 +1,8 @@
 # Cookbook #12: HuggingFace `smolagents` Parallel `CodeAgent` Swarm
 
-Run HuggingFace `smolagents` (`CodeAgent`) data analysis, tool-use, and evaluation swarms inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD Zen 5 — replacing unsafe local Python `exec()` with **`12.47 ms` warm dataset checkpoints**, **`16.07 ms` live Merkle CoW forks**, zero-reboot scaling up to **32 vCPU / 64 GiB**, and per-agent LLM spend caps (`cvm_wrk_*`).
+Run HuggingFace `smolagents` (`CodeAgent`) data analysis, tool-use, and evaluation swarms inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD Zen 5 — replacing unsafe local Python `exec()` with **`7.77 ms` warm dataset checkpoints**, **`12.64 ms` live Merkle CoW forks**, zero-reboot scaling up to **32 vCPU / 64 GiB**, and per-agent LLM spend caps (`cvm_wrk_*`).
 
-> **Public Third-Party Proof (Microsoft GitHub-Hosted Run `#52823652667`):** [View Live CI Run](https://github.com/apenugon/chronovm/actions/runs/52823652667) — `19.04 ms` median Single TTI (`5/5 PASS`), `51.69 ms` `10x` burst (`10/10 PASS`), `12.47 ms` checkpoint + `16.07 ms` live CoW fork, `32-vCPU` SMP in `60.53 ms`, `6/6` conformance PASS.
+> **Public Third-Party Proof (Microsoft GitHub-Hosted Run `#52873932816`):** [View Live CI Run](https://github.com/apenugon/chronovm/actions/runs/52873932816) — `13.44 ms` median Single TTI (`5/5 PASS`), `30.41 ms` `10x` burst (`10/10 PASS`), `7.77 ms` checkpoint + `12.64 ms` live CoW fork, `32-vCPU` SMP in `45.02 ms`, `6/6` conformance PASS.
 
 ## Quickstart
 

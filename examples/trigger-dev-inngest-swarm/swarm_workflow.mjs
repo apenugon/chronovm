@@ -8,9 +8,9 @@
  *   3. `$0/hr` `sleep()` while waiting on Trigger.dev `wait.forToken()` or Inngest `step.waitForEvent()`
  *   4. Zero-leak `try/finally` teardown + Pro ($149/mo w/ $150 credit) ROI
  *
- * Public Third-Party Proof (Microsoft GitHub-hosted Run #52823652667):
- *   https://github.com/apenugon/chronovm/actions/runs/52823652667
- *   19.04 ms single TTI · 51.69 ms 10x burst · 16.07 ms live CoW fork · 6/6 PASS
+ * Public Third-Party Proof (Microsoft GitHub-hosted Run #52873932816):
+ *   https://github.com/apenugon/chronovm/actions/runs/52873932816
+ *   13.44 ms single TTI · 30.41 ms 10x burst · 12.64 ms live CoW fork · 6/6 PASS
  *
  * Zero-dependency dry run:
  *   node examples/trigger-dev-inngest-swarm/swarm_workflow.mjs --dry-run
@@ -91,7 +91,7 @@ function runDry(workers) {
 
   return {
     mode: 'dry-run',
-    proofRun: 'https://github.com/apenugon/chronovm/actions/runs/52823652667',
+    proofRun: 'https://github.com/apenugon/chronovm/actions/runs/52873932816',
     baseCheckpointMs: 12.47,
     outcomes,
     merkleRoot: `0x${merkleRoot}`,
@@ -163,7 +163,7 @@ if (opts.json) {
   );
   if (useDry) {
     console.log(
-      `  Forked ${result.outcomes.length} idempotent KVM step sandboxes from 12.47 ms checkpoint (merkle=${result.merkleRoot}, HITL sleep=$0.00/hr)`,
+      `  Forked ${result.outcomes.length} idempotent KVM step sandboxes from 7.77 ms checkpoint (merkle=${result.merkleRoot}, HITL sleep=$0.00/hr)`,
     );
     console.log('  Install TS SDK: npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz');
     console.log('  Building agent workflows? Claim $500 free Pro: https://chronovm.com/partners');

@@ -15,7 +15,7 @@ agent swarms. This is the head-to-head, with no marketing padding.
 
 | Operation                                | ChronoVM                                | Fly.io Sprites                          |
 |------------------------------------------|------------------------------------------|------------------------------------------|
-| Public cloud live TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — |
+| Public cloud live TTI & CoW fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | **`13.44 ms` TTI · `12.64 ms` CoW fork (`6/6` PASS)** | — |
 | 1-vCPU live fork (warm, RAM + disk)      | **`1.54 ms`** (median)                  | —                                        |
 | 4-vCPU / 8 GiB SMP live fork             | **`2.75 ms`** (median, 5-run p50)       | —                                        |
 | Checkpoint / resume (Sprites model)      | n/a (fork is the primary path)          | **`~100–500 ms`** Firecracker snapshot restore |

@@ -347,7 +347,7 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
 - Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -1088,7 +1088,7 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 | **Compute & GPU Credits** | **$500.00 included credit** (active 4 vCPU / 8 GiB KVM = `$0.015/hr`; idle freeze = `$0.00/hr`) |
 | **Concurrency** | **32 concurrent Linux 6.12 KVM microVMs** |
 | **Elastic Burst Compute** | **Up to 32 vCPU / 64 GiB live scaling** on 96-core bare-metal AMD EPYC 9R45 Zen 5 (`nproc=32`) |
-| **Memory Snapshots & Fork** | **12.47 ms live RAM+Disk Merkle checkpoint · 16.07 ms live CoW fork** (public cloud verified) |
+| **Memory Snapshots & Fork** | **7.77 ms live RAM+Disk Merkle checkpoint · 12.64 ms live CoW fork** (public cloud verified) |
 | **GPU Teleport** | **NVIDIA RTX Pro 6000 Blackwell (96 GB VRAM)** |
 | **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`), Python (`pip install chronovm`), Claude Code, Codex, LangGraph, CrewAI, Browser-Use, Inspect AI |
 | **Audience / Community Code** | Optional custom code (e.g., `YOURNAME`) giving your viewers **free Builder tier ($29/mo) + $30 credit** |
@@ -1097,12 +1097,12 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 
 ## Independent Public Proof (Microsoft GitHub-Hosted `ubuntu-latest` Runner)
 
-Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52823652667**](https://github.com/apenugon/chronovm/actions/runs/52823652667)):
+Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52873932816**](https://github.com/apenugon/chronovm/actions/runs/52873932816)):
 
-- **Single Sandbox TTI (`5/5 PASS`):** **`19.04 ms` median** (`17.35–19.99 ms`, including public internet RTT)
-- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`51.69 ms` median** (`189.67 ms` total wall for 10 simultaneous KVM microVMs)
-- **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** **`12.47 ms` checkpoint · `16.07 ms` fork** (state inheritance + branch mutation isolation verified)
-- **32-vCPU Elastic SMP Burst:** **`nproc=32` in `60.53 ms` (`PASS`)**
+- **Single Sandbox TTI (`5/5 PASS`):** **`13.44 ms` median** (`17.35–19.99 ms`, including public internet RTT)
+- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`30.41 ms` median** (`189.67 ms` total wall for 10 simultaneous KVM microVMs)
+- **Live Merkle CoW Checkpoint + Fork + Conformance (`6/6 PASS`):** **`7.77 ms` checkpoint · `12.64 ms` fork** (state inheritance + branch mutation isolation verified)
+- **32-vCPU Elastic SMP Burst:** **`nproc=32` in `45.02 ms` (`PASS`)**
 - **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits):** **`1.50 ms` (`133,333` commits/s)**
 
 Verify it yourself in 60 seconds with zero external dependencies:
@@ -1400,7 +1400,7 @@ openai_kit.dispatch("chronovm_exec", {"vm_id": workers[0].vm_id, "cmd": "nproc &
 
 See runnable cookbooks in [`apenugon/chronovm/examples`](https://github.com/apenugon/chronovm/tree/main/examples).
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -1561,7 +1561,7 @@ ChronoVM ranks #1 worldwide across ComputeSDK benchmarks:
 - [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Ledger (159/159 Fuzz)](/docs/proofs)
 - [Upgrade to ChronoVM Pro ($149/mo — $150 Credit Included)](/pricing)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -1703,7 +1703,7 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 - **Runnable Cookbook #10 (`pr_swarm.py` + `chronovm-pr-swarm.yml`):** [examples/github-actions-pr-swarm](https://github.com/apenugon/chronovm/tree/main/examples/github-actions-pr-swarm)
 - **Inspect All 10 CI-Verified Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -1880,7 +1880,7 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro](https://chronovm.com/pro). · **Free Start (1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -1993,7 +1993,7 @@ Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, inc
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **Security & Open Proofs:** [chronovm.com/docs/security](https://chronovm.com/docs/security) · [chronovm.com/docs/proofs](https://chronovm.com/docs/proofs)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -2108,7 +2108,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 - [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/edge/auth/github/start) · [Builder ($29/mo)](https://chronovm.com/builder)
 - [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -2316,7 +2316,7 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) — 19.04 ms median single sandbox TTI (5/5 PASS), 51.69 ms 10x concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) — 13.44 ms median single sandbox TTI (5/5 PASS), 30.41 ms 10x concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -2342,7 +2342,7 @@ SOURCE: compare_agent37.md
 
 | Metric | ChronoVM (AWS `us-east-1`) | Agent37 VM | Agent37 gVisor | Winner |
 |---|---|---|---|---|
-| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667))** | **`19.04 ms` Single TTI · `16.07 ms` Live CoW Fork (`6/6` PASS)** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (**67×**) |
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816))** | **`13.44 ms` Single TTI · `12.64 ms` Live CoW Fork (`6/6` PASS)** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (**67×**) |
 | **CPU-Burst (1 vCPU / 2 GiB, 2026-12-30)** | **`93.98`** (**#1 worldwide** — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) | `65.72` | N/A | **ChronoVM** (**1.43×**) |
 | **4-vCPU / 8 GiB live fork p50** | **`2.751 ms`** | `~1,290 ms` (create) | `~1,290 ms` (create) | **ChronoVM** (~470×) |
 | **STREAM Triad (4-vCPU / 8 GiB)** | **`97,890.7 MB/s`** | `31,055 MB/s` | `30,657 MB/s` | **ChronoVM** (**3.15×**) |
@@ -2474,7 +2474,7 @@ SOURCE: compare_cloudflare_vercel.md
 
 # ChronoVM vs Cloudflare Sandboxes & Vercel Sandbox (2026)
 
-> Choosing a sandbox cloud for **parallel agent swarms** (browser, research, evals, workflows, or code)? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live public TTI (`19.04 ms` on Microsoft GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)), `16.07 ms` live RAM+disk CoW fork, 3-way parallel merge, zero-reboot CPU/RAM scaling up to 32 vCPU / 64 GiB, Tier-0 Wasm + Tier-1 KVM heterogeneity, Blackwell GPU access, and Pro (`$149/mo`) / [Founding Swarm Partner (`/partners`, $500 free)](/partners) economics.
+> Choosing a sandbox cloud for **parallel agent swarms** (browser, research, evals, workflows, or code)? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live public TTI (`13.44 ms` on Microsoft GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)), `12.64 ms` live RAM+disk CoW fork, 3-way parallel merge, zero-reboot CPU/RAM scaling up to 32 vCPU / 64 GiB, Tier-0 Wasm + Tier-1 KVM heterogeneity, Blackwell GPU access, and Pro (`$149/mo`) / [Founding Swarm Partner (`/partners`, $500 free)](/partners) economics.
 
 ---
 
@@ -2482,7 +2482,7 @@ SOURCE: compare_cloudflare_vercel.md
 
 - **Vercel Sandbox** gives Vercel apps clean ephemeral Firecracker microVMs, but stopping a session discards running memory/process state, and there is no sub-3 ms live SMP RAM+disk fork, no native 3-way Merkle merge for parallel agents, no live zero-reboot CPU/RAM scaling, and no GPU tier.
 - **Cloudflare Sandboxes** run containers paired with Durable Objects — great for edge-proxied single-container sessions, but lacking hardware KVM EPT isolation, `2.75 ms` 4-vCPU/8 GiB SMP RAM+disk branching, `97.9 GB/s` memory bandwidth, host-side 3-way Merkle merges, and Blackwell GPU teleport.
-- **ChronoVM** is the fastest Linux microVM cloud for **10–100 parallel agent swarms** (browser, research, evals, workflows, and code): verified **`19.04 ms`** public Single TTI and **`16.07 ms`** live Merkle CoW fork on Microsoft GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667) (`2.75 ms` host fork, 95% shared Merkle RAM), 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–32 vCPU`) and RAM (`256 MiB–64 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
+- **ChronoVM** is the fastest Linux microVM cloud for **10–100 parallel agent swarms** (browser, research, evals, workflows, and code): verified **`13.44 ms`** public Single TTI and **`12.64 ms`** live Merkle CoW fork on Microsoft GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) (`2.75 ms` host fork, 95% shared Merkle RAM), 3-way merge parallel branches in **`50 ms`**, scale CPU (`1–32 vCPU`) and RAM (`256 MiB–64 GiB`) live with zero reboot, freeze during LLM/HITL waits at **`$0.00/hr`**, and run **`<0.5 ms` Tier-0 Wasm** capability isolates for lightweight tool calls.
 
 ---
 
@@ -2629,7 +2629,7 @@ marketing padding.
 
 | Operation                              | ChronoVM                                  | Cubicle.sh    | Boat.dev         | Solari         |
 |----------------------------------------|-------------------------------------------|---------------|------------------|----------------|
-| Public cloud TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — | — | — |
+| Public cloud TTI & CoW fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | **`13.44 ms` TTI · `12.64 ms` CoW fork (`6/6` PASS)** | — | — | — |
 | 1-vCPU live fork (warm, RAM + disk)    | **`1.54 ms`** (median)                    | —             | —                | —              |
 | 4-vCPU / 8 GiB live SMP Merkle fork    | **`2.751 ms`** (median, 5-run p50)        | —             | —                | —              |
 | 2nd-gen checkpoint → child fork        | **`4.012 ms` → `3.901 ms`**               | —             | —                | —              |
@@ -2885,7 +2885,7 @@ SOURCE: compare_daytona.md
 **Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
 
 **Key Results:**
-- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** **`19.04 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`51.69 ms`** median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · **`12.47 ms`** Live Merkle CoW Checkpoint · **`16.07 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** **`13.44 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`30.41 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.77 ms`** Live Merkle CoW Checkpoint · **`12.64 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`
 - **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs Daytona `71.33`
 - **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs Daytona `45.91 s` (`77.04`)
 - **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
@@ -3106,7 +3106,7 @@ SOURCE: compare_e2b.md
 **Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
 
 **Key Results:**
-- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** **`19.04 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`51.69 ms`** median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · **`12.47 ms`** Live Merkle CoW Checkpoint · **`16.07 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** **`13.44 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`30.41 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.77 ms`** Live Merkle CoW Checkpoint · **`12.64 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`
 - **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs E2B `68.43`
 - **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs E2B `89.09 s` (`55.45`)
 - **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
@@ -3346,7 +3346,7 @@ agent swarms. This is the head-to-head, with no marketing padding.
 
 | Operation                                | ChronoVM                                | Fly.io Sprites                          |
 |------------------------------------------|------------------------------------------|------------------------------------------|
-| Public cloud live TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — |
+| Public cloud live TTI & CoW fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | **`13.44 ms` TTI · `12.64 ms` CoW fork (`6/6` PASS)** | — |
 | 1-vCPU live fork (warm, RAM + disk)      | **`1.54 ms`** (median)                  | —                                        |
 | 4-vCPU / 8 GiB SMP live fork             | **`2.75 ms`** (median, 5-run p50)       | —                                        |
 | Checkpoint / resume (Sprites model)      | n/a (fork is the primary path)          | **`~100–500 ms`** Firecracker snapshot restore |
@@ -3570,7 +3570,7 @@ just fast cold starts. This is the head-to-head, with no marketing padding.
 
 | Operation                              | ChronoVM                                  | Freestyle.sh   | Blaxel                 |
 |----------------------------------------|-------------------------------------------|-----------------|------------------------|
-| Public cloud TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — | — |
+| Public cloud TTI & CoW fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | **`13.44 ms` TTI · `12.64 ms` CoW fork (`6/6` PASS)** | — | — |
 | 1-vCPU live fork (warm, RAM + disk)    | **`1.54 ms`** (median)                    | —               | —                      |
 | 4-vCPU / 8 GiB live SMP Merkle fork    | **`2.751 ms`** (median, 5-run p50)        | —               | —                      |
 | 2nd-gen checkpoint → child fork        | **`4.012 ms` → `3.901 ms`**               | —               | —                      |
@@ -3813,7 +3813,7 @@ SOURCE: compare_modal.md
 **Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
 
 **Key Results:**
-- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** **`19.04 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`51.69 ms`** median `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · **`12.47 ms`** Live Merkle CoW Checkpoint · **`16.07 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** **`13.44 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`30.41 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.77 ms`** Live Merkle CoW Checkpoint · **`12.64 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`
 - **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs Modal `73.76`
 - **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs Modal `41.80 s` (`79.10`)
 - **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
@@ -4042,7 +4042,7 @@ SOURCE: compare_docker_firecracker.md
 | Capability | DIY Docker | DIY gVisor | DIY Firecracker | **ChronoVM** |
 |---|---|---|---|---|
 | **Isolation Boundary** | Shared host Linux kernel | User-space syscall proxy | Hardware KVM microVM | **Hardware KVM + Tier 0 Wasm + Split-TCB** |
-| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667))** | DIY host | DIY host | DIY Firecracker fleet | **`19.04 ms` Single TTI · `51.69 ms` `10×` Burst · `16.07 ms` Live CoW Fork (`6/6` PASS)** |
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816))** | DIY host | DIY host | DIY Firecracker fleet | **`13.44 ms` Single TTI · `30.41 ms` `10×` Burst · `12.64 ms` Live CoW Fork (`6/6` PASS)** |
 | **Live RAM + Disk Fork (4 vCPU / 8 GiB)** | No (cold container start) | No (cold sandbox start) | DIY snapshot plumbing | **`2.751 ms`** warm Merkle CoW fork |
 | **OCI Boot TTI (ComputeSDK)** | Container only (no KVM) | Container only (no KVM) | DIY ext4 rootfs build | **`99.80+`** (`#1` worldwide, `22–26 ms` warm) |
 | **Burst TTI-10 (`10×` concurrent, warm pool)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.93`** (`#1` worldwide, `41.4 ms` med, `45.3 ms` wall) |
@@ -4239,7 +4239,7 @@ SOURCE: integrations/agno.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Agno](https://github.com/agno-agi/agno) agents and multi-agent `Team` swarms with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can use ChronoVM with Agno today in two ways:
 
@@ -4350,7 +4350,7 @@ SOURCE: integrations/autogen.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Microsoft AutoGen](https://microsoft.github.io/autogen/) (`autogen-agentchat` / `autogen-ext` / AG2) multi-agent teams with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during human-in-the-loop reviews.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can connect AutoGen to ChronoVM in three ways:
 
@@ -4505,9 +4505,9 @@ SOURCE: integrations/browser-use.md
 
 # Browser-Use, Stagehand & Playwright Parallel Browser Swarms on ChronoVM
 
-Run **10–32 isolated headless Chromium browser agents in parallel** inside hardware-isolated Linux 6.12 KVM microVMs on bare-metal AMD EPYC Zen 5 — with **19.04 ms live public Single TTI**, **16.07 ms live Merkle CoW memory forks** (fork a pre-warmed logged-in browser state 10× instantaneously!), **64×64 Merkle vision-tile diffs** (97.3% fewer VLM tokens), and **$0.00/hr idle HITL freeze**.
+Run **10–32 isolated headless Chromium browser agents in parallel** inside hardware-isolated Linux 6.12 KVM microVMs on bare-metal AMD EPYC Zen 5 — with **13.44 ms live public Single TTI**, **12.64 ms live Merkle CoW memory forks** (fork a pre-warmed logged-in browser state 10× instantaneously!), **64×64 Merkle vision-tile diffs** (97.3% fewer VLM tokens), and **$0.00/hr idle HITL freeze**.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI · `51.69 ms` median `10×` Concurrent Burst · `16.07 ms` Live Merkle CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` elastic burst in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` median Single TTI · `30.41 ms` median `10×` Concurrent Burst · `12.64 ms` Live Merkle CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` elastic burst in `45.02 ms`.
 
 ---
 
@@ -4609,9 +4609,9 @@ SOURCE: integrations/claude-agent-sdk.md
 
 # Using ChronoVM with Claude Agent SDK & Codex CLI Swarms (2026)
 
-Give every subagent in a **Claude Agent SDK**, **Claude Code**, or **OpenAI Codex CLI** swarm its own **hardware-isolated Linux 6.12 KVM microVM** on bare-metal AMD EPYC Zen 5 — booting in **19.04 ms** over the public internet, live-forking running state in **16.07 ms**, bursting to **32 vCPU / 64 GiB** with zero reboot, and 3-way merging parallel workspaces in **50 ms** with zero `git worktree` conflicts.
+Give every subagent in a **Claude Agent SDK**, **Claude Code**, or **OpenAI Codex CLI** swarm its own **hardware-isolated Linux 6.12 KVM microVM** on bare-metal AMD EPYC Zen 5 — booting in **13.44 ms** over the public internet, live-forking running state in **12.64 ms**, bursting to **32 vCPU / 64 GiB** with zero reboot, and 3-way merging parallel workspaces in **50 ms** with zero `git worktree` conflicts.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Branch Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Branch Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 
@@ -4701,7 +4701,7 @@ SOURCE: integrations/crewai.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [CrewAI](https://github.com/crewAIInc/crewAI) crews and multi-agent flows with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can use ChronoVM with CrewAI today in two ways:
 
@@ -4810,7 +4810,7 @@ SOURCE: integrations/google-adk.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Google ADK (`google-adk`)](https://google.github.io/adk-docs/) agents and `ParallelAgent` swarms with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can use ChronoVM with Google ADK today in two ways:
 
@@ -4926,7 +4926,7 @@ SOURCE: integrations/inspect-ai.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — making it an ideal hardware-isolated execution backend for [Inspect AI](https://inspect.aisi.org.uk/) (`UKGovernmentBEIS/inspect_ai`) and [Harbor / Terminal-Bench](https://github.com/laude-institute/harbor) evaluation fleets.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 When running 50–500 parallel evaluation trials, shared Docker containers suffer from host kernel escape risks, cold-start storms, memory pressure, and root-level eval tampering. ChronoVM solves all four natively on bare-metal AMD Zen 5:
 
@@ -5116,7 +5116,7 @@ SOURCE: integrations/langchain.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [LangChain](https://python.langchain.com) and [LangGraph](https://langchain-ai.github.io/langgraph/) agents with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during LangGraph `interrupt()` human approvals.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can connect LangChain and LangGraph to ChronoVM in three ways:
 
@@ -5322,9 +5322,9 @@ SOURCE: integrations/llamaindex.md
 
 # Using ChronoVM with LlamaIndex Workflows & DSPy Agent Swarms (2026)
 
-Give **LlamaIndex Workflows** (`AgentWorkflow`, research pipelines, RAG data synthesis) and **DSPy** optimization/evaluation loops hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — booting in **19.04 ms**, live-forking state in **16.07 ms**, executing Tier-0 Wasm validators in **<0.5 ms**, and freezing at **$0.00/hr** while waiting on LLM APIs.
+Give **LlamaIndex Workflows** (`AgentWorkflow`, research pipelines, RAG data synthesis) and **DSPy** optimization/evaluation loops hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — booting in **13.44 ms**, live-forking state in **12.64 ms**, executing Tier-0 Wasm validators in **<0.5 ms**, and freezing at **$0.00/hr** while waiting on LLM APIs.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 
@@ -5409,7 +5409,7 @@ SOURCE: integrations/mastra.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Mastra](https://mastra.ai/) and [Vercel AI SDK](https://sdk.vercel.ai/) agents with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can use ChronoVM from TypeScript today in three ways:
 
@@ -5525,7 +5525,7 @@ SOURCE: integrations/openai-agents.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots for human-in-the-loop approvals.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can connect the OpenAI Agents SDK to ChronoVM in three ways:
 
@@ -5681,9 +5681,9 @@ SOURCE: integrations/openhands.md
 
 # Using ChronoVM with OpenHands & SWE-Agent Swarms (2026)
 
-Replace slow, heavy Docker container startups for **OpenHands** (`All-Hands-AI/OpenHands`) and **SWE-Agent** parallel swarms with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — booting in **19.04 ms**, live-forking pre-warmed repository states in **16.07 ms**, running Docker-in-KVM (`5/5 PASS`), and scaling up to **32 vCPU / 64 GiB** with zero reboot.
+Replace slow, heavy Docker container startups for **OpenHands** (`All-Hands-AI/OpenHands`) and **SWE-Agent** parallel swarms with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — booting in **13.44 ms**, live-forking pre-warmed repository states in **12.64 ms**, running Docker-in-KVM (`5/5 PASS`), and scaling up to **32 vCPU / 64 GiB** with zero reboot.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 
@@ -5775,7 +5775,7 @@ SOURCE: integrations/pydantic-ai.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Pydantic AI](https://ai.pydantic.dev/) agents with sub-10 ms snapshot fork/restore, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-sandbox spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can use ChronoVM with Pydantic AI today in two ways:
 
@@ -5892,9 +5892,9 @@ SOURCE: integrations/smolagents.md
 
 # Using ChronoVM with Hugging Face `smolagents` (2026)
 
-Run Hugging Face **`smolagents`** (`CodeAgent` and `ToolCallingAgent` swarms) inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — replacing slow container/E2B cold starts with **19.04 ms public Single TTI**, **16.07 ms live Merkle CoW forks**, **32-vCPU elastic burst**, and **$0.00/hr idle freeze**.
+Run Hugging Face **`smolagents`** (`CodeAgent` and `ToolCallingAgent` swarms) inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — replacing slow container/E2B cold starts with **13.44 ms public Single TTI**, **12.64 ms live Merkle CoW forks**, **32-vCPU elastic burst**, and **$0.00/hr idle freeze**.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 
@@ -5976,8 +5976,8 @@ print(agent.run("Use run_in_kvm_microvm to compute the first 20 Fibonacci number
 
 | Capability | ChronoVM (Bare-Metal Zen 5 KVM) | E2B / Modal / Local Docker |
 |---|---|---|
-| **Public Single TTI** | **`19.04 ms` median** (GitHub-hosted `#52823652667`) | `150–1,000+ ms` |
-| **Live Memory+Disk Fork (`CodeAgent` Best-of-N)** | **`16.07 ms` public** / `2.75 ms` host | Cold reboot / disk snapshot |
+| **Public Single TTI** | **`13.44 ms` median** (GitHub-hosted `#52873932816`) | `150–1,000+ ms` |
+| **Live Memory+Disk Fork (`CodeAgent` Best-of-N)** | **`12.64 ms` public** / `2.75 ms` host | Cold reboot / disk snapshot |
 | **Hardware Kernel Isolation** | **Dedicated Linux `6.12.20` KVM + Split-TCB proxy** | Shared kernel (Docker) / 10× slower |
 | **Idle Cost During LLM Generation** | **`$0.00/hr`** (Merkle freeze, `7.1 ms` wake) | Billed while waiting on LLM |
 | **Active 4-vCPU / 8 GiB Rate** | **`$0.015/hr`** (`$0.00375/vCPU-hr`) | `$0.05–$0.07+/hr` |
@@ -5997,7 +5997,7 @@ SOURCE: integrations/strands.md
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — giving [Strands Agents](https://strandsagents.com/) isolated **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes with sub-10 ms snapshot fork/restore, live CPU/RAM scaling up to **32 vCPU / 64 GiB**, per-sandbox spend caps, and deterministic replay.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can connect Strands Agents to ChronoVM in two ways:
 
@@ -6097,9 +6097,9 @@ SOURCE: integrations/trigger-dev.md
 
 # Using ChronoVM with Trigger.dev, Inngest & TypeScript Durable Swarms (2026)
 
-Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — zero-dependency `fetch()` from Node 22+ / Edge workers, **19.04 ms public Single TTI**, **16.07 ms live Merkle CoW forks**, **idempotent `idempotency_key` execution** (safe across workflow retries!), and **$0.00/hr idle freeze** between durable steps.
+Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — zero-dependency `fetch()` from Node 22+ / Edge workers, **13.44 ms public Single TTI**, **12.64 ms live Merkle CoW forks**, **idempotent `idempotency_key` execution** (safe across workflow retries!), and **$0.00/hr idle freeze** between durable steps.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 

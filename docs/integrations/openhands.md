@@ -1,8 +1,8 @@
 # Using ChronoVM with OpenHands & SWE-Agent Swarms (2026)
 
-Replace slow, heavy Docker container startups for **OpenHands** (`All-Hands-AI/OpenHands`) and **SWE-Agent** parallel swarms with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — booting in **19.04 ms**, live-forking pre-warmed repository states in **16.07 ms**, running Docker-in-KVM (`5/5 PASS`), and scaling up to **32 vCPU / 64 GiB** with zero reboot.
+Replace slow, heavy Docker container startups for **OpenHands** (`All-Hands-AI/OpenHands`) and **SWE-Agent** parallel swarms with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — booting in **13.44 ms**, live-forking pre-warmed repository states in **12.64 ms**, running Docker-in-KVM (`5/5 PASS`), and scaling up to **32 vCPU / 64 GiB** with zero reboot.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 

@@ -1,8 +1,8 @@
 # Using ChronoVM with Trigger.dev, Inngest & TypeScript Durable Swarms (2026)
 
-Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — zero-dependency `fetch()` from Node 22+ / Edge workers, **19.04 ms public Single TTI**, **16.07 ms live Merkle CoW forks**, **idempotent `idempotency_key` execution** (safe across workflow retries!), and **$0.00/hr idle freeze** between durable steps.
+Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — zero-dependency `fetch()` from Node 22+ / Edge workers, **13.44 ms public Single TTI**, **12.64 ms live Merkle CoW forks**, **idempotent `idempotency_key` execution** (safe across workflow retries!), and **$0.00/hr idle freeze** between durable steps.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 

@@ -1,8 +1,8 @@
 # Browser-Use, Stagehand & Playwright Parallel Browser Swarms on ChronoVM
 
-Run **10–32 isolated headless Chromium browser agents in parallel** inside hardware-isolated Linux 6.12 KVM microVMs on bare-metal AMD EPYC Zen 5 — with **19.04 ms live public Single TTI**, **16.07 ms live Merkle CoW memory forks** (fork a pre-warmed logged-in browser state 10× instantaneously!), **64×64 Merkle vision-tile diffs** (97.3% fewer VLM tokens), and **$0.00/hr idle HITL freeze**.
+Run **10–32 isolated headless Chromium browser agents in parallel** inside hardware-isolated Linux 6.12 KVM microVMs on bare-metal AMD EPYC Zen 5 — with **13.44 ms live public Single TTI**, **12.64 ms live Merkle CoW memory forks** (fork a pre-warmed logged-in browser state 10× instantaneously!), **64×64 Merkle vision-tile diffs** (97.3% fewer VLM tokens), and **$0.00/hr idle HITL freeze**.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI · `51.69 ms` median `10×` Concurrent Burst · `16.07 ms` Live Merkle CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` elastic burst in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` median Single TTI · `30.41 ms` median `10×` Concurrent Burst · `12.64 ms` Live Merkle CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` elastic burst in `45.02 ms`.
 
 ---
 

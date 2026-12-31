@@ -1,8 +1,8 @@
 # Using ChronoVM with Hugging Face `smolagents` (2026)
 
-Run Hugging Face **`smolagents`** (`CodeAgent` and `ToolCallingAgent` swarms) inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — replacing slow container/E2B cold starts with **19.04 ms public Single TTI**, **16.07 ms live Merkle CoW forks**, **32-vCPU elastic burst**, and **$0.00/hr idle freeze**.
+Run Hugging Face **`smolagents`** (`CodeAgent` and `ToolCallingAgent` swarms) inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — replacing slow container/E2B cold starts with **13.44 ms public Single TTI**, **12.64 ms live Merkle CoW forks**, **32-vCPU elastic burst**, and **$0.00/hr idle freeze**.
 
-> **Verified Public Proof ([GitHub Actions Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` Single TTI (`5/5`) · `51.69 ms` `10×` Concurrent Burst (`10/10`, `189.7 ms` wall) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `60.53 ms`.
+> **Verified Public Proof ([GitHub Actions Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)):** `13.44 ms` Single TTI (`5/5`) · `30.41 ms` `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `45.02 ms`.
 
 ---
 
@@ -84,8 +84,8 @@ print(agent.run("Use run_in_kvm_microvm to compute the first 20 Fibonacci number
 
 | Capability | ChronoVM (Bare-Metal Zen 5 KVM) | E2B / Modal / Local Docker |
 |---|---|---|
-| **Public Single TTI** | **`19.04 ms` median** (GitHub-hosted `#52823652667`) | `150–1,000+ ms` |
-| **Live Memory+Disk Fork (`CodeAgent` Best-of-N)** | **`16.07 ms` public** / `2.75 ms` host | Cold reboot / disk snapshot |
+| **Public Single TTI** | **`13.44 ms` median** (GitHub-hosted `#52873932816`) | `150–1,000+ ms` |
+| **Live Memory+Disk Fork (`CodeAgent` Best-of-N)** | **`12.64 ms` public** / `2.75 ms` host | Cold reboot / disk snapshot |
 | **Hardware Kernel Isolation** | **Dedicated Linux `6.12.20` KVM + Split-TCB proxy** | Shared kernel (Docker) / 10× slower |
 | **Idle Cost During LLM Generation** | **`$0.00/hr`** (Merkle freeze, `7.1 ms` wake) | Billed while waiting on LLM |
 | **Active 4-vCPU / 8 GiB Rate** | **`$0.015/hr`** (`$0.00375/vCPU-hr`) | `$0.05–$0.07+/hr` |

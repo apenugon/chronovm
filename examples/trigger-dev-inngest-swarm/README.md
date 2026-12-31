@@ -1,8 +1,8 @@
 # Cookbook #13: Trigger.dev & Inngest Durable Agent Workflow Swarm (Node 22+ ESM)
 
-Run durable, crash-safe background agent swarms from **Trigger.dev**, **Inngest**, or **Next.js** workers on bare-metal AMD Zen 5 KVM microVMs — with **idempotent `exec` keys** (safe across workflow retries), **`12.47 ms` Merkle CoW checkpoints + `16.07 ms` parallel forks**, and **`$0/hr` sleep** while paused on `wait.forToken()` or `step.waitForEvent()`.
+Run durable, crash-safe background agent swarms from **Trigger.dev**, **Inngest**, or **Next.js** workers on bare-metal AMD Zen 5 KVM microVMs — with **idempotent `exec` keys** (safe across workflow retries), **`7.77 ms` Merkle CoW checkpoints + `12.64 ms` parallel forks**, and **`$0/hr` sleep** while paused on `wait.forToken()` or `step.waitForEvent()`.
 
-> **Public Third-Party Proof (Microsoft GitHub-Hosted Run `#52823652667`):** [View Live CI Run](https://github.com/apenugon/chronovm/actions/runs/52823652667) — `19.04 ms` median Single TTI (`5/5 PASS`), `51.69 ms` `10x` burst (`10/10 PASS`), `12.47 ms` checkpoint + `16.07 ms` live CoW fork, `32-vCPU` SMP in `60.53 ms`, `6/6` conformance PASS.
+> **Public Third-Party Proof (Microsoft GitHub-Hosted Run `#52873932816`):** [View Live CI Run](https://github.com/apenugon/chronovm/actions/runs/52873932816) — `13.44 ms` median Single TTI (`5/5 PASS`), `30.41 ms` `10x` burst (`10/10 PASS`), `7.77 ms` checkpoint + `12.64 ms` live CoW fork, `32-vCPU` SMP in `45.02 ms`, `6/6` conformance PASS.
 
 ## Quickstart
 

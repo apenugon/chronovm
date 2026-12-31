@@ -16,7 +16,7 @@
 | Capability | DIY Docker | DIY gVisor | DIY Firecracker | **ChronoVM** |
 |---|---|---|---|---|
 | **Isolation Boundary** | Shared host Linux kernel | User-space syscall proxy | Hardware KVM microVM | **Hardware KVM + Tier 0 Wasm + Split-TCB** |
-| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667))** | DIY host | DIY host | DIY Firecracker fleet | **`19.04 ms` Single TTI · `51.69 ms` `10×` Burst · `16.07 ms` Live CoW Fork (`6/6` PASS)** |
+| **Public Cloud TTI & CoW Fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816))** | DIY host | DIY host | DIY Firecracker fleet | **`13.44 ms` Single TTI · `30.41 ms` `10×` Burst · `12.64 ms` Live CoW Fork (`6/6` PASS)** |
 | **Live RAM + Disk Fork (4 vCPU / 8 GiB)** | No (cold container start) | No (cold sandbox start) | DIY snapshot plumbing | **`2.751 ms`** warm Merkle CoW fork |
 | **OCI Boot TTI (ComputeSDK)** | Container only (no KVM) | Container only (no KVM) | DIY ext4 rootfs build | **`99.80+`** (`#1` worldwide, `22–26 ms` warm) |
 | **Burst TTI-10 (`10×` concurrent, warm pool)** | Shared kernel burst | Syscall proxy overhead | DIY warm pool required | **`99.93`** (`#1` worldwide, `41.4 ms` med, `45.3 ms` wall) |

@@ -2,7 +2,7 @@
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Google ADK (`google-adk`)](https://google.github.io/adk-docs/) agents and `ParallelAgent` swarms with sub-10 ms snapshot fork/restore, 50 ms host-side 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median single-sandbox TTI (5/5 PASS), 51.69 ms 10× concurrent burst TTI (10/10 PASS), 12.47 ms Merkle CoW checkpoint + 16.07 ms live CoW fork, 32-vCPU SMP burst in 60.53 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median single-sandbox TTI (5/5 PASS), 30.41 ms 10× concurrent burst TTI (10/10 PASS), 7.77 ms Merkle CoW checkpoint + 12.64 ms live CoW fork, 32-vCPU SMP burst in 45.02 ms, 6/6 conformance PASS.
 
 You can use ChronoVM with Google ADK today in two ways:
 

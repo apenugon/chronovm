@@ -16,7 +16,7 @@ just fast cold starts. This is the head-to-head, with no marketing padding.
 
 | Operation                              | ChronoVM                                  | Freestyle.sh   | Blaxel                 |
 |----------------------------------------|-------------------------------------------|-----------------|------------------------|
-| Public cloud TTI & CoW fork (GitHub-hosted [Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)) | **`19.04 ms` TTI · `16.07 ms` CoW fork (`6/6` PASS)** | — | — |
+| Public cloud TTI & CoW fork (GitHub-hosted [Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816)) | **`13.44 ms` TTI · `12.64 ms` CoW fork (`6/6` PASS)** | — | — |
 | 1-vCPU live fork (warm, RAM + disk)    | **`1.54 ms`** (median)                    | —               | —                      |
 | 4-vCPU / 8 GiB live SMP Merkle fork    | **`2.751 ms`** (median, 5-run p50)        | —               | —                      |
 | 2nd-gen checkpoint → child fork        | **`4.012 ms` → `3.901 ms`**               | —               | —                      |
