@@ -1,9 +1,10 @@
 """Prime Intellect ``verifiers`` v1 custom runtime backend for ChronoVM.
 
 Implements ``verifiers.v1.runtimes.base.RuntimeBackend`` with native Merkle CoW
-memory & filesystem snapshots (``SUPPORTS_MEMORY_SNAPSHOTS = True``), designed
-for parallel RLVR / GRPO trajectory rollouts on bare-metal AMD Zen 5 Linux 6.12
-KVM microVMs.
+memory & filesystem snapshots (``SUPPORTS_MEMORY_SNAPSHOTS = True``), OCI task
+images (``SUPPORTS_TASK_IMAGES = True``), separate stdout/stderr streams,
+detached background services, and interactive stdin/kill process handles on
+bare-metal AMD Zen 5 Linux 6.12 KVM microVMs.
 
 Usage in a ``verifiers`` v1 environment config (TOML)::
 
@@ -14,20 +15,6 @@ Usage in a ``verifiers`` v1 environment config (TOML)::
     vcpus = 4
     memory_mb = 4096
 
-Or directly in Python::
-
-    from verifiers.v1.configs.runtime import CustomRuntimeConfig
-    from verifiers.v1.runtimes import provision_backend
-
-    cfg = CustomRuntimeConfig(
-        import_path="chronovm.adapters.prime_verifiers.ChronoVMBackend",
-        region="us-east-1",
-    )
-    async with provision_backend(cfg) as backend:
-        rt = backend.bind()
-        res = await rt.run(["python3", "-c", "print('hello from KVM')"], {})
-        snap = await backend.snapshot()
-
 Imports ``verifiers`` lazily so ``chronovm`` retains zero runtime dependencies
 when ``verifiers`` is not installed.
 """
@@ -37,7 +24,9 @@ from __future__ import annotations
 import asyncio
 import base64
 import importlib
+import json
 import os
+import re
 import shlex
 import uuid
 from collections.abc import AsyncIterator, Callable, Mapping
@@ -53,6 +42,65 @@ __all__: list[str] = [
     "build_verifiers_backend",
     "format_argv_command",
 ]
+
+_SPLIT_RE = re.compile(
+    r"__CVM_O__([A-Za-z0-9+/=]*)__CVM_E__([A-Za-z0-9+/=]*)__CVM_R__(-?\d+)"
+)
+
+_PY_RUN_HELPER = (
+    "import base64,json,os,subprocess,sys;"
+    "s=json.loads(base64.b64decode(sys.argv[1]).decode());"
+    "wd=s.get('workdir') or '/workspace';"
+    "os.makedirs(wd,exist_ok=True);"
+    "env=dict(os.environ);"
+    "env.update(s.get('env') or {});"
+    "r=subprocess.run(s['argv'],input=b'',capture_output=True,cwd=wd,env=env);"
+    "o=base64.b64encode(r.stdout).decode();"
+    "e=base64.b64encode(r.stderr).decode();"
+    "sys.stdout.write(f'__CVM_O__{o}__CVM_E__{e}__CVM_R__{r.returncode}')"
+)
+
+_PY_EXEC_RUNNER = (
+    "import json,os,subprocess,sys;"
+    "d=sys.argv[1];"
+    "s=json.load(open(d+'/spec.json'));"
+    "wd=s.get('workdir') or '/workspace';"
+    "os.makedirs(wd,exist_ok=True);"
+    "env=dict(os.environ);"
+    "env.update(s.get('env') or {});"
+    "hold=os.open(d+'/in',os.O_RDWR);"
+    "out_f=open(d+'/out','wb');"
+    "err_f=open(d+'/err','wb');"
+    "p=subprocess.Popen(s['argv'],stdin=hold,stdout=out_f,stderr=err_f,"
+    "cwd=wd,env=env,start_new_session=True,close_fds=True);"
+    "tmp=d+'/pid.tmp';"
+    "open(tmp,'w').write(str(p.pid));"
+    "os.replace(tmp,d+'/pid');"
+    "rc=p.wait();"
+    "rc=(128-rc) if rc<0 else rc;"
+    "out_f.close();err_f.close();os.close(hold);"
+    "rtmp=d+'/rc.tmp';"
+    "open(rtmp,'w').write(str(rc));"
+    "os.replace(rtmp,d+'/rc')"
+)
+
+_PY_EXEC_LAUNCHER = (
+    "import base64,json,os,subprocess,sys,time\n"
+    "d=sys.argv[1]\n"
+    "spec=base64.b64decode(sys.argv[2])\n"
+    "runner=base64.b64decode(sys.argv[3]).decode()\n"
+    "os.makedirs(d,exist_ok=True)\n"
+    "os.mkfifo(d+'/in')\n"
+    "open(d+'/spec.json','wb').write(spec)\n"
+    "rfd,wfd=os.pipe();os.close(wfd)\n"
+    "logf=open(d+'/runner.log','wb')\n"
+    "subprocess.Popen([sys.executable,'-c',runner,d],"
+    "stdin=rfd,stdout=logf,stderr=logf,start_new_session=True,close_fds=True)\n"
+    "os.close(rfd);logf.close()\n"
+    "t0=time.monotonic()\n"
+    "while not os.path.exists(d+'/pid') and time.monotonic()-t0<2.0:\n"
+    "    time.sleep(0.01)\n"
+)
 
 
 def format_argv_command(
@@ -90,6 +138,18 @@ def _extract_exec_fields(raw: dict[str, Any]) -> tuple[int, str, str]:
     )
     stderr = str(daemon.get("stderr", raw.get("stderr", "")))
     return exit_code, stdout, stderr
+
+
+def _parse_split_io(raw: dict[str, Any]) -> tuple[int, bytes, bytes]:
+    """Parse ``__CVM_O__...__CVM_E__...__CVM_R__...`` marker from guest output."""
+    code, out_s, err_s = _extract_exec_fields(raw)
+    m = _SPLIT_RE.search(out_s)
+    if m is not None:
+        out_b = base64.b64decode(m.group(1)) if m.group(1) else b""
+        err_b = base64.b64decode(m.group(2)) if m.group(2) else b""
+        rc = int(m.group(3))
+        return rc, out_b, err_b
+    return code, out_s.encode("utf-8"), err_s.encode("utf-8")
 
 
 def build_verifiers_backend(
@@ -130,13 +190,57 @@ def build_verifiers_backend(
         snapshot_id: str | None = None
 
     class ChronoVMProcess(RuntimeProcess):  # type: ignore[misc]
-        """Async process handle backed by ChronoVM's remote microVM exec endpoint."""
+        """Async interactive process handle inside a ChronoVM microVM.
 
-        def __init__(self, task: asyncio.Task[tuple[int, bytes, bytes]]) -> None:
-            self._task = task
+        Launches the target command detached inside the microVM with a dedicated
+        stdin pipe, separate stdout/stderr capture files, PID tracking, and
+        non-blocking ``poll()`` / ``terminate()`` / ``kill()`` / ``write()``.
+        """
+
+        def __init__(
+            self,
+            client: ChronoVMClient,
+            vm_id: str,
+            proc_dir: str,
+        ) -> None:
+            self._client = client
+            self._vm_id = vm_id
+            self._dir = proc_dir
             self._exit_code: int | None = None
+            self._stdout_bytes: bytes | None = None
+            self._stderr_bytes: bytes | None = None
             self._stdout_done = False
             self._stderr_done = False
+
+        async def _guest_exec(self, cmd: str) -> dict[str, Any]:
+            return await asyncio.to_thread(
+                self._client._post,
+                f"/edge/v1/sandboxes/{self._vm_id}/exec",
+                {"cmd": cmd},
+            )
+
+        async def _collect_if_done(self) -> int | None:
+            if self._exit_code is not None:
+                return self._exit_code
+            q_dir = shlex.quote(self._dir)
+            cmd = (
+                f"if [ -f {q_dir}/rc ]; then "
+                f"_rc=$(cat {q_dir}/rc); "
+                f"printf '__CVM_O__%s__CVM_E__%s__CVM_R__%s' "
+                f"\"$(base64 < {q_dir}/out 2>/dev/null | tr -d '\\n')\" "
+                f"\"$(base64 < {q_dir}/err 2>/dev/null | tr -d '\\n')\" "
+                f"\"$_rc\"; "
+                f"else printf '__CVM_RUNNING__'; fi"
+            )
+            resp = await self._guest_exec(cmd)
+            _, out_s, _ = _extract_exec_fields(resp)
+            if "__CVM_RUNNING__" in out_s and "__CVM_R__" not in out_s:
+                return None
+            rc, out_b, err_b = _parse_split_io(resp)
+            self._exit_code = rc
+            self._stdout_bytes = out_b
+            self._stderr_bytes = err_b
+            return rc
 
         @property
         def stdout(self) -> AsyncIterator[bytes]:
@@ -144,10 +248,9 @@ def build_verifiers_backend(
                 if self._stdout_done:
                     return
                 self._stdout_done = True
-                code, out_b, _ = await self._task
-                self._exit_code = code
-                if out_b:
-                    yield out_b
+                await self.wait()
+                if self._stdout_bytes:
+                    yield self._stdout_bytes
 
             return _gen()
 
@@ -157,44 +260,59 @@ def build_verifiers_backend(
                 if self._stderr_done:
                     return
                 self._stderr_done = True
-                code, _, err_b = await self._task
-                self._exit_code = code
-                if err_b:
-                    yield err_b
+                await self.wait()
+                if self._stderr_bytes:
+                    yield self._stderr_bytes
 
             return _gen()
 
         async def write(self, data: bytes) -> None:
-            # Blocking HTTP exec does not expose a live stdin pipe after launch.
-            return None
-
-        async def wait(self) -> int:
-            code, _, _ = await self._task
-            self._exit_code = code
-            return code
+            b64 = base64.b64encode(data).decode("ascii")
+            q_dir = shlex.quote(self._dir)
+            q_b64 = shlex.quote(b64)
+            cmd = f"printf %s {q_b64} | base64 -d > {q_dir}/in"
+            await self._guest_exec(cmd)
 
         async def poll(self) -> int | None:
-            if self._exit_code is not None:
-                return self._exit_code
-            if self._task.done() and not self._task.cancelled():
-                code, _, _ = self._task.result()
-                self._exit_code = code
-                return code
-            return None
+            return await self._collect_if_done()
+
+        async def wait(self) -> int:
+            delay = 0.03
+            while True:
+                rc = await self._collect_if_done()
+                if rc is not None:
+                    return rc
+                await asyncio.sleep(delay)
+                delay = min(delay * 1.5, 0.25)
 
         async def terminate(self) -> None:
-            if not self._task.done():
-                self._task.cancel()
+            q_dir = shlex.quote(self._dir)
+            cmd = (
+                f"if [ -f {q_dir}/pid ]; then "
+                f"kill -TERM $(cat {q_dir}/pid) 2>/dev/null || true; fi; "
+                f"if [ -f {q_dir}/hold.pid ]; then "
+                f"kill $(cat {q_dir}/hold.pid) 2>/dev/null || true; rm -f {q_dir}/hold.pid; fi"
+            )
+            await self._guest_exec(cmd)
 
         async def kill(self) -> None:
-            if not self._task.done():
-                self._task.cancel()
+            q_dir = shlex.quote(self._dir)
+            cmd = (
+                f"if [ -f {q_dir}/pid ]; then "
+                f"_p=$(cat {q_dir}/pid); "
+                f"kill -9 -$_p $_p 2>/dev/null || true; fi; "
+                f"if [ -f {q_dir}/hold.pid ]; then "
+                f"kill -9 $(cat {q_dir}/hold.pid) 2>/dev/null || true; rm -f {q_dir}/hold.pid; fi; "
+                f"if [ ! -f {q_dir}/rc ]; then printf '137' > {q_dir}/rc; fi"
+            )
+            await self._guest_exec(cmd)
 
     class ChronoVMBackend(RuntimeBackend):  # type: ignore[misc]
         """Bare-metal AMD Zen 5 Linux 6.12 KVM microVM runtime backend for ``verifiers`` v1.
 
         Supports full-state Merkle CoW memory & disk snapshots (``SUPPORTS_MEMORY_SNAPSHOTS``)
-        so parallel RLVR / GRPO rollouts can branch from one warm environment in ~11 ms.
+        and native OCI task images (``SUPPORTS_TASK_IMAGES``) so parallel RLVR / GRPO
+        rollouts can branch from one warm environment in milliseconds.
         """
 
         is_local: bool = False
@@ -252,11 +370,11 @@ def build_verifiers_backend(
                 merged.update({str(k): str(v) for k, v in env.items()})
             return merged
 
-        def _effective_workdir(self, runtime: Any) -> str | None:
+        def _effective_workdir(self, runtime: Any) -> str:
             rt_wd = getattr(runtime, "workdir", None)
             if isinstance(rt_wd, str) and rt_wd:
                 return rt_wd
-            return self.config.workdir or None
+            return self.config.workdir or "/workspace"
 
         async def start(self) -> None:
             payload: dict[str, Any] = {
@@ -267,7 +385,7 @@ def build_verifiers_backend(
             if self.config.snapshot_id:
                 payload["template"] = self.config.snapshot_id
             elif self.config.image:
-                payload["image"] = self.config.image
+                payload["oci_image"] = self.config.image
             else:
                 payload["template"] = self.config.template
 
@@ -299,7 +417,6 @@ def build_verifiers_backend(
             return snap
 
         async def wait_snapshot(self, snapshot: Any) -> int | None:
-            # ChronoVM Merkle CoW checkpoints are immediately restorable on return.
             return None
 
         @classmethod
@@ -319,50 +436,109 @@ def build_verifiers_backend(
             program: Any | None = None,
         ) -> Any:
             vm_id = self._require_vm_id()
-            cmd = format_argv_command(
-                argv,
-                env=self._merged_env(runtime, env),
-                workdir=self._effective_workdir(runtime),
-                user=getattr(runtime, "user", None),
-            )
+            merged_env = self._merged_env(runtime, env)
+            wd = self._effective_workdir(runtime)
+            user = getattr(runtime, "user", None)
+            if not user:
+                spec_b64 = base64.b64encode(
+                    json.dumps(
+                        {"argv": list(argv), "env": merged_env, "workdir": wd}
+                    ).encode("utf-8")
+                ).decode("ascii")
+                wrapped = (
+                    f"python3 -c {shlex.quote(_PY_RUN_HELPER)} {shlex.quote(spec_b64)}"
+                )
+            else:
+                inner = format_argv_command(
+                    argv, env=merged_env, workdir=wd, user=user
+                )
+                wrapped = (
+                    "_o=$(mktemp); _e=$(mktemp); "
+                    f"printf '' | sh -c {shlex.quote(inner)} >\"$_o\" 2>\"$_e\"; _rc=$?; "
+                    "printf '__CVM_O__%s__CVM_E__%s__CVM_R__%d' "
+                    "\"$(base64 < \"$_o\" | tr -d '\\n')\" "
+                    "\"$(base64 < \"$_e\" | tr -d '\\n')\" "
+                    "\"$_rc\"; "
+                    "rm -f \"$_o\" \"$_e\""
+                )
             resp = await asyncio.to_thread(
                 self._client._post,
                 f"/edge/v1/sandboxes/{vm_id}/exec",
-                {"cmd": cmd},
+                {"cmd": wrapped},
             )
-            code, stdout, stderr = _extract_exec_fields(resp)
-            return ProgramResult(code, stdout, stderr)
+            code, out_b, err_b = _parse_split_io(resp)
+            return ProgramResult(
+                code,
+                out_b.decode("utf-8", errors="replace"),
+                err_b.decode("utf-8", errors="replace"),
+            )
 
         async def exec(
             self, runtime: Any, argv: list[str], env: dict[str, str]
         ) -> Any:
             vm_id = self._require_vm_id()
-            cmd = format_argv_command(
+            proc_dir = f"/tmp/vf-proc-{uuid.uuid4().hex[:12]}"
+            merged_env = self._merged_env(runtime, env)
+            wd = self._effective_workdir(runtime)
+            spec_b64 = base64.b64encode(
+                json.dumps(
+                    {"argv": list(argv), "env": merged_env, "workdir": wd}
+                ).encode("utf-8")
+            ).decode("ascii")
+            runner_b64 = base64.b64encode(
+                _PY_EXEC_RUNNER.encode("utf-8")
+            ).decode("ascii")
+            launch = (
+                f"python3 -c {shlex.quote(_PY_EXEC_LAUNCHER)} "
+                f"{shlex.quote(proc_dir)} {shlex.quote(spec_b64)} {shlex.quote(runner_b64)}"
+            )
+            resp = await asyncio.to_thread(
+                self._client._post,
+                f"/edge/v1/sandboxes/{vm_id}/exec",
+                {"cmd": launch},
+            )
+            code, out_s, err_s = _extract_exec_fields(resp)
+            if code != 0:
+                raise SandboxError(
+                    f"ChronoVM exec launch failed (rc={code}): {err_s or out_s}"
+                )
+            return ChronoVMProcess(self._client, vm_id, proc_dir)
+
+        async def run_background(
+            self, runtime: Any, argv: list[str], env: dict[str, str], log: str
+        ) -> None:
+            vm_id = self._require_vm_id()
+            wd = self._effective_workdir(runtime)
+            q_wd = shlex.quote(wd)
+            q_log = shlex.quote(log)
+            inner = format_argv_command(
                 argv,
                 env=self._merged_env(runtime, env),
-                workdir=self._effective_workdir(runtime),
+                workdir=None,
                 user=getattr(runtime, "user", None),
             )
-
-            async def _invoke() -> tuple[int, bytes, bytes]:
-                resp = await asyncio.to_thread(
-                    self._client._post,
-                    f"/edge/v1/sandboxes/{vm_id}/exec",
-                    {"cmd": cmd},
-                )
-                code, stdout, stderr = _extract_exec_fields(resp)
-                return code, stdout.encode("utf-8"), stderr.encode("utf-8")
-
-            return ChronoVMProcess(asyncio.create_task(_invoke()))
+            cmd = (
+                f"mkdir -p {q_wd} && cd {q_wd} && "
+                f"mkdir -p \"$(dirname {q_log})\" && "
+                f"setsid sh -c {shlex.quote(inner)} </dev/null > {q_log} 2>&1 &"
+            )
+            await asyncio.to_thread(
+                self._client._post,
+                f"/edge/v1/sandboxes/{vm_id}/exec",
+                {"cmd": cmd},
+            )
 
         async def write(self, runtime: Any, path: str, data: bytes) -> None:
             vm_id = self._require_vm_id()
+            wd = self._effective_workdir(runtime)
             b64 = base64.b64encode(data).decode("ascii")
+            q_wd = shlex.quote(wd)
             q_path = shlex.quote(path)
             q_b64 = shlex.quote(b64)
             cmd = (
-                f'mkdir -p "$(dirname {q_path})" '
-                f"&& printf %s {q_b64} | base64 -d > {q_path}"
+                f"mkdir -p {q_wd} && cd {q_wd} && "
+                f"mkdir -p \"$(dirname {q_path})\" && "
+                f"printf %s {q_b64} | base64 -d > {q_path}"
             )
             resp = await asyncio.to_thread(
                 self._client._post,

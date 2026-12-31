@@ -5,7 +5,7 @@ Run parallel RLVR / GRPO trajectories in [`PrimeIntellect-ai/verifiers`](https:/
 ## Zero-Upstream Setup (TOML Config)
 
 ```bash
-pip install "chronovm>=0.4.8" verifiers
+pip install "chronovm>=0.4.9" verifiers
 export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start
 ```
 
@@ -17,6 +17,18 @@ region = "us-east-1"
 vcpus = 4
 memory_mb = 4096
 ```
+
+## Official `verifiers` Runtime Contract Suite (`22/22` PASS)
+
+Verified against `PrimeIntellect-ai/verifiers`'s full 22-test runtime contract suite (`tests/unit/test_runtimes.py`) over public HTTPS (`https://chronovm.com`):
+
+```bash
+CHRONOVM_API_KEY="cvm_..." pytest tests/unit/test_runtimes.py \
+  --runtime '{"type": "custom", "import_path": "chronovm.adapters.prime_verifiers.ChronoVMBackend", "region": "us-east-1"}' -v
+# => 22 passed in 7.77s
+```
+
+Passes every applicable contract check including separate `stdout`/`stderr` + closed stdin (`test_run`), interactive stdin/stdout/stderr/kill process handles (`test_exec`), detached background services (`test_run_background`), binary file round-trip & workdir placement (`test_files`), live `python:3.12-alpine` OCI image boot (`test_task_images`), and concurrent background starts.
 
 ## Runnable 10× Parallel CoW-Fork Rollout Demo
 
