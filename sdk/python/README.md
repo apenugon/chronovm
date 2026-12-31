@@ -14,12 +14,12 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 - **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro ($149/mo · $150 credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (Free Pro 6 mo + $500 credits):** [chronovm.com/partners](https://chronovm.com/partners)
-- **Claude Code MCP (`v0.4.5` · `37` live `chronovm://` resources · ARD 1.0 Grade `A` · `78` OpenAPI paths):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **Claude Code MCP (`v0.4.6` · `38` live `chronovm://` resources · ARD 1.0 Grade `A` · `78` OpenAPI paths):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **OpenAI Codex CLI MCP:** `codex mcp add chronovm --url https://chronovm.com/mcp`
 
 ## Verified Public & Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
 
-> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Runs ([Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722), `2026-12-31`):** **`12.47 ms`** median (`9.76 ms` all-time min) Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · **`11.45 ms` Live CoW Fork (`7/7` Conformance & Isolation PASS)** · `nproc=32` in `42.59 ms` · durable `/workspace` SQLite `fsync` **`1.23 ms` (`162,601` commits/s)** · MCP `v0.4.5` / A2A v1.0 / Agent Skills RFC v0.2.0 verified.
+> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Runs ([Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715), [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722) & [Run #52970877258](https://github.com/apenugon/chronovm/actions/runs/52970877258), `2026-12-31`):** **`12.47 ms`** median (`9.76 ms` all-time min) Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · **`11.45 ms` Live CoW Fork (`7/7` Conformance & Isolation PASS)** · `nproc=32` in `42.59 ms` · durable `/workspace` SQLite `fsync` **`1.23 ms` (`162,601` commits/s)** · MCP `v0.4.6` (`38` resources) / A2A v1.0 / ARD 1.0 / Agent Skills RFC v0.2.0 verified.
 
 | Benchmark (`https://chronovm.com`, `m8a.metal-24xl` Zen 5) | Measured Result | Standing |
 |---|---|---|
