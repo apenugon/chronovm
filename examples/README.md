@@ -1,8 +1,8 @@
-# ChronoVM Agent Swarm Cookbooks (15 CI-Verified Examples)
+# ChronoVM Agent Swarm Cookbooks (16 CI-Verified Examples)
 
 Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict`) and dry-run verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
 
-> **Public Third-Party Proof ([Dec 31 Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) · [7/7 + MCP 2025-06-18 Run #52889476876](https://github.com/apenugon/chronovm/actions/runs/52889476876)):** `13.44 ms` median Single TTI (`5/5 PASS`) · `30.41 ms` `10×` Concurrent Burst (`10/10 PASS`) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `45.02 ms`.
+> **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.81 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `35.81 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `42.48 ms` · `136,986` SQLite `fsync` commits/s.
 
 ## 10-Second Setup
 
@@ -13,7 +13,7 @@ pip install chronovm
 # TypeScript / Node 22+ SDK (v0.4.4 zero-dep ESM tarball)
 npm install https://github.com/apenugon/chronovm/releases/download/v0.4.4/chronovm-0.4.4.tgz
 
-# Hosted Streamable HTTP MCP (15 tools · 6 swarm prompts · 30 live resources)
+# Hosted Streamable HTTP MCP (15 tools · 6 swarm prompts · 32 live resources)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
@@ -26,7 +26,8 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 | # | Cookbook | Stack | Key Superpowers | Quick Dry Run |
 |---|---|---|---|---|
-| **11** | [`browser-use-swarm/`](./browser-use-swarm/) | Browser-Use / Playwright / Stagehand | `16.1 ms` isolated KVM browser fan-out, zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps | `PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run` |
+| **16** | [`deep-research-swarm/`](./deep-research-swarm/) | Zero-Dep Python Deep-Research Swarm | Parallel 4-track web/evidence synthesis in isolated Zen 5 KVM VMs, durable SQLite (`136,986` commits/s), `$0/hr` synthesis pause | `PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run` |
+| **11** | [`browser-use-swarm/`](./browser-use-swarm/) | Browser-Use / Playwright / Stagehand | `11.45 ms` isolated KVM browser fan-out, zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps | `PYTHONPATH=sdk/python python3 examples/browser-use-swarm/swarm_browser_use.py --dry-run` |
 | **12** | [`huggingface-smolagents-swarm/`](./huggingface-smolagents-swarm/) | HuggingFace `smolagents` (`CodeAgent`) | Hardware KVM isolation replacing local `exec()`, `12.5 ms` dataset checkpoints, per-agent spend caps | `PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run` |
 | **15** | [`llamaindex-dspy-swarm/`](./llamaindex-dspy-swarm/) | LlamaIndex & DSPy | Parallel RAG eval & prompt-optimization branches, `12.5 ms` corpus checkpoint → `16.1 ms` forks, `50 ms` 3-way prompt merge | `PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run` |
 | **8** | [`rlvr-swe-bench-swarm/`](./rlvr-swe-bench-swarm/) | RLVR / GRPO & SWE-bench | Best-of-N 4-vCPU SMP rollouts, verifiable DPO preference pairs, live `scale()`, `$0/hr` sleep | `PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --dry-run` |

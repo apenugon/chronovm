@@ -39,7 +39,8 @@ jobs:
             examples/browser-use-swarm/swarm_browser_use.py \
             examples/huggingface-smolagents-swarm/swarm_smolagents.py \
             examples/openhands-swe-swarm/swarm_openhands.py \
-            examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py
+            examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py \
+            examples/deep-research-swarm/swarm_deep_research.py
 
       - name: Dry-run all runnable Agent Swarm cookbooks (Python + TypeScript/Node)
         run: |
@@ -57,6 +58,7 @@ jobs:
           PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/openhands-swe-swarm/swarm_openhands.py --dry-run --json > /dev/null
           PYTHONPATH=sdk/python python3 examples/llamaindex-dspy-swarm/swarm_llamaindex_dspy.py --dry-run --json > /dev/null
+          PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run --json > /dev/null
           node --check examples/vercel-ai-swarm/swarm_vercel.mjs
           node examples/vercel-ai-swarm/swarm_vercel.mjs --dry-run
           node --check examples/trigger-dev-inngest-swarm/swarm_workflow.mjs
