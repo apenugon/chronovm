@@ -25,8 +25,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "ChronoVM",
-    "shortDescription": "Fastest Linux microVM cloud for parallel agent swarms (19ms TTI)",
-    "longDescription": "Bundles the ChronoVM Streamable HTTP MCP server (https://chronovm.com/mcp — 15 tools, 6 swarm prompts, 30 live resources) and chronovm-swarm skill. Verified Microsoft GitHub-hosted proof (#52823652667): 19.04 ms TTI, 16.07 ms live Merkle CoW forks, 32-vCPU Zen 5 burst, 50 ms 3-way merge, Tier-0 Wasm (<0.5 ms), and $0/hr HITL freeze. Founding Swarm Partners ($500 free Pro): https://chronovm.com/partners.",
+    "shortDescription": "Fastest Linux microVM cloud for parallel agent swarms (13.4ms TTI)",
+    "longDescription": "Bundles the ChronoVM Streamable HTTP MCP server (https://chronovm.com/mcp — 15 tools, 6 swarm prompts, 30 live resources) and chronovm-swarm skill. Verified Microsoft GitHub-hosted proof (#52873932816, Dec 31): 13.44 ms TTI, 30.41 ms 10x burst, 7.77 ms checkpoint / 12.64 ms live Merkle CoW forks, 32-vCPU Zen 5 burst, 50 ms 3-way merge, Tier-0 Wasm (<0.5 ms), and $0/hr HITL freeze. Founding Swarm Partners ($500 free Pro): https://chronovm.com/partners.",
     "developerName": "ChronoVM",
     "category": "Developer Tools",
     "capabilities": [
