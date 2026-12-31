@@ -8,6 +8,21 @@
 
 ---
 
+## 0.0 Independent Third-Party Public Cloud Verification (Microsoft GitHub-Hosted `ubuntu-latest` → `https://chronovm.com`)
+
+Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) in **[GitHub Actions Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`2026-12-31`, `v0.4.4`, including full public internet RTT):
+
+| Live Public Benchmark (GitHub `ubuntu-latest` → AWS `us-east-1`) | Verified Result (`#52901973839`) | Notes |
+|---|---|---|
+| **Single Sandbox TTI (`5/5 PASS`)** | **`12.81 ms` median (`9.76 ms` min!)** | `create → exec → DELETE`, incl. public TLS 1.3 RTT |
+| **`10×` Concurrent Burst TTI (`10/10 PASS`)** | **`35.81 ms` median / `144.53 ms` total wall** | 10 parallel KVM microVMs created & executed simultaneously |
+| **Live Merkle CoW Checkpoint + Fork (`7/7` Conformance PASS)** | **`7.44 ms` checkpoint · `11.45 ms` live fork** | Full RAM + disk CoW branch + FORCE-RLS `GET`/`DELETE` verified |
+| **Elastic `32-vCPU` SMP Burst (`nproc=32`)** | **`42.48 ms` wall** | 32 physical AMD EPYC Zen 5 cores visible inside guest |
+| **Durable `/workspace` SQLite `fsync` (`200` commits)** | **`1.46 ms` (`136,986` commits/s)** | `PRAGMA synchronous=FULL`, `journal_mode=DELETE` |
+| **Hosted Streamable HTTP MCP (`2025-06-18`)** | **`CORS + DELETE OK` · `15` tools · `6` prompts · `32` resources · `2` templates** | Zero-signup discovery + 4 read-only benchmark/ROI tools |
+
+---
+
 ## 0. Bare-Metal AWS EPYC 9R45 Turin Production Results (2026-12-30, commit `fe03f9c`)
 
 Newly verified live production results on **AWS us-east-1** `m8a.metal-24xl` (bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux 6.12.20 guest kernel with `CONFIG_NR_CPUS=64` + x2APIC + THP=always, Node v24.14.1, commit `fe03f9c`, dated 2026-12-30). **Self-measured using ComputeSDK open harnesses** (official third-party ComputeSDK leaderboard listing pending PR #1609 merge).
