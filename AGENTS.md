@@ -47,6 +47,6 @@ ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, 
 - `sdk/typescript/` — Zero-dependency ESM TypeScript SDK + Vercel AI SDK / Mastra adapters.
 - `examples/` — 15 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
 - `docs/` — Benchmarks (`docs/BENCHMARKS.md`), MCP setup (`docs/mcp.md`), 16 framework guides (`docs/integrations/README.md`), OpenAPI 3.1 (`docs/openapi.json`).
-- `proofs/` — Open-Proof, Closed-Source verification suite (AnTT syscall contracts, Split-TCB, 159/159 fuzz ledger, live GitHub-hosted proof [`#52873932816`](https://github.com/apenugon/chronovm/actions/runs/52873932816): `13.44 ms` single TTI, `30.41 ms` 10× burst, `7.77 ms` checkpoint / `12.64 ms` fork, `1.50 ms` SQLite fsync).
+- `proofs/` — Open-Proof, Closed-Source verification suite (AnTT syscall contracts, Split-TCB, 159/159 fuzz ledger, live GitHub-hosted proof [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839): `12.81 ms` single TTI, `35.81 ms` 10× burst, `7.44 ms` checkpoint / `11.45 ms` fork, `1.46 ms` SQLite fsync).
 - `skills/chronovm-swarm/SKILL.md` — Cross-agent skill (`skills.sh`, `agent-skills.md`, `agentskill.sh`).
 - `context7.json` — Upstash Context7 documentation indexing configuration.

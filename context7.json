@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "ChronoVM",
-  "description": "The fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code) on bare-metal AMD Zen 5 KVM microVMs. Independent GitHub-hosted proof (#52873932816): 13.44 ms TTI, 30.41 ms 10x burst, 7.77 ms Merkle CoW checkpoint + 12.64 ms live fork, 32-vCPU SMP in 45.02 ms, 1.50 ms SQLite fsync, 50 ms 3-way merge, $0/hr HITL freeze.",
+  "description": "The fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code) on bare-metal AMD Zen 5 KVM microVMs. Independent GitHub-hosted proof (#52901973839): 12.81 ms TTI, 35.81 ms 10x burst, 7.44 ms Merkle CoW checkpoint + 11.45 ms live fork, 32-vCPU SMP in 42.48 ms, 1.46 ms SQLite fsync, 50 ms 3-way merge, $0/hr HITL freeze.",
   "folders": [
     "docs",
     "examples",
