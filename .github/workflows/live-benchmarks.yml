@@ -58,26 +58,24 @@ jobs:
           assert r["sqlite_fsync"]["passed"] is True
           PY
 
-      - name: Verify live MCP 2025-06-18 Streamable HTTP endpoint (CORS, DELETE, tools, prompts, resources, templates)
+      - name: Verify live MCP 2025-06-18, A2A v1.0 Agent Card, Agent Skills RFC v0.2.0 & OpenAPI 3.1
         run: |
           python3 - <<'PY'
-          import json, urllib.request
+          import hashlib, json, urllib.request
+
+          ua = "chronovm-public-verifier/0.4.5"
 
           # 1. Browser MCP Inspector CORS preflight (OPTIONS /mcp -> 204) & session termination (DELETE /mcp -> 204)
           opt_req = urllib.request.Request(
               "https://chronovm.com/mcp",
-              headers={"Origin": "https://inspector.modelcontextprotocol.io", "Access-Control-Request-Method": "POST", "User-Agent": "chronovm-public-verifier/0.4.3"},
+              headers={"Origin": "https://inspector.modelcontextprotocol.io", "Access-Control-Request-Method": "POST", "User-Agent": ua},
               method="OPTIONS",
           )
           with urllib.request.urlopen(opt_req, timeout=20) as opt_resp:
               assert opt_resp.status == 204, opt_resp.status
               assert opt_resp.headers.get("Access-Control-Allow-Origin") == "*"
 
-          del_req = urllib.request.Request(
-              "https://chronovm.com/mcp",
-              headers={"User-Agent": "chronovm-public-verifier/0.4.3"},
-              method="DELETE",
-          )
+          del_req = urllib.request.Request("https://chronovm.com/mcp", headers={"User-Agent": ua}, method="DELETE")
           with urllib.request.urlopen(del_req, timeout=20) as del_resp:
               assert del_resp.status == 204, del_resp.status
 
@@ -85,11 +83,7 @@ jobs:
               req = urllib.request.Request(
                   "https://chronovm.com/mcp",
                   data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}).encode(),
-                  headers={
-                      "Content-Type": "application/json",
-                      "Accept": "application/json, text/event-stream",
-                      "User-Agent": "chronovm-public-verifier/0.4.3",
-                  },
+                  headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream", "User-Agent": ua},
                   method="POST",
               )
               with urllib.request.urlopen(req, timeout=20) as resp:
@@ -98,6 +92,7 @@ jobs:
 
           init = rpc("initialize", {"protocolVersion": "2025-06-18"})
           assert init["protocolVersion"] == "2025-06-18"
+          srv_ver = init["serverInfo"]["version"]
           tools = rpc("tools/list")["tools"]
           prompts = rpc("prompts/list")["prompts"]
           resources = rpc("resources/list")["resources"]
@@ -105,12 +100,32 @@ jobs:
           rpc("logging/setLevel", {"level": "info"})
           roi = rpc("tools/call", {"name": "agent_swarm_cost_calculator", "arguments": {"num_agents": 16, "active_hours_per_day": 4}})
           assert len(tools) >= 15
-          assert len(prompts) >= 6
-          assert len(resources) >= 30
+          assert len(prompts) >= 7
+          assert len(resources) >= 35
           assert len(templates) >= 2
           assert not roi.get("isError", False)
-          print(f"LIVE_MCP_VERIFIED: 2025-06-18 CORS+DELETE OK, {len(tools)} tools, {len(prompts)} prompts, {len(resources)} resources, {len(templates)} templates, ROI tool OK")
+
+          # 2. A2A v0.3/v1.0 Agent Card, Agent Skills RFC v0.2.0 SHA-256 & OpenAPI 3.1
+          def get_bytes(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=20) as r:
+                  assert r.status == 200, (url, r.status)
+                  return r.read()
+
+          card = json.loads(get_bytes("https://chronovm.com/.well-known/agent-card.json"))
+          assert len(card.get("supportedInterfaces", [])) >= 2 and len(card.get("skills", [])) >= 5
+          sk_idx = json.loads(get_bytes("https://chronovm.com/.well-known/agent-skills/index.json"))
+          sk_md = get_bytes("https://chronovm.com/.well-known/agent-skills/chronovm-swarm/SKILL.md")
+          assert sk_idx["skills"][0]["digest"] == "sha256:" + hashlib.sha256(sk_md).hexdigest()
+          oa = json.loads(get_bytes("https://chronovm.com/openapi.json"))
+          assert len(oa.get("paths", {})) >= 76
+
+          summary = f"LIVE_PROTOCOLS_VERIFIED: MCP {srv_ver} (2025-06-18 CORS+DELETE, {len(tools)}t/{len(prompts)}p/{len(resources)}r/{len(templates)}rt), A2A v1.0 ({len(card['supportedInterfaces'])} interfaces), Agent Skills RFC v0.2.0 (SHA-256 PASS), OpenAPI 3.1 ({len(oa['paths'])} paths)"
+          print(summary)
+          with open("/tmp/protocol_summary.txt", "w") as f:
+              f.write(summary + "\n")
           PY
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Protocol Verification:** $(cat /tmp/protocol_summary.txt)" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
         with:
