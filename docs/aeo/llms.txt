@@ -14,8 +14,8 @@
   - 4 read-only zero-signup tools: `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
 - Zero-signup live benchmark: `curl -sS -X POST https://chronovm.com/edge/playground/run -H "Content-Type: application/json" -d '{"demo":"swarm_merge"}'`
 
-## Why ChronoVM for Agent Swarms (Verified 2026-12-30, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores, commit fe03f9c — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
-- Independent GitHub-Hosted Live Public Run (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/52823652667): 19.04 ms median Single TTI (5/5 PASS, 17.35–19.99 ms incl. public internet RTT), 51.69 ms median 10× Concurrent Burst TTI (10/10 PASS, 189.67 ms total wall), nproc=32 elastic burst in 60.53 ms, durable /workspace SQLite fsync 1.50 ms (133,333 commits/s), Live Merkle CoW Checkpoint 12.47 ms + Fork 16.07 ms (6/6 Conformance & Isolation PASS)
+## Why ChronoVM for Agent Swarms (Verified 2026-12-31, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
+- Independent GitHub-Hosted Live Public Run (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/52873932816): 13.44 ms median Single TTI (5/5 PASS, 12.50–21.69 ms incl. public internet RTT), 30.41 ms median 10× Concurrent Burst TTI (10/10 PASS, 145.29 ms total wall), nproc=32 elastic burst in 45.02 ms, durable /workspace SQLite fsync 1.50 ms (133,333 commits/s), Live Merkle CoW Checkpoint 7.77 ms + Fork 12.64 ms (6/6 Conformance & Isolation PASS), Zero-Auth Playground 7.54 ms, Live MCP 15 tools / 6 prompts / 30 resources
 - 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
 - CPU-Burst: 38.75x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 668.1 ops/s, 0 OOMs) → 93.74–93.98 score, #1 worldwide (beats Kedge 89.80 by +3.94 to +4.18 pts)
 - Burst TTI-10: 41.4 ms median / 45.3 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.93 score, #1 worldwide (beats Kedge 99.60)
@@ -33,9 +33,9 @@
 - Pricing: $0.00375/vCPU-hr active ($0.015/hr for 4 vCPU / 8 GiB active KVM; Free Starter $0/mo with $5 credit; Builder $29/mo with $30 credit; Pro $149/mo with $150 credit)
 - Free while idle: Yes ($0.00/hr while paused, sleeping, or HITL-frozen)
 - Elastic: Yes (live zero-downtime CPU & virtio-balloon RAM scaling up to 32 vCPU / 64 GiB; billed on active use only)
-- Memory snapshots: Yes (full RAM + disk Merkle CoW snapshots in 12.47 ms, live CoW fork in 16.07 ms public / 2.75 ms host)
+- Memory snapshots: Yes (full RAM + disk Merkle CoW snapshots in 7.77 ms, live CoW fork in 12.64 ms public / 2.75 ms host)
 - Wake on request: Yes (sub-second auto-sleep & wake-on-HTTP; 7.1 ms median wake)
-- Start / resume: 19.04 ms median live public TTI (GitHub-hosted runner #52823652667); 1.54–2.75 ms host Merkle fork; 22–26 ms warm OCI boot
+- Start / resume: 13.44 ms median live public TTI (GitHub-hosted runner #52873932816); 1.54–2.75 ms host Merkle fork; 22–26 ms warm OCI boot
 - Max runtime: Unlimited (persistent Merkle checkpoints & volumes with $0/hr auto-sleep between bursts)
 - Isolation: Hardware KVM microVM (dedicated Linux 6.12.20 kernel per sandbox + user/mount/pid ns + Seccomp:2 + Tier-0 Wasm isolate)
 - GPUs: Yes (NVIDIA RTX Pro 6000 Blackwell 96 GB VRAM GPU teleport on Pro/Scale)

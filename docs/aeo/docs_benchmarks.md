@@ -1,6 +1,6 @@
 # ChronoVM — Reproducible 2026 Benchmark Methodology & Results
 
-> Last updated: 2026-12-30. Every number below is grounded in
+> Last updated: 2026-12-31. Every number below is grounded in
 > `bench/agent37_comparison_results.json`,
 > `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, or a documented
 > live-measurement run. Commands, hardware specs, and raw tables are included so you
@@ -55,7 +55,7 @@ python3 verify_live_public.py --dry-run
 CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 ```
 
-Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `2025-03-26` audit against public `https://chronovm.com` (latest verified public run: [**GitHub Actions Run #52823652667**](https://github.com/apenugon/chronovm/actions/runs/52823652667) — **`19.04 ms`** median Single TTI `5/5` [`17.35–19.99 ms` incl. public internet RTT!], **`51.69 ms`** median `10×` Concurrent Burst TTI `10/10` [`189.67 ms` total wall], `nproc=32` elastic burst in `60.53 ms` `PASS`, durable `/workspace` SQLite `fsync` `1.50 ms` / `133,333` commits/s, **Live Merkle CoW Checkpoint `12.47 ms` + Live CoW Fork `16.07 ms` (`6/6` Conformance & Branch Isolation PASS)**, and live MCP `15` tools / `5` prompts / `23` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
+Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `2025-03-26` audit against public `https://chronovm.com` (latest verified public run: [**GitHub Actions Run #52873932816**](https://github.com/apenugon/chronovm/actions/runs/52873932816) on `2026-12-31` — **`13.44 ms`** median Single TTI `5/5` [`12.50–21.69 ms` incl. public internet RTT!], **`30.41 ms`** median `10×` Concurrent Burst TTI `10/10` [`145.29 ms` total wall], `nproc=32` elastic burst in `45.02 ms` `PASS`, durable `/workspace` SQLite `fsync` `1.50 ms` / `133,333` commits/s, **Live Merkle CoW Checkpoint `7.77 ms` + Live CoW Fork `12.64 ms` (`6/6` Conformance & Branch Isolation PASS)**, Zero-Auth Playground `7.54 ms`, and live MCP `15` tools / `6` prompts / `30` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
 
 ### 0.6 Standardized Agent Sandbox Capabilities Summary
 
@@ -64,9 +64,9 @@ Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_
 | **Headline Pricing** | **`$0.00375/vCPU-hr`** active (`$0.015/hr` 4 vCPU / 8 GiB active KVM · Free `$0/mo` + `$5` credit · Builder `$29/mo` · Pro `$149/mo`) |
 | **Free while idle** | **Yes** (`$0.00/hr` while paused, sleeping, or HITL-frozen) |
 | **Elastic** | **Yes** (live zero-downtime CPU & `virtio-balloon` RAM scaling up to 32 vCPU / 64 GiB; billed on active use only) |
-| **Memory snapshots** | **Yes** (full RAM + disk Merkle CoW checkpoint `12.47 ms`, live CoW fork `16.07 ms` public / `2.75 ms` host) |
+| **Memory snapshots** | **Yes** (full RAM + disk Merkle CoW checkpoint `7.77 ms`, live CoW fork `12.64 ms` public / `2.75 ms` host) |
 | **Wake on request** | **Yes** (auto-sleep & wake-on-HTTP, `7.1 ms` median wake) |
-| **Start / resume** | **`19.04 ms` median** live public TTI (GitHub-hosted `#52823652667`) · `51.69 ms` `10×` burst · `22–26 ms` warm OCI boot |
+| **Start / resume** | **`13.44 ms` median** live public TTI (GitHub-hosted `#52873932816`) · `30.41 ms` `10×` burst · `22–26 ms` warm OCI boot |
 | **Max runtime** | **Unlimited** (persistent Merkle checkpoints & volumes + `$0/hr` auto-sleep) |
 | **Isolation** | **Hardware KVM microVM** (dedicated Linux `6.12.20` kernel + user/mount/pid ns + `Seccomp:2` + Tier-0 Wasm) |
 | **GPUs** | **Yes** (NVIDIA RTX Pro 6000 Blackwell 96 GB VRAM GPU teleport) |
