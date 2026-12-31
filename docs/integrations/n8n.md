@@ -2,7 +2,7 @@
 
 Give your **n8n AI Agent** and **Dify** workflow automations real hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, executing Python, Playwright, DuckDB, FFmpeg, PDF parsers, or SQLite inside a secure sandbox (`136,986` `fsync` commits/s), and costing **`$0.00/hr` while idle** between webhook or schedule triggers.
 
-> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`15` tools, `7` prompts, `35` resources).
+> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`15` tools, `7` prompts, `37` resources).
 
 **1-Click Importable Workflow Template (Cookbook #17):** Download [`chronovm_parallel_swarm.n8n.json`](https://raw.githubusercontent.com/apenugon/chronovm/main/examples/n8n-dify-swarm/chronovm_parallel_swarm.n8n.json) and import directly via **n8n → Workflows → Import from File** ([full cookbook README](https://github.com/apenugon/chronovm/tree/main/examples/n8n-dify-swarm)).
 
@@ -54,7 +54,7 @@ Configure **Bearer Token** auth (`CHRONOVM_API_KEY`), and every Dify Agent / Cha
 
 ## Why Workflow Automation Builders Choose ChronoVM Over Host Code Nodes
 
-| Capability | ChronoVM (`v0.4.4`, Bare-Metal Zen 5 KVM) | Local n8n / Dify Code Node |
+| Capability | ChronoVM (`v0.4.5`, Bare-Metal Zen 5 KVM) | Local n8n / Dify Code Node |
 |---|---|---|
 | **Security Isolation** | **Dedicated Linux `6.12.20` KVM kernel** + host virtio-net SSRF firewall (`169.254.169.254` & RFC 1918 blocked) | Shares n8n/Dify host container & env secrets |
 | **Packages & Binaries** | Full Linux userspace (Python, Node 24, SQLite, Chromium/Playwright, CLI tools) | Restricted JS/Python sandbox |
