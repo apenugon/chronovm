@@ -1,6 +1,6 @@
 # chronovm
 
-**ChronoVM Python SDK v0.4.5** — zero-dependency, stdlib-only, PEP 561 typed Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (**`12.47 ms`** public GitHub-hosted TTI, **`29.98 ms`** `10×` burst, `11.45 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for Claude Agent SDK, OpenAI Agents SDK, Inspect AI, Browser-Use, LangGraph, Temporal, and PydanticAI.
+**ChronoVM Python SDK v0.4.6** — zero-dependency, stdlib-only, PEP 561 typed Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (**`12.47 ms`** public GitHub-hosted TTI, **`29.98 ms`** `10×` burst, `11.45 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for **OpenAI Agents SDK (`ChronoVMSandboxClient`)**, **Google ADK (`ChronoVMEnvironment`)**, **Inspect AI (`InspectAISandboxAdapter`)**, Claude Agent SDK, Browser-Use, LangGraph, Temporal, CrewAI, AWS Strands, and PydanticAI (`22` CI-verified cookbooks).
 
 ```bash
 pip install chronovm
@@ -14,7 +14,7 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 - **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro ($149/mo · $150 credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (Free Pro 6 mo + $500 credits):** [chronovm.com/partners](https://chronovm.com/partners)
-- **Claude Code MCP (`v0.4.5` · `36` live `chronovm://` resources):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **Claude Code MCP (`v0.4.5` · `37` live `chronovm://` resources · ARD 1.0 Grade `A` · `78` OpenAPI paths):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **OpenAI Codex CLI MCP:** `codex mcp add chronovm --url https://chronovm.com/mcp`
 
 ## Verified Public & Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))

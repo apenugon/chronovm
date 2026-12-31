@@ -5,8 +5,11 @@ Public API::
     from chronovm.client import ChronoVMClient, TracksSandbox, Sandbox, ExecResult
     from chronovm.client import Simulations, RLRollout, GpuBridge, WebSocketPty
     from chronovm.adapters import (
-        ClaudeAgentToolkit, OpenAIAgentsToolkit, LangGraphSandboxNode,
-        MerkleCheckpoint, TemporalIdempotentActivity,
+        ADKExecResult, ChronoVMEnvironment, ChronoVMSandboxClient,
+        ChronoVMSandboxClientOptions, ChronoVMSandboxSession,
+        ChronoVMSandboxSessionState, ClaudeAgentToolkit,
+        InspectAISandboxAdapter, OpenAIAgentsToolkit,
+        LangGraphSandboxNode, MerkleCheckpoint, TemporalIdempotentActivity,
     )
     from chronovm.compat.e2b import Sandbox as E2BSandbox
     from chronovm.compat.modal import Sandbox as ModalSandbox
@@ -17,7 +20,7 @@ from __future__ import annotations
 
 from typing import Final
 
-__version__: Final[str] = "0.4.5"
+__version__: Final[str] = "0.4.6"
 
 __all__: list[str] = [
     "__version__",
@@ -36,6 +39,12 @@ __all__: list[str] = [
     "ChronoVMHTTPError",
     "ClaudeAgentToolkit",
     "OpenAIAgentsToolkit",
+    "ChronoVMSandboxClient",
+    "ChronoVMSandboxClientOptions",
+    "ChronoVMSandboxSession",
+    "ChronoVMSandboxSessionState",
+    "ChronoVMEnvironment",
+    "ADKExecResult",
     "LangGraphSandboxNode",
     "MerkleCheckpoint",
     "TemporalIdempotentActivity",
@@ -48,8 +57,11 @@ _CLIENT_NAMES: Final[tuple[str, ...]] = (
     "WebSocketPty", "ChronoVMError", "ChronoVMHTTPError",
 )
 _ADAPTER_NAMES: Final[tuple[str, ...]] = (
-    "ClaudeAgentToolkit", "OpenAIAgentsToolkit", "LangGraphSandboxNode",
-    "MerkleCheckpoint", "TemporalIdempotentActivity", "InspectAISandboxAdapter",
+    "ADKExecResult", "ChronoVMEnvironment", "ChronoVMSandboxClient",
+    "ChronoVMSandboxClientOptions", "ChronoVMSandboxSession",
+    "ChronoVMSandboxSessionState", "ClaudeAgentToolkit", "OpenAIAgentsToolkit",
+    "LangGraphSandboxNode", "MerkleCheckpoint", "TemporalIdempotentActivity",
+    "InspectAISandboxAdapter",
 )
 
 
@@ -77,10 +89,19 @@ def __getattr__(name: str) -> object:
         }[name]
     if name in _ADAPTER_NAMES:
         from chronovm.adapters import (
-            ClaudeAgentToolkit, OpenAIAgentsToolkit, LangGraphSandboxNode,
-            MerkleCheckpoint, TemporalIdempotentActivity, InspectAISandboxAdapter,
+            ADKExecResult, ChronoVMEnvironment, ChronoVMSandboxClient,
+            ChronoVMSandboxClientOptions, ChronoVMSandboxSession,
+            ChronoVMSandboxSessionState, ClaudeAgentToolkit, OpenAIAgentsToolkit,
+            LangGraphSandboxNode, MerkleCheckpoint, TemporalIdempotentActivity,
+            InspectAISandboxAdapter,
         )
         return {
+            "ADKExecResult": ADKExecResult,
+            "ChronoVMEnvironment": ChronoVMEnvironment,
+            "ChronoVMSandboxClient": ChronoVMSandboxClient,
+            "ChronoVMSandboxClientOptions": ChronoVMSandboxClientOptions,
+            "ChronoVMSandboxSession": ChronoVMSandboxSession,
+            "ChronoVMSandboxSessionState": ChronoVMSandboxSessionState,
             "ClaudeAgentToolkit": ClaudeAgentToolkit,
             "OpenAIAgentsToolkit": OpenAIAgentsToolkit,
             "LangGraphSandboxNode": LangGraphSandboxNode,
