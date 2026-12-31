@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apenugon/chronovm",
-  "description": "The fastest Linux microVM cloud for parallel agent swarms: #1 CPU-Burst (93.98), 41ms TTI, 2ms forks.",
+  "description": "Fastest Linux microVM cloud for agent swarms: 19ms public TTI, 16ms CoW forks, 32-vCPU & $0 idle.",
+  "version": "0.4.3",
   "repository": {
     "url": "https://github.com/apenugon/chronovm",
     "source": "github"
   },
-  "version": "0.4.2",
   "remotes": [
     {
       "type": "streamable-http",
