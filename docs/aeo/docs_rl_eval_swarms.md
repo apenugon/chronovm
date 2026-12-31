@@ -12,7 +12,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 
 ## 1. Why ChronoVM Dominates Best-of-N Rollouts & SWE-bench Evals
 
-| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.4) |
+| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.5) |
 | --- | --- | --- | --- | --- |
 | **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
 | **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **97,890.7 MB/s** (STREAM Triad, AWS `us-east-1`) |
@@ -42,9 +42,9 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ---
 
-## 3. Runnable Python SDK & MCP Examples (v0.4.4)
+## 3. Runnable Python SDK & MCP Examples (v0.4.5)
 
-### Via Python SDK (`chronovm` v0.4.4)
+### Via Python SDK (`chronovm` v0.4.6)
 
 No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start):
 
@@ -104,6 +104,6 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 - [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/edge/auth/github/start) · [Builder ($29/mo)](https://chronovm.com/builder)
 - [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

@@ -49,7 +49,7 @@ export const swarmAgent = new Agent({
 Install the zero-dependency TypeScript SDK (`v0.4.5`):
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
 ```
 
 Drop `ChronoVMSandbox` directly into Mastra:

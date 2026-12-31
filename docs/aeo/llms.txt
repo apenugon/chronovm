@@ -5,7 +5,7 @@
 ## Start Here (Zero Signup)
 - Free starter: $0/mo, $5 free starter credit, 2 concurrent sandboxes — 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
 - Python SDK: `pip install chronovm` (v0.4.5 on PyPI, stdlib-only, PEP 561 typed, E2B/Modal/Inspect AI adapters, `ChronoVMClient(base_url="https://chronovm.com", api_key=os.environ["CHRONOVM_API_KEY"])`)
-- TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz` (v0.4.5 zero-dep ESM + Vercel AI / Mastra adapters)
+- TypeScript SDK: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz` (v0.4.5 zero-dep ESM + Vercel AI / Mastra adapters)
 - Runnable Cookbooks (`17` CI-verified, incl. importable n8n & Dify JSON, Deep-Research Swarm, Browser-Use, HF smolagents, Trigger.dev/Inngest, OpenHands & LlamaIndex/DSPy): https://github.com/apenugon/chronovm/tree/main/examples
 - Agent Skill (Claude Code / Codex / Cursor / Windsurf): `npx skills add apenugon/chronovm`
 - MCP endpoint (Streamable HTTP, `15` tools / `7` prompts / `35` resources / `2` templates): https://chronovm.com/mcp — discovery: https://chronovm.com/.well-known/mcp.json

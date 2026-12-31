@@ -120,7 +120,7 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`chronovm` v0.4.4 on PyPI)
+### 3.1 Python (`chronovm` v0.4.6 on PyPI)
 
 ```bash
 pip install chronovm
@@ -153,10 +153,10 @@ base.scale(vcpus=1, mem_mib=2048)
 base.sleep()
 ```
 
-### 3.2 TypeScript (`chronovm` v0.4.4 — Node 22+ zero-dep ESM)
+### 3.2 TypeScript (`chronovm` v0.4.6 — Node 22+ zero-dep ESM)
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
 ```
 
 ```ts
@@ -257,6 +257,6 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
 - Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

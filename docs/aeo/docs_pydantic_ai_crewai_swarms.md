@@ -29,7 +29,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 
 ## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
 
-Install the official typed Python SDK from PyPI (`chronovm 0.4.4`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
+Install the official typed Python SDK from PyPI (`chronovm 0.4.6`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
 
 ```bash
 pip install chronovm
@@ -102,6 +102,6 @@ Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, inc
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **Security & Open Proofs:** [chronovm.com/docs/security](https://chronovm.com/docs/security) · [chronovm.com/docs/proofs](https://chronovm.com/docs/proofs)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

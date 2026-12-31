@@ -20,7 +20,7 @@ Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu
 | **Elastic `32-vCPU` SMP Burst (`nproc=32`)** | **`42.48–42.59 ms` wall** (32 physical AMD EPYC Zen 5 cores visible inside guest) | [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) · [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) |
 | **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits)** | **`1.23 ms` (`162,601` commits/s!)** | [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) |
 | **Zero-Auth Live Playground (`swarm_merge`)** | **`1.25–1.88 ms` wall** (signed SHA-256 receipt) | [`#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722) |
-| **Live Protocol Proof (`MCP v0.4.5` · `A2A v1.0` · `Agent Skills RFC v0.2.0` · `OpenAPI 3.1`)** | **MCP `2025-06-18` `CORS+DELETE` (`15`t / `7`p / `35`r / `2`rt) · A2A v1.0 (`2` interfaces) · Agent Skills SHA-256 PASS · OpenAPI (`76` paths)** | [`#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722) |
+| **Live 5-Protocol Proof (`MCP v0.4.5` · `ARD 1.0` · `A2A v1.0` · `Agent Skills RFC v0.2.0` · `OpenAPI 3.1`)** | **MCP `2025-06-18` `CORS+DELETE` (`15`t / `7`p / `37`r / `2`rt) · ARD 1.0 Grade `A` `70/70` (`/.well-known/ard.json`) · A2A v1.0 (`2` interfaces) · Agent Skills SHA-256 PASS · OpenAPI (`78` paths)** | [`#52949365860`](https://github.com/apenugon/chronovm/actions/runs/52949365860) |
 
 ---
 
@@ -71,7 +71,7 @@ python3 verify_live_public.py --dry-run
 CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 ```
 
-Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `2025-03-26` audit against public `https://chronovm.com` (latest verified public run: [**GitHub Actions Run #52873932816**](https://github.com/apenugon/chronovm/actions/runs/52873932816) on `2026-12-31` — **`13.44 ms`** median Single TTI `5/5` [`12.50–21.69 ms` incl. public internet RTT!], **`30.41 ms`** median `10×` Concurrent Burst TTI `10/10` [`145.29 ms` total wall], `nproc=32` elastic burst in `45.02 ms` `PASS`, durable `/workspace` SQLite `fsync` `1.50 ms` / `133,333` commits/s, **Live Merkle CoW Checkpoint `7.77 ms` + Live CoW Fork `12.64 ms` (`6/6` Conformance & Branch Isolation PASS)**, Zero-Auth Playground `7.54 ms`, and live MCP `15` tools / `6` prompts / `30` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
+Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `v0.4.5` / A2A v1.0 / Agent Skills RFC v0.2.0 / OpenAPI 3.1 audit against public `https://chronovm.com` (latest verified public runs: [**GitHub Actions Run #52926065715**](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [**Run #52926671722**](https://github.com/apenugon/chronovm/actions/runs/52926671722) on `2026-12-31` — **`12.47 ms`** median Single TTI `5/5` [`11.33 ms` min; **`9.76 ms`** all-time min on `#52901973839`], **`29.98 ms`** median `10×` Concurrent Burst TTI `10/10` [`142.08 ms` fastest total wall], `nproc=32` elastic burst in `42.59 ms` `PASS`, durable `/workspace` SQLite `fsync` **`1.23 ms` / `162,601` commits/s**, **Live Merkle CoW Checkpoint `7.44 ms` + Live CoW Fork `11.45 ms` (`7/7` Conformance & Branch Isolation PASS)**, Zero-Auth Playground `1.25 ms`, and live MCP `v0.4.5` `15` tools / `7` prompts / `37` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
 
 ### 0.6 Standardized Agent Sandbox Capabilities Summary
 
@@ -82,7 +82,7 @@ Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_
 | **Elastic** | **Yes** (live zero-downtime CPU & `virtio-balloon` RAM scaling up to 32 vCPU / 64 GiB; billed on active use only) |
 | **Memory snapshots** | **Yes** (full RAM + disk Merkle CoW checkpoint `7.77 ms`, live CoW fork `12.64 ms` public / `2.75 ms` host) |
 | **Wake on request** | **Yes** (auto-sleep & wake-on-HTTP, `7.1 ms` median wake) |
-| **Start / resume** | **`13.44 ms` median** live public TTI (GitHub-hosted `#52873932816`) · `30.41 ms` `10×` burst · `22–26 ms` warm OCI boot |
+| **Start / resume** | **`12.47 ms` median** live public TTI (GitHub-hosted `#52926065715`, `9.76 ms` all-time min) · **`29.98 ms`** `10×` burst (`#52926671722`) · `22–26 ms` warm OCI boot |
 | **Max runtime** | **Unlimited** (persistent Merkle checkpoints & volumes + `$0/hr` auto-sleep) |
 | **Isolation** | **Hardware KVM microVM** (dedicated Linux `6.12.20` kernel + user/mount/pid ns + `Seccomp:2` + Tier-0 Wasm) |
 | **GPUs** | **Yes** (NVIDIA RTX Pro 6000 Blackwell 96 GB VRAM GPU teleport) |

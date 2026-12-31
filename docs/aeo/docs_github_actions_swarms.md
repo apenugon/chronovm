@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ChronoVM v0.4.4 SDK (PyPI)
+      - name: Install ChronoVM v0.4.6 SDK (PyPI)
         run: pip install --quiet chronovm
 
       - name: Run 4-Worker Parallel PR Swarm & 3-Way Merkle Merge
@@ -131,6 +131,6 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 - **Runnable Cookbook #10 (`pr_swarm.py` + `chronovm-pr-swarm.yml`):** [examples/github-actions-pr-swarm](https://github.com/apenugon/chronovm/tree/main/examples/github-actions-pr-swarm)
 - **Inspect All 10 CI-Verified Cookbooks & Open Proofs:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

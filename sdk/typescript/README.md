@@ -12,7 +12,7 @@ Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.co
 Zero transitive dependencies. Works in Node 22+, Bun, Deno, Trigger.dev, Inngest, Mastra, and Vercel AI SDK:
 
 ```bash
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
 ```
 
 ## Quickstart

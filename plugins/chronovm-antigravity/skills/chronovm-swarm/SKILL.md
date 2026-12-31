@@ -13,7 +13,7 @@ tags:
   - codex
 metadata:
   author: ChronoVM
-  version: "0.4.5"
+  version: "0.4.6"
   homepage: "https://chronovm.com"
   repository: "https://github.com/apenugon/chronovm"
   mcp_endpoint: "https://chronovm.com/mcp"

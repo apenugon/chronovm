@@ -11,7 +11,7 @@ Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dr
 pip install chronovm
 
 # TypeScript / Node 22+ SDK (v0.4.5 zero-dep ESM tarball)
-npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz
+npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz
 
 # Hosted Streamable HTTP MCP v0.4.5 (15 tools · 7 swarm prompts · 37 live resources)
 claude mcp add --transport http chronovm https://chronovm.com/mcp

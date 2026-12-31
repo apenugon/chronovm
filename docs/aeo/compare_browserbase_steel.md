@@ -8,7 +8,7 @@
 
 ## 1. Head-to-Head for Parallel Browser & Research Swarms
 
-| Capability | ChronoVM (`v0.4.4`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
+| Capability | ChronoVM (`v0.4.5`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
 |---|---|---|---|
 | **Isolation & Runtime** | **Full Linux `6.12.20` KVM microVM** (Chromium + Playwright + Python/Node + SQLite + bash in one VM) | Managed headless Chromium session (CDP/WebSocket) | Managed/self-hosted Chromium session (CDP/Puppeteer/Playwright) |
 | **Public Cloud TTI & 10× Burst** | **`12.47 ms` single TTI · `29.98 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
@@ -18,7 +18,7 @@
 | **Parallel Result Fan-In (Swarm Merge)** | **`~50 ms` 3-way `ChronoFS` Merkle merge** (`9 µs` host diff across scraped JSON/SQLite/files) | External DB / S3 required | External DB / storage required |
 | **Durable SQLite / Local Extraction I/O** | **`153,846` `fsync` commits/s** (`1.30 ms` in `#52889476876`) | Browser-only (no co-located Linux disk) | Browser-only |
 | **Built-In Residential Proxies & Anti-Bot Stealth** | Bring-your-own proxy env vars (`HTTPS_PROXY`) | **Included (turnkey)** | **Included (cloud tier)** |
-| **Hosted MCP & Agent Discovery** | **Yes** (`https://chronovm.com/mcp`, `15` tools, `32` resources, A2A v0.3) | MCP server available | SDK / API |
+| **Hosted MCP & Agent Discovery** | **Yes** (`https://chronovm.com/mcp`, `15` tools, `37` resources, A2A v1.0) | MCP server available | SDK / API |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ```bash
 # Python SDK (v0.4.5 on PyPI — mypy --strict, zero heavy deps)
-pip install chronovm==0.4.4
+pip install chronovm==0.4.6
 
 # Or connect directly from Claude Code / Cursor / VS Code via Streamable HTTP MCP:
 claude mcp add --transport http chronovm https://chronovm.com/mcp

@@ -45,7 +45,7 @@
 | Idle HITL freeze       | **`$0` idle** (ChronoGate)                | Pay-per-second while paused                  | **ChronoVM**    |
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
 | Pricing & Builder/Pro  | **Free Starter `$0/mo` (`$5` credit · 1-click GitHub OAuth) · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU) · Zero-signup MCP** | Pro `$150/mo` + usage | **ChronoVM** |
-| Language SDKs          | Python `chronovm` v0.4.4, TS `chronovm` v0.4.4, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
+| Language SDKs          | Python `chronovm` v0.4.6, TS `chronovm` v0.4.6, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
 | MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 30 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | **RTX PRO 6000 Blackwell Cross-WAN Merkle Teleport (`271 ms` E2E, Pro/Scale)** | GPU sandboxes (limited)                      | **ChronoVM**    |
@@ -195,7 +195,7 @@ Where ChronoVM **loses** to E2B today:
    Rattle backend is AnTT machine-checked but not third-party audited (pentest
    planned Q1-Q2 2027).
 2. **SDK maturity.** E2B has Python, JS, Go, Java SDKs with larger communities.
-   ChronoVM has Python + TS (v0.4.4), newer.
+   ChronoVM has Python + TS (v0.4.5), newer.
 3. **SOC 2 Type II.** E2B has it. ChronoVM is Type I in progress, Type II late 2027.
 4. **Community size.** E2B's community is larger; more StackOverflow answers,
    more examples, more third-party integrations.

@@ -44,7 +44,7 @@ ChronoVM's checkpoint + outbox layer makes *resuming* deterministic and *retryin
 
 ## Setup: real imports and the Temporal adapter
 
-The Python SDK (v0.4.4) ships `ChronoVMClient` and a purpose-built Temporal adapter:
+The Python SDK (v0.4.6) ships `ChronoVMClient` and a purpose-built Temporal adapter:
 
 ```python
 from chronovm.client import ChronoVMClient
@@ -197,6 +197,6 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
+**Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).

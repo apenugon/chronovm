@@ -96,7 +96,7 @@ function runDry(workers) {
     outcomes,
     merkleRoot: `0x${merkleRoot}`,
     roi16WorkersX50WorkflowsDay: computeWorkflowRoi(16, 50),
-    sdkInstall: 'npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz',
+    sdkInstall: 'npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz',
     partnersUrl: 'https://chronovm.com/partners',
     upgradeProUrl: 'https://chronovm.com/pro',
   };
@@ -165,7 +165,7 @@ if (opts.json) {
     console.log(
       `  Forked ${result.outcomes.length} idempotent KVM step sandboxes from 7.44 ms checkpoint (merkle=${result.merkleRoot}, HITL sleep=$0.00/hr)`,
     );
-    console.log('  Install TS SDK: npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz');
+    console.log('  Install TS SDK: npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz');
     console.log('  Building agent workflows? Claim $500 free Pro: https://chronovm.com/partners');
   }
 }

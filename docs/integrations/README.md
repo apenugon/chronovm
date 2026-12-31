@@ -1,6 +1,6 @@
 # ChronoVM Framework Integration Guides (18 Ecosystems)
 
-Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.5`), **`npm install https://github.com/apenugon/chronovm/releases/download/v0.4.5/chronovm-0.4.5.tgz`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
+Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.5`), **`npm install https://github.com/apenugon/chronovm/releases/download/v0.4.6/chronovm-0.4.6.tgz`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
 
 > **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `35` live MCP resources.
 
