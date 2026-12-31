@@ -17,7 +17,10 @@ from __future__ import annotations
 
 from typing import Final
 
+__version__: Final[str] = "0.4.3"
+
 __all__: list[str] = [
+    "__version__",
     "ChronoVMClient",
     "ChronoVM",
     "TracksSandbox",
