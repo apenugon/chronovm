@@ -57,3 +57,19 @@ jobs:
         run: |
           cd sdk/typescript && npm publish --access public --provenance
           cd ../mcp-server && npm publish --access public --provenance
+  mcp-registry:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar -xz -C /usr/local/bin mcp-publisher
+          mcp-publisher --version
+      - name: Publish io.github.apenugon/chronovm to Official MCP Registry via GitHub OIDC
+        run: |
+          cd mcp-server
+          mcp-publisher login github-oidc
+          mcp-publisher publish
