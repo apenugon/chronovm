@@ -1,0 +1,48 @@
+{
+  "name": "openai-agents-chronovm",
+  "version": "0.1.0",
+  "description": "OpenAI Agents SDK (@openai/agents) tools and sandbox client backed by ChronoVM bare-metal Linux 6.12 KVM microVMs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "openai-agents",
+    "openai",
+    "agents-sdk",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "code-interpreter",
+    "ai-agents",
+    "agent-swarms"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com/docs/openai-agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/openai-agents-chronovm"
+  },
+  "bugs": {
+    "url": "https://github.com/apenugon/chronovm/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
