@@ -2,7 +2,9 @@
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots for human-in-the-loop approvals.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 6/6 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 1.23 ms SQLite fsync (162,601 commits/s), 7/7 conformance PASS.
+>
+> **External Sandbox Provider Ready:** `chronovm.adapters.ChronoVMSandboxClient` implements the OpenAI Agents SDK external provider lifecycle (`create` / `resume` / `delete` / `persist_workspace` / `hydrate_workspace` / credential-free `ChronoVMSandboxSessionState`) with zero transitive dependencies.
 
 You can connect the OpenAI Agents SDK to ChronoVM in three ways:
 
@@ -129,7 +131,41 @@ async def run_parallel_swarm(base_ckpt: str) -> dict[str, object]:
 
 ---
 
-## Option 3: Spend-Capped Guardrails & `$0/hr` Human-in-the-Loop Freeze
+## Option 3: External Sandbox Provider (`ChronoVMSandboxClient`)
+
+Following the [OpenAI Agents SDK external sandbox provider contract](https://github.com/openai/openai-agents-python/blob/main/docs/sandbox/custom-providers.md), `chronovm.adapters.ChronoVMSandboxClient` provides a zero-dependency runtime client with typed options (`ChronoVMSandboxClientOptions`), credential-free JSON session state (`ChronoVMSandboxSessionState`), path-traversal-guarded `read`/`write`, live Merkle CoW `persist_workspace()` / `resume()`, and idempotent `delete()`:
+
+```python
+import os
+from chronovm.adapters import (
+    ChronoVMSandboxClient,
+    ChronoVMSandboxClientOptions,
+)
+
+client = ChronoVMSandboxClient(
+    base_url="https://chronovm.com",
+    api_key=os.environ["CHRONOVM_API_KEY"],
+)
+session = client.create(ChronoVMSandboxClientOptions(vcpus=4, memory_mb=2048))
+try:
+    session.write("probe.txt", "isolated-zen5")
+    ckpt_id = session.persist_workspace()  # 7.44 ms Merkle CoW checkpoint
+    saved_json = session.state.to_json()   # Zero credentials stored in state
+
+    # Resume or fork into a fresh microVM from serialized state
+    restored_state = client.deserialize_session_state(saved_json)
+    resumed = client.resume(restored_state)
+    try:
+        assert resumed.read("probe.txt") == "isolated-zen5"
+    finally:
+        client.delete(resumed)
+finally:
+    client.delete(session)
+```
+
+---
+
+## Option 4: Spend-Capped Guardrails & `$0/hr` Human-in-the-Loop Freeze
 
 - **Hard per-worker spend caps (`HTTP 402`):** Mint revocable `cvm_wrk_*` proxy tokens with strict USD budgets and model allowlists so a runaway agent loop can never blow past your budget.
 - **`$0/hr` HITL approvals:** Before executing destructive migrations or billing API calls, freeze the live VM checkpoint (`~4 ms`) and stop it (`$0.00/hr` idle). Resume exact live RAM & open processes in `~2 ms` after human sign-off.

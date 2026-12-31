@@ -8,6 +8,7 @@ Adapters::
 
     ClaudeAgentToolkit    — Anthropic tool-use schemas (Tier 0 Wasm, Tier 1 KVM, ChronoGate)
     OpenAIAgentsToolkit   — OpenAI function tools (idempotent exec + auto-sleep)
+    ChronoVMSandboxClient — OpenAI Agents SDK external sandbox provider (SandboxRunConfig)
     LangGraphSandboxNode  — LangGraph tool wrappers + Merkle checkpoint/fork state
     TemporalIdempotentActivity — deterministic workflow/activity idempotency keys
     InspectAISandboxAdapter — Inspect AI SandboxEnvironment lifecycle + CoW fork
@@ -19,9 +20,19 @@ from chronovm.adapters.claude import ClaudeAgentToolkit
 from chronovm.adapters.inspect_ai import InspectAISandboxAdapter
 from chronovm.adapters.langgraph import LangGraphSandboxNode, MerkleCheckpoint
 from chronovm.adapters.openai_agents import OpenAIAgentsToolkit
+from chronovm.adapters.openai_agents_sandbox import (
+    ChronoVMSandboxClient,
+    ChronoVMSandboxClientOptions,
+    ChronoVMSandboxSession,
+    ChronoVMSandboxSessionState,
+)
 from chronovm.adapters.temporal import TemporalIdempotentActivity
 
 __all__: list[str] = [
+    "ChronoVMSandboxClient",
+    "ChronoVMSandboxClientOptions",
+    "ChronoVMSandboxSession",
+    "ChronoVMSandboxSessionState",
     "ClaudeAgentToolkit",
     "InspectAISandboxAdapter",
     "OpenAIAgentsToolkit",
