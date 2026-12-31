@@ -64,14 +64,36 @@ If you run those verifier rollouts on always-on **GPU pods**, you pay **`$1.50�
 
 ---
 
-## Quickstart: Python (`v0.4.7`) + Hosted MCP in 10 Seconds
+## Native Prime Intellect `verifiers` v1 Backend (`chronovm>=0.4.8`, Zero Upstream Changes)
+
+Because [`PrimeIntellect-ai/verifiers`](https://github.com/PrimeIntellect-ai/verifiers) v1 supports pluggable `CustomRuntimeConfig` backends with `SUPPORTS_MEMORY_SNAPSHOTS = True`, you can run parallel RLVR / GRPO rollouts on ChronoVM bare-metal Zen 5 KVM microVMs right now:
+
+```bash
+pip install "chronovm>=0.4.8" verifiers
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start
+```
+
+```toml
+[env.agent.runtime]
+type = "custom"
+import_path = "chronovm.adapters.prime_verifiers.ChronoVMBackend"
+region = "us-east-1"
+vcpus = 4
+memory_mb = 4096
+```
+
+Verified live end-to-end against `verifiers==0.5.3.dev21` (`aa2af4a4`) over public HTTPS: **`117.6 ms`** microVM boot · **`71.1 ms`** full-state Merkle CoW `snapshot()` · **`75.6 ms`** min live CoW fork · **`10/10`** isolated parallel 32-vCPU KVM rollouts + `verify_stopped()` PASS ([runnable cookbook](https://github.com/apenugon/chronovm/tree/main/examples/prime-verifiers-rlvr)).
+
+---
+
+## Quickstart: Python (`v0.4.8`) + Hosted MCP in 10 Seconds
 
 ```bash
 # 1. Hosted Streamable HTTP MCP (Claude Code — zero install)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 
-# 2. Zero-dependency Python SDK (PyPI v0.4.7, PEP 561 typed)
-pip install chronovm==0.4.7
+# 2. Zero-dependency Python SDK (PyPI v0.4.8, PEP 561 typed)
+pip install chronovm==0.4.8
 
 # 3. Zero-dependency TypeScript / Node 22+ ESM SDK (v0.4.7)
 npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz

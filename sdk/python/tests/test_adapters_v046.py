@@ -233,5 +233,132 @@ class TestInspectAIEntryPointPlugin(unittest.TestCase):
         asyncio.run(run_eval())
 
 
+class TestPrimeVerifiersBackend(unittest.TestCase):
+    """Tests Prime Intellect verifiers v1 CustomRuntimeConfig + CoW Snapshot lifecycle."""
+
+    def test_verifiers_backend_lifecycle_and_cow_snapshot_fork(self) -> None:
+        from dataclasses import dataclass
+        from types import SimpleNamespace
+        from chronovm.adapters.prime_verifiers import build_verifiers_backend
+
+        class _FakeCustomConfig:
+            def __init__(self, **kwargs: Any) -> None:
+                for k, v in kwargs.items():
+                    setattr(self, k, v)
+                for cls_attr in dir(type(self)):
+                    if not cls_attr.startswith("_") and not hasattr(self, cls_attr):
+                        val = getattr(type(self), cls_attr)
+                        if not callable(val):
+                            setattr(self, cls_attr, val)
+
+            def model_copy(self, *, update: dict[str, Any]) -> Any:
+                merged = dict(self.__dict__)
+                merged.update(update)
+                return type(self)(**merged)
+
+        class _FakeCustomInfo:
+            def __init__(self, **kwargs: Any) -> None:
+                for k, v in kwargs.items():
+                    setattr(self, k, v)
+
+        @dataclass
+        class _FakeProgramResult:
+            exit_code: int
+            stdout: str
+            stderr: str
+
+        @dataclass
+        class _FakeSnapshot:
+            id: str
+
+        class _FakeRuntimeProcess:
+            pass
+
+        class _FakeRuntimeBackend:
+            def __init__(self, name: str | None = None) -> None:
+                self.name = name or "vf-test"
+                self.stray_snapshots: list[Any] = []
+                self._background: list[Any] = []
+
+        class _FakeSandboxError(RuntimeError):
+            pass
+
+        base_mod = SimpleNamespace(
+            RuntimeBackend=_FakeRuntimeBackend,
+            RuntimeProcess=_FakeRuntimeProcess,
+            ProgramResult=_FakeProgramResult,
+            Snapshot=_FakeSnapshot,
+        )
+        custom_mod = SimpleNamespace(CustomRuntimeInfo=_FakeCustomInfo)
+        config_mod = SimpleNamespace(CustomRuntimeConfig=_FakeCustomConfig)
+        errors_mod = SimpleNamespace(SandboxError=_FakeSandboxError)
+
+        ConfigCls, _InfoCls, _ProcCls, BackendCls = build_verifiers_backend(
+            base_mod, custom_mod, config_mod, errors_mod
+        )
+        self.assertTrue(BackendCls.SUPPORTS_MEMORY_SNAPSHOTS)
+        self.assertTrue(BackendCls.SUPPORTS_TASK_IMAGES)
+        self.assertTrue(BackendCls.SUPPORTS_STOP_CONFIRMATION)
+
+        calls: list[tuple[str, str, dict[str, Any]]] = []
+        created_seq = ["vm-parent-1", "vm-fork-2"]
+
+        def fake_urlopen(req: Any, timeout: int = 30, context: Any = None) -> _FakeHTTPResponse:
+            method = req.get_method()
+            url = req.full_url
+            body = json.loads(req.data.decode("utf-8")) if req.data else {}
+            calls.append((method, url, body))
+            if method == "POST" and url.endswith("/edge/v1/sandboxes"):
+                return _FakeHTTPResponse({"vm_id": created_seq.pop(0)})
+            if method == "POST" and url.endswith("/checkpoint"):
+                return _FakeHTTPResponse({"ok": True, "ckpt_id": body["ckpt_id"]})
+            if method == "POST" and url.endswith("/exec"):
+                return _FakeHTTPResponse({"daemon": {"exit_code": 0, "clean_stdout": "VERIFIERS_OK\n", "stderr": ""}})
+            if method == "DELETE":
+                return _FakeHTTPResponse({"ok": True})
+            if method == "GET" and "/edge/v1/sandboxes/" in url:
+                return _FakeHTTPResponse({"state": "stopped"})
+            raise AssertionError(f"Unexpected request: {method} {url}")
+
+        async def run_flow() -> None:
+            rt = SimpleNamespace(env={"ROLE": "rlvr"}, workdir="/workspace", user=None)
+            with patch.dict("os.environ", {"CHRONOVM_API_KEY": "cvm_test_key"}), patch(
+                "urllib.request.urlopen", side_effect=fake_urlopen
+            ):
+                cfg = ConfigCls(region="us-east-1", vcpus=4, memory_mb=4096)
+                parent = BackendCls(cfg)
+                await parent.start()
+                self.assertEqual(parent.vm_id, "vm-parent-1")
+                res = await parent.run(rt, ["echo", "VERIFIERS_OK"], {"STEP": "1"})
+                self.assertEqual(res.exit_code, 0)
+                self.assertEqual(res.stdout.strip(), "VERIFIERS_OK")
+
+                await parent.write(rt, "/workspace/rollout.txt", b"seed-state")
+                taken_ids: list[str] = []
+                snap = await parent.snapshot(taken=lambda s: taken_ids.append(s.id))
+                self.assertEqual(taken_ids, [snap.id])
+                await parent.wait_snapshot(snap)
+                await BackendCls.wait_restorable(snap)
+
+                fork_cfg = BackendCls.restore_config(cfg, snap)
+                self.assertEqual(fork_cfg.snapshot_id, snap.id)
+                child = BackendCls(fork_cfg)
+                await child.start()
+                self.assertEqual(child.vm_id, "vm-fork-2")
+                fork_create = [b for m, u, b in calls if m == "POST" and u.endswith("/edge/v1/sandboxes")][1]
+                self.assertEqual(fork_create["template"], snap.id)
+
+                proc = await child.exec(rt, ["echo", "VERIFIERS_OK"], {})
+                chunks = [c async for c in proc.stdout]
+                self.assertEqual(b"".join(chunks).strip(), b"VERIFIERS_OK")
+                self.assertEqual(await proc.wait(), 0)
+
+                child.cleanup()
+                await child.verify_stopped()
+                parent.cleanup()
+
+        asyncio.run(run_flow())
+
+
 if __name__ == "__main__":
     unittest.main()

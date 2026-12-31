@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chronovm"
-version = "0.4.7"
+version = "0.4.8"
 description = "The fastest Linux microVM cloud for parallel agent swarms — bare-metal Zen 5 KVM microVMs & Wasm sandboxes (12.47ms public TTI, 29.98ms 10x burst, 11.45ms live Merkle CoW fork, 32-vCPU SMP, 50ms 3-way merge & MCP)."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "ChronoVM", email = "hello@chronovm.com" }]
-keywords = ["chronovm", "sandbox", "microvm", "kvm", "ai-agents", "agent-swarms", "browser-use", "playwright", "wasm", "mcp", "claude-agent-sdk", "langgraph", "openai-agents", "google-adk", "inspect-ai", "crewai", "aws-strands", "pydantic-ai"]
+keywords = ["chronovm", "sandbox", "microvm", "kvm", "ai-agents", "agent-swarms", "browser-use", "playwright", "wasm", "mcp", "claude-agent-sdk", "langgraph", "openai-agents", "google-adk", "inspect-ai", "prime-intellect", "verifiers", "rlvr", "crewai", "aws-strands", "pydantic-ai"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
