@@ -101,7 +101,7 @@ jobs:
           roi = rpc("tools/call", {"name": "agent_swarm_cost_calculator", "arguments": {"num_agents": 16, "active_hours_per_day": 4}})
           assert len(tools) >= 15
           assert len(prompts) >= 7
-          assert len(resources) >= 35
+          assert len(resources) >= 36
           assert len(templates) >= 2
           assert not roi.get("isError", False)
 
