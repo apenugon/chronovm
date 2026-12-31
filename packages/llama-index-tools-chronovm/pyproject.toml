@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-tools-chronovm"
+version = "0.1.0"
+description = "ChronoVM bare-metal Linux 6.12 KVM microVM sandbox ToolSpec for LlamaIndex agents & workflows"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<4.0"
+authors = [{ name = "ChronoVM Contributors", email = "akul@medexfinance.com" }]
+keywords = [
+    "llama-index",
+    "llamaindex",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents",
+    "agent-swarms",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "llama-index-core>=0.12.0",
+    "chronovm>=0.4.10",
+]
+
+[project.urls]
+Homepage = "https://chronovm.com/docs/llamaindex"
+Repository = "https://github.com/apenugon/chronovm"
+Documentation = "https://chronovm.com/docs/llamaindex"
+Issues = "https://github.com/apenugon/chronovm/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llama_index_tools_chronovm"]
