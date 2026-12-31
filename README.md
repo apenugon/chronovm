@@ -8,7 +8,7 @@
 [![Live Public Benchmarks](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml)
 [![HOL Plugin Scanner](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml/badge.svg)](https://github.com/apenugon/chronovm/actions/workflows/hol-plugin-scanner.yml)
 [![PyPI](https://img.shields.io/pypi/v/chronovm?color=34d399)](https://pypi.org/project/chronovm/)
-[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start)
+[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=badge)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp)
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
 [![Install in VS Code](https://img.shields.io/badge/Install_in_VS_Code-MCP_1--Click-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
@@ -109,7 +109,7 @@ agy plugin enable chronovm-swarm
   }
 }
 ```
-*(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)**.)*
+*(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=mcp_setup)**.)*
 
 Or run the local zero-dependency stdio bridge (`mcp-server/bin/chronovm-mcp.mjs`). Exposes **15 annotated tools**, **7 Agent Swarm prompts**, and **38 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
@@ -193,7 +193,7 @@ Head-to-head comparisons (`15` guides): **[vs E2B](./docs/compare-e2b.md)** · *
 
 ## Plans Built for Swarm Scale
 
-- **Free Starter ($0/mo — No Credit Card):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep ([1-Click GitHub OAuth Start](https://chronovm.com/edge/auth/github/start))
+- **Free Starter ($0/mo — No Credit Card):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep ([1-Click GitHub OAuth Start](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=pricing))
 - **Builder ($29/mo — Solo & Small Swarms):** **`$30/mo` included compute credit** · **8 concurrent sandboxes** · **4 vCPU / 8 GiB live SMP forks (`2.75 ms`)** · **8-worker swarms + 50 ms 3-way merge** · **live zero-reboot scaling & `$0/hr` HITL freeze** ([Start Builder](https://chronovm.com/builder))
 - **Pro ($149/mo — Most Popular):** **`$150/mo` included compute credit** · **32 concurrent sandboxes** · **up to `32 vCPU / 64 GiB` live SMP forks on bare-metal AMD Zen 5** · **live zero-downtime `virtio-balloon` scaling** · **16-worker parallel swarms + 50 ms 3-way merge** · **Blackwell GPU teleport** · **ChronoGate `$0`-idle HITL freeze** ([Start Pro](https://chronovm.com/pro))
 - **Scale ($999/mo):** `$1,000/mo` credit · 128 concurrent sandboxes · dedicated warm pools · priority Blackwell GPUs
