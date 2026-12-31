@@ -18,6 +18,7 @@ Adapters::
 from __future__ import annotations
 
 from chronovm.adapters.claude import ClaudeAgentToolkit
+from chronovm.adapters.dspy_interpreter import ChronoVMDSPyInterpreter
 from chronovm.adapters.google_adk import ADKExecResult, ChronoVMEnvironment
 from chronovm.adapters.inspect_ai import InspectAISandboxAdapter
 from chronovm.adapters.langgraph import LangGraphSandboxNode, MerkleCheckpoint
@@ -33,6 +34,7 @@ from chronovm.adapters.temporal import TemporalIdempotentActivity
 __all__: list[str] = [
     "ADKExecResult",
     "ChronoVMEnvironment",
+    "ChronoVMDSPyInterpreter",
     "ChronoVMSandboxClient",
     "ChronoVMSandboxClientOptions",
     "ChronoVMSandboxSession",
