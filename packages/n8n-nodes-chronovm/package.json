@@ -1,0 +1,51 @@
+{
+  "name": "n8n-nodes-chronovm",
+  "version": "0.1.0",
+  "description": "n8n community node for ChronoVM — bare-metal AMD Zen 5 Linux 6.12 KVM microVM sandboxes for AI agent workflows (usableAsTool)",
+  "keywords": [
+    "n8n-community-node-package",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "linux",
+    "ai-agents",
+    "agent-swarms",
+    "code-execution",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com/docs/n8n",
+  "author": {
+    "name": "ChronoVM Contributors",
+    "email": "akul@medexfinance.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/n8n-nodes-chronovm"
+  },
+  "main": "dist/nodes/ChronoVm/ChronoVm.node.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && cp nodes/ChronoVm/chronovm.svg dist/nodes/ChronoVm/chronovm.svg",
+    "test": "node --test test/*.test.mjs"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ChronoVmApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ChronoVm/ChronoVm.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
