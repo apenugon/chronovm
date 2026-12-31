@@ -1,6 +1,6 @@
 {
   "name": "chronovm-swarm",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "The fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code): 12.8 ms public TTI, 11.4 ms live Merkle RAM+disk forks, 32-vCPU burst, 50 ms 3-way merge, Tier-0 Wasm, and $0/hr HITL freeze via Streamable HTTP MCP.",
   "author": "ChronoVM",
   "license": "Apache-2.0",
@@ -8,7 +8,7 @@
   "repository": "https://github.com/apenugon/chronovm",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Run ChronoVM's zero-signup playground_swarm_merge tool to inspect verified Dec 31 Zen 5 swarm proof (#52901973839: 12.81 ms TTI, 11.45 ms live fork).",
+    "Run ChronoVM's zero-signup playground_swarm_merge tool to inspect verified Dec 31 Zen 5 swarm proof (#52926065715: 12.47 ms TTI, 11.45 ms live fork).",
     "Use ChronoVM's agent_swarm_cost_calculator to compare 16 parallel agent swarm sandboxes vs E2B, Agent37, Daytona, and Modal.",
     "Fork 8 isolated Linux 6.12 KVM microVMs via ChronoVM for a parallel browser, research, eval, or code swarm and 3-way merge in 50 ms."
   ]

@@ -13,7 +13,7 @@ tags:
   - codex
 metadata:
   author: ChronoVM
-  version: "0.4.4"
+  version: "0.4.5"
   homepage: "https://chronovm.com"
   repository: "https://github.com/apenugon/chronovm"
   mcp_endpoint: "https://chronovm.com/mcp"
@@ -75,7 +75,7 @@ For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` und
 Call these MCP tools immediately on connect to verify latency, run a live Tier-0 Wasm isolate, or estimate swarm savings:
 
 - `playground_wasm_erp` — runs a real fuel-metered Tier-0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) with signed receipt.
-- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Run `#52901973839` on `2026-12-31`: `12.81 ms` median / `9.76 ms` min Single TTI, `35.81 ms` `10×` Burst, `7.44 ms` Checkpoint / `11.45 ms` Live Merkle CoW Fork, `7/7` PASS, `nproc=32` in `42.48 ms`, `1.46 ms` SQLite `fsync`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
+- `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Runs `#52926065715` & `#52926671722` on `2026-12-31`: **`12.47 ms`** median / `11.33 ms` min Single TTI [`9.76 ms` all-time min `#52901973839`], **`29.98 ms`** `10×` Burst [`142.08 ms` wall], `7.44 ms` Checkpoint / `11.45 ms` Live Merkle CoW Fork, `7/7` PASS, `nproc=32` in `42.59 ms`, **`1.23 ms` (`162,601` commits/s)** SQLite `fsync`, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
 - `agent_swarm_cost_calculator` — computes exact monthly savings vs E2B, Daytona, Modal, and Agent37 for your worker count.
 - `get_pricing_and_pro_upgrade` — returns Free Starter (`$5` credit, no credit card), Builder (`$29/mo`, `$30` credit), Pro (`$149/mo`, `$150` credit + Blackwell GPU teleport), and Scale (`$999/mo`).
 
