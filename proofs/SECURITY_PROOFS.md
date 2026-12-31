@@ -47,8 +47,8 @@ All Pure-Rattle binaries link directly against formally verified `maraca.dev` pa
 
 ## 3. Hardened Live KVM Hypervisor Contracts (`agentvmm-rt`)
 
-- **Verification Status:** `0` AnTT errors, `-O3` native binary; paired with `159/159` live adversarial fuzz checks (`0` HTTP 5xx crashes, `125` Tier-0 Wasm fuzz payloads).
-- **Why Conditional Verdict:** Rattle's built-in verified Linux syscall table includes only safe file/TTY `ioctl`s and does not yet model `/dev/kvm` `ioctl`s or `memfd` `mmap`. Therefore `agentvmm-rt` declares minimal `extern "C"` bindings, and **every call site across the hypervisor** is machine-checked in AnTT against strict anti-escape preconditions (including live `virtio-balloon` `MADV_DONTNEED` RAM reclamation and up to `16 GiB` SMP guest RAM):
+- **Verification Status (`2026-12-31T18:35Z`):** `0` AnTT errors, `rattle verdict -O3` native binary (build SHA-256 `60b93c4a...`, deployed AWS Ubuntu 24.04 ELF SHA-256 `558da599...`); paired with `159/159` live adversarial fuzz checks (`0` HTTP 5xx crashes, `125` Tier-0 Wasm fuzz payloads) and **Spot-Preemption-Proof Durable ChronoFS (`CVMCFS01`) Checkpoints** (`0.191 ms` VMM `drain_all`, transparent auto-revive across bare-metal host restarts, with kernel-enforced `O_NOFOLLOW` on every durable snapshot open).
+- **Why Conditional Verdict:** Rattle's built-in verified Linux syscall table includes only safe file/TTY `ioctl`s and does not yet model `/dev/kvm` `ioctl`s or `memfd` `mmap`. Therefore `agentvmm-rt` declares minimal `extern "C"` bindings, and **every call site across the hypervisor** is machine-checked in AnTT against strict anti-escape preconditions (including live `virtio-balloon` `MADV_DONTNEED` RAM reclamation, `CVMCFS01` durable snapshot persistence, and up to `16 GiB` SMP guest RAM):
 
 | Binding (`agentvmm-rt`) | Machine-Checked Call-Site Precondition (`requires`) | What It Prevents |
 |---|---|---|
@@ -57,7 +57,7 @@ All Pure-Rattle binaries link directly against formally verified `maraca.dev` pa
 | `sys::munmap(addr, len)` | `(0 < addr) × (0 < len) × (len ≤ MAX_GUEST_RAM)` | Prevents null unmap or host address-space corruption beyond guest RAM bounds. |
 | `sys::memcpy(dst, src, n)` | `(0 < dst) × (0 < src) × (n ≤ MAX_GUEST_RAM)` | Eliminates null-pointer copies and copies exceeding guest RAM size. |
 | `sys::madvise(addr, len, advice)` | `(0 < addr) × (0 < len) × (4 ≤ advice) × (advice ≤ 14)` | Restricts `madvise` strictly to safe balloon/memory hints (`MADV_DONTNEED (4)` host RAM reclamation through `MADV_HUGEPAGE (14)`). |
-| `sys::open(path, flags, mode)` | `(0 < path) × ((flags / 131_072) % 2 ≡ 1)` | **Anti-SyncJack (CVE-2026-138002):** Every host volume open MUST pass `O_NOFOLLOW` (`0x20000`); kernel rejects planted symlinks with `ELOOP`. |
+| `sys::open(path, flags, mode)` | `(0 < path) × ((flags / 131_072) % 2 ≡ 1)` | **Anti-SyncJack (CVE-2026-138002):** Every host OCI ext4, `CVMCOW01` volume, and `CVMCFS01` durable checkpoint open MUST pass `O_NOFOLLOW` (`0x20000`); kernel rejects planted symlinks with `ELOOP`. |
 
 Additionally, every guest-facing boundary inside `agentvmm-rt` carries machine-checked AnTT contracts:
 
