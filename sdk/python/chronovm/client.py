@@ -63,13 +63,37 @@ _EDGE_ROOT: Final[str] = os.environ.get(
 _TIMEOUT: Final[int] = int(os.environ.get("CHRONOVM_TIMEOUT", "30"))
 
 
+_DEFAULT_VERIFY_CTX: Optional[ssl.SSLContext] = None
+_DEFAULT_VERIFY_CTX_INIT: bool = False
+
+
 def _ssl_context(verify_tls: bool = True) -> Optional[ssl.SSLContext]:
+    global _DEFAULT_VERIFY_CTX, _DEFAULT_VERIFY_CTX_INIT
     if not verify_tls or os.environ.get("CHRONOVM_TLS_INSECURE", "0") == "1":
         ctx = ssl.create_default_context()
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE
         return ctx
-    return None
+    if not _DEFAULT_VERIFY_CTX_INIT:
+        _DEFAULT_VERIFY_CTX_INIT = True
+        paths = ssl.get_default_verify_paths()
+        has_system_ca = bool(
+            os.environ.get("SSL_CERT_FILE")
+            or os.environ.get("SSL_CERT_DIR")
+            or (paths.cafile and os.path.exists(paths.cafile))
+            or (paths.openssl_cafile and os.path.exists(paths.openssl_cafile))
+        )
+        if not has_system_ca:
+            try:
+                import importlib
+
+                _certifi: Any = importlib.import_module("certifi")
+                _DEFAULT_VERIFY_CTX = ssl.create_default_context(
+                    cafile=str(_certifi.where())
+                )
+            except Exception:
+                _DEFAULT_VERIFY_CTX = None
+    return _DEFAULT_VERIFY_CTX
 
 # ---------------------------------------------------------------------------
 # Exceptions
@@ -105,7 +129,7 @@ def _request(
 ) -> Dict[str, Any]:
     """Issue an HTTP/HTTPS request and return parsed JSON response."""
     body: Optional[bytes] = json.dumps(payload).encode("utf-8") if payload is not None else None
-    headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.3"}
+    headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.7"}
     api_key = os.environ.get("CHRONOVM_API_KEY", "")
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
@@ -1179,7 +1203,7 @@ class EdgeClient:
         
         def stream_events() -> Any:
             body_bytes = json.dumps(payload).encode("utf-8")
-            headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.3"}
+            headers: Dict[str, str] = {"Content-Type": "application/json", "User-Agent": "chronovm-python/0.4.7"}
             if self.token:
                 headers["Authorization"] = f"Bearer {self.token}"
             req = urllib.request.Request(url, data=body_bytes, headers=headers, method="POST")
