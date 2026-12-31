@@ -45,7 +45,7 @@
 
 ### Verified AWS `us-east-1` Bare-Metal AMD Zen 5 ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
 
-> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners** ([public runs `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715), [`#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722) & [`#52967305220`](https://github.com/apenugon/chronovm/actions/runs/52967305220), `2026-12-31`: **`12.47 ms`** med / `11.33 ms` min Single TTI `5/5` [`9.76 ms` all-time min `#52901973839`], **`29.98 ms`** med `10×` Concurrent Burst TTI `10/10` [`142.08 ms` wall], **`7.44 ms`** Checkpoint + **`11.45 ms`** Live Merkle CoW Fork [`7/7` Conformance & Isolation PASS], `nproc=32` in `42.59 ms`, durable `/workspace` `fsync` **`1.23 ms` [`162,601` commits/s]**, Zero-Auth Playground `1.25 ms`, live MCP `v0.4.6` `15` tools / `7` prompts / `38` resources, A2A v1.0, Agent Skills RFC v0.2.0, ARD 1.0).
+> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners** ([public runs `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715), [`#52967305220`](https://github.com/apenugon/chronovm/actions/runs/52967305220) & [`#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008), `2026-12-31`: **`12.47 ms`** med / `11.33 ms` min Single TTI `5/5` [`9.76 ms` all-time min `#52901973839`], **`29.98 ms`** med `10×` Concurrent Burst TTI `10/10` [`142.08 ms` wall], **`7.44 ms`** Checkpoint + **`11.45 ms`** Live Merkle CoW Fork [`7/7` Conformance & Isolation PASS], `nproc=32` in `42.59 ms`, durable `/workspace` `fsync` **`1.23 ms` [`162,601` commits/s]**, Zero-Auth Playground `1.25 ms`, live MCP `v0.4.7` `15` tools / `7` prompts / `38` resources, A2A v1.0, Agent Skills RFC v0.2.0, ARD 1.0).
 
 | Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
 |---|---|---|
@@ -69,8 +69,13 @@
 npx skills add apenugon/chronovm
 ```
 
-### Claude Code
+### Claude Code (Native Plugin Marketplace or Remote HTTP MCP)
 ```bash
+# Option A: Install native Claude Code plugin (MCP server + chronovm-swarm skill)
+/plugin marketplace add apenugon/chronovm
+/plugin install chronovm@chronovm
+
+# Option B: Add remote HTTP MCP directly
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
