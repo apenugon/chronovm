@@ -2,7 +2,7 @@
 
 Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict`) and dry-run verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
 
-> **Public Third-Party Proof ([Microsoft GitHub-Hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI (`5/5 PASS`) · `51.69 ms` `10×` Concurrent Burst (`10/10 PASS`) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `32-vCPU` SMP in `60.53 ms`.
+> **Public Third-Party Proof ([Dec 31 Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) · [7/7 + MCP 2025-06-18 Run #52889476876](https://github.com/apenugon/chronovm/actions/runs/52889476876)):** `13.44 ms` median Single TTI (`5/5 PASS`) · `30.41 ms` `10×` Concurrent Burst (`10/10 PASS`) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `45.02 ms`.
 
 ## 10-Second Setup
 
@@ -55,4 +55,4 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 | # | Cookbook | Stack | What It Verifies | Quick Dry Run |
 |---|---|---|---|---|
-| **7** | [`benchmark-swarm/`](./benchmark-swarm/) | Zero-Dep Public Verifier (`verify_live_public.py`) | Exact script powering GitHub-hosted Run `#52823652667`: live Single TTI, `10×` Burst, Merkle CoW Checkpoint + Fork, 32-vCPU SMP & `6/6` Conformance | `python3 examples/benchmark-swarm/verify_live_public.py --dry-run` |
+| **7** | [`benchmark-swarm/`](./benchmark-swarm/) | Zero-Dep Public Verifier (`verify_live_public.py`) | Exact script powering GitHub-hosted Runs `#52873932816` & `#52889476876`: live Single TTI, `10×` Burst, Merkle CoW Checkpoint + Fork, 32-vCPU SMP & `7/7` Conformance + REST CRUD | `python3 examples/benchmark-swarm/verify_live_public.py --dry-run` |

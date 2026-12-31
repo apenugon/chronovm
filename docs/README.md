@@ -2,7 +2,7 @@
 
 **ChronoVM** is the fastest Linux microVM cloud for parallel agent swarms — bare-metal AMD EPYC Zen 5 KVM microVMs & Tier-0 WebAssembly isolates for browser, research, eval, workflow, and coding agents.
 
-> **Public Third-Party Proof ([Microsoft GitHub-Hosted Run #52823652667](https://github.com/apenugon/chronovm/actions/runs/52823652667)):** `19.04 ms` median Single TTI (`5/5 PASS`) · `51.69 ms` `10×` Concurrent Burst (`10/10 PASS`) · `12.47 ms` Live Merkle CoW Checkpoint · `16.07 ms` Live CoW Fork (`6/6` Conformance & Isolation PASS) · `32-vCPU` SMP in `60.53 ms`.
+> **Public Third-Party Proof ([Dec 31 Run #52873932816](https://github.com/apenugon/chronovm/actions/runs/52873932816) · [7/7 + MCP 2025-06-18 Run #52889476876](https://github.com/apenugon/chronovm/actions/runs/52889476876)):** `13.44 ms` median Single TTI (`5/5 PASS`) · `30.41 ms` `10×` Concurrent Burst (`10/10 PASS`) · `7.77 ms` Live Merkle CoW Checkpoint · `12.64 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `45.02 ms`.
 
 - **Interactive Web Docs & Benchmarks:** [chronovm.com/?view=resources](https://chronovm.com/?view=resources)
 - **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
