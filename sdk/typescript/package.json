@@ -1,6 +1,6 @@
 {
   "name": "chronovm",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "description": "The fastest Linux microVM cloud for parallel agent swarms \u2014 bare-metal AMD Zen 5 Linux 6.12 KVM microVMs & Wasm sandboxes (12.47 ms public TTI, 29.98 ms 10x burst, 11.45 ms live Merkle CoW fork, 32-vCPU burst, 50 ms 3-way merge, zero-browser agent trial & Official MCP).",
   "license": "Apache-2.0",
   "type": "module",

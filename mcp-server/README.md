@@ -16,12 +16,12 @@ Zero-dependency Model Context Protocol server for ChronoVM — live Linux microV
 
 ## Zero-Install Remote Streamable HTTP (Recommended)
 
-ChronoVM hosts a production MCP `2025-06-18` / `2025-11-25` Streamable HTTP endpoint (full browser CORS + `DELETE /mcp`) at **`https://chronovm.com/mcp`** — no local npm package or Docker container required. **4 read-only benchmark & ROI tools work immediately without an API key.**
+ChronoVM hosts a production MCP `2026-07-28` / `2025-11-25` / `2025-06-18` Streamable HTTP endpoint (full browser CORS + `DELETE /mcp`) at **`https://chronovm.com/mcp`** — no local container required. **5 zero-signup tools work immediately without an API key, including `mint_agent_trial_key` (instant zero-browser `$0.25` 24h trial key for autonomous agents!).**
 
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
 [![Install in VS Code](https://img.shields.io/badge/Install_in_VS_Code-MCP_1--Click-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 
-Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint an API key for live KVM microVMs.
+Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start?utm_source=npm_mcp) to mint a permanent API key, or let your agent self-provision a `$0.25` trial key via `mint_agent_trial_key`.
 
 ### Claude Code (1 command)
 
@@ -57,18 +57,18 @@ codex mcp add chronovm --url https://chronovm.com/mcp
 
 *(Omit `"headers"` to test the 4 zero-signup playground, benchmark, and ROI tools immediately.)*
 
-## Local Stdio Bridge (For Stdio-Only Clients)
+## Local Stdio Bridge (`npx -y chronovm-mcp` — For Stdio-Only Clients)
 
-If your MCP host only supports stdio transport, run the zero-dependency Node bridge directly from this repo:
+If your MCP host only supports stdio transport, run the verified zero-dependency npm package directly via `npx`:
 
 ```bash
-CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
+CHRONOVM_API_KEY=your-key npx -y chronovm-mcp
 ```
 
 ### Environment Variables
 
 - `CHRONOVM_MCP_URL`: MCP endpoint URL (default: `https://chronovm.com/mcp`)
-- `CHRONOVM_API_KEY`: Your ChronoVM API key (optional for the 4 zero-signup playground/pricing tools)
+- `CHRONOVM_API_KEY`: Your ChronoVM API key (optional — call `mint_agent_trial_key` for an instant `$0.25` 24h trial key, or use the 4 zero-signup playground/pricing tools)
 
 ### Stdio `mcp.json` Example
 
@@ -76,8 +76,8 @@ CHRONOVM_API_KEY=your-key node mcp-server/bin/chronovm-mcp.mjs
 {
   "mcpServers": {
     "chronovm": {
-      "command": "node",
-      "args": ["/path/to/chronovm/mcp-server/bin/chronovm-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "chronovm-mcp"],
       "env": {
         "CHRONOVM_API_KEY": "your-api-key-here"
       }
