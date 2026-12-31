@@ -1,5 +1,7 @@
 # Using ChronoVM with Inspect AI & Harbor (Terminal-Bench Evals)
 
+> **Official UK AISI Inspect AI Extension (Merged [`UKGovernmentBEIS/inspect_ai#7768`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7768)):** ChronoVM is officially listed under **Sandboxes** in the [Inspect AI Extensions Directory](https://inspect.aisi.org.uk/extensions.html#sandboxes). Run hardware-isolated Zen 5 KVM microVMs in 10 seconds with `pip install "chronovm>=0.4.9" inspect-ai` and `inspect eval my_eval.py --sandbox chronovm` — **[Get a Free `$5` Starter Key (No Card)](https://chronovm.com/edge/auth/github/start)** · **[Builder (`$29/mo`)](https://chronovm.com/builder)** · **[Pro (`$149/mo`)](https://chronovm.com/pro)**.
+
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — making it an ideal hardware-isolated execution backend for [Inspect AI](https://inspect.aisi.org.uk/) (`UKGovernmentBEIS/inspect_ai`) and [Harbor / Terminal-Bench](https://github.com/laude-institute/harbor) evaluation fleets.
 
 > **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): **`12.47 ms`** median single-sandbox TTI (`5/5 PASS`), **`29.98 ms`** `10×` concurrent burst TTI (`10/10 PASS`), `7.44 ms` Merkle CoW checkpoint + `11.45 ms` live CoW fork, `32-vCPU` SMP burst in `42.59 ms`, `1.23 ms` (`162,601` commits/s) SQLite `fsync`, `7/7` conformance PASS.
@@ -17,10 +19,10 @@ When running 50–500 parallel evaluation trials, shared Docker containers suffe
 
 ## Option 1: Built-In Inspect AI Entry-Point Plugin (`--sandbox chronovm`)
 
-The `chronovm` Python package registers `[project.entry-points."inspect_ai"]` (`chronovm.adapters.inspect_ai_plugin`) with `@sandboxenv(name="chronovm")` while keeping zero mandatory runtime dependencies:
+The `chronovm` Python package (`v0.4.9` on PyPI, zero mandatory deps, automatic `uv`/macOS TLS fallback) registers `[project.entry-points."inspect_ai"]` (`chronovm.adapters.inspect_ai_plugin`) with `@sandboxenv(name="chronovm")`:
 
 ```bash
-pip install chronovm inspect-ai
+pip install "chronovm>=0.4.9" inspect-ai
 export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start
 inspect eval my_eval.py --sandbox chronovm
 ```
