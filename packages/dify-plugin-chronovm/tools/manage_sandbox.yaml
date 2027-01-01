@@ -1,0 +1,40 @@
+identity:
+  name: manage_sandbox
+  author: apenugon
+  label:
+    en_US: Manage Sandbox Lifecycle
+description:
+  human:
+    en_US: Checkpoint, fork, sleep, wake, or delete a sandbox.
+  llm: Perform a lifecycle action on an existing sandbox. Valid actions are checkpoint, sleep, wake, and delete. Checkpoint returns a checkpoint_id for later fork. Sleep parks at $0/hr. Wake resumes. Delete destroys the sandbox.
+parameters:
+  - name: vm_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The vm_id of the sandbox to manage.
+    llm_description: The ID of the sandbox to act on.
+  - name: action
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Action
+    human_description:
+      en_US: One of checkpoint, sleep, wake, or delete.
+    llm_description: The lifecycle action to perform. Must be exactly one of checkpoint, sleep, wake, or delete.
+  - name: checkpoint_name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Checkpoint Name
+    human_description:
+      en_US: Optional name for the checkpoint (only used with action checkpoint).
+    llm_description: A label for the checkpoint, used only when action is checkpoint.
+extra:
+  python:
+    source: tools/manage_sandbox.py

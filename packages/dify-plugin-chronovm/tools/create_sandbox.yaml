@@ -1,0 +1,42 @@
+identity:
+  name: create_sandbox
+  author: apenugon
+  label:
+    en_US: Create Sandbox
+description:
+  human:
+    en_US: Create a persistent microVM sandbox.
+  llm: Create a new Linux KVM microVM sandbox with the given parameters and return its vm_id for subsequent exec and lifecycle commands.
+parameters:
+  - name: vcpus
+    type: number
+    required: false
+    default: 2
+    form: llm
+    label:
+      en_US: vCPUs
+    human_description:
+      en_US: Number of virtual CPUs (1-32, default 2).
+    llm_description: Number of vCPUs for the sandbox (1-32). Defaults to 2.
+  - name: memory_mb
+    type: number
+    required: false
+    default: 2048
+    form: llm
+    label:
+      en_US: Memory (MB)
+    human_description:
+      en_US: Memory in megabytes (256-65536, default 2048).
+    llm_description: Sandbox memory in MB. Defaults to 2048.
+  - name: template
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Template
+    human_description:
+      en_US: Optional checkpoint ID to fork from instead of a fresh VM.
+    llm_description: Optional checkpoint or template ID to CoW-fork from.
+extra:
+  python:
+    source: tools/create_sandbox.py

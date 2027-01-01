@@ -1,0 +1,29 @@
+version: 0.1.0
+type: plugin
+author: apenugon
+name: chronovm
+label:
+  en_US: ChronoVM
+description:
+  en_US: Fast Linux microVM sandboxes for AI agents—code execution, lifecycle, and fork/merge workflows.
+icon: icon.svg
+tags:
+  - utilities
+  - productivity
+resource:
+  memory: 536870912
+  permission: {}
+plugins:
+  tools:
+    - provider/chronovm.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2027-01-01T00:00:00Z
+privacy: PRIVACY.md

@@ -1,0 +1,31 @@
+identity:
+  name: exec_command
+  author: apenugon
+  label:
+    en_US: Execute Command
+description:
+  human:
+    en_US: Run a command in an existing sandbox.
+  llm: Execute a shell or Python command inside an existing sandbox identified by vm_id. Returns clean stdout, stderr, and exit code.
+parameters:
+  - name: vm_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The vm_id of an existing sandbox (from create_sandbox or run_code).
+    llm_description: The ID of the sandbox where the command should run.
+  - name: command
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Command
+    human_description:
+      en_US: Shell command or Python script to execute.
+    llm_description: The shell command or Python code to execute.
+extra:
+  python:
+    source: tools/exec_command.py
