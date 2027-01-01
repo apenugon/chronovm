@@ -1,0 +1,40 @@
+{
+  "name": "roomote-provider-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency RooCode Roomote compute provider adapter for ChronoVM bare-metal Linux 6.12 KVM microVMs with $0/hr standby/resume and Merkle CoW snapshots",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/provider.test.mjs"
+  },
+  "keywords": [
+    "roomote",
+    "roocode",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/roomote-provider-chronovm"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

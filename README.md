@@ -190,6 +190,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/openma-sandbox-adapter-chronovm   (Open Managed Agents SandboxPort w/ prefix-scoped secrets & $0/hr pause/resume)
 #   packages/rakazo-sandbox-chronovm           (Rakazo RemoteDesktopSdk w/ $0/hr Merkle sleep/wake & binary file I/O)
 #   packages/open-inspect-sandbox-chronovm     (Open-Inspect SandboxProvider w/ live Merkle CoW snapshots & $0/hr preserve/resume)
+#   packages/roomote-provider-chronovm         (RooCode Roomote compute provider w/ $0/hr standby & Merkle CoW snapshot forks)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
