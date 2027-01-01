@@ -1,18 +1,18 @@
 # ChronoVM — Reproducible 2026 Benchmark Methodology & Results
 
-> Last updated: 2026-12-31 (`v0.4.14`). Every number below is grounded in
+> Last updated: 2027-01-01 (`v0.4.14`). Every number below is grounded in
 > `bench/agent37_comparison_results.json`,
 > `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, or a documented
 > live-measurement run. Commands, hardware specs, and raw tables are included so you
 > can reproduce every result.
 >
-> **Try on Bare-Metal Zen 5 Now:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/edge/auth/github/start) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder) · [Pro ($149/mo)](https://chronovm.com/pro)
+> **Try on Bare-Metal Zen 5 Now:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/edge/auth/github/start?utm_source=docs_benchmarks) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder) · [Pro ($149/mo)](https://chronovm.com/pro)
 
 ---
 
 ## 0.0 Independent Third-Party Public Cloud Verification (Microsoft GitHub-Hosted `ubuntu-latest` → `https://chronovm.com`)
 
-Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest Dec 31 verification runs — **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)**, and **[Run `#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008)** (`v0.4.14` full protocol proof, incl. full public internet RTT):
+Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)**, and **[Run `#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008)** (`v0.4.14` full protocol proof, incl. full public internet RTT):
 
 | Live Public Benchmark (GitHub `ubuntu-latest` → AWS `us-east-1`) | Verified Public Cloud Record | Run Proof |
 |---|---|---|
