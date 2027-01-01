@@ -165,25 +165,20 @@ def fan_out(state: SwarmState) -> list[Send]:
 
 
 def run_worker(inp: WorkerInput) -> dict[str, list[str]]:
-    vm = client.fork_sandbox(template=inp["base_ckpt"], cpus=4, memory_mib=8192)
+    sbx = client.create_sandbox(template=inp["base_ckpt"], vcpus=4, mem_mib=4096)
     try:
-        vm.exec(inp["cmd"])
-        ckpt = f"lg-{inp['name']}"
-        vm.checkpoint(ckpt)
-        return {"branch_ckpts": [ckpt]}
+        res = sbx.exec(inp["cmd"])
+        return {"branch_ckpts": [f"{inp['name']}:{res.merkle_root or sbx.vm_id}"]}
     finally:
-        vm.stop()
+        sbx.stop()
 
 
 def merge_branches(state: SwarmState) -> dict[str, str]:
-    merged = "lg-merged-head"
-    client.chronofs_merge(
-        base_ckpt=state["base_ckpt"],
-        branch_a=state["branch_ckpts"][0],
-        branch_b=state["branch_ckpts"][1],
-        merged_ckpt=merged,
+    summary = client.swarm_run(
+        tasks=[{"name": t["name"], "tier": "kvm", "cmd": t["cmd"]} for t in state["tasks"]],
+        mode="merge",
     )
-    return {"merged_ckpt": merged}
+    return {"merged_ckpt": str(summary.get("merged_ckpt", "lg-merged-head"))}
 
 
 builder = StateGraph(SwarmState)
@@ -218,12 +213,12 @@ def run_in_chronovm(cmd: str, burst_cpus: int = 4) -> str:
         base_url=os.environ.get("CHRONOVM_URL", "https://chronovm.com"),
         api_key=os.environ["CHRONOVM_API_KEY"],
     )
-    vm = client.fork_sandbox(template="coding-agent", cpus=burst_cpus, memory_mib=8192)
+    sbx = client.create_sandbox(template="base", vcpus=burst_cpus, mem_mib=4096)
     try:
-        res = vm.exec(cmd)
-        return res.stdout or res.stderr
+        res = sbx.exec(cmd)
+        return res.stdout
     finally:
-        vm.stop()
+        sbx.stop()
 ```
 
 ---
@@ -244,7 +239,7 @@ def run_in_chronovm(cmd: str, burst_cpus: int = 4) -> str:
 
 | Plan | Monthly | Included Credit | Limits | Get Started |
 |---|---:|---:|---|---|
-| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/edge/auth/github/start) |
+| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/edge/auth/github/start?utm_source=docs_langchain) |
 | **Builder** | **`$29/mo`** | **`$30/mo`** | 8 concurrent VMs, 8-worker swarms + 50 ms 3-way merge, live scaling | [Start Builder →](https://chronovm.com/builder) |
 | **Pro** | **`$149/mo`** | **`$150/mo`** | 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport | [Start Pro →](https://chronovm.com/pro) |
 

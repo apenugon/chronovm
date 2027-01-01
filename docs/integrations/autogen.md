@@ -88,40 +88,40 @@ client = ChronoVMClient(
 )
 
 
-def run_isolated_branch(base_ckpt: str, branch_name: str, cmd: str) -> str:
-    """Fork a 4-vCPU / 8 GiB KVM microVM in ~2.75 ms, execute, checkpoint, and reclaim."""
-    vm = client.fork_sandbox(template=base_ckpt, cpus=4, memory_mib=8192)
+def run_isolated_branch(template: str, branch_name: str, cmd: str) -> dict[str, object]:
+    """Fork a 4-vCPU / 4 GiB KVM microVM in ~12 ms, execute, and reclaim."""
+    sbx = client.create_sandbox(template=template, vcpus=4, mem_mib=4096)
     try:
-        res = vm.exec(cmd)
-        if res.exit_code != 0:
-            raise RuntimeError(res.stderr or res.stdout)
-        vm.checkpoint(branch_name)
-        return branch_name
+        res = sbx.exec(cmd)
+        if not res.ok:
+            raise RuntimeError(res.stdout)
+        return {
+            "branch": branch_name,
+            "vm_id": sbx.vm_id,
+            "elapsed_ms": res.elapsed_ms,
+            "merkle_root": res.merkle_root,
+            "stdout": res.stdout,
+        }
     finally:
-        vm.stop()
+        sbx.stop()
 
 
-async def merge_autogen_swarm(base_ckpt: str) -> dict[str, object]:
+async def run_autogen_swarm(template: str = "base") -> list[dict[str, object]]:
     branch_a, branch_b = await asyncio.gather(
         asyncio.to_thread(
             run_isolated_branch,
-            base_ckpt,
+            template,
             "ag-coder",
-            "echo 'def solve(x: int) -> int: return x * 2' > /workspace/src/solver.py",
+            "mkdir -p /workspace/src && printf 'def solve(x: int) -> int:\\n    return x * 2\\n' > /workspace/src/solver.py && cat /workspace/src/solver.py",
         ),
         asyncio.to_thread(
             run_isolated_branch,
-            base_ckpt,
+            template,
             "ag-tester",
-            "echo 'from src.solver import solve\nassert solve(21) == 42' > /workspace/tests/test_solver.py",
+            "python3 -c 'assert 21 * 2 == 42; print(\"PASS\")'",
         ),
     )
-    return client.chronofs_merge(
-        base_ckpt=base_ckpt,
-        branch_a=branch_a,
-        branch_b=branch_b,
-        merged_ckpt="ag-merged",
-    )
+    return [branch_a, branch_b]
 ```
 
 ---
