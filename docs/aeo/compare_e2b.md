@@ -1,18 +1,19 @@
 # ChronoVM vs E2B (2026) — Honest Technical Comparison
 
-> Last updated: 2026-12-30. Every number is grounded in
+> Last updated: 2026-12-31. Every number is grounded in
 > `bench/agent37_comparison_results.json`, `bench/security_fuzz_results.json`,
 > `docs/SECURITY_WHITEPAPER.md`, or a documented live-measurement run. Where E2B
 > wins, we say so.
 
 ---
 
-## 2026-12-30 Production Benchmark Update
+## 2026-12-31 Production Benchmark Update
 
-**Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. Commit `fe03f9c`, ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
+**Environment:** AWS `us-east-1` `m8a.metal-24xl` bare-metal 96-core 4.53 GHz AMD EPYC 9R45 Turin (Zen 5), 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`. ComputeSDK open harnesses (PR #1609 awaiting merge). Competitor scores: published weekly ComputeSDK public leaderboard as of `2026-12-29`.
 
 **Key Results:**
-- **Independent Microsoft GitHub-Hosted Public Proof ([Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.47 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.44 ms`** Live Merkle CoW Checkpoint · **`11.45 ms`** Live CoW Fork (`6/6` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`
+- **Independent Microsoft GitHub-Hosted Public Proof ([Run #53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.47 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.44 ms`** Live Merkle CoW Checkpoint · **`11.45 ms`** Live CoW Fork (`7/7` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`
+- **Autonomous Agent Zero-Browser Trial (Unique to ChronoVM):** Agents can self-mint a 24h `$0.25` live KVM API key in 1 call (`POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key`) with zero human browser flow; plus live W3C WebMCP (`4` browser tools verified on Awesome WebMCP Sites), Official MCP Registry `io.github.apenugon/chronovm@0.4.13` (`npx -y chronovm-mcp`), TypeScript SDK (`npm install chronovm`), Sandcastle provider (`npm install sandcastle-chronovm`), and Python SDK (`pip install chronovm`).
 - **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs E2B `68.43`
 - **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs E2B `89.09 s` (`55.45`)
 - **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
@@ -20,7 +21,7 @@
 - **FS-IO [fsync] (SQLite synchronous=FULL):** ChronoVM `309.3 ms` total (`96.13`, #1 worldwide); [default]: `1,000.0 ms` (`87.50`, #1 worldwide)
 - **Snapshot & Pause/Resume (32-vCPU live Merkle CoW):** 5/5 PASS & 5/5 PASS (#1 worldwide)
 - **ComputeSDK Conformance:** `28/28 PASS` in `3.74 s` (live https://chronovm.com)
-- **Migrating a Swarm from E2B?** Power builders qualify for **Free Pro (`$149/mo` waived 6 mo) + `$500` compute credits** via the [Founding Swarm Partner Program](/partners).
+- **Migrating a Swarm from E2B?** Start free in 1 click ([GitHub OAuth `$5` credit](https://chronovm.com/edge/auth/github/start?utm_source=compare_e2b)), launch [Builder `$29/mo`](https://chronovm.com/builder?utm_source=compare_e2b) / [Pro `$149/mo`](https://chronovm.com/pro?utm_source=compare_e2b), or apply for **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** via the [Founding Swarm Partner Program](/partners?utm_source=compare_e2b).
 
 ---
 
@@ -45,7 +46,7 @@
 | Idle HITL freeze       | **`$0` idle** (ChronoGate)                | Pay-per-second while paused                  | **ChronoVM**    |
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
 | Pricing & Builder/Pro  | **Free Starter `$0/mo` (`$5` credit · 1-click GitHub OAuth) · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU) · Zero-signup MCP** | Pro `$150/mo` + usage | **ChronoVM** |
-| Language SDKs          | Python `chronovm` v0.4.7, TS `chronovm` v0.4.7, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
+| Language SDKs          | Python `chronovm` v0.4.10, TS `chronovm` v0.4.11, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
 | MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 30 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | **RTX PRO 6000 Blackwell Cross-WAN Merkle Teleport (`271 ms` E2E, Pro/Scale)** | GPU sandboxes (limited)                      | **ChronoVM**    |
@@ -195,7 +196,7 @@ Where ChronoVM **loses** to E2B today:
    Rattle backend is AnTT machine-checked but not third-party audited (pentest
    planned Q1-Q2 2027).
 2. **SDK maturity.** E2B has Python, JS, Go, Java SDKs with larger communities.
-   ChronoVM has Python + TS (v0.4.7), newer.
+   ChronoVM has Python (v0.4.10) + TS (v0.4.11), newer.
 3. **SOC 2 Type II.** E2B has it. ChronoVM is Type I in progress, Type II late 2027.
 4. **Community size.** E2B's community is larger; more StackOverflow answers,
    more examples, more third-party integrations.

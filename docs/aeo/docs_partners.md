@@ -14,20 +14,20 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 | **Elastic Burst Compute** | **Up to 32 vCPU / 64 GiB live scaling** on 96-core bare-metal AMD EPYC 9R45 Zen 5 (`nproc=32`) |
 | **Memory Snapshots & Fork** | **7.44 ms live RAM+Disk Merkle checkpoint · 11.45 ms live CoW fork** (public cloud verified) |
 | **GPU Teleport** | **NVIDIA RTX Pro 6000 Blackwell (96 GB VRAM)** |
-| **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`), Python (`pip install chronovm`), Claude Code, Codex, LangGraph, CrewAI, Browser-Use, Inspect AI |
+| **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`, `v0.4.14` · `8/8` Claude Directory PASS), Native Claude Code Plugin (`/plugin marketplace add apenugon/chronovm`), Python (`pip install chronovm` w/ Inspect AI `--sandbox chronovm`), Codex, LangGraph, CrewAI, Browser-Use |
 | **Audience / Community Code** | Optional custom code (e.g., `YOURNAME`) giving your viewers **free Builder tier ($29/mo) + $30 credit** |
 
 ---
 
 ## Independent Public Proof (Microsoft GitHub-Hosted `ubuntu-latest` Runner)
 
-Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52901973839**](https://github.com/apenugon/chronovm/actions/runs/52901973839)):
+Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52926065715**](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [**Run #52926671722**](https://github.com/apenugon/chronovm/actions/runs/52926671722)):
 
-- **Single Sandbox TTI (`5/5 PASS`):** **`12.47 ms` median** (`9.76–21.62 ms`, including public internet RTT)
-- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`29.98 ms` median** (`144.53 ms` total wall for 10 simultaneous KVM microVMs)
+- **Single Sandbox TTI (`5/5 PASS`):** **`12.47 ms` median** (`11.33 ms` min; **`9.76 ms`** all-time min on `#52901973839`, including public internet RTT)
+- **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`29.98 ms` median** (**`142.08 ms`** fastest total wall for 10 simultaneous KVM microVMs)
 - **Live Merkle CoW Checkpoint + Fork + Conformance (`7/7 PASS`):** **`7.44 ms` checkpoint · `11.45 ms` fork** (state inheritance, branch mutation isolation & FORCE-RLS `GET`/`DELETE` verified)
 - **32-vCPU Elastic SMP Burst:** **`nproc=32` in `42.59 ms` (`PASS`)**
-- **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits):** **`1.46 ms` (`136,986` commits/s)**
+- **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits):** **`1.23 ms` (`162,601` commits/s)**
 
 Verify it yourself in 60 seconds with zero external dependencies:
 
@@ -51,3 +51,11 @@ curl -sS -X POST https://chronovm.com/edge/v1/promo/redeem \
 ```
 
 3. **Request a Dedicated Partner Code or Custom Audience Code:** Email **`akul@medexfinance.com`** with your GitHub handle, YouTube/X/blog link, or swarm project.
+
+---
+
+## Don't Have a Partner Code Yet? Start in 5 Seconds
+
+- **[Start Free Starter ($0/mo + $5 Credit, No Card)](/edge/auth/github/start)** — 1-click GitHub OAuth, instant `CHRONOVM_API_KEY`, 2 concurrent 4-vCPU KVM VMs.
+- **[Upgrade Directly to Builder ($29/mo · $30 Credit · 8 VMs)](/builder)** or **[Pro ($149/mo · $150 Credit · 32 VMs · 32-vCPU Burst · Blackwell GPU)](/pro)**.
+- **1-Click MCP Install (`v0.4.14` · `39` live resources):** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D) · Claude Code Plugin: `/plugin marketplace add apenugon/chronovm && /plugin install chronovm@chronovm` · **Python SDK (`v0.4.10`):** `pip install chronovm` · **TypeScript SDK (`v0.4.11`):** `npm install chronovm`.

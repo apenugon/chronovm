@@ -44,7 +44,7 @@ ChronoVM's checkpoint + outbox layer makes *resuming* deterministic and *retryin
 
 ## Setup: real imports and the Temporal adapter
 
-The Python SDK (v0.4.7) ships `ChronoVMClient` and a purpose-built Temporal adapter:
+The Python SDK (v0.4.10) ships `ChronoVMClient` and a purpose-built Temporal adapter:
 
 ```python
 from chronovm.client import ChronoVMClient
@@ -192,7 +192,7 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 | **Pro** | **$149/mo** (includes **$150 credit**) — most popular | **32** | Blackwell GPU teleport |
 | **Scale** | **$999/mo** | **128** | Dedicated nodes |
 
-- **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO [fsync] durable SQLite — **96.13** · #1 worldwide OCI Boot TTI — **99.80+** · #1 worldwide Burst TTI-10 — **99.93** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO `fsync` durable SQLite — **96.13** · #1 worldwide OCI Boot TTI — **99.80+** · #1 worldwide Burst TTI-10 — **99.93** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 - 1-click GitHub OAuth Free Start: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)

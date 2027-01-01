@@ -120,7 +120,7 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`chronovm` v0.4.7 on PyPI)
+### 3.1 Python (`chronovm` v0.4.10 on PyPI)
 
 ```bash
 pip install chronovm
@@ -153,7 +153,7 @@ base.scale(vcpus=1, mem_mib=2048)
 base.sleep()
 ```
 
-### 3.2 TypeScript (`chronovm` v0.4.7 — Node 22+ zero-dep ESM)
+### 3.2 TypeScript (`chronovm` v0.4.11 — Node 22+ zero-dep ESM)
 
 ```bash
 npm install chronovm
@@ -228,7 +228,7 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
 - **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- **Python SDK:** `pip install chronovm` (v0.4.7 on PyPI)
+- **Python SDK:** `pip install chronovm` (v0.4.10 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)
