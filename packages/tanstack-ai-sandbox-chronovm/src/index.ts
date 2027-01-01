@@ -552,27 +552,47 @@ export class ChronoVMSandboxProvider implements SandboxProvider {
   }
 
   async resume(input: SandboxResumeInput): Promise<SandboxHandle | null> {
+    let info: { status?: string };
     try {
-      await this.http.request(
-        "POST",
-        `/edge/v1/sandboxes/${encodeURIComponent(input.id)}/wake`,
-        {},
+      info = await this.http.request<{ status?: string }>(
+        "GET",
+        `/edge/v1/sandboxes/${encodeURIComponent(input.id)}`,
+        undefined,
         input.signal,
       );
-      return new ChronoVMHandle({
-        id: input.id,
-        http: this.http,
-        workspaceRoot: this.workspaceRoot,
-        template: this.template,
-        vcpus: this.vcpus,
-        memMib: this.memMib,
-      });
     } catch (err) {
       if (err instanceof Error && err.message.includes("HTTP 404")) {
         return null;
       }
       throw err;
     }
+    const status = String(info.status ?? "").toLowerCase();
+    if (status === "stopped" || status === "destroyed" || status === "deleted") {
+      return null;
+    }
+    if (status === "sleeping" || status === "paused" || status === "suspended") {
+      try {
+        await this.http.request(
+          "POST",
+          `/edge/v1/sandboxes/${encodeURIComponent(input.id)}/wake`,
+          {},
+          input.signal,
+        );
+      } catch (err) {
+        if (err instanceof Error && err.message.includes("HTTP 404")) {
+          return null;
+        }
+        throw err;
+      }
+    }
+    return new ChronoVMHandle({
+      id: input.id,
+      http: this.http,
+      workspaceRoot: this.workspaceRoot,
+      template: this.template,
+      vcpus: this.vcpus,
+      memMib: this.memMib,
+    });
   }
 
   async destroy(input: SandboxDestroyInput): Promise<void> {

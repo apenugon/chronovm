@@ -23,6 +23,11 @@ test("chronovmSandbox implements SandboxProvider create/exec/fs/resume/destroy",
         { status: 200 },
       );
     }
+    if (url.endsWith("/edge/v1/sandboxes/sbx-ts-1") && (init.method ?? "GET") === "GET") {
+      return new Response(JSON.stringify({ ok: true, vm_id: "sbx-ts-1", status: "running" }), {
+        status: 200,
+      });
+    }
     if (url.endsWith("/wake") || init.method === "DELETE") {
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
