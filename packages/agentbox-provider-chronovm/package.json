@@ -1,0 +1,53 @@
+{
+  "name": "agentbox-provider-chronovm",
+  "version": "0.1.0",
+  "description": "ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVM CloudBackend community provider plugin for AgentBox (@madarco/agentbox).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "agentbox": {
+    "providerApiVersion": 4
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "agentbox",
+    "agentbox-provider",
+    "chronovm",
+    "microvm",
+    "kvm",
+    "sandbox",
+    "claude-code",
+    "codex"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/agentbox-provider-chronovm"
+  },
+  "homepage": "https://chronovm.com",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/provider.test.mjs"
+  },
+  "peerDependencies": {
+    "@madarco/agentbox-provider-sdk": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@madarco/agentbox-provider-sdk": {
+      "optional": true
+    }
+  }
+}
