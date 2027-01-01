@@ -162,8 +162,11 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agno-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/bernstein-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/nemo-gym-sandbox-chronovm"
-# Pure-Rust TerminalBackend crate (yungSNAT/reformed-agent, reqwest + rustls-tls + tokio, 360 ms live E2E):
-#   packages/reformed-agent-chronovm
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/minisweagent-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/repo2rlenv-chronovm"
+# Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
+#   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
+#   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -198,6 +201,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/rakazo-sandbox-chronovm           (Rakazo RemoteDesktopSdk w/ $0/hr Merkle sleep/wake & binary file I/O)
 #   packages/open-inspect-sandbox-chronovm     (Open-Inspect SandboxProvider w/ live Merkle CoW snapshots & $0/hr preserve/resume)
 #   packages/roomote-provider-chronovm         (RooCode Roomote compute provider w/ $0/hr standby & Merkle CoW snapshot forks)
+#   packages/flue-sandbox-chronovm             (withastro/flue SandboxDriver — Web-standard Node/Bun/Deno/Workers, 409 ms live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
