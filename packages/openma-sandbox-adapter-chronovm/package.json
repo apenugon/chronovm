@@ -1,0 +1,41 @@
+{
+  "name": "openma-sandbox-adapter-chronovm",
+  "version": "0.1.0",
+  "description": "ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVM SandboxPort adapter for Open Managed Agents (openma-ai/open-managed-agents).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "openma",
+    "open-managed-agents",
+    "sandbox-adapter",
+    "chronovm",
+    "microvm",
+    "kvm",
+    "sandbox"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/openma-sandbox-adapter-chronovm"
+  },
+  "homepage": "https://chronovm.com",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/adapter.test.mjs"
+  }
+}
