@@ -1,0 +1,42 @@
+{
+  "name": "pi-chronovm-sandbox",
+  "version": "0.1.0",
+  "description": "Zero-dep Pi coding-agent extension & package: run read/write/edit/bash inside bare-metal AMD Zen 5 Linux 6.12 KVM microVMs (~82 ms boot, ~12 ms Merkle CoW fork, $0/hr auto-sleep)",
+  "type": "module",
+  "main": "./dist/client.js",
+  "types": "./dist/client.d.ts",
+  "pi": {
+    "extensions": [
+      "./extensions/chronovm.ts"
+    ]
+  },
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "coding-agent"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/pi-chronovm-sandbox"
+  },
+  "homepage": "https://chronovm.com/studio?tab=billing&mode=register&utm_source=pi",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  }
+}
