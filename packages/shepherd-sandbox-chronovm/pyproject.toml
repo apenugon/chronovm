@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shepherd-sandbox-chronovm"
+version = "0.1.0"
+description = "Shepherd remote sandbox backend powered by ChronoVM bare-metal Linux 6.12 KVM microVMs with native hypervisor Merkle CoW checkpoint() and revert()"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["mypy>=1.10", "pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["shepherd_sandbox_chronovm*"]
+
+[tool.mypy]
+strict = true
