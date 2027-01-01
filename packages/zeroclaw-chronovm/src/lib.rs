@@ -103,9 +103,11 @@ impl ChronoVmConfig {
 }
 
 #[derive(Debug, Serialize)]
-struct CreateSandboxRequest {
+struct CreateSandboxRequest<'a> {
     vcpus: u32,
     memory_mb: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    template: Option<&'a str>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -142,12 +144,20 @@ struct CheckpointRequest<'a> {
 
 #[derive(Debug, Deserialize)]
 struct CheckpointResponse {
-    checkpoint_id: String,
+    #[serde(default)]
+    ckpt_id: Option<String>,
+    #[serde(default)]
+    checkpoint_id: Option<String>,
+    #[serde(default)]
+    daemon: Option<DaemonCheckpoint>,
 }
 
-#[derive(Debug, Serialize)]
-struct ForkRequest<'a> {
-    checkpoint_id: &'a str,
+#[derive(Debug, Deserialize)]
+struct DaemonCheckpoint {
+    #[serde(default)]
+    ckpt_id: Option<String>,
+    #[serde(default)]
+    checkpoint_id: Option<String>,
 }
 
 pub struct ChronoVmCodingCliExecutor {
@@ -181,6 +191,7 @@ impl ChronoVmCodingCliExecutor {
             .json(&CreateSandboxRequest {
                 vcpus: cfg.vcpus,
                 memory_mb: cfg.memory_mb,
+                template: None,
             })
             .send()
             .await
@@ -268,20 +279,26 @@ impl ChronoVmCodingCliExecutor {
             .json()
             .await
             .map_err(|e| ExecutionError::Transport(e.to_string()))?;
-        Ok(body.checkpoint_id)
+        body.daemon
+            .as_ref()
+            .and_then(|d| d.ckpt_id.as_deref().or(d.checkpoint_id.as_deref()))
+            .or(body.ckpt_id.as_deref())
+            .or(body.checkpoint_id.as_deref())
+            .map(ToOwned::to_owned)
+            .ok_or_else(|| ExecutionError::Framing("checkpoint response missing ckpt_id".to_string()))
     }
 
     pub async fn fork(&self, checkpoint_id: &str) -> Result<Self, ExecutionError> {
-        let url = format!(
-            "{}/edge/v1/sandboxes/{}/fork",
-            self.cfg.base_url.trim_end_matches('/'),
-            self.sandbox_id
-        );
+        let url = format!("{}/edge/v1/sandboxes", self.cfg.base_url.trim_end_matches('/'));
         let resp = self
             .client
             .post(&url)
             .bearer_auth(&self.cfg.api_key)
-            .json(&ForkRequest { checkpoint_id })
+            .json(&CreateSandboxRequest {
+                vcpus: self.cfg.vcpus,
+                memory_mb: self.cfg.memory_mb,
+                template: Some(checkpoint_id),
+            })
             .send()
             .await
             .map_err(|e| ExecutionError::Transport(e.to_string()))?;
