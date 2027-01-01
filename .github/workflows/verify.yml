@@ -109,7 +109,7 @@ jobs:
           (cd packages/minisweagent-chronovm && mypy --strict minisweagent_chronovm tests && pytest -q)
           (cd packages/repo2rlenv-chronovm && mypy --strict repo2rlenv_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
-          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm; do
+          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 

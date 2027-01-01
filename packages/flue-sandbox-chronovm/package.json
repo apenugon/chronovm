@@ -1,0 +1,17 @@
+{
+  "name": "flue-sandbox-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency withastro/flue SandboxDriver adapter backed by ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=20" }
+}
