@@ -71,5 +71,10 @@ jobs:
       - name: Publish io.github.apenugon/chronovm to Official MCP Registry via GitHub OIDC
         run: |
           cd mcp-server
-          mcp-publisher login github-oidc
-          mcp-publisher publish
+          VER=$(python3 -c 'import json; print(json.load(open("server.json"))["version"])')
+          if curl -sf "https://registry.modelcontextprotocol.io/v0/servers/io.github.apenugon%2Fchronovm/versions/${VER}" >/dev/null 2>&1; then
+            echo "Official MCP Registry already has io.github.apenugon/chronovm@${VER}; skipping."
+          else
+            mcp-publisher login github-oidc
+            mcp-publisher publish
+          fi
