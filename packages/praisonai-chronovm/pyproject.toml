@@ -14,9 +14,6 @@ dependencies = []
 [project.entry-points."praisonai.compute"]
 chronovm = "praisonai_chronovm:ChronoVMComputeProvider"
 
-[project.entry-points."praisonai.sandbox"]
-chronovm = "praisonai_chronovm:ChronoVMComputeProvider"
-
 [project.optional-dependencies]
 dev = ["mypy>=1.10", "pytest>=8.0"]
 

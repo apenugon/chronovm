@@ -217,6 +217,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/pinvou-sandbox-chronovm           (Pinvou/pinvou-agent SandboxBackend, 154.4 ms first / 24.1 ms ckpt / 27.2 ms fork / 83.5 ms sleep+wake live E2E)
 #   packages/prime-agent-chronovm              (PrimeIntellect-ai/prime-agent AgentTool/RLM sandbox, 117.3 ms first / 25.1 ms ckpt / 30.3 ms fork / 82.3 ms sleep+wake live E2E)
 #   packages/coral-chronovm-sandbox            (withcoral/coral SubAgentTools KVM rail, 117.1 ms first / 23.3 ms ckpt / 29.6 ms fork / 87.5 ms sleep+wake live E2E)
+#   packages/agentgateway-chronovm-transport   (agentgateway/agentgateway MCPTransport, 90.3 ms live Streamable HTTP MCP tools/list E2E)
+#   packages/nono-sandbox-chronovm             (nolabs-ai/nono CapabilitySet/PolicyGate KVM backend, 149.6 ms first / 24.6 ms ckpt / 28.4 ms fork / 84.5 ms sleep+wake live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -275,6 +277,8 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/pinvou-sandbox-chronovm           (Pinvou/pinvou-agent SandboxBackend, 154.4 ms first / 24.1 ms ckpt / 27.2 ms fork / 83.5 ms sleep+wake live E2E)
 #   packages/prime-agent-chronovm              (PrimeIntellect-ai/prime-agent AgentTool/RLM sandbox, 117.3 ms first / 25.1 ms ckpt / 30.3 ms fork / 82.3 ms sleep+wake live E2E)
 #   packages/coral-chronovm-sandbox            (withcoral/coral SubAgentTools KVM rail, 117.1 ms first / 23.3 ms ckpt / 29.6 ms fork / 87.5 ms sleep+wake live E2E)
+#   packages/agentgateway-chronovm-transport   (agentgateway/agentgateway MCPTransport, 90.3 ms live Streamable HTTP MCP tools/list E2E)
+#   packages/nono-sandbox-chronovm             (nolabs-ai/nono CapabilitySet/PolicyGate KVM backend, 149.6 ms first / 24.6 ms ckpt / 28.4 ms fork / 84.5 ms sleep+wake live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
