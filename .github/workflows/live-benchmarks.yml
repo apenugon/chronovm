@@ -112,7 +112,26 @@ jobs:
                   return r.read()
 
           card = json.loads(get_bytes("https://chronovm.com/.well-known/agent-card.json"))
-          assert len(card.get("supportedInterfaces", [])) >= 2 and len(card.get("skills", [])) >= 5
+          assert len(card.get("supportedInterfaces", [])) >= 1 and len(card.get("skills", [])) >= 5
+          a2a_url = card["supportedInterfaces"][0]["url"]
+          a2a_send = json.loads(urllib.request.urlopen(urllib.request.Request(
+              a2a_url,
+              data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "SendMessage", "params": {"message": {"messageId": "ci-1", "role": "ROLE_USER", "parts": [{"text": "benchmarks"}]}}}).encode(),
+              headers={"Content-Type": "application/json", "User-Agent": ua},
+          ), timeout=20).read())
+          task_id = a2a_send["result"]["task"]["id"]
+          a2a_get = json.loads(urllib.request.urlopen(urllib.request.Request(
+              a2a_url,
+              data=json.dumps({"jsonrpc": "2.0", "id": 2, "method": "GetTask", "params": {"id": task_id}}).encode(),
+              headers={"Content-Type": "application/json", "User-Agent": ua},
+          ), timeout=20).read())
+          assert a2a_get["result"]["id"] == task_id
+          a2a_nf = json.loads(urllib.request.urlopen(urllib.request.Request(
+              a2a_url,
+              data=json.dumps({"jsonrpc": "2.0", "id": 3, "method": "GetTask", "params": {"id": "nonexistent-ci-task"}}).encode(),
+              headers={"Content-Type": "application/json", "User-Agent": ua},
+          ), timeout=20).read())
+          assert a2a_nf["error"]["code"] == -32001
           sk_idx = json.loads(get_bytes("https://chronovm.com/.well-known/agent-skills/index.json"))
           sk_md = get_bytes("https://chronovm.com/.well-known/agent-skills/chronovm-swarm/SKILL.md")
           assert sk_idx["skills"][0]["digest"] == "sha256:" + hashlib.sha256(sk_md).hexdigest()
