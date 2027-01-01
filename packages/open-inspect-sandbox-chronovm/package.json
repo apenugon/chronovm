@@ -1,0 +1,40 @@
+{
+  "name": "open-inspect-sandbox-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency Open-Inspect SandboxProvider for ChronoVM bare-metal Linux 6.12 KVM microVMs with live Merkle CoW snapshots, 2-11ms restore forks, and $0/hr preserve-stop/resume",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/provider.test.mjs"
+  },
+  "keywords": [
+    "open-inspect",
+    "background-agents",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/open-inspect-sandbox-chronovm"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
