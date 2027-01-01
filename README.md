@@ -197,6 +197,9 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/openhands-workspace-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/ag2-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/msswift-sandbox-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/opensandbox-chronovm"
+# Official Dify Marketplace tool plugin (langgenius/dify-plugins#4682, 76 ms create / 61 ms exec / 62 ms ckpt / 69 ms fork live E2E):
+#   packages/dify-plugin-chronovm              (4 tools: run_code, create_sandbox, exec_command, manage_sandbox)
 # Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
@@ -242,6 +245,9 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/pi-chronovm-sandbox               (earendil-works/pi coding-agent extension & Pi package w/ /chronovm-fork, 31 ms fork / 499 ms live E2E)
 #   packages/genkit-chronovm                   (genkit-ai/genkit genkitx-chronovm 7-tool plugin, 92 ms create / 32 ms ckpt / 37 ms fork live E2E)
 #   packages/omega-sandbox-chronovm            (future-agi/omega HostedBackend w/ binary I/O, $0/hr pause/resume & 2x CoW fork, 115 ms create / 32 ms snap / 72 ms 2x fork live E2E)
+#   packages/langgraph-chronovm                (langchain-ai/langgraphjs ToolNode 7-tool bundle + Send() parallel CoW swarm runner, 183 ms 2x parallel swarm live E2E)
+#   packages/activepieces-piece-chronovm       (activepieces/activepieces standalone zero-dep 5-action piece, 236 ms run_code / 91 ms ckpt+fork live E2E)
+#   packages/sim-sandbox-chronovm              (simstudioai/sim SandboxProvider w/ lossless binary file I/O & secret-safe env, 151 ms create / 63 ms exec live E2E)
 # Pure-Rust crates (rustls-tls, zero OpenSSL):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
