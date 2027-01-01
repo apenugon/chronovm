@@ -8,7 +8,7 @@ Replace slow, heavy Docker container startups for **OpenHands** (`All-Hands-AI/O
 
 ## Option 1: Zero-Install Remote MCP Server for OpenHands
 
-OpenHands supports Remote Streamable HTTP MCP servers directly in `config.toml`. Add ChronoVM (`15` annotated tools, `5` prompts, `28` live `chronovm://` resources) in 3 lines:
+OpenHands supports Remote Streamable HTTP MCP servers directly in `config.toml`. Add ChronoVM (`16` annotated tools incl. `mint_agent_trial_key`, `7` prompts, `39` live `chronovm://` resources) in 3 lines:
 
 ```toml
 [mcp]
@@ -17,7 +17,7 @@ shttp_servers = [
 ]
 ```
 
-Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)** (or apply for Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
+Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=docs_openhands)**, mint an instant zero-browser `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or apply for Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**.
 
 ---
 
@@ -40,22 +40,18 @@ client = ChronoVMClient(
 
 def evaluate_candidate(ckpt_id: str, idx: int, patch_cmd: str) -> tuple[int, int, str]:
     sbx = client.create_sandbox(template=ckpt_id)
-    vm_id = str(sbx["vm_id"])
     try:
-        res = client.exec_cmd(vm_id, patch_cmd)
-        daemon = res.get("daemon", {})
-        exit_code = int(daemon.get("exit_code", -1))
-        stdout = str(daemon.get("clean_stdout", "")).strip()
-        return (idx, exit_code, stdout)
+        res = sbx.exec(patch_cmd)
+        return (idx, int(res.exit_code), str(res.stdout or "").strip())
     finally:
-        client.stop_sandbox(vm_id)
+        client.stop_vm(sbx.vm_id)
 
 
 # 1. Warm repo & dependencies once, then checkpoint live RAM+disk
 seed = client.create_sandbox(template="base")
-client.exec_cmd(seed["vm_id"], "mkdir -p /workspace/repo && echo 'ok' > /workspace/repo/status.txt")
-client.checkpoint_sandbox(seed["vm_id"], ckpt_id="openhands-repo-warm")
-client.stop_sandbox(seed["vm_id"])
+seed.exec("mkdir -p /workspace/repo && echo 'ok' > /workspace/repo/status.txt")
+seed.checkpoint("openhands-repo-warm")
+client.stop_vm(seed.vm_id)
 
 # 2. Fan out N isolated Best-of-N workers in parallel
 cmds: list[str] = [f"cat /workspace/repo/status.txt && echo candidate-{i}" for i in range(4)]

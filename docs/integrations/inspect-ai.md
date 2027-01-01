@@ -19,11 +19,11 @@ When running 50–500 parallel evaluation trials, shared Docker containers suffe
 
 ## Option 1: Built-In Inspect AI Entry-Point Plugin (`--sandbox chronovm`)
 
-The `chronovm` Python package (`v0.4.9` on PyPI, zero mandatory deps, automatic `uv`/macOS TLS fallback) registers `[project.entry-points."inspect_ai"]` (`chronovm.adapters.inspect_ai_plugin`) with `@sandboxenv(name="chronovm")`:
+The `chronovm` Python package (`v0.4.10` on PyPI, zero mandatory deps, automatic `uv`/macOS TLS fallback) registers `[project.entry-points."inspect_ai"]` (`chronovm.adapters.inspect_ai_plugin`) with `@sandboxenv(name="chronovm")`:
 
 ```bash
-pip install "chronovm>=0.4.9" inspect-ai
-export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start?utm_source=inspect_ai&utm_medium=docs
+pip install "chronovm>=0.4.10" inspect-ai
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start?utm_source=inspect_ai&utm_medium=docs (or zero-browser POST /edge/v1/agent/trial)
 inspect eval my_eval.py --sandbox chronovm
 ```
 
@@ -81,7 +81,7 @@ class ChronoVMSandboxEnvironment(SandboxEnvironment):
     ) -> None:
         for env in environments.values():
             if isinstance(env, ChronoVMSandboxEnvironment):
-                await asyncio.to_thread(env._client.stop_sandbox, env._vm_id)
+                await asyncio.to_thread(env._client.stop_vm, env._vm_id)
 
     async def exec(
         self,

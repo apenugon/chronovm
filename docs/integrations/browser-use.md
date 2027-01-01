@@ -18,7 +18,7 @@ Run **10–32 isolated headless Chromium browser agents in parallel** inside har
 
 ### 1. Grab a Free $5 API Key (5 seconds, No Card)
 
-Sign in with 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)** (or redeem a Founding Swarm Partner code at **[chronovm.com/partners](https://chronovm.com/partners)**).
+Sign in with 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=docs_browser_use)**, mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or redeem a Founding Swarm Partner code at **[chronovm.com/partners](https://chronovm.com/partners)**.
 
 ```bash
 pip install chronovm
@@ -49,22 +49,21 @@ URLS: list[str] = [
 
 
 def run_browser_worker(ckpt_id: str, url: str) -> tuple[str, str]:
-    # Live Merkle CoW fork from warm browser checkpoint (~16 ms public, ~2.7 ms host)
+    # Live Merkle CoW fork from warm browser checkpoint (~11.5 ms public, ~2.75 ms host)
     sbx = client.create_sandbox(template=ckpt_id)
     try:
-        res = client.exec_cmd(
-            sbx["vm_id"],
-            f"python3 -c \"import urllib.request; r=urllib.request.urlopen('{url}', timeout=10); print(r.status, len(r.read()))\"",
+        res = sbx.exec(
+            f"python3 -c \"import urllib.request; r=urllib.request.urlopen('{url}', timeout=10); print(r.status, len(r.read()))\""
         )
-        return (url, str(res.get("stdout", "")).strip())
+        return (url, str(res.stdout or "").strip())
     finally:
-        client.stop_sandbox(sbx["vm_id"])
+        client.stop_vm(sbx.vm_id)
 
 
 # 1. Boot & checkpoint a warm base sandbox once
 seed = client.create_sandbox(template="base")
-ckpt = client.checkpoint_sandbox(seed["vm_id"], ckpt_id="browser-swarm-warm")
-client.stop_sandbox(seed["vm_id"])
+seed.checkpoint("browser-swarm-warm")
+client.stop_vm(seed.vm_id)
 
 # 2. Fan out N isolated KVM microVMs in parallel
 with concurrent.futures.ThreadPoolExecutor(max_workers=len(URLS)) as pool:
@@ -78,7 +77,7 @@ for url, out in results:
 
 ## Connect Browser-Use / Claude Code / OpenAI Agents via Native MCP
 
-ChronoVM exposes a zero-install Remote Streamable HTTP MCP server (`https://chronovm.com/mcp`) with 15 tools, 5 prompts, and 30 live resources:
+ChronoVM exposes a zero-install Remote Streamable HTTP MCP server (`https://chronovm.com/mcp`) with `16` tools (including zero-signup `mint_agent_trial_key`), `7` prompts, and `39` live resources:
 
 ```bash
 claude mcp add --transport http chronovm https://chronovm.com/mcp
