@@ -1,0 +1,48 @@
+{
+  "name": "trigger-chronovm",
+  "version": "0.1.0",
+  "description": "Trigger.dev & Inngest durable task sandbox runner backed by ChronoVM bare-metal Linux 6.12 KVM microVMs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "trigger-dev",
+    "triggerdotdev",
+    "inngest",
+    "durable-execution",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents",
+    "agent-swarms"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com/docs/trigger-dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/trigger-chronovm"
+  },
+  "bugs": {
+    "url": "https://github.com/apenugon/chronovm/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
