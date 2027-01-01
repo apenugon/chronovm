@@ -13,7 +13,7 @@
 [![crewai-chronovm](https://img.shields.io/pypi/v/crewai-chronovm?label=crewai--chronovm&color=34d399)](https://pypi.org/project/crewai-chronovm/)
 [![smolagents-chronovm](https://img.shields.io/pypi/v/smolagents-chronovm?label=smolagents--chronovm&color=34d399)](https://pypi.org/project/smolagents-chronovm/)
 [![npm](https://img.shields.io/npm/v/chronovm?color=34d399)](https://www.npmjs.com/package/chronovm)
-[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=badge)
+[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme&utm_medium=badge)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp)
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
 [![Install in VS Code](https://img.shields.io/badge/Install_in_VS_Code-MCP_1--Click-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
@@ -124,7 +124,7 @@ agy plugin enable chronovm-swarm
   }
 }
 ```
-*(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=mcp_setup)**.)*
+*(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[ChronoVM Console (1-click GitHub OAuth)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme&utm_medium=mcp_setup)**.)*
 
 Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`). Exposes **16 annotated tools** (including **5 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision an instant `$0.25` 24h trial key via MCP or `POST https://chronovm.com/edge/v1/agent/trial` with zero browser click!), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
@@ -232,7 +232,7 @@ Head-to-head comparisons (`15` guides): **[vs E2B](./docs/compare-e2b.md)** · *
 
 ## Plans Built for Swarm Scale
 
-- **Free Starter ($0/mo — No Credit Card):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep ([1-Click GitHub OAuth Start](https://chronovm.com/edge/auth/github/start?utm_source=github_readme&utm_medium=pricing))
+- **Free Starter ($0/mo — No Credit Card):** `$5` starter credit · 2 concurrent sandboxes · up to 4 vCPU / 8 GiB · `$0/hr` idle sleep ([Start Free with GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme&utm_medium=pricing))
 - **Builder ($29/mo — Solo & Small Swarms):** **`$30/mo` included compute credit** · **8 concurrent sandboxes** · **4 vCPU / 8 GiB live SMP forks (`2.75 ms`)** · **8-worker swarms + 50 ms 3-way merge** · **live zero-reboot scaling & `$0/hr` HITL freeze** ([Start Builder](https://chronovm.com/builder?utm_source=github_readme))
 - **Pro ($149/mo — Most Popular):** **`$150/mo` included compute credit** · **32 concurrent sandboxes** · **up to `32 vCPU / 64 GiB` live SMP forks on bare-metal AMD Zen 5** · **live zero-downtime `virtio-balloon` scaling** · **16-worker parallel swarms + 50 ms 3-way merge** · **Blackwell GPU teleport** · **ChronoGate `$0`-idle HITL freeze** ([Start Pro](https://chronovm.com/pro?utm_source=github_readme))
 - **Scale ($999/mo):** `$1,000/mo` credit · 128 concurrent sandboxes · dedicated warm pools · priority Blackwell GPUs
