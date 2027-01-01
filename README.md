@@ -154,6 +154,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agentscope-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/hermes-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/rllm-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/praisonai-chronovm"
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python

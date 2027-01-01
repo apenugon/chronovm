@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "praisonai-chronovm"
+version = "0.1.0"
+description = "PraisonAI ComputeProviderProtocol backend for ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["mypy>=1.10", "pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["praisonai_chronovm*"]
+
+[tool.mypy]
+strict = true
