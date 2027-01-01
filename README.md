@@ -23,6 +23,8 @@
 [![Global A2A Registry](https://img.shields.io/badge/A2A_Registry-Listed-34d399)](https://api.a2a-registry.org/public/agents/e5d6f570-b129-4d66-bafe-21417f5e7b70)
 [![A2A v1.0 JSON-RPC](https://img.shields.io/badge/A2A_v1.0-JSON--RPC_%2Fa2a-34d399)](https://chronovm.com/.well-known/agent-card.json)
 [![A2A Pages](https://img.shields.io/badge/A2A_Pages-Merged-34d399)](https://a2apages.com)
+[![A2A Cards](https://img.shields.io/badge/A2A_Cards-Listed-34d399)](https://github.com/stliu/a2acards/blob/main/registry/seeds/chronovm-execution-cloud.json)
+[![Awesome Agentic Engineering](https://img.shields.io/badge/Awesome_Agentic_Engineering-Merged-34d399)](https://github.com/EthicalML/awesome-agentic-engineering-resources)
 [![Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f)](https://github.com/LF3551/awesome-webmcp-sites)
 [![Awesome LLMOps](https://img.shields.io/badge/Awesome_LLMOps-Merged-34d399)](https://github.com/InftyAI/Awesome-LLMOps)
 [![Awesome MCP Servers](https://img.shields.io/badge/Awesome_MCP_Servers-Merged-34d399)](https://sagargupta.online/awesome-mcp-servers/?q=ChronoVM)
