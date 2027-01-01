@@ -1,0 +1,51 @@
+{
+  "name": "tanstack-ai-sandbox-chronovm",
+  "version": "0.1.0",
+  "description": "ChronoVM bare-metal AMD Zen 5 KVM microVM sandbox provider for @tanstack/ai-sandbox (SandboxProvider + SandboxHandle).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "ai",
+    "tanstack",
+    "tanstack-ai",
+    "ai-sandbox",
+    "sandbox",
+    "chronovm",
+    "microvm",
+    "kvm",
+    "agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/tanstack-ai-sandbox-chronovm"
+  },
+  "homepage": "https://chronovm.com",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/provider.test.mjs"
+  },
+  "peerDependencies": {
+    "@tanstack/ai-sandbox": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/ai-sandbox": {
+      "optional": true
+    }
+  }
+}
