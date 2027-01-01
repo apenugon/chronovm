@@ -117,7 +117,7 @@ jobs:
           (cd packages/opensandbox-chronovm && MYPYPATH=src mypy --strict src tests && PYTHONPATH=src python3 -m unittest discover -s tests -v)
           (cd packages/dify-plugin-chronovm && python3 -m py_compile main.py chronovm_client.py provider/chronovm.py tools/*.py && python3 -m unittest discover -s tests -v)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
-          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm opencowork-sandbox-chronovm openclaw-sandbox-chronovm voltagent-sandbox-chronovm pi-chronovm-sandbox genkit-chronovm omega-sandbox-chronovm langgraph-chronovm activepieces-piece-chronovm; do
+          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm opencowork-sandbox-chronovm openclaw-sandbox-chronovm voltagent-sandbox-chronovm pi-chronovm-sandbox genkit-chronovm omega-sandbox-chronovm langgraph-chronovm activepieces-piece-chronovm sim-sandbox-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
