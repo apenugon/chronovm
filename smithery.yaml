@@ -1,6 +1,6 @@
 version: 1
 display: chronovm
-description: The fastest Linux microVM cloud for parallel agent swarms (GitHub-hosted proof #52873932816: 13.4ms public TTI, 12.6ms live Merkle CoW forks, 32-vCPU burst, 50ms 3-way merge, $0/hr HITL freeze).
+description: The fastest Linux microVM cloud for parallel agent swarms (GitHub-hosted proof #53165271318 & #53061644862: 12.47ms public TTI, 29.98ms 10x burst, 11.45ms live Merkle CoW forks, 32-vCPU burst, 50ms 3-way merge, $0/hr idle sleep).
 startCommand:
   type: stdio
   command: node
@@ -11,7 +11,7 @@ configSchema:
   properties:
     chronovmApiKey:
       type: string
-      description: Optional ChronoVM API key (get $5 free via 1-click GitHub OAuth at https://chronovm.com/studio?tab=billing&mode=register, or $500 free Pro at https://chronovm.com/partners). Without a key, 4 playground/pricing tools, 6 prompts & 30 live resources work zero-signup.
+      description: Optional ChronoVM API key (get $5 free via 1-click GitHub OAuth at https://chronovm.com/studio?tab=billing&mode=register, or $500 free Pro at https://chronovm.com/partners). Without a key, 16 tools (including zero-signup playground/pricing), 7 prompts & 39 live resources work out of the box.
 commandFunction: |-
   (config) => ({
     type: "stdio",
