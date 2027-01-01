@@ -159,8 +159,13 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/miles-openenv-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/shepherd-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/camel-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agno-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/bernstein-sandbox-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/nemo-gym-sandbox-chronovm"
+# Pure-Rust TerminalBackend crate (yungSNAT/reformed-agent, reqwest + rustls-tls + tokio, 360 ms live E2E):
+#   packages/reformed-agent-chronovm
 ```
-*(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
+*(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
 import os
 from chronovm import ChronoVM
