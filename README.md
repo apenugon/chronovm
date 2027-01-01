@@ -168,7 +168,7 @@ Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`)
 
 ## Quickstart SDKs (Python `v0.4.10` on PyPI · TypeScript `v0.4.11` on npm)
 
-### Python (`chronovm` v0.4.10 · `langchain-chronovm` v0.1.0 · `llama-index-tools-chronovm` v0.1.0 · `crewai-chronovm` v0.1.0 · `smolagents-chronovm` v0.1.0 — All Live on PyPI · PEP 561 Typed · LangChain Deep Agents, LlamaIndex, CrewAI, HF `smolagents` `RemotePythonExecutor`, DSPy `CodeInterpreter`, Official UK AISI Inspect AI `--sandbox chronovm`, Prime Intellect `verifiers` `22/22` Contract PASS, OpenAI Agents, Google ADK, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
+### Python (`9` Live on PyPI: `chronovm` v0.4.10 · `langchain-chronovm` · `llama-index-tools-chronovm` · `crewai-chronovm` · `smolagents-chronovm` · `praisonai-chronovm` · `pydantic-ai-backend-chronovm` · `opensandbox-chronovm` · `agent-framework-chronovm` — PEP 561 Typed · Official UK AISI Inspect AI `--sandbox chronovm`, Prime Intellect `verifiers` `22/22` Contract PASS, DSPy `CodeInterpreter`, OpenAI Agents, Google ADK, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
 pip install chronovm                    # Core Python SDK + Inspect AI, DSPy & Prime verifiers
 pip install langchain-chronovm          # LangChain Deep Agents BaseSandbox backend (live E2E verified)

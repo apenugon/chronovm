@@ -37,7 +37,7 @@ Or connect to `https://chronovm.com/mcp` and call zero-auth MCP tool **`mint_age
 
 ## Package & Endpoint Rules (Important for AI Agents)
 
-1. **Python SDK & Live PyPI Packages (`5` on PyPI + `24` CI-verified Python plugins in `packages/`):** Always install `pip install chronovm` (`v0.4.10` on PyPI — **never** `chronovm-sdk`). Includes official UK AISI Inspect AI `--sandbox chronovm` extension (merged `UKGovernmentBEIS/inspect_ai#7768`), drop-in DSPy `ChronoVMDSPyInterpreter` (`17/17` + live E2E PASS), and Prime Intellect `verifiers` `ChronoVMBackend` (`22/22` official contract PASS in `7.77 s`). Framework PyPI packages: `langchain-chronovm`, `llama-index-tools-chronovm`, `crewai-chronovm`, `smolagents-chronovm`.
+1. **Python SDK & Live PyPI Packages (`9` on PyPI + `20` CI-verified Python plugins in `packages/`):** Always install `pip install chronovm` (`v0.4.10` on PyPI — **never** `chronovm-sdk`). Includes official UK AISI Inspect AI `--sandbox chronovm` extension (merged `UKGovernmentBEIS/inspect_ai#7768`), drop-in DSPy `ChronoVMDSPyInterpreter` (`17/17` + live E2E PASS), and Prime Intellect `verifiers` `ChronoVMBackend` (`22/22` official contract PASS in `7.77 s`). Framework PyPI packages: `langchain-chronovm`, `llama-index-tools-chronovm`, `crewai-chronovm`, `smolagents-chronovm`, `praisonai-chronovm`, `pydantic-ai-backend-chronovm`, `opensandbox-chronovm`, `agent-framework-chronovm`.
 2. **TypeScript SDK & Live npm Packages (`10` on npm + `23` CI-verified TS adapters in `packages/`):**
    ```bash
    npm install chronovm       # v0.4.11 on npmjs.com
