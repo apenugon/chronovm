@@ -164,6 +164,10 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/nemo-gym-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/minisweagent-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/repo2rlenv-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/verl-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/swerex-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/harbor-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/openhands-workspace-chronovm"
 # Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)

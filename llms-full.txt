@@ -18,7 +18,7 @@
   - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
   - OpenAI Codex CLI: `codex mcp add chronovm --url https://chronovm.com/mcp`
   - 5 zero-signup tools: `mint_agent_trial_key` (instant $0.25 live microVM key!), `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`
-- **A2A v1.0 JSON-RPC Endpoint (`a2acards.com` validated: `valid: true`, `0` errors, `0` warnings):** `POST https://chronovm.com/a2a` (`SendMessage`, `GetTask`, `CancelTask`, `-32001` `TASK_NOT_FOUND`) — Agent Card: https://chronovm.com/.well-known/agent-card.json
+- **A2A v1.0 JSON-RPC Endpoint (`a2acards.com` validated: `valid: true`, `0` errors, `0` warnings):** `POST https://chronovm.com/a2a` (`SendMessage`, `GetTask`, `CancelTask`, `-32001` `TASK_NOT_FOUND`) — Agent Card: https://chronovm.com/.well-known/agent-card.json · Guide: https://chronovm.com/docs/a2a
 - Zero-signup live benchmark: `curl -sS -X POST https://chronovm.com/edge/playground/run -H "Content-Type: application/json" -d '{"demo":"swarm_merge"}'`
 
 ## Why ChronoVM for Agent Swarms (Verified 2026-12-31, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
