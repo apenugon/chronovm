@@ -1,6 +1,6 @@
 # Rig (`0xPlaygrounds/rig`) + ChronoVM Pure-Rust KVM MicroVM Transport
 
-Give [Rig (`0xPlaygrounds/rig`)](https://github.com/0xPlaygrounds/rig) `[remote.hosts]` hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` create, `~12–127 ms` copy-on-write forks, `$0/hr` auto-sleep) using the pure-Rust, zero-OpenSSL (`reqwest` + `rustls-tls`) binary **`chronovm-rig-exec`** in [`packages/rig-remote-chronovm`](../../packages/rig-remote-chronovm/).
+Give [Rig (`0xPlaygrounds/rig`)](https://github.com/0xPlaygrounds/rig) `[remote.hosts]` hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` create, `~12–127 ms` copy-on-write forks, `$0/hr` auto-sleep) using the pure-Rust, zero-OpenSSL (`reqwest` + `rustls-tls`) binary **`chronovm-rig-exec`** in [packages/rig-remote-chronovm](https://github.com/apenugon/chronovm/tree/main/packages/rig-remote-chronovm).
 
 ## 1-Command Install (Nix Flake or Cargo)
 
@@ -12,8 +12,7 @@ nix run github:apenugon/chronovm -- create
 cargo install --path packages/rig-remote-chronovm
 ```
 
-Claim a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep):
-**https://chronovm.com/studio?tab=billing&mode=register&utm_source=rig**
+Claim a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=rig).
 
 ## Configure Rig `[remote.hosts]`
 
@@ -40,7 +39,7 @@ zen5 = ["chronovm-rig-exec", "sbx-1234abcd", "--sh"]
 
 ## Links
 
-- **Crate source & tests (`cargo clippy -D warnings` + `5/5` tests):** [`packages/rig-remote-chronovm`](../../packages/rig-remote-chronovm/)
-- **Nix flake:** [`flake.nix`](../../flake.nix)
-- **Free Starter ($5 credit, no card):** https://chronovm.com/studio?tab=billing&mode=register&utm_source=rig
-- **Remote MCP Docs:** https://chronovm.com/docs/mcp
+- **Crate source & tests (`cargo clippy -D warnings` + `5/5` tests):** [packages/rig-remote-chronovm](https://github.com/apenugon/chronovm/tree/main/packages/rig-remote-chronovm)
+- **Nix flake:** [flake.nix](https://github.com/apenugon/chronovm/blob/main/flake.nix)
+- **Free Starter ($5 credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=rig)
+- **Remote MCP Docs:** [chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)

@@ -1,11 +1,10 @@
 # Pi Coding Agent (`earendil-works/pi`) + ChronoVM Bare-Metal KVM MicroVMs
 
-Run [Pi Coding Agent (`earendil-works/pi`)](https://github.com/earendil-works/pi) file and shell tools (`read`, `write`, `edit`, `bash`, and `!` user bash) inside hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` boot, **`~31 ms` HTTPS Merkle CoW fork**, `$0/hr` auto-sleep) via the zero-dependency TypeScript extension in [`packages/pi-chronovm-sandbox`](../../packages/pi-chronovm-sandbox/).
+Run [Pi Coding Agent (`earendil-works/pi`)](https://github.com/earendil-works/pi) file and shell tools (`read`, `write`, `edit`, `bash`, and `!` user bash) inside hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` boot, **`~31 ms` HTTPS Merkle CoW fork**, `$0/hr` auto-sleep) via the zero-dependency TypeScript extension in [packages/pi-chronovm-sandbox](https://github.com/apenugon/chronovm/tree/main/packages/pi-chronovm-sandbox).
 
 ## 1-Minute Setup
 
-1. Claim a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep):
-   **https://chronovm.com/studio?tab=billing&mode=register&utm_source=pi**
+1. Claim a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=pi).
 2. Export `CHRONOVM_API_KEY` and launch Pi with the ChronoVM extension:
 
 ```bash
@@ -36,6 +35,6 @@ Modeled on Pi's official `examples/extensions/ssh.ts`, `pi-chronovm-sandbox` tra
 
 ## Links
 
-- **Package source & unit tests:** [`packages/pi-chronovm-sandbox`](../../packages/pi-chronovm-sandbox/)
-- **Free Starter ($5 credit, no card):** https://chronovm.com/studio?tab=billing&mode=register&utm_source=pi
-- **Remote MCP Docs:** https://chronovm.com/docs/mcp
+- **Package source & unit tests:** [packages/pi-chronovm-sandbox](https://github.com/apenugon/chronovm/tree/main/packages/pi-chronovm-sandbox)
+- **Free Starter ($5 credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=pi)
+- **Remote MCP Docs:** [chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)

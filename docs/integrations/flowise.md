@@ -6,8 +6,7 @@ Give [Flowise (`FlowiseAI/Flowise`)](https://github.com/FlowiseAI/Flowise) Agent
 
 ### 1. Create a Flowise Variable (`CHRONOVM_API_KEY`)
 
-Get a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep):
-**https://chronovm.com/studio?tab=billing&mode=register&utm_source=flowise**
+Get a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=flowise).
 
 In Flowise, go to **Variables** and add `CHRONOVM_API_KEY` with your `cvm_...` key.
 
