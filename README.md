@@ -151,6 +151,7 @@ pip install smolagents-chronovm         # HF smolagents RemotePythonExecutor & T
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/pydantic-ai-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/omnigent-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/rlm-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agentscope-chronovm"
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -177,8 +178,9 @@ npm install langchain-chronovm      # Zero-dep LangChain.js/LangGraph.js sandbox
 npm install claude-agent-chronovm   # Zero-dep Claude Agent SDK + Anthropic toolkit (308 ms live E2E)
 npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 ms live E2E)
 # Live-E2E-verified TypeScript adapters in packages/ (strict tsc, zero runtime deps):
-#   packages/trigger-chronovm               (Trigger.dev v3/v4 durable task helpers)
-#   packages/tanstack-ai-sandbox-chronovm   (@tanstack/ai-sandbox SandboxProvider + SandboxHandle)
+#   packages/trigger-chronovm                  (Trigger.dev v3/v4 durable task helpers)
+#   packages/tanstack-ai-sandbox-chronovm      (@tanstack/ai-sandbox SandboxProvider + SandboxHandle)
+#   packages/rivet-sandbox-adapter-chronovm    (@rivet-dev/sandbox-adapter SandboxProvider w/ $0/hr sleep/wake)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
