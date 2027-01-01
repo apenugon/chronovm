@@ -1,0 +1,70 @@
+# Google Genkit (`@genkit-ai/mcp`) + ChronoVM Bare-Metal KVM MicroVMs
+
+Give [Google Genkit (`genkit-ai/genkit`)](https://github.com/genkit-ai/genkit) flows and Gemini/Claude/OpenAI tool calls isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` create, `~12–67 ms` Merkle CoW forks, 32-vCPU burst SMP, `$0/hr` auto-sleep) via Genkit's official **`@genkit-ai/mcp`** plugin (`defineMcpHost` / `defineMcpClient`) over Streamable HTTP.
+
+## 1-Minute Setup
+
+```bash
+npm install genkit @genkit-ai/google-genai @genkit-ai/mcp @modelcontextprotocol/sdk
+```
+
+Claim a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=genkit).
+
+### Authenticated Remote MicroVMs (`StreamableHTTPClientTransport`)
+
+```ts
+import { googleGenAI } from '@genkit-ai/google-genai';
+import { defineMcpHost } from '@genkit-ai/mcp';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { genkit } from 'genkit';
+
+const ai = genkit({
+  plugins: [googleGenAI()],
+});
+
+const mcpHost = defineMcpHost(ai, {
+  name: 'chronovm',
+  mcpServers: {
+    sandbox: {
+      transport: new StreamableHTTPClientTransport(new URL('https://chronovm.com/mcp'), {
+        requestInit: {
+          headers: {
+            Authorization: `Bearer ${process.env.CHRONOVM_API_KEY}`,
+          },
+        },
+      }),
+    },
+  },
+});
+
+const { text } = await ai.generate({
+  model: googleGenAI.model('gemini-flash-latest'),
+  prompt:
+    'Fork an isolated Linux microVM with vm_fork, run python3 -c "print(2**64)" via vm_exec, and return the output.',
+  tools: ['chronovm:tool/*'],
+});
+
+console.log(text);
+await mcpHost.close();
+```
+
+### Zero-Auth Discovery & Trial (`url` Shorthand)
+
+```ts
+const mcpHost = defineMcpHost(ai, {
+  name: 'chronovm',
+  mcpServers: {
+    sandbox: {
+      url: 'https://chronovm.com/mcp',
+    },
+  },
+});
+```
+
+Without a Bearer token, Genkit still loads all 16 tool schemas and 39 `chronovm://` resources, including `mint_agent_trial_key` (instant `$0.25` 24h trial key) and `agent_swarm_cost_calculator`.
+
+## Links
+
+- **Free Starter ($5 credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=genkit)
+- **Remote MCP Docs:** [chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)
+- **Open-Source SDKs & Adapters (Apache-2.0):** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
