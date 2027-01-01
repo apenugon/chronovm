@@ -1,0 +1,47 @@
+{
+  "name": "openclaw-sandbox-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency bare-metal AMD Zen 5 KVM microVM SandboxBackend plugin for OpenClaw (registerSandboxBackend)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/openclaw-sandbox-chronovm"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "npmSpec": "openclaw-sandbox-chronovm",
+      "defaultChoice": "npm"
+    }
+  }
+}

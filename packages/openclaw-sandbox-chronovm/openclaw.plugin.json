@@ -1,0 +1,43 @@
+{
+  "id": "chronovm",
+  "categories": [
+    "security"
+  ],
+  "activation": {
+    "onStartup": true
+  },
+  "name": "ChronoVM Sandbox",
+  "description": "Bare-metal AMD Zen 5 Linux 6.12 KVM microVM sandbox backend for OpenClaw with sub-20 ms warm boot, 32-vCPU elastic burst, Merkle CoW forks, and $0/hr idle sleep.",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiUrl": {
+        "type": "string",
+        "default": "https://chronovm.com",
+        "description": "ChronoVM Edge API base URL."
+      },
+      "image": {
+        "type": "string",
+        "default": "ubuntu:24.04",
+        "description": "OCI image or Merkle checkpoint ID for new microVM sandboxes."
+      },
+      "vcpus": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 32
+      },
+      "memoryMb": {
+        "type": "integer",
+        "default": 512,
+        "minimum": 256,
+        "maximum": 65536
+      },
+      "workdir": {
+        "type": "string",
+        "default": "/workspace"
+      }
+    },
+    "additionalProperties": false
+  }
+}
