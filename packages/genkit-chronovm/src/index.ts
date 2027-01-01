@@ -417,3 +417,20 @@ export function registerChronoVMTools(
     ),
   );
 }
+
+/**
+ * Genkit `genkitPlugin`-style descriptor (`genkitx-chronovm`) compatible with
+ * Genkit v1.x plugin arrays or direct tool registration.
+ */
+export function chronovmPlugin(config: ChronoVMGenkitConfig = {}): {
+  name: string;
+  tools: GenkitToolDefinition[];
+  register: (ai: GenkitLike) => unknown[];
+} {
+  const tools = buildChronoVMToolDefinitions(config);
+  return {
+    name: "chronovm",
+    tools,
+    register: (ai: GenkitLike) => registerChronoVMTools(ai, config),
+  };
+}

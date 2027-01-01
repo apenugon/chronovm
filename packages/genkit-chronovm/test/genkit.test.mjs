@@ -4,6 +4,7 @@ import {
   ChronoVMError,
   ChronoVMGenkitClient,
   buildChronoVMToolDefinitions,
+  chronovmPlugin,
   registerChronoVMTools,
 } from "../dist/index.js";
 
@@ -109,6 +110,9 @@ test("registerChronoVMTools wires all 7 Genkit tools with valid JSON Schema", as
   for (const r of registered) {
     assert.equal(r.config.inputJsonSchema.type, "object");
   }
+  const plugin = chronovmPlugin({ apiKey: "cvm_test_key" });
+  assert.equal(plugin.name, "chronovm");
+  assert.equal(plugin.tools.length, 7);
 });
 
 test("missing API key throws ChronoVMError(401)", async () => {

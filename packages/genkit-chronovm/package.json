@@ -1,7 +1,7 @@
 {
-  "name": "genkit-chronovm",
+  "name": "genkitx-chronovm",
   "version": "0.1.0",
-  "description": "Zero-dependency Google Genkit (genkit-ai/genkit) plugin & 7-tool bare-metal AMD Zen 5 KVM microVM sandbox client for ChronoVM",
+  "description": "Zero-dependency Google Genkit (genkitx-*) plugin & 7-tool bare-metal AMD Zen 5 KVM microVM sandbox client for ChronoVM",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
