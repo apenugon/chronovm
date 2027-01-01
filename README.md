@@ -175,6 +175,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/harbor-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/openhands-workspace-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/ag2-sandbox-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/msswift-sandbox-chronovm"
 # Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)

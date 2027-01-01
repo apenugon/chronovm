@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msswift-sandbox-chronovm"
+version = "0.1.0"
+description = "Zero-dependency bare-metal AMD Zen 5 KVM microVM sandbox env & ToolPlugin for ModelScope ms-swift v5 Agentic RL rollouts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ChronoVM", email = "akul@medexfinance.com" }]
+keywords = ["ms-swift", "modelscope", "chronovm", "rl", "grpo", "microvm", "sandbox", "kvm"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Repository = "https://github.com/apenugon/chronovm/tree/main/packages/msswift-sandbox-chronovm"
+Documentation = "https://chronovm.com/docs/benchmarks"
+
+[tool.setuptools.packages.find]
+include = ["msswift_sandbox_chronovm*"]
