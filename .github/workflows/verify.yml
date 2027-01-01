@@ -91,7 +91,7 @@ jobs:
         run: |
           pip install --quiet pytest
           pip install --quiet --no-deps -e sdk/python
-          for pkg in omnigent-chronovm rlm-chronovm agentscope-chronovm hermes-chronovm rllm-chronovm praisonai-chronovm miles-openenv-chronovm shepherd-sandbox-chronovm camel-chronovm agno-chronovm bernstein-sandbox-chronovm nemo-gym-sandbox-chronovm minisweagent-chronovm repo2rlenv-chronovm; do
+          for pkg in omnigent-chronovm rlm-chronovm agentscope-chronovm hermes-chronovm rllm-chronovm praisonai-chronovm miles-openenv-chronovm shepherd-sandbox-chronovm camel-chronovm agno-chronovm bernstein-sandbox-chronovm nemo-gym-sandbox-chronovm minisweagent-chronovm repo2rlenv-chronovm verl-chronovm; do
             pip install --quiet --no-deps -e "packages/$pkg"
           done
           (cd packages/omnigent-chronovm && mypy --strict --namespace-packages --explicit-package-bases omnigent/community/sandbox/chronovm tests && pytest -q)
@@ -108,6 +108,7 @@ jobs:
           (cd packages/nemo-gym-sandbox-chronovm && mypy --strict nemo_gym_sandbox_chronovm tests && pytest -q)
           (cd packages/minisweagent-chronovm && mypy --strict minisweagent_chronovm tests && pytest -q)
           (cd packages/repo2rlenv-chronovm && mypy --strict repo2rlenv_chronovm tests && pytest -q)
+          (cd packages/verl-chronovm && mypy --strict verl_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
           for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
