@@ -1,0 +1,50 @@
+{
+  "name": "rivet-sandbox-adapter-chronovm",
+  "version": "0.1.0",
+  "description": "ChronoVM bare-metal AMD Zen 5 KVM microVM provider for @rivet-dev/sandbox-adapter (SandboxProvider + Sandbox with $0/hr Merkle sleep/wake).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "rivet",
+    "rivet-actors",
+    "sandbox-adapter",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/rivet-sandbox-adapter-chronovm"
+  },
+  "homepage": "https://chronovm.com",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/provider.test.mjs"
+  },
+  "peerDependencies": {
+    "@rivet-dev/sandbox-adapter": ">=0.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@rivet-dev/sandbox-adapter": {
+      "optional": true
+    }
+  }
+}
