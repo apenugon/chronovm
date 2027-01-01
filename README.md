@@ -104,6 +104,12 @@ codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 For authenticated microVMs, set `url = "https://chronovm.com/mcp"` with `bearer_token_env_var = "CHRONOVM_API_KEY"` in your Codex MCP server config.
 
+### Google Gemini CLI Extension (`gemini-extension.json` + `GEMINI.md`)
+```bash
+gemini extensions install https://github.com/apenugon/chronovm
+```
+Auto-configures the Streamable HTTP MCP server (`https://chronovm.com/mcp`, including 5 zero-signup tools such as `mint_agent_trial_key`) and loads `GEMINI.md` swarm instructions.
+
 ### Google Antigravity (`agy` CLI & Desktop Plugin — `plugins/chronovm-antigravity`)
 ```bash
 git clone https://github.com/apenugon/chronovm.git
@@ -135,7 +141,7 @@ Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`)
 - **ARD 1.0 + IETF DAWN (`application/ard+json` + `Link:` header):** [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) · **Grade `A` LIVE `#1`** on [WellKnown Open ARD Registry](https://wellknownhq.com/registry?q=chronovm) & [Neuronto](https://neuronto.com)
 - **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org` & `a2apages.com`
 - **Agent Skills Discovery RFC v0.2.0 (2 MIT skills, SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json) (`chronovm-swarm`, `chronovm-browser-swarm`)
-- **OpenAPI 3.1 (`78` paths) & `/apis.json` (`v0.19`):** [`/openapi.json`](https://chronovm.com/openapi.json) · [`/apis.json`](https://chronovm.com/apis.json)
+- **OpenAPI 3.1 (`81` paths) & `/apis.json` (`v0.19`):** [`/openapi.json`](https://chronovm.com/openapi.json) · [`/apis.json`](https://chronovm.com/apis.json)
 
 ---
 
@@ -240,7 +246,7 @@ const sandbox = new ChronoVMSandbox({ id: 'swarm-worker', template: 'base' });
 | [`examples/github-actions-pr-swarm/`](./examples/github-actions-pr-swarm/) | GitHub Actions PR CI (`pr_swarm.py` + `.yml`) | Parallel 4-vCPU fork-PR tests/lint/security/fix swarm, 50 ms 3-way merge, `$GITHUB_STEP_SUMMARY` signed receipt & CI ROI |
 | [`examples/browser-use-swarm/`](./examples/browser-use-swarm/) | Browser-Use / Playwright / Web Research (`swarm_browser_use.py`) | Isolated KVM browser/research fan-out (`11.45 ms` CoW fork), zero cookie cross-contamination, VMM SSRF firewall, per-worker spend caps & ROI |
 | [`examples/deep-research-swarm/`](./examples/deep-research-swarm/) | Deep-Research & Evidence Synthesis (`swarm_deep_research.py`) | 4-track parallel research fan-out in isolated Zen 5 KVM microVMs (`12.47 ms` TTI), durable SQLite (`162,601` commits/s), `$0/hr` synthesis pause |
-| [`examples/n8n-dify-swarm/`](./examples/n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI (`chronovm_parallel_swarm.n8n.json`) | 1-click importable n8n parallel microVM workflow + Dify `openapi.json` (`76` paths), `$0/hr` HITL freeze & MCP Client Tool setup |
+| [`examples/n8n-dify-swarm/`](./examples/n8n-dify-swarm/) | n8n (Importable JSON) & Dify OpenAPI (`chronovm_parallel_swarm.n8n.json`) | 1-click importable n8n parallel microVM workflow + Dify `openapi.json` (`81` paths), `$0/hr` HITL freeze & MCP Client Tool setup |
 | [`examples/inspect-ai-eval-swarm/`](./examples/inspect-ai-eval-swarm/) | Inspect AI (`eval_swarm.py` — zero-dep stdlib, live 4/4 verified) | Parallel `SandboxEnvironment` eval swarm (`sample_init`/`exec`/`read_file`/`write_file`/`checkpoint`/`fork`/`sample_cleanup`), SHA-256 receipts, `$0/hr` idle |
 | [`examples/mastra-workspace-swarm/`](./examples/mastra-workspace-swarm/) | Mastra `WorkspaceSandbox` (`swarm_mastra.mjs` — Node 22+ ESM, live 3/3 verified) | Parallel 3-branch Mastra workspace fan-out (`7.44 ms` checkpoint + `11.45 ms` CoW forks, `$0/hr` idle freeze) |
 | [`examples/aws-strands-swarm/`](./examples/aws-strands-swarm/) | AWS Strands Agents (`swarm_strands.py` — zero-dep stdlib, live 3/3 verified) | 3-role Strands `Agent`/`Swarm` specialist fan-out (`analyst`/`verifier`/`reporter`) via `@tool` & `MCPClient` from 1 live Merkle CoW checkpoint, `$0/hr` idle |
