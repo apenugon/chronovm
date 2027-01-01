@@ -26,6 +26,8 @@
 [![Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f)](https://github.com/LF3551/awesome-webmcp-sites)
 [![Awesome LLMOps](https://img.shields.io/badge/Awesome_LLMOps-Merged-34d399)](https://github.com/InftyAI/Awesome-LLMOps)
 [![Awesome MCP Servers](https://img.shields.io/badge/Awesome_MCP_Servers-Merged-34d399)](https://sagargupta.online/awesome-mcp-servers/?q=ChronoVM)
+[![Awesome Autonomous AI Agents](https://img.shields.io/badge/Awesome_Autonomous_AI_Agents-Merged-34d399)](https://github.com/HA2345567/awesome-autonomus-ai-agents)
+[![AI Catalog](https://img.shields.io/badge/AI_Catalog-Merged-34d399)](https://github.com/mehmetkahya0/AI-Catalog)
 [![Nix Flake](https://img.shields.io/badge/Nix_Flake-nix_run_github%3Aapenugon%2Fchronovm-5277C3?logo=nixos&logoColor=white)](./flake.nix)
 [![llms.txt Hub](https://img.shields.io/badge/llms.txt_Hub-Listed-34d399)](https://llmstxthub.com/websites/chronovm-llms-txt)
 [![HOL Codex Plugins](https://img.shields.io/badge/HOL_Codex_Plugins-Merged-34d399)](https://github.com/hashgraph-online/awesome-codex-plugins)

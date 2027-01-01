@@ -63,8 +63,33 @@ const mcpHost = defineMcpHost(ai, {
 
 Without a Bearer token, Genkit still loads all 16 tool schemas and 39 `chronovm://` resources, including `mint_agent_trial_key` (instant `$0.25` 24h trial key) and `agent_swarm_cost_calculator`.
 
+### Native Typed 7-Tool Plugin (`packages/genkit-chronovm`)
+
+Prefer direct programmatic control over Merkle CoW checkpoint/fork trees without an MCP bridge? Use our zero-dependency strict-TypeScript plugin ([`packages/genkit-chronovm`](https://github.com/apenugon/chronovm/tree/main/packages/genkit-chronovm) — live-E2E verified: `92 ms` create, `32 ms` checkpoint, `37 ms` fork):
+
+```ts
+import { genkit } from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
+import { registerChronoVMTools } from 'genkit-chronovm';
+
+const ai = genkit({ plugins: [googleAI()] });
+const chronovmTools = registerChronoVMTools(ai, {
+  apiKey: process.env.CHRONOVM_API_KEY,
+  defaultTemplate: 'coding-agent',
+});
+
+const { text } = await ai.generate({
+  model: googleAI.model('gemini-2.5-flash'),
+  prompt: 'Create a ChronoVM sandbox, run `uname -sr && nproc`, and delete it.',
+  tools: chronovmTools,
+});
+console.log(text);
+```
+
 ## Links
 
+- **Genkit Plugin Source (`packages/genkit-chronovm`):** [github.com/apenugon/chronovm/tree/main/packages/genkit-chronovm](https://github.com/apenugon/chronovm/tree/main/packages/genkit-chronovm)
+- **Upstream Proposal:** [genkit-ai/genkit#7781](https://github.com/genkit-ai/genkit/issues/7781)
 - **Free Starter ($5 credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=genkit)
 - **Remote MCP Docs:** [chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)
 - **Open-Source SDKs & Adapters (Apache-2.0):** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
