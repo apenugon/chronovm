@@ -132,12 +132,13 @@ class ChronoVMClient:
         from_snapshot: str | None = None,
     ) -> str:
         body: dict[str, Any] = {
-            "image": image,
             "vcpus": vcpus,
-            "memory_mb": memory_mb,
+            "mem_mib": memory_mb,
         }
         if from_snapshot:
-            body["from_snapshot"] = from_snapshot
+            body["template"] = from_snapshot
+        else:
+            body["image"] = image
         resp = self._request("POST", "/edge/v1/sandboxes", body)
         vm_id = resp.get("vm_id") or resp.get("sandbox_id") or resp.get("id")
         if not isinstance(vm_id, str) or not vm_id:
@@ -163,14 +164,22 @@ class ChronoVMClient:
         return ExecResult(stdout=stdout_val, stderr=stderr_val, exit_code=exit_code, raw=resp)
 
     def create_snapshot(self, vm_id: str, name: str | None = None) -> str:
-        payload: dict[str, Any] = {}
-        if name:
-            payload["name"] = name
-        resp = self._request("POST", f"/edge/v1/sandboxes/{vm_id}/snapshots", payload)
-        snap_id = resp.get("snapshot_id") or resp.get("id") or resp.get("ckpt_id")
-        if not isinstance(snap_id, str) or not snap_id:
-            raise ChronoVMError(500, f"Missing snapshot_id in response: {resp}")
-        return snap_id
+        ckpt_name = (name or f"agno-{vm_id}")[:64]
+        resp = self._request("POST", f"/edge/v1/sandboxes/{vm_id}/checkpoint", {"name": ckpt_name})
+        daemon = resp.get("daemon")
+        dd = daemon if isinstance(daemon, dict) else {}
+        for candidate in (
+            resp.get("checkpoint_id"),
+            resp.get("ckpt_id"),
+            dd.get("checkpoint_id"),
+            dd.get("ckpt_id"),
+            dd.get("ckpt"),
+            resp.get("name"),
+            ckpt_name,
+        ):
+            if isinstance(candidate, str) and candidate:
+                return candidate
+        raise ChronoVMError(500, f"Missing checkpoint_id in response: {resp}")
 
     def sleep_sandbox(self, vm_id: str) -> dict[str, Any]:
         return self._request("POST", f"/edge/v1/sandboxes/{vm_id}/sleep", {})
