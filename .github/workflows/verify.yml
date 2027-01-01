@@ -91,7 +91,7 @@ jobs:
         run: |
           pip install --quiet pytest
           pip install --quiet --no-deps -e sdk/python
-          for pkg in omnigent-chronovm rlm-chronovm agentscope-chronovm hermes-chronovm rllm-chronovm praisonai-chronovm miles-openenv-chronovm shepherd-sandbox-chronovm camel-chronovm agno-chronovm bernstein-sandbox-chronovm; do
+          for pkg in omnigent-chronovm rlm-chronovm agentscope-chronovm hermes-chronovm rllm-chronovm praisonai-chronovm miles-openenv-chronovm shepherd-sandbox-chronovm camel-chronovm agno-chronovm bernstein-sandbox-chronovm nemo-gym-sandbox-chronovm; do
             pip install --quiet --no-deps -e "packages/$pkg"
           done
           (cd packages/omnigent-chronovm && mypy --strict --namespace-packages --explicit-package-bases omnigent/community/sandbox/chronovm tests && pytest -q)
@@ -105,6 +105,7 @@ jobs:
           (cd packages/camel-chronovm && mypy --strict camel_chronovm tests && pytest -q)
           (cd packages/agno-chronovm && mypy --strict agno_chronovm tests && pytest -q)
           (cd packages/bernstein-sandbox-chronovm && mypy --strict bernstein_sandbox_chronovm tests && pytest -q)
+          (cd packages/nemo-gym-sandbox-chronovm && mypy --strict nemo_gym_sandbox_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
           for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
