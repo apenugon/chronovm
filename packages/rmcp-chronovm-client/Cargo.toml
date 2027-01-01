@@ -1,0 +1,20 @@
+[package]
+name = "rmcp-chronovm-client"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust Streamable HTTP MCP client & zero-auth trial sandbox toolkit (Adapter #65, 16th Pure-Rust crate!) for modelcontextprotocol/rust-sdk (rmcp) developers connecting Rust agents to ChronoVM's live MCP server (https://chronovm.com/mcp: 16 tools / 7 prompts / 39 resources)"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["mcp", "rmcp", "chronovm", "microvm", "ai-agents"]
+categories = ["development-tools", "api-bindings"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
