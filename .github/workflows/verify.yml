@@ -122,6 +122,7 @@ jobs:
         run: |
           node --check mcp-server/bin/chronovm-mcp.mjs
           python3 -c "import json; d=json.load(open('mcp-server/server.json')); assert d['name']=='io.github.apenugon/chronovm' and len(d['description'])<=100"
+          python3 -c "import json; g=json.load(open('gemini-extension.json')); assert g['name']=='chronovm' and g['mcpServers']['chronovm']['httpUrl']=='https://chronovm.com/mcp'"
           OUT=$(printf '%s\n%s\n%s\n%s\n' \
             '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"gh-ci","version":"1.0"}}}' \
             '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
