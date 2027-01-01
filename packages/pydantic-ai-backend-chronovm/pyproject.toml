@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pydantic-ai-backend-chronovm"
+version = "0.1.0"
+description = "ChronoVMSandbox: a zero-dependency, strictly typed ChronoVM Edge REST backend adapter matching pydantic-ai-backend's BaseSandbox/BackendProtocol contract"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "ChronoVM Contributors" }]
+keywords = ["pydantic-ai", "pydantic-ai-backend", "chronovm", "sandbox", "agent"]
+dependencies = []
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/vstorm-co/pydantic-ai-backend"
+Issues = "https://github.com/vstorm-co/pydantic-ai-backend/issues/201"
+ChronoVM = "https://chronovm.com/docs/pydantic-ai"
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pydantic_ai_backend_chronovm = ["py.typed"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
