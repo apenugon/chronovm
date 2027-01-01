@@ -267,6 +267,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/opencode-workspace-chronovm       (anomalyco/opencode WorkspaceProvider w/ UTF-8 lossless read/write & $0/hr suspend, 112.5 ms create / 21.9 ms read / 79.4 ms suspend live E2E)
 #   packages/xmcp-chronovm-tools               (basementstudio/xmcp 7-tool MCP bundle, 237.5 ms run_code / 22.8 ms ckpt / 30.1 ms fork / 84.8 ms sleep+wake live E2E)
 #   packages/fastmcp-ts-chronovm               (punkpeye/fastmcp 7-tool registerChronoVMTools bundle, 126.8 ms create / 27.8 ms read / 23.9 ms exec / 87.6 ms sleep+wake live E2E)
+#   packages/browserless-chronovm-backend      (browserless/browserless desktop-agent KVM browser pool w/ Merkle CoW auth-state fork & $0/hr hibernate, 302.5 ms boot / 26.9 ms ckpt / 24.0 ms fork / 71.1 ms sleep+wake live E2E)
 # Pure-Rust crates (rustls-tls, zero OpenSSL):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)

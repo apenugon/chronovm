@@ -1,0 +1,35 @@
+{
+  "name": "browserless-chronovm-backend",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Zero-dependency strict TypeScript microVM browser-session backend adapter for browserless/browserless (CDP/Playwright/Puppeteer) backed by ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "browserless",
+    "chronovm",
+    "kvm",
+    "microvm",
+    "browser",
+    "cdp",
+    "playwright",
+    "puppeteer",
+    "screenshot",
+    "typescript",
+    "sandbox"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
