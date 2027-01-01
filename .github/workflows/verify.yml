@@ -113,7 +113,7 @@ jobs:
           (cd packages/harbor-chronovm && mypy --strict harbor_chronovm tests && pytest -q)
           (cd packages/openhands-workspace-chronovm && mypy --strict openhands_workspace_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
-          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm; do
+          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
