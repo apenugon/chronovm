@@ -1,0 +1,47 @@
+{
+  "name": "llamaindex-chronovm",
+  "version": "0.1.0",
+  "description": "LlamaIndex.TS FunctionTool bundle and bare-metal Linux 6.12 KVM microVM sandbox client backed by ChronoVM",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "llamaindex",
+    "llamaindex-ts",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "code-interpreter",
+    "ai-agents",
+    "agent-swarms"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com/docs/llamaindex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/llamaindex-js-chronovm"
+  },
+  "bugs": {
+    "url": "https://github.com/apenugon/chronovm/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
