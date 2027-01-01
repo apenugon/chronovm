@@ -222,6 +222,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/codewhale-chronovm-sandbox        (codewhale-hq/Codewhale SandboxBackend pure-Rust crate, 205.1 ms first / 55.7 ms reuse / 60.4 ms ckpt / 64.2 ms fork / 158.8 ms sleep+wake live E2E)
 #   packages/astrid-chronovm-engine            (astrid-runtime/astrid ExecutionEngine pure-Rust crate, 155.8 ms load+start / 68.2 ms exec / 65.3 ms ckpt / 67.1 ms fork / 162.2 ms sleep+wake live E2E)
 #   packages/rmcp-chronovm-client              (modelcontextprotocol/rust-sdk Streamable HTTP MCP pure-Rust client, 133.0 ms connect / 60.4 ms 16-tool list / 59.1 ms live swarm merge E2E)
+#   packages/claw-code-chronovm-executor       (ultraworkers/claw-code ToolExecutor pure-Rust crate, 146.5 ms first / 127.8 ms UTF-8 R/W / 65.9 ms ckpt / 64.5 ms fork / 162.1 ms sleep+wake live E2E)
+#   packages/codex-chronovm-exec-provider      (openai/codex EnvironmentProvider pure-Rust crate, 149.7 ms first / 61.0 ms ckpt / 63.3 ms fork / 166.4 ms sleep+wake live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -288,6 +290,8 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/codewhale-chronovm-sandbox        (codewhale-hq/Codewhale SandboxBackend pure-Rust crate, 205.1 ms first / 55.7 ms reuse / 60.4 ms ckpt / 64.2 ms fork / 158.8 ms sleep+wake live E2E)
 #   packages/astrid-chronovm-engine            (astrid-runtime/astrid ExecutionEngine pure-Rust crate, 155.8 ms load+start / 68.2 ms exec / 65.3 ms ckpt / 67.1 ms fork / 162.2 ms sleep+wake live E2E)
 #   packages/rmcp-chronovm-client              (modelcontextprotocol/rust-sdk Streamable HTTP MCP pure-Rust client, 133.0 ms connect / 60.4 ms 16-tool list / 59.1 ms live swarm merge E2E)
+#   packages/claw-code-chronovm-executor       (ultraworkers/claw-code ToolExecutor pure-Rust crate, 146.5 ms first / 127.8 ms UTF-8 R/W / 65.9 ms ckpt / 64.5 ms fork / 162.1 ms sleep+wake live E2E)
+#   packages/codex-chronovm-exec-provider      (openai/codex EnvironmentProvider pure-Rust crate, 149.7 ms first / 61.0 ms ckpt / 63.3 ms fork / 166.4 ms sleep+wake live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
