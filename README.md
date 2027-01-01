@@ -82,7 +82,7 @@
 
 ## 1-Command MCP Setup (Zero Signup Required to Benchmark)
 
-### Agent Skill & Codex Plugin (`skills/chronovm-swarm/SKILL.md` + `.codex-plugin/plugin.json`)
+### Agent Skills & Codex Plugin (`skills/chronovm-swarm` + `skills/chronovm-browser-swarm` + `.codex-plugin/plugin.json`)
 ```bash
 npx skills add apenugon/chronovm
 ```
@@ -128,12 +128,12 @@ agy plugin enable chronovm-swarm
 
 Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`). Exposes **16 annotated tools** (including **5 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision an instant `$0.25` 24h trial key via MCP or `POST https://chronovm.com/edge/v1/agent/trial` with zero browser click!), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
-### Protocol-First Agent Discovery (6 Open Standards Verified Live in CI — [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658))
-- **MCP `v0.4.13` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.13` (Streamable HTTP + verified npm `chronovm-mcp@0.4.13`) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
+### Protocol-First Agent Discovery (6 Open Standards Verified Live in CI — [Run #53061644862](https://github.com/apenugon/chronovm/actions/runs/53061644862))
+- **MCP `v0.4.14` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.13` (Streamable HTTP + verified npm `chronovm-mcp@0.4.13`) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
 - **W3C WebMCP (`document.modelContext` + `navigator.modelContext`):** 4 live browser-agent tools registered on load at [`https://chronovm.com/`](https://chronovm.com/) (`mint_agent_trial_key`, `run_live_playground`, `estimate_swarm_cost`, `get_pricing_and_benchmarks`) · Verified & merged on [Awesome WebMCP Sites (`LF3551/awesome-webmcp-sites#83`)](https://github.com/LF3551/awesome-webmcp-sites)
 - **ARD 1.0 + IETF DAWN (`application/ard+json` + `Link:` header):** [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) · **Grade `A` LIVE `#1`** on [WellKnown Open ARD Registry](https://wellknownhq.com/registry?q=chronovm) & [Neuronto](https://neuronto.com)
 - **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org` & `a2apages.com`
-- **Agent Skills Discovery RFC v0.2.0 (SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json)
+- **Agent Skills Discovery RFC v0.2.0 (2 MIT skills, SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json) (`chronovm-swarm`, `chronovm-browser-swarm`)
 - **OpenAPI 3.1 (`78` paths) & `/apis.json` (`v0.19`):** [`/openapi.json`](https://chronovm.com/openapi.json) · [`/apis.json`](https://chronovm.com/apis.json)
 
 ---
@@ -147,6 +147,10 @@ pip install langchain-chronovm          # LangChain Deep Agents BaseSandbox back
 pip install llama-index-tools-chronovm  # LlamaIndex BaseToolSpec (6 microVM tools, 240 ms live E2E)
 pip install crewai-chronovm             # CrewAI BaseTool code interpreter & sandbox (220 ms live E2E)
 pip install smolagents-chronovm         # HF smolagents RemotePythonExecutor & Tool (live E2E verified)
+# Live-E2E-verified community plugins (mypy --strict, install directly from git):
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/pydantic-ai-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/omnigent-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/rlm-chronovm"
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -172,6 +176,9 @@ npm install openai-agents-chronovm  # Zero-dep @openai/agents 7-tool bundle + cl
 npm install langchain-chronovm      # Zero-dep LangChain.js/LangGraph.js sandbox + tools (244 ms live E2E)
 npm install claude-agent-chronovm   # Zero-dep Claude Agent SDK + Anthropic toolkit (308 ms live E2E)
 npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 ms live E2E)
+# Live-E2E-verified TypeScript adapters in packages/ (strict tsc, zero runtime deps):
+#   packages/trigger-chronovm               (Trigger.dev v3/v4 durable task helpers)
+#   packages/tanstack-ai-sandbox-chronovm   (@tanstack/ai-sandbox SandboxProvider + SandboxHandle)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
