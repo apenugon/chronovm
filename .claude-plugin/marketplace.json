@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "chronovm",
-  "version": "0.4.7",
+  "version": "0.4.14",
   "description": "Official ChronoVM Claude Code plugin marketplace — fastest Linux microVM sandbox cloud for parallel AI agent swarms (remote HTTP MCP + swarm skill).",
   "owner": {
     "name": "ChronoVM",
@@ -15,7 +15,7 @@
     {
       "name": "chronovm",
       "description": "Spawn hardware-isolated Linux microVMs (12.47ms TTI, 32-vCPU burst SMP, CoW instant forks) and Tier-0 Wasm sandboxes for parallel AI agent swarms via https://chronovm.com/mcp.",
-      "version": "0.4.7",
+      "version": "0.4.14",
       "author": {
         "name": "ChronoVM",
         "email": "akul@medexfinance.com"
@@ -37,7 +37,8 @@
         "playwright"
       ],
       "skills": [
-        "./skills/chronovm-swarm"
+        "./skills/chronovm-swarm",
+        "./skills/chronovm-browser-swarm"
       ],
       "mcpServers": "./.mcp.json"
     }
