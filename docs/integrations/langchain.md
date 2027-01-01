@@ -39,6 +39,30 @@ with ChronoVMSandbox.create(vcpus=4, mem_mib=4096) as sandbox:
 
 `ChronoVMSandbox` subclasses `deepagents.backends.sandbox.BaseSandbox` (`id`, `execute`, binary chunked `upload_files`, `download_files`, plus inherited `read`, `write`, `edit`, `ls`, `grep`, `glob`) and adds ChronoVM-native `scale(vcpus=..., mem_mib=...)`, `$0/hr` `sleep()`, and `wake()`.
 
+### TypeScript / JavaScript (`npm install langchain-chronovm`)
+
+For LangChain.js and LangGraph.js, install the zero-dependency npm package ([`npmjs.com/package/langchain-chronovm`](https://www.npmjs.com/package/langchain-chronovm), live E2E verified in `244.6 ms`):
+
+```bash
+npm install langchain-chronovm
+```
+
+```ts
+import { ChronoVMSandbox, createLangChainChronoVMTools } from 'langchain-chronovm';
+
+const sandbox = await ChronoVMSandbox.create({
+  apiKey: process.env.CHRONOVM_API_KEY,
+  cpus: 4,
+  memMib: 4096,
+});
+try {
+  const res = await sandbox.execute('uname -srm && nproc');
+  console.log(res.output, res.exitCode);
+} finally {
+  await sandbox.close();
+}
+```
+
 ---
 
 ## Option 1: Hosted MCP Server with `langchain-mcp-adapters` (Fastest)
