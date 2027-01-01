@@ -1,0 +1,13 @@
+[package]
+name = "cua-contrib-chronovm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVM Provider matching trycua/cua cua-contrib"
+repository = "https://github.com/apenugon/chronovm"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
