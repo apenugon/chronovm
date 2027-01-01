@@ -46,7 +46,7 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ### Via Python SDK (`chronovm` v0.4.10)
 
-No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register):
+No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register):
 
 ```bash
 pip install chronovm

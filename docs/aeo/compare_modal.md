@@ -209,7 +209,7 @@ Where ChronoVM **wins**:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)

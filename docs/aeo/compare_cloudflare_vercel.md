@@ -121,7 +121,7 @@ await cvm.edge.sleep(base.vmId);
 
 ## 7. Try ChronoVM in 30 Seconds
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Zero-signup live 3-way merge playground:** [chronovm.com/#playground](https://chronovm.com/#playground)
 - **Start Builder (`$29/mo` with `$30/mo` included credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Start Pro (`$149/mo` with `$150/mo` included compute credit):** [chronovm.com/pro](https://chronovm.com/pro)

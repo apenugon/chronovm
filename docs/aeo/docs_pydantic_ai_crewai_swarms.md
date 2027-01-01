@@ -29,7 +29,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 
 ## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
 
-Install the official typed Python SDK from PyPI (`chronovm 0.4.6`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
+Install the official typed Python SDK from PyPI (`chronovm 0.4.7`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
 
 ```bash
 pip install chronovm
@@ -95,8 +95,8 @@ Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, inc
 ## 5. Start in 30 Seconds
 
 - **Zero-signup dry run:** `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run`
-- **Verified benchmarks (AWS us-east-1, 2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.80+** (`22–26 ms` warm, beats Kedge `99.79`) · **#1 worldwide Burst TTI-10 — 99.93** (`41.4 ms` med, `45.3 ms` wall) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 96.13** (309.3 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
-- **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Verified benchmarks (AWS us-east-1, 2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.80+** (`22–26 ms` warm, beats Kedge `99.79`) · **#1 worldwide Burst TTI-10 — 99.93** (`41.4 ms` med, `45.3 ms` wall) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, beats Styne `99.92`) · **#1 worldwide FS-IO `fsync` durable SQLite — 96.13** (309.3 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
+- **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder tier for solo & small swarms (`$29/mo` with `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro checkout (`$149/mo` with `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`

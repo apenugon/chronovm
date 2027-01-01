@@ -54,7 +54,7 @@ client = ChronoVMClient()
 act = TemporalIdempotentActivity(client)
 ```
 
-Install with `pip install chronovm`; mint a key in 1 click via **GitHub OAuth Free Start** ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register).
+Install with `pip install chronovm`; mint a key in 1 click via **GitHub OAuth Free Start** ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
 
 `TemporalIdempotentActivity` derives a stable ChronoVM idempotency key from
 `(workflow_id, activity_id)` — e.g. `temporal-exec:wf-1:a-1` — so every method is retry-safe
@@ -193,7 +193,7 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 | **Scale** | **$999/mo** | **128** | Dedicated nodes |
 
 - **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO `fsync` durable SQLite — **96.13** · #1 worldwide OCI Boot TTI — **99.80+** · #1 worldwide Burst TTI-10 — **99.93** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
-- 1-click GitHub OAuth Free Start: [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- 1-click GitHub OAuth Free Start: [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)
 
