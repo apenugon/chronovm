@@ -119,9 +119,12 @@ jobs:
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
-      - name: Verify pure-Rust community adapters (cargo clippy & cargo test)
+      - name: Verify all 3 pure-Rust community adapters (cargo clippy & cargo test)
         run: |
-          (cd packages/rig-remote-chronovm && cargo clippy --all-targets -- -D warnings && cargo test)
+          export CARGO_TARGET_DIR="$PWD/.cargo-adapters-target"
+          for pkg in reformed-agent-chronovm cua-contrib-chronovm rig-remote-chronovm; do
+            (cd "packages/$pkg" && cargo clippy --all-targets -- -D warnings && cargo test)
+          done
 
       - name: Verify MCP stdio bridge & server.json schema
         run: |
