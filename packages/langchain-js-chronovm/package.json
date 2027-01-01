@@ -1,0 +1,48 @@
+{
+  "name": "langchain-chronovm",
+  "version": "0.1.0",
+  "description": "LangChain.js & LangGraph.js sandbox backend and tools backed by ChronoVM bare-metal Linux 6.12 KVM microVMs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "langchain",
+    "langgraph",
+    "deepagents",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "code-interpreter",
+    "ai-agents",
+    "agent-swarms"
+  ],
+  "license": "MIT",
+  "homepage": "https://chronovm.com/docs/langchain",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/langchain-js-chronovm"
+  },
+  "bugs": {
+    "url": "https://github.com/apenugon/chronovm/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
