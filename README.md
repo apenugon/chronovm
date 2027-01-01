@@ -198,6 +198,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/ag2-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/msswift-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/opensandbox-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agent-framework-chronovm"
 # Official Dify Marketplace tool plugin (langgenius/dify-plugins#4682, 76 ms create / 61 ms exec / 62 ms ckpt / 69 ms fork live E2E):
 #   packages/dify-plugin-chronovm              (4 tools: run_code, create_sandbox, exec_command, manage_sandbox)
 # Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
