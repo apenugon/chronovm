@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rllm-chronovm"
+version = "0.1.0"
+description = "ChronoVM bare-metal AMD Zen 5 KVM microVM RemoteAgentRuntime backend for UC Berkeley rLLM GRPO/RLVR rollouts."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "chronovm>=0.4.10",
+]
+keywords = ["rllm", "rlvr", "grpo", "chronovm", "microvm", "kvm", "sandbox", "reinforcement-learning"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Repository = "https://github.com/apenugon/chronovm"
+
+[tool.setuptools.packages.find]
+include = ["rllm_chronovm*"]
+
+[tool.setuptools.package-data]
+rllm_chronovm = ["py.typed"]
