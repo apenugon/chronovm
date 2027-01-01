@@ -100,8 +100,8 @@ jobs:
           (cd packages/hermes-chronovm && mypy --strict hermes_chronovm tests && pytest -q)
           (cd packages/rllm-chronovm && mypy --strict rllm_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
-          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm trigger-chronovm; do
-            (cd "packages/$pkg" && "$TSC" -p tsconfig.json && npm test)
+          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm trigger-chronovm; do
+            (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
       - name: Verify MCP stdio bridge & server.json schema

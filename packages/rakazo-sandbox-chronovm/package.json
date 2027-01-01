@@ -1,0 +1,40 @@
+{
+  "name": "rakazo-sandbox-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency Rakazo RemoteDesktopSdk adapter for ChronoVM bare-metal Linux 6.12 KVM microVMs with $0/hr Merkle sleep/wake and binary-safe file I/O",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/provider.test.mjs"
+  },
+  "keywords": [
+    "rakazo",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents",
+    "remote-desktop"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/rakazo-sandbox-chronovm"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
