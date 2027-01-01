@@ -23,7 +23,7 @@
 [![Global A2A Registry](https://img.shields.io/badge/A2A_Registry-Listed-34d399)](https://api.a2a-registry.org/public/agents/e5d6f570-b129-4d66-bafe-21417f5e7b70)
 [![A2A v1.0 JSON-RPC](https://img.shields.io/badge/A2A_v1.0-JSON--RPC_%2Fa2a-34d399)](https://chronovm.com/.well-known/agent-card.json)
 [![A2A Pages](https://img.shields.io/badge/A2A_Pages-Merged-34d399)](https://a2apages.com)
-[![A2A Cards](https://img.shields.io/badge/A2A_Cards-Listed-34d399)](https://github.com/stliu/a2acards/blob/main/registry/seeds/chronovm-execution-cloud.json)
+[![A2A Cards](https://img.shields.io/badge/A2A_Cards-Live_Card-34d399)](https://a2acards.com/cards/chronovm-execution-cloud/)
 [![Awesome Agentic Engineering](https://img.shields.io/badge/Awesome_Agentic_Engineering-Merged-34d399)](https://github.com/EthicalML/awesome-agentic-engineering-resources)
 [![Awesome Claude Code Mastery](https://img.shields.io/badge/Awesome_Claude_Code_Mastery-Merged-34d399)](https://github.com/shahshrey/awesome-claude-code-mastery)
 [![Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f)](https://github.com/LF3551/awesome-webmcp-sites)
@@ -71,7 +71,7 @@
 
 ### Verified AWS `us-east-1` Bare-Metal AMD Zen 5 ComputeSDK Benchmarks ([Full Methodology](./docs/BENCHMARKS.md))
 
-> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners** ([public runs `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862) `2027-01-01`, [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [`#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008): **`12.47 ms`** med / `11.33 ms` min Single TTI `5/5` [`9.76 ms` all-time min `#52901973839`], **`29.98 ms`** med `10×` Concurrent Burst TTI `10/10` [`142.08 ms` wall], **`7.44 ms`** Checkpoint + **`11.45 ms`** Live Merkle CoW Fork [`7/7` Conformance & Isolation PASS], `nproc=32` in `42.59 ms`, durable `/workspace` `fsync` **`1.23 ms` [`162,601` commits/s]**, Zero-Auth Playground `1.25 ms`, live MCP `v0.4.14` `16` tools / `7` prompts / `39` resources, A2A v1.0, Agent Skills RFC v0.2.0, ARD 1.0).
+> **Environment:** AWS `us-east-1` bare-metal `m8a.metal-24xl` (96-core 4.53 GHz AMD EPYC 9R45 Turin Zen 5, 375 GiB DDR5, native `/dev/kvm`, Linux `6.12.20`, Node `v24.14.1`, 2 MiB KVM NPT huge pages, `GUEST_TSO4` 60 KiB GSO, `clocksource=tsc`). Self-measured via unmodified ComputeSDK open harnesses while [PR #1609](https://github.com/computesdk/computesdk/pull/1609) awaits merge, and **continuously verified from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners** ([public runs `#53186747348`](https://github.com/apenugon/chronovm/actions/runs/53186747348) & [`#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862) `2027-01-01`, [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715): **`12.47 ms`** med / `11.33 ms` min Single TTI `5/5` [`9.76 ms` all-time min `#52901973839`], **`29.98 ms`** med `10×` Concurrent Burst TTI `10/10` [`142.08 ms` wall], **`7.44 ms`** Checkpoint + **`11.45 ms`** Live Merkle CoW Fork [`7/7` Conformance & Isolation PASS], `nproc=32` in `42.59 ms`, durable `/workspace` `fsync` **`1.23 ms` [`162,601` commits/s]**, Zero-Auth Playground `1.25 ms`, live MCP `v0.4.14` `16` tools / `7` prompts / `39` resources, A2A v1.0, Agent Skills RFC v0.2.0, ARD 1.0).
 
 | Benchmark | ChronoVM (`https://chronovm.com`) | Standing |
 |---|---|---|
@@ -201,11 +201,15 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agent-framework-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/open-webui-chronovm"
 #   (plus 1-click Open WebUI paste-in Tool: packages/open-webui-chronovm/chronovm_openwebui_tool.py, 245 ms run_code / 66 ms create / 127 ms CoW fork live E2E)
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/pydantic-ai-backend-chronovm"
+#   (vstorm-co/pydantic-ai-backend & pydantic-deepagents ChronoVMSandbox, 52/52 tests, 165.9 ms boot / 115.1 ms ckpt live E2E)
 # Official Dify Marketplace tool plugin (langgenius/dify-plugins#4682, 76 ms create / 61 ms exec / 62 ms ckpt / 69 ms fork live E2E):
 #   packages/dify-plugin-chronovm              (4 tools: run_code, create_sandbox, exec_command, manage_sandbox)
 # Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
+#   packages/rig-remote-chronovm               (0xPlaygrounds/rig [remote.hosts] transport + Nix flake, 117 ms create / 127 ms fork live E2E)
+#   packages/zeroclaw-chronovm                 (zeroclaw-labs/zeroclaw CodingCliExecutor, 113 ms create / 25 ms ckpt / 67 ms fork live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
