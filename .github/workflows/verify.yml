@@ -119,6 +119,10 @@ jobs:
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
+      - name: Verify pure-Rust community adapters (cargo clippy & cargo test)
+        run: |
+          (cd packages/rig-remote-chronovm && cargo clippy --all-targets -- -D warnings && cargo test)
+
       - name: Verify MCP stdio bridge & server.json schema
         run: |
           node --check mcp-server/bin/chronovm-mcp.mjs

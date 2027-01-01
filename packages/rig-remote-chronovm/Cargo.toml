@@ -1,0 +1,21 @@
+[package]
+name = "rig-remote-chronovm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVM [remote.hosts] transport for 0xPlaygrounds/rig"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["rig", "chronovm", "sandbox", "microvm", "ai-agents"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "chronovm-rig-exec"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "time"] }
