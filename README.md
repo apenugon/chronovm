@@ -35,6 +35,7 @@
 [![Vercel AI SDK](https://img.shields.io/npm/v/ai-sdk-chronovm?label=ai--sdk--chronovm&color=34d399)](https://www.npmjs.com/package/ai-sdk-chronovm)
 [![OpenAI Agents SDK](https://img.shields.io/npm/v/openai-agents-chronovm?label=openai--agents--chronovm&color=34d399)](https://www.npmjs.com/package/openai-agents-chronovm)
 [![LangChain.js](https://img.shields.io/npm/v/langchain-chronovm?label=npm%20langchain--chronovm&color=34d399)](https://www.npmjs.com/package/langchain-chronovm)
+[![Claude Agent SDK](https://img.shields.io/npm/v/claude-agent-chronovm?label=claude--agent--chronovm&color=34d399)](https://www.npmjs.com/package/claude-agent-chronovm)
 [![Agent Skills RFC](https://img.shields.io/badge/Agent_Skills_RFC-v0.2.0-34d399)](https://chronovm.com/.well-known/agent-skills/index.json)
 [![skills.sh](https://img.shields.io/badge/skills.sh-chronovm--swarm-34d399)](https://www.skills.sh/apenugon/chronovm/chronovm-swarm)
 [![Agent-Skills.md](https://img.shields.io/badge/agent--skills.md-listed-34d399)](https://agent-skills.md/skills/apenugon/chronovm/chronovm-swarm)
@@ -158,7 +159,7 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
-### TypeScript (`chronovm` v0.4.11 · `chronovm-mcp` v0.4.13 · `sandcastle-chronovm` v0.1.0 · `n8n-nodes-chronovm` v0.1.0 · `mastra-chronovm` v0.1.0 · `ai-sdk-chronovm` v0.1.0 · `openai-agents-chronovm` v0.1.0 · `langchain-chronovm` v0.1.0 — All Live on npm · Vercel AI SDK, OpenAI Agents SDK, LangChain.js/LangGraph.js, Claude Agent SDK, Mastra `WorkspaceSandbox`, `@ai-hero/sandcastle`, n8n Community Node)
+### TypeScript (`chronovm` v0.4.11 · `chronovm-mcp` v0.4.13 · `sandcastle-chronovm` v0.1.0 · `n8n-nodes-chronovm` v0.1.0 · `mastra-chronovm` v0.1.0 · `ai-sdk-chronovm` v0.1.0 · `openai-agents-chronovm` v0.1.0 · `langchain-chronovm` v0.1.0 · `claude-agent-chronovm` v0.1.0 — All Live on npm · Vercel AI SDK, OpenAI Agents SDK, LangChain.js/LangGraph.js, Claude Agent SDK, Mastra `WorkspaceSandbox`, `@ai-hero/sandcastle`, n8n Community Node)
 ```bash
 npm install chronovm                # TypeScript SDK (zero-dep ESM)
 npx -y chronovm-mcp                 # Official MCP Registry verified stdio bridge
@@ -168,6 +169,7 @@ npm install mastra-chronovm         # Zero-dep Mastra WorkspaceSandbox provider 
 npm install ai-sdk-chronovm         # Zero-dep Vercel AI SDK 7-tool bundle (260 ms live E2E)
 npm install openai-agents-chronovm  # Zero-dep @openai/agents 7-tool bundle + client (261 ms live E2E)
 npm install langchain-chronovm      # Zero-dep LangChain.js/LangGraph.js sandbox + tools (244 ms live E2E)
+npm install claude-agent-chronovm   # Zero-dep Claude Agent SDK + Anthropic toolkit (308 ms live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
