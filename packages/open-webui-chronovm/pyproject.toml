@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-webui-chronovm"
+version = "0.1.0"
+description = "Open WebUI Tool & Code Execution integration backed by ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "ChronoVM Contributors" }]
+keywords = [
+    "open-webui",
+    "tool",
+    "code-execution",
+    "chronovm",
+    "microvm",
+    "kvm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Open WebUI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Zero required runtime dependencies: stdlib only. Pydantic is used
+# opportunistically (Open WebUI ships it) but never required here.
+dependencies = []
+
+[project.optional-dependencies]
+# Pydantic is present in the Open WebUI runtime; declaring it here is only a
+# convenience for local development of the Valves BaseModel path. It is NOT
+# required for tests or mypy --strict (a dataclass fallback is provided).
+pydantic = ["pydantic>=2.0"]
+dev = ["mypy>=1.10", "pydantic>=2.0"]
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Source = "https://chronovm.com"
+"Open WebUI" = "https://openwebui.com"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+open_webui_chronovm = ["py.typed"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src", "tests"]
+mypy_path = "src"
