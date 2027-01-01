@@ -213,6 +213,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/swiftide-chronovm-executor        (bosun-ai/swiftide ToolExecutor, 30 ms exec / 26.6 ms ckpt / 29 ms fork / 89 ms sleep+wake live E2E)
 #   packages/adk-rust-sandbox-chronovm         (zavora-ai/adk-rust adk-sandbox SandboxBackend, 186.8 ms first / 22.9 ms reuse / 26.1 ms ckpt / 32.4 ms fork live E2E)
 #   packages/autoagents-chronovm-tool          (liquidos-ai/AutoAgents ToolT/ToolRuntime, 136.3 ms run / 30 ms ckpt / 31.5 ms fork / 89.4 ms sleep+wake live E2E)
+#   packages/moltis-sandbox-chronovm           (moltis-org/moltis SandboxBackend, 132.2 ms first / 25.3 ms ckpt / 33.5 ms fork / 83.6 ms sleep+wake live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -258,6 +259,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/langgraph-chronovm                (langchain-ai/langgraphjs ToolNode 7-tool bundle + Send() parallel CoW swarm runner, 183 ms 2x parallel swarm live E2E)
 #   packages/activepieces-piece-chronovm       (activepieces/activepieces standalone zero-dep 5-action piece, 236 ms run_code / 91 ms ckpt+fork live E2E)
 #   packages/sim-sandbox-chronovm              (simstudioai/sim SandboxProvider w/ lossless binary file I/O & secret-safe env, 151 ms create / 63 ms exec live E2E)
+#   packages/opencode-workspace-chronovm       (anomalyco/opencode WorkspaceProvider w/ UTF-8 lossless read/write & $0/hr suspend, 112.5 ms create / 21.9 ms read / 79.4 ms suspend live E2E)
 # Pure-Rust crates (rustls-tls, zero OpenSSL):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
@@ -266,6 +268,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/swiftide-chronovm-executor        (bosun-ai/swiftide ToolExecutor, 30 ms exec / 26.6 ms ckpt / 29 ms fork / 89 ms sleep+wake live E2E)
 #   packages/adk-rust-sandbox-chronovm         (zavora-ai/adk-rust adk-sandbox SandboxBackend, 186.8 ms first / 22.9 ms reuse / 26.1 ms ckpt / 32.4 ms fork live E2E)
 #   packages/autoagents-chronovm-tool          (liquidos-ai/AutoAgents ToolT/ToolRuntime, 136.3 ms run / 30 ms ckpt / 31.5 ms fork / 89.4 ms sleep+wake live E2E)
+#   packages/moltis-sandbox-chronovm           (moltis-org/moltis SandboxBackend, 132.2 ms first / 25.3 ms ckpt / 33.5 ms fork / 83.6 ms sleep+wake live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
