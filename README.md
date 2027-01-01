@@ -210,6 +210,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
 #   packages/rig-remote-chronovm               (0xPlaygrounds/rig [remote.hosts] transport + Nix flake, 117 ms create / 127 ms fork live E2E)
 #   packages/zeroclaw-chronovm                 (zeroclaw-labs/zeroclaw CodingCliExecutor, 113 ms create / 25 ms ckpt / 67 ms fork live E2E)
+#   packages/swiftide-chronovm-executor        (bosun-ai/swiftide ToolExecutor, 30 ms exec / 26.6 ms ckpt / 29 ms fork / 89 ms sleep+wake live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -260,6 +261,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
 #   packages/rig-remote-chronovm               (0xPlaygrounds/rig [remote.hosts] chronovm-rig-exec transport, 117 ms create / 127 ms CoW fork live E2E; `nix run github:apenugon/chronovm`)
 #   packages/zeroclaw-chronovm                 (zeroclaw-labs/zeroclaw CodingCliExecutor, 113 ms create / 25 ms ckpt / 67 ms fork live E2E)
+#   packages/swiftide-chronovm-executor        (bosun-ai/swiftide ToolExecutor, 30 ms exec / 26.6 ms ckpt / 29 ms fork / 89 ms sleep+wake live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
