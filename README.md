@@ -206,6 +206,8 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/open-inspect-sandbox-chronovm     (Open-Inspect SandboxProvider w/ live Merkle CoW snapshots & $0/hr preserve/resume)
 #   packages/roomote-provider-chronovm         (RooCode Roomote compute provider w/ $0/hr standby & Merkle CoW snapshot forks)
 #   packages/flue-sandbox-chronovm             (withastro/flue SandboxDriver — Web-standard Node/Bun/Deno/Workers, 409 ms live E2E)
+#   packages/eve-sandbox-chronovm              (vercel/eve SandboxProviderImplementation & SandboxConnection, 636 ms live E2E)
+#   packages/opencowork-sandbox-chronovm       (OpenCoworkAI/open-cowork SandboxExecutor — 10-method parity, 614 ms live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
