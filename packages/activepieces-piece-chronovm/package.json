@@ -1,0 +1,34 @@
+{
+  "name": "activepieces-piece-chronovm",
+  "version": "0.1.0",
+  "description": "Activepieces community piece adapter for ChronoVM — bare-metal AMD Zen 5 KVM microVMs (fork, exec, checkpoint, sleep/wake, delete).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "ACTIVEPIECES_CONTRIB_NOTES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "activepieces",
+    "piece",
+    "chronovm",
+    "microvm",
+    "sandbox"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
