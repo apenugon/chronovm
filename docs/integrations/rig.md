@@ -1,0 +1,46 @@
+# Rig (`0xPlaygrounds/rig`) + ChronoVM Pure-Rust KVM MicroVM Transport
+
+Give [Rig (`0xPlaygrounds/rig`)](https://github.com/0xPlaygrounds/rig) `[remote.hosts]` hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` create, `~12–127 ms` copy-on-write forks, `$0/hr` auto-sleep) using the pure-Rust, zero-OpenSSL (`reqwest` + `rustls-tls`) binary **`chronovm-rig-exec`** in [`packages/rig-remote-chronovm`](../../packages/rig-remote-chronovm/).
+
+## 1-Command Install (Nix Flake or Cargo)
+
+```bash
+# Option A: Run directly via Nix flake (x86_64/aarch64 Linux & macOS)
+nix run github:apenugon/chronovm -- create
+
+# Option B: Install from source with Cargo (pure Rust, rustls-tls, zero OpenSSL)
+cargo install --path packages/rig-remote-chronovm
+```
+
+Claim a free Starter API key (**$5 credit (~330 active VM hours), no card required**, `$0/hr` auto-sleep):
+**https://chronovm.com/studio?tab=billing&mode=register&utm_source=rig**
+
+## Configure Rig `[remote.hosts]`
+
+1. Create a persistent KVM microVM (or fork one from a checkpoint):
+
+```bash
+export CHRONOVM_API_KEY="cvm_..."
+chronovm-rig-exec create
+# -> sbx-1234abcd
+```
+
+2. Point Rig's `[remote.hosts]` at `chronovm-rig-exec`:
+
+```toml
+[remote.hosts]
+zen5 = ["chronovm-rig-exec", "sbx-1234abcd", "--sh"]
+```
+
+## Transport Guarantees
+
+- **Byte-exact `stdout` / `stderr` separation** via cryptographic nonce framing and faithful guest exit-code propagation (`255` on transport/edge error).
+- **Binary `stdin` forwarding** and non-blocking unlinked-FIFO `HoldOpen` compatibility with Rig's `guarded()` process spawner.
+- **Built-in lifecycle CLI:** `create`, `checkpoint`, `fork`, `sleep`, `wake`, and `delete` subcommands in the same single binary.
+
+## Links
+
+- **Crate source & tests (`cargo clippy -D warnings` + `5/5` tests):** [`packages/rig-remote-chronovm`](../../packages/rig-remote-chronovm/)
+- **Nix flake:** [`flake.nix`](../../flake.nix)
+- **Free Starter ($5 credit, no card):** https://chronovm.com/studio?tab=billing&mode=register&utm_source=rig
+- **Remote MCP Docs:** https://chronovm.com/docs/mcp

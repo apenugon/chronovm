@@ -1,15 +1,17 @@
-# ChronoVM Framework Integration Guides (22 Ecosystems)
+# ChronoVM Framework Integration Guides (24 Ecosystems)
 
-Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.10`), **`npm install chronovm`** (`v0.4.11`), or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
+Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.10`), **`npm install chronovm`** (`v0.4.11`), **`nix run github:apenugon/chronovm`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
 
-> **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `38` live MCP resources.
+> **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `39` live MCP resources.
 
 | Framework | Guide | Live Web Route | Runnable Cookbook |
 |---|---|---|---|
 | **Browser-Use, Playwright & Stagehand** | [browser-use.md](./browser-use.md) | [/docs/browser-use](https://chronovm.com/docs/browser-use) | [Cookbook #11](../../examples/browser-use-swarm/) |
 | **Claude Agent SDK & OpenAI Codex** | [claude-agent-sdk.md](./claude-agent-sdk.md) | [/docs/claude-agent-sdk](https://chronovm.com/docs/claude-agent-sdk) | [Cookbook #1](../../examples/claude-code-agent-swarm/) |
-| **OpenAI Codex CLI (Native MCP)** | [codex.md](./codex.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [MCP Quickstart](../mcp.md) |
+| **OpenAI Codex CLI (Native MCP)** | [codex.md](./codex.md) | [/docs/codex](https://chronovm.com/docs/codex) | [MCP Quickstart](../mcp.md) |
 | **Flowise (`Custom MCP` Streamable HTTP)** | [flowise.md](./flowise.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [MCP Quickstart](../mcp.md) |
+| **Pi Coding Agent (`earendil-works/pi`)** | [pi.md](./pi.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/pi-chronovm-sandbox](../../packages/pi-chronovm-sandbox/) |
+| **Rig (`0xPlaygrounds/rig`, Pure Rust)** | [rig.md](./rig.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/rig-remote-chronovm](../../packages/rig-remote-chronovm/) |
 | **OpenClaw (`registerSandboxBackend`)** | [openclaw.md](./openclaw.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/openclaw-sandbox-chronovm](../../packages/openclaw-sandbox-chronovm/) |
 | **Sandcastle (`@ai-hero/sandcastle`)** | [sandcastle.md](./sandcastle.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/sandcastle-chronovm](../../packages/sandcastle-chronovm/) |
 | **HuggingFace `smolagents`** | [smolagents.md](./smolagents.md) | [/docs/smolagents](https://chronovm.com/docs/smolagents) | [Cookbook #12](../../examples/huggingface-smolagents-swarm/) |
