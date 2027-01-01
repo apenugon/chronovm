@@ -1,4 +1,4 @@
-# ChronoVM Framework Integration Guides (26 Ecosystems)
+# ChronoVM Framework Integration Guides (28 Ecosystems)
 
 Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.10`), **`npm install chronovm`** (`v0.4.11`), **`nix run github:apenugon/chronovm`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
 
@@ -14,6 +14,8 @@ Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 
 | **Pi Coding Agent (`earendil-works/pi`)** | [pi.md](./pi.md) | [/docs/pi](https://chronovm.com/docs/pi) | [packages/pi-chronovm-sandbox](../../packages/pi-chronovm-sandbox/) |
 | **Rig (`0xPlaygrounds/rig`, Pure Rust)** | [rig.md](./rig.md) | [/docs/rig](https://chronovm.com/docs/rig) | [packages/rig-remote-chronovm](../../packages/rig-remote-chronovm/) |
 | **ZeroClaw (`zeroclaw-labs/zeroclaw`, Pure Rust)** | [zeroclaw.md](./zeroclaw.md) | [/docs/zeroclaw](https://chronovm.com/docs/zeroclaw) | [packages/zeroclaw-chronovm](../../packages/zeroclaw-chronovm/) |
+| **Future AGI Omega (`future-agi/omega`)** | [omega.md](./omega.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/omega-sandbox-chronovm](../../packages/omega-sandbox-chronovm/) |
+| **OpenSandbox (`opensandbox-group/OpenSandbox`)** | [opensandbox.md](./opensandbox.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [RFC #4482](https://github.com/opensandbox-group/OpenSandbox/issues/4482) |
 | **OpenClaw (`registerSandboxBackend`)** | [openclaw.md](./openclaw.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/openclaw-sandbox-chronovm](../../packages/openclaw-sandbox-chronovm/) |
 | **Sandcastle (`@ai-hero/sandcastle`)** | [sandcastle.md](./sandcastle.md) | [/docs/sandcastle](https://chronovm.com/docs/sandcastle) | [packages/sandcastle-chronovm](../../packages/sandcastle-chronovm/) |
 | **HuggingFace `smolagents`** | [smolagents.md](./smolagents.md) | [/docs/smolagents](https://chronovm.com/docs/smolagents) | [Cookbook #12](../../examples/huggingface-smolagents-swarm/) |
