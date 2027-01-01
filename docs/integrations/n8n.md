@@ -74,7 +74,7 @@ Configure **Bearer Token** auth (`CHRONOVM_API_KEY`), and every Dify Agent / Cha
 
 ## Why Workflow Automation Builders Choose ChronoVM Over Host Code Nodes
 
-| Capability | ChronoVM (`v0.4.7`, Bare-Metal Zen 5 KVM) | Local n8n / Dify Code Node |
+| Capability | ChronoVM (`v0.4.14`, Bare-Metal Zen 5 KVM) | Local n8n / Dify Code Node |
 |---|---|---|
 | **Security Isolation** | **Dedicated Linux `6.12.20` KVM kernel** + host virtio-net SSRF firewall (`169.254.169.254` & RFC 1918 blocked) | Shares n8n/Dify host container & env secrets |
 | **Packages & Binaries** | Full Linux userspace (Python, Node 24, SQLite, Chromium/Playwright, CLI tools) | Restricted JS/Python sandbox |
