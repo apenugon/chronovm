@@ -21,6 +21,7 @@
 [![Live Playground](https://img.shields.io/badge/Try_Live_30s-chronovm.com-34d399)](https://chronovm.com/#playground)
 [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.apenugon%2Fchronovm-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 [![Global A2A Registry](https://img.shields.io/badge/A2A_Registry-Listed-34d399)](https://api.a2a-registry.org/public/agents/e5d6f570-b129-4d66-bafe-21417f5e7b70)
+[![A2A v1.0 JSON-RPC](https://img.shields.io/badge/A2A_v1.0-JSON--RPC_%2Fa2a-34d399)](https://chronovm.com/.well-known/agent-card.json)
 [![A2A Pages](https://img.shields.io/badge/A2A_Pages-Merged-34d399)](https://a2apages.com)
 [![Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f)](https://github.com/LF3551/awesome-webmcp-sites)
 [![Awesome LLMOps](https://img.shields.io/badge/Awesome_LLMOps-Merged-34d399)](https://github.com/InftyAI/Awesome-LLMOps)
