@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentscope-chronovm"
+version = "0.1.0"
+description = "ChronoVM bare-metal AMD Zen 5 KVM microVM BackendBase and workspace adapter for AgentScope."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "chronovm>=0.4.10",
+]
+keywords = ["agentscope", "chronovm", "sandbox", "microvm", "kvm", "ai-agents"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Repository = "https://github.com/apenugon/chronovm"
+
+[tool.setuptools.packages.find]
+include = ["agentscope_chronovm*"]
+
+[tool.setuptools.package-data]
+agentscope_chronovm = ["py.typed"]
