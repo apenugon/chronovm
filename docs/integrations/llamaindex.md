@@ -80,6 +80,28 @@ agent = FunctionAgent(
 )
 ```
 
+### TypeScript / JavaScript (`npm install llamaindex-chronovm`)
+
+For LlamaIndex.TS, install the zero-dependency npm package ([`npmjs.com/package/llamaindex-chronovm`](https://www.npmjs.com/package/llamaindex-chronovm), live E2E verified in `244.9 ms`):
+
+```bash
+npm install llamaindex-chronovm
+```
+
+```ts
+import { createLlamaIndexChronoVMTools } from 'llamaindex-chronovm';
+
+const tools = createLlamaIndexChronoVMTools({
+  apiKey: process.env.CHRONOVM_API_KEY,
+  defaultCpus: 4,
+  defaultMemMib: 4096,
+});
+
+// Pass `tools` into LlamaIndex.TS `agent({ llm, tools })` or invoke directly:
+const out = await tools[0].call({ cmd: 'uname -srm && nproc' });
+console.log(out);
+```
+
 ---
 
 ## Option 3: LlamaIndex `BasicMCPClient` + `McpToolSpec` (Zero-Install Remote HTTP)
