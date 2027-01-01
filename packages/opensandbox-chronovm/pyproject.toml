@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensandbox-chronovm"
+version = "0.1.0"
+description = "Zero-dependency, strictly typed Python adapter for OpenSandbox backed by ChronoVM bare-metal KVM microVMs"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.0.0",
+    "pytest>=7.0.0",
+]
+
+[project.urls]
+Homepage = "https://chronovm.com/docs/opensandbox"
+Repository = "https://github.com/apenugon/chronovm"
+Issues = "https://github.com/opensandbox-group/OpenSandbox/issues/4482"
+
+[tool.setuptools]
+packages = ["opensandbox_chronovm"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+opensandbox_chronovm = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
