@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omnigent-chronovm"
+version = "0.1.0"
+description = "ChronoVM bare-metal AMD Zen 5 KVM microVM sandbox provider plugin for Omnigent (omnigent.sandbox_providers)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "ChronoVM", email = "akul@medexfinance.com" }]
+keywords = ["omnigent", "chronovm", "sandbox", "microvm", "kvm", "ai-agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = ["chronovm>=0.4.10"]
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Repository = "https://github.com/apenugon/chronovm"
+Documentation = "https://chronovm.com/docs/mcp"
+
+[project.entry-points."omnigent.sandbox_providers"]
+chronovm = "omnigent.community.sandbox.chronovm:register_provider"
+
+[tool.hatch.build.targets.wheel]
+packages = ["omnigent"]
