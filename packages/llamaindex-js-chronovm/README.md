@@ -12,7 +12,7 @@ Zero runtime dependencies (Node 20+ native `fetch`, strict TypeScript `.d.ts` de
 npm install llamaindex-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=npm_llamaindex_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_llamaindex_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ## Quickstart (`createLlamaIndexChronoVMTools`)
 
@@ -44,4 +44,4 @@ console.log(out);
 - LlamaIndex Integration Guide: https://chronovm.com/docs/llamaindex
 - Python Package: https://pypi.org/project/llama-index-tools-chronovm/
 - Source: https://github.com/apenugon/chronovm/tree/main/packages/llamaindex-js-chronovm
-- Free Starter (`$5` credit): https://chronovm.com/edge/auth/github/start?utm_source=npm_llamaindex_chronovm
+- Free Starter (`$5` credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_llamaindex_chronovm

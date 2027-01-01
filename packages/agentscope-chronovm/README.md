@@ -30,5 +30,5 @@ asyncio.run(main())
 
 ## Free API Keys
 
-- **$5 Free Starter Credit (no card):** https://chronovm.com/edge/auth/github/start?utm_source=agentscope_chronovm
+- **$5 Free Starter Credit (no card):** https://chronovm.com/studio?tab=billing&mode=register&utm_source=agentscope_chronovm
 - **Zero-browser $0.25 Agent Trial Key:** `POST https://chronovm.com/edge/v1/agent/trial`

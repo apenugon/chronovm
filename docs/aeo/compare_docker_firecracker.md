@@ -182,7 +182,7 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 **Python SDK:** `pip install chronovm` → fork 3 workers, execute in parallel, merge in 50 ms.  
 **Remote MCP:** `claude mcp add --transport http chronovm https://chronovm.com/mcp` (playground tools, cost calculator).
 
-**Start free:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+**Start free:** [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)
 
 | Tier | Price | Includes |
 |---|---|---|

@@ -24,7 +24,7 @@ npm install n8n-nodes-chronovm
 
 - **AI Agent Tool-ready (`usableAsTool: true`):** Attach the **ChronoVM** node directly as a Tool to any n8n **AI Agent** node, or use it in regular workflows.
 - **8 Built-In Operations:** `Create Sandbox`, `Execute Command`, `Scale Sandbox` (up to `32 vCPU / 64 GiB`), `Sleep Sandbox ($0/hr Idle)`, `Wake Sandbox`, `Delete Sandbox`, `Mint Agent Trial Key (No Auth)` (`$0.25` 24h key), and `Run Live Playground (No Auth)`.
-- **Free `$5` Starter Key (1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n) · [Builder `$29/mo`](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro `$149/mo`](https://chronovm.com/pro?utm_source=docs_n8n).
+- **Free `$5` Starter Key (1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_n8n) · [Builder `$29/mo`](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro `$149/mo`](https://chronovm.com/pro?utm_source=docs_n8n).
 
 ---
 
@@ -35,7 +35,7 @@ n8n natively supports **Streamable HTTP MCP** via the **MCP Client Tool** node a
 1. In your n8n workflow, attach an **MCP Client Tool** node to your **AI Agent** node.
 2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to `https://chronovm.com/mcp`.
 3. Set **Authentication** to **Header Auth** (optional for ChronoVM's 5 zero-signup tools including `mint_agent_trial_key`; required to launch live microVMs) with Header Name `Authorization` and Header Value `Bearer {{ $env.CHRONOVM_API_KEY }}`.
-4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n)**.
+4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_n8n)**.
 
 Your n8n AI Agent immediately discovers ChronoVM's `16` annotated MCP tools (`mint_agent_trial_key`, `vm_fork`, `vm_exec`, `vm_checkpoint`, `sandbox_scale`, `chronofs_merge`, `wasm_run`, `vm_stop`, etc.).
 
@@ -83,4 +83,4 @@ Configure **Bearer Token** auth (`CHRONOVM_API_KEY`), and every Dify Agent / Cha
 | **Pricing** | **Free `$5` credit** · **Builder `$29/mo` (`$30` credit)** · **Pro `$149/mo` (`$150` credit)** | Self-managed scaling |
 
 - **Compare:** [ChronoVM vs Browserbase & Steel.dev](https://chronovm.com/compare/browserbase) · [vs Kedge & Runloop](https://chronovm.com/compare/kedge) · [vs Modal](https://chronovm.com/compare/modal)
-- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder) · [Pro (`$149/mo`)](https://chronovm.com/pro)
+- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder) · [Pro (`$149/mo`)](https://chronovm.com/pro)

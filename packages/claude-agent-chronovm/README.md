@@ -10,7 +10,7 @@ Zero runtime dependencies (Node 20+ native `fetch`, strict TypeScript `.d.ts` de
 npm install claude-agent-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=npm_claude_agent_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_claude_agent_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ## Quickstart 1: Claude Agent SDK MCP Config (`chronovmMcpServerConfig`)
 
@@ -63,4 +63,4 @@ for (const block of msg.content) {
 - Claude Agent SDK Guide: https://chronovm.com/docs/claude-agent-sdk
 - Reproducible Benchmarks: https://chronovm.com/docs/benchmarks
 - Source: https://github.com/apenugon/chronovm/tree/main/packages/claude-agent-chronovm
-- Free Starter (`$5` credit): https://chronovm.com/edge/auth/github/start?utm_source=npm_claude_agent_chronovm
+- Free Starter (`$5` credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_claude_agent_chronovm

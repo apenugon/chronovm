@@ -139,7 +139,7 @@ approvals at `$0/hr` — a cost structure neither competitor ships.
 |------------------|--------------------------------------------------|-------------------|----------------------|
 | Active compute   | **`$0.015/hr`** 4 vCPU / 8 GB on Pro             | usage-based       | usage-based          |
 | Idle / paused    | **`$0.00/hr`** (ChronoGate freeze)               | billed per env    | standby billing      |
-| Free Starter     | **`$5` credit**, 2 sandboxes, [GitHub OAuth](https://chronovm.com/edge/auth/github/start) | — | — |
+| Free Starter     | **`$5` credit**, 2 sandboxes, [GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) | — | — |
 | Builder ($29/mo) | **`$30/mo` credit**, 8 sandboxes, `2.75 ms` forks, 8-worker swarms + `50 ms` merge | — | — |
 | Pro plan         | **`$149/mo`** + **`$150`** credit                 | per-usage / teams | startup + usage tiers |
 | Pro concurrency  | **32 concurrent** sandboxes, 16-worker swarms + 3-way merge, **Blackwell GPU teleport** | per-org limits | per-org limits |
@@ -227,7 +227,7 @@ Where ChronoVM **wins**:
 
 ## 10. Links
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`

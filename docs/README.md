@@ -5,7 +5,7 @@
 > **Public Third-Party Proof ([Dec 31 Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.81 ms` median (`9.76 ms` min!)** Single TTI (`5/5 PASS`) · `35.81 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `42.48 ms` · `1.46 ms` SQLite `fsync` (`136,986` commits/s).
 
 - **Interactive Web Docs & Benchmarks:** [chronovm.com/?view=resources](https://chronovm.com/?view=resources)
-- **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+- **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners) ([local](./partners.md))
 - **AI / LLM Machine-Readable Endpoints:** [llms.txt](./aeo/llms.txt) · [llms-full.txt](./aeo/llms-full.txt) · [OpenAPI 3.1 Spec](./openapi.json)
 

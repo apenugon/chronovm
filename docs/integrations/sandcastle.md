@@ -13,7 +13,7 @@ npm install sandcastle-chronovm @ai-hero/sandcastle
 ```
 
 Mint a free **`$5.00` starter API key** in 1 click (no credit card required):
-**[https://chronovm.com/edge/auth/github/start?utm_source=docs_sandcastle](https://chronovm.com/edge/auth/github/start?utm_source=docs_sandcastle)**
+**[https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_sandcastle](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_sandcastle)**
 
 **Autonomous AI agents (zero browser):** Call `POST https://chronovm.com/edge/v1/agent/trial` or the zero-auth MCP tool `mint_agent_trial_key` on `https://chronovm.com/mcp` for an instant `$0.25` 24-hour trial key.
 

@@ -24,7 +24,7 @@ Install the dedicated PyPI package (typed with `mypy --strict`, zero extra infra
 pip install crewai-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=docs_crewai), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_crewai), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
 
 ```bash
 curl -sS -X POST https://chronovm.com/edge/v1/agent/trial \
@@ -153,7 +153,7 @@ class ChronoVMSandboxTool(BaseTool):
 
 ## Links & Onboarding
 
-- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=docs_crewai) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_crewai) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_crewai](https://chronovm.com/builder?utm_source=docs_crewai)
 - **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro?utm_source=docs_crewai](https://chronovm.com/pro?utm_source=docs_crewai)
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms

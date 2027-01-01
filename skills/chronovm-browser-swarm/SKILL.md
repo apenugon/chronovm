@@ -33,7 +33,7 @@ If `CHRONOVM_API_KEY` is not set yet:
    ```
    Or call the zero-auth MCP tool `mint_agent_trial_key` on `https://chronovm.com/mcp`.
 2. **Human Free Starter (`$5.00` credit, no credit card, 1-click GitHub OAuth):**
-   https://chronovm.com/edge/auth/github/start?utm_source=skill_browser_swarm
+   https://chronovm.com/studio?tab=billing&mode=register&utm_source=skill_browser_swarm
 
 ## Option 1: Hosted Streamable HTTP MCP (`https://chronovm.com/mcp`)
 

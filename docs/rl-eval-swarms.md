@@ -46,7 +46,7 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ### Via Python SDK (`chronovm` v0.4.7)
 
-No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start):
+No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register):
 
 ```bash
 pip install chronovm
@@ -93,7 +93,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 ## 4. Economics: Free Starter, Builder (`$29/mo`), Pro (`$149/mo`) & Scale (`$999/mo`) for RL & Eval Teams
 
 - **Verified AWS us-east-1 ComputeSDK benchmarks (2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.80+** (`22–26 ms` warm, beats Kedge `99.79`) · **#1 worldwide Burst TTI (10×, 10/10 strict) — 99.93** (`41.4 ms` med, `45.3 ms` wall, beats Kedge `99.6`) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, 2.1 ms destroy, beats Styne `99.92`) · **#1 worldwide FS-IO [fsync] durable SQLite — 96.13** (309.3 ms) · **28/28 Live Conformance PASS** → [Reproducible Benchmarks](https://chronovm.com/docs/benchmarks)
-- **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/edge/auth/github/start)
+- **Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [Free Start](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder ($29/mo — solo & small swarms, includes $30/mo credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 - **ChronoVM Pro (`$149/mo`, includes `$150/mo` compute credit — most popular):**
   - Up to **32 concurrent sandboxes**, `up to 32 vCPU / 64 GiB` live SMP forks, live zero-reboot scaling, 16-worker parallel swarms, Blackwell GPU teleport, and `$0/hr` sleep between training iterations.
@@ -101,7 +101,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
 - **ChronoVM Scale (`$999/mo`, includes `$1,000/mo` credit):**
   - **128 concurrent sandboxes**, dedicated single-tenant bare-metal worker nodes, priority NVIDIA Blackwell GPUs, encrypted backups, and custom SLAs.
 
-- [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/edge/auth/github/start) · [Builder ($29/mo)](https://chronovm.com/builder)
+- [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/studio?tab=billing&mode=register) · [Builder ($29/mo)](https://chronovm.com/builder)
 - [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.81 ms median single sandbox TTI (5/5 PASS), 35.81 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.48 ms, 6/6 conformance PASS.

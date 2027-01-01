@@ -70,7 +70,7 @@ Because [`PrimeIntellect-ai/verifiers`](https://github.com/PrimeIntellect-ai/ver
 
 ```bash
 pip install "chronovm>=0.4.8" verifiers
-export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/studio?tab=billing&mode=register
 ```
 
 ```toml
@@ -140,7 +140,7 @@ asyncio.run(run_parallel_rlvr_rollout())
 
 ## Plans & Next Steps
 
-- **Free Starter (`$0/mo` + `$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+- **Free Starter (`$0/mo` + `$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo` w/ `$30` credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo` w/ `$150` credit · 32 VMs · 32-vCPU burst · Blackwell 96 GB GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Scale (`$999/mo` w/ `$1,000` credit · 128 VMs · dedicated warm pools · priority Blackwell GPUs):** [chronovm.com/pro](https://chronovm.com/pro)

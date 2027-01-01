@@ -16,7 +16,7 @@ Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal A
 
 ## Zero-Install TypeScript Task (Trigger.dev v3 / Inngest / Node 22+)
 
-Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)** (or claim Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
+Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)** (or claim Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
 
 ```ts
 const API = "https://chronovm.com";
@@ -63,7 +63,7 @@ Use `batchTriggerAndWait` (Trigger.dev) or `step.run` (Inngest) to fan out 10–
 
 ## Pricing
 
-* **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](/edge/auth/github/start)
+* **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](/studio?tab=billing&mode=register)
 * **Builder (`$29/mo`):** `$30/mo` credit · 8 concurrent VMs · 8-worker swarms → [/builder](/builder)
 * **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [/pro](/pro)
 * **Founding Swarm Partner:** Free Pro (6 mo) + `$500` credits → [/partners](/partners)

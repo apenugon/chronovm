@@ -47,7 +47,7 @@ npx @modelcontextprotocol/inspector
 
 ### 1.2 Add your API key for full live KVM microVMs & swarms
 
-**1-click GitHub OAuth (Free Starter, `$0/mo`, `$5` starter credit, no credit card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+**1-click GitHub OAuth (Free Starter, `$0/mo`, `$5` starter credit, no credit card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 
 Create a free workspace (`$5` starter credit) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — or launch [Builder ($29/mo w/ $30 credit)](https://chronovm.com/builder) or [Pro ($149/mo w/ $150 credit)](https://chronovm.com/pro) directly — mint a scoped API key under **API Keys**, and pass `Authorization: Bearer ${CHRONOVM_API_KEY}`:
 
@@ -193,12 +193,12 @@ curl -X POST https://chronovm.com/edge/v1/billing/checkout \
 
 | Tier | Price | What you get |
 |---|---|---|
-| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep, 1-click GitHub OAuth: [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) |
+| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep, 1-click GitHub OAuth: [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) |
 | **Builder** | **`$29/mo`** | **`$30/mo` included compute credit**, 8 concurrent sandboxes (up to 4 vCPU / 8 GiB SMP), 8-worker swarms + 50 ms 3-way merge, live zero-downtime scaling, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, up to 32 vCPU / 64 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Scale** | `$999/mo` | `$1,000/mo` credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs |
 
-Get started at [chronovm.com/studio](https://chronovm.com/studio), 1-click GitHub OAuth Free Start at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start), launch [Builder ($29/mo)](https://chronovm.com/builder), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro).
+Get started at [chronovm.com/studio](https://chronovm.com/studio), 1-click GitHub OAuth Free Start at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register), launch [Builder ($29/mo)](https://chronovm.com/builder), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro).
 
 Python SDK: `pip install chronovm`
 

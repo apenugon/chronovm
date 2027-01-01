@@ -10,7 +10,7 @@ Zero runtime dependencies (Node 20+ native `fetch`, TypeScript `strict` declarat
 npm install openai-agents-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=npm_openai_agents_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_openai_agents_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ## Quickstart (`@openai/agents`)
 
@@ -55,4 +55,4 @@ try {
 - OpenAI Agents SDK Integration Guide: https://chronovm.com/docs/openai-agents
 - Reproducible Benchmarks: https://chronovm.com/docs/benchmarks
 - Source: https://github.com/apenugon/chronovm/tree/main/packages/openai-agents-chronovm
-- Free Starter (`$5` credit): https://chronovm.com/edge/auth/github/start?utm_source=npm_openai_agents_chronovm
+- Free Starter (`$5` credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_openai_agents_chronovm

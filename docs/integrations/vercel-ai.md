@@ -16,7 +16,7 @@ Install the zero-dependency npm package (Node 20+ native `fetch`, strict `.d.ts`
 npm install ai-sdk-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=docs_vercel_ai), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_vercel_ai), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
 
 ```bash
 curl -sS -X POST https://chronovm.com/edge/v1/agent/trial \
@@ -122,4 +122,4 @@ const tools = await mcpClient.tools();
 - **npm Packages:** `npm install ai-sdk-chronovm` ([npmjs.com/package/ai-sdk-chronovm](https://www.npmjs.com/package/ai-sdk-chronovm)) · `npm install chronovm` ([npmjs.com/package/chronovm](https://www.npmjs.com/package/chronovm))
 - **Runnable Cookbook #4:** [`examples/vercel-ai-swarm/swarm_vercel.mjs`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm)
 - **Compare:** [ChronoVM vs Cloudflare & Vercel Sandbox](https://chronovm.com/compare/vercel) · [vs Kedge & Runloop](https://chronovm.com/compare/kedge) · [vs Browserbase & Steel](https://chronovm.com/compare/browserbase)
-- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=docs_vercel_ai) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder?utm_source=docs_vercel_ai) · [Pro (`$149/mo`)](https://chronovm.com/pro?utm_source=docs_vercel_ai)
+- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_vercel_ai) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder?utm_source=docs_vercel_ai) · [Pro (`$149/mo`)](https://chronovm.com/pro?utm_source=docs_vercel_ai)

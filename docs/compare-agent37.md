@@ -125,7 +125,7 @@ We benchmark openly and publish the exact gaps that remain:
 | **Builder** | **`$29/mo`**, `$30` credit, 8 conc. sandboxes, 4 vCPU / 8 GiB live SMP forks (`2.75 ms`), 8-worker swarms + `50 ms` 3-way merge |
 | **Pro** | **`$149/mo`**, `$150` credit, 32 conc. sandboxes, up to 32 vCPU / 64 GiB, Blackwell GPU teleport, `$0/hr` HITL freeze |
 
-**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
+**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) · Python SDK: `pip install chronovm`
 
 ---
 
@@ -135,7 +135,7 @@ We benchmark openly and publish the exact gaps that remain:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparisons: [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
 - Reproducible Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md) · MCP: [docs_mcp.md](./docs_mcp.md)
 - Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`

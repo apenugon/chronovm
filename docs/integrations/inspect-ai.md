@@ -1,6 +1,6 @@
 # Using ChronoVM with Inspect AI & Harbor (Terminal-Bench Evals)
 
-> **Official UK AISI Inspect AI Extension (Merged [`UKGovernmentBEIS/inspect_ai#7768`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7768)):** ChronoVM is officially listed under **Sandboxes** in the [Inspect AI Extensions Directory](https://inspect.aisi.org.uk/extensions.html#sandboxes). Run hardware-isolated Zen 5 KVM microVMs in 10 seconds with `pip install "chronovm>=0.4.10" inspect-ai` and `inspect eval my_eval.py --sandbox chronovm` — **[Get a Free `$5` Starter Key (No Card)](https://chronovm.com/edge/auth/github/start?utm_source=inspect_ai&utm_medium=docs)** · **[Builder (`$29/mo`)](https://chronovm.com/builder?utm_source=inspect_ai)** · **[Pro (`$149/mo`)](https://chronovm.com/pro?utm_source=inspect_ai)**.
+> **Official UK AISI Inspect AI Extension (Merged [`UKGovernmentBEIS/inspect_ai#7768`](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7768)):** ChronoVM is officially listed under **Sandboxes** in the [Inspect AI Extensions Directory](https://inspect.aisi.org.uk/extensions.html#sandboxes). Run hardware-isolated Zen 5 KVM microVMs in 10 seconds with `pip install "chronovm>=0.4.10" inspect-ai` and `inspect eval my_eval.py --sandbox chronovm` — **[Get a Free `$5` Starter Key (No Card)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=inspect_ai&utm_medium=docs)** · **[Builder (`$29/mo`)](https://chronovm.com/builder?utm_source=inspect_ai)** · **[Pro (`$149/mo`)](https://chronovm.com/pro?utm_source=inspect_ai)**.
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — making it an ideal hardware-isolated execution backend for [Inspect AI](https://inspect.aisi.org.uk/) (`UKGovernmentBEIS/inspect_ai`) and [Harbor / Terminal-Bench](https://github.com/laude-institute/harbor) evaluation fleets.
 
@@ -23,7 +23,7 @@ The `chronovm` Python package (`v0.4.10` on PyPI, zero mandatory deps, automatic
 
 ```bash
 pip install "chronovm>=0.4.10" inspect-ai
-export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start?utm_source=inspect_ai&utm_medium=docs (or zero-browser POST /edge/v1/agent/trial)
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/studio?tab=billing&mode=register&utm_source=inspect_ai&utm_medium=docs (or zero-browser POST /edge/v1/agent/trial)
 inspect eval my_eval.py --sandbox chronovm
 ```
 
@@ -180,7 +180,7 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 
 ## Pricing & Quick Links
 
-- **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=inspect_ai&utm_medium=docs) (no credit card, 2 concurrent VMs)
+- **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=inspect_ai&utm_medium=docs) (no credit card, 2 concurrent VMs)
 - **Builder (`$29/mo`):** `$30/mo` included credit, 8 concurrent VMs, live zero-reboot scaling ([Start Builder](https://chronovm.com/builder))
 - **Pro (`$149/mo`):** `$150/mo` included credit, 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport ([Start Pro](https://chronovm.com/pro))
 - **Scale (`$999/mo`):** `$1,000/mo` credit, 128 concurrent VMs, dedicated bare-metal fleet nodes

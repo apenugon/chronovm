@@ -18,7 +18,7 @@ Run **10–32 isolated headless Chromium browser agents in parallel** inside har
 
 ### 1. Grab a Free $5 API Key (5 seconds, No Card)
 
-Sign in with 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=docs_browser_use)**, mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or redeem a Founding Swarm Partner code at **[chronovm.com/partners](https://chronovm.com/partners)**.
+Sign in with 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_browser_use)**, mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or redeem a Founding Swarm Partner code at **[chronovm.com/partners](https://chronovm.com/partners)**.
 
 ```bash
 pip install chronovm

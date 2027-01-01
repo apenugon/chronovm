@@ -21,5 +21,5 @@ with ChronoVMREPL(context_payload={"corpus": ["alpha", "beta", "gamma"]}) as env
 
 ## Free API Keys
 
-- **$5 Free Starter Credit (no credit card):** https://chronovm.com/edge/auth/github/start?utm_source=rlm_chronovm
+- **$5 Free Starter Credit (no credit card):** https://chronovm.com/studio?tab=billing&mode=register&utm_source=rlm_chronovm
 - **Zero-browser $0.25 Agent Trial Key:** `POST https://chronovm.com/edge/v1/agent/trial`

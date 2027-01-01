@@ -8,7 +8,7 @@ Out-of-tree **[LlamaIndex](https://www.llamaindex.ai/)** `BaseToolSpec` integrat
 pip install llama-index-tools-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=pypi_llamaindex_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_llamaindex_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ## Quickstart
 
@@ -37,4 +37,4 @@ agent = FunctionAgent(
 - LlamaIndex & DSPy Guide: https://chronovm.com/docs/llamaindex
 - Benchmarks: https://chronovm.com/docs/benchmarks
 - Source: https://github.com/apenugon/chronovm/tree/main/packages/llama-index-tools-chronovm
-- Free Starter (`$5` credit): https://chronovm.com/edge/auth/github/start?utm_source=pypi_llamaindex_chronovm
+- Free Starter (`$5` credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_llamaindex_chronovm

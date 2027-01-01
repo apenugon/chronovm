@@ -87,7 +87,7 @@ print("Merged cleanly:", merged)
 
 ## Pricing & Instant Start
 
-- **Free Starter (`$0/mo` + `$5` credit, no credit card):** 2 concurrent 4-vCPU KVM microVMs via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start).
+- **Free Starter (`$0/mo` + `$5` credit, no credit card):** 2 concurrent 4-vCPU KVM microVMs via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register).
 - **Builder (`$29/mo` w/ `$30` included credit):** 8 concurrent KVM VMs, `11.45 ms` live CoW forks, `50 ms` 3-way Merkle merge, `$0/hr` idle freeze → [Start Builder](https://chronovm.com/builder).
 - **Pro (`$149/mo` w/ `$150` included credit):** 32 concurrent KVM VMs, elastic **`32-vCPU` / `64 GiB` live SMP burst**, Split-TCB secret proxy, and **Blackwell 96 GB GPU teleport** → [Start Pro](https://chronovm.com/pro).
 - **Founding Swarm Partners:** Power agent-swarm builders, OSS maintainers, and benchmark authors get **6 months Pro waived + `$500` compute/GPU credits** → [chronovm.com/partners](https://chronovm.com/partners).

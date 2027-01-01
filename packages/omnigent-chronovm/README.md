@@ -11,7 +11,7 @@ pip install git+https://github.com/apenugon/chronovm.git#subdirectory=packages/o
 ## Quickstart
 
 1. **Free `$5` Starter API Key (1-click GitHub OAuth, no credit card):**
-   https://chronovm.com/edge/auth/github/start?utm_source=omnigent_chronovm
+   https://chronovm.com/studio?tab=billing&mode=register&utm_source=omnigent_chronovm
 2. **Or Zero-Browser `$0.25` 24-hour Agent Trial Key:**
    ```bash
    curl -sS -X POST https://chronovm.com/edge/v1/agent/trial \

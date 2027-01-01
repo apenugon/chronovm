@@ -67,6 +67,6 @@ finally:
 ```
 
 - **Full Browser-Use & Playwright Swarm Cookbook:** [chronovm.com/docs/browser-use](https://chronovm.com/docs/browser-use) · [examples/browser-use-swarm](https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm)
-- **Start Free (`$5` credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=compare_browserbase)
+- **Start Free (`$5` credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_browserbase)
 - **Zero-Browser Agent Trial (`$0.25` instant key):** `POST https://chronovm.com/edge/v1/agent/trial`
 - **Scale to Builder (`$29/mo`, 8 concurrent VMs) or Pro (`$149/mo`, 32 concurrent VMs + 32-vCPU burst + Blackwell GPU):** [chronovm.com/studio](https://chronovm.com/studio)

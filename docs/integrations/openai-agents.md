@@ -8,7 +8,7 @@
 >
 > **Python External Sandbox Provider Ready (`chronovm==0.4.10`):** `chronovm.adapters.ChronoVMSandboxClient` implements the OpenAI Agents SDK external provider lifecycle (`create` / `resume` / `delete` / `persist_workspace` / `hydrate_workspace` / credential-free `ChronoVMSandboxSessionState`) with zero transitive dependencies.
 >
-> **Start in 5 Seconds:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/edge/auth/github/start?utm_source=docs_openai_agents) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder?utm_source=docs_openai_agents) · [Pro ($149/mo)](https://chronovm.com/pro?utm_source=docs_openai_agents)
+> **Start in 5 Seconds:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_openai_agents) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder?utm_source=docs_openai_agents) · [Pro ($149/mo)](https://chronovm.com/pro?utm_source=docs_openai_agents)
 
 You can connect the OpenAI Agents SDK (TypeScript or Python) to ChronoVM in four ways:
 
@@ -27,7 +27,7 @@ Install the zero-dependency npm package (Node 20+ native `fetch`, strict `.d.ts`
 npm install openai-agents-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=docs_openai_agents), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_openai_agents), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
 
 ```bash
 curl -sS -X POST https://chronovm.com/edge/v1/agent/trial \
@@ -110,7 +110,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint a `CHRONOVM_API_KEY` for live KVM microVMs, live scaling, and 3-way Merkle merges.
+> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/studio?tab=billing&mode=register) to mint a `CHRONOVM_API_KEY` for live KVM microVMs, live scaling, and 3-way Merkle merges.
 
 ---
 
@@ -223,7 +223,7 @@ finally:
 
 | Plan | Monthly | Included Credit | Limits | Get Started |
 |---|---:|---:|---|---|
-| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/edge/auth/github/start) |
+| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/studio?tab=billing&mode=register) |
 | **Builder** | **`$29/mo`** | **`$30/mo`** | 8 concurrent VMs, 8-worker swarms + 50 ms 3-way merge, live scaling | [Start Builder →](https://chronovm.com/builder) |
 | **Pro** | **`$149/mo`** | **`$150/mo`** | 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport | [Start Pro →](https://chronovm.com/pro) |
 

@@ -16,7 +16,7 @@ Install the dedicated PyPI package (typed with `mypy --strict`, zero extra infra
 pip install smolagents-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=docs_smolagents), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_smolagents), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
 
 ```bash
 curl -sS -X POST https://chronovm.com/edge/v1/agent/trial \
@@ -134,7 +134,7 @@ print(agent.run("Use run_in_kvm_microvm to compute the first 20 Fibonacci number
 | **Idle Cost During LLM Generation** | **`$0.00/hr`** (Merkle freeze, `7.1 ms` wake) | Billed while waiting on LLM |
 | **Active 4-vCPU / 8 GiB Rate** | **`$0.015/hr`** (`$0.00375/vCPU-hr`) | `$0.05–$0.07+/hr` |
 
-- **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](https://chronovm.com/edge/auth/github/start?utm_source=docs_smolagents)
+- **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_smolagents)
 - **Builder (`$29/mo`):** `$30/mo` credit · 8 concurrent VMs → [chronovm.com/builder](https://chronovm.com/builder?utm_source=docs_smolagents)
 - **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [chronovm.com/pro](https://chronovm.com/pro?utm_source=docs_smolagents)
 - **PyPI:** `pip install smolagents-chronovm` ([pypi.org/project/smolagents-chronovm](https://pypi.org/project/smolagents-chronovm/)) · `pip install chronovm` ([pypi.org/project/chronovm](https://pypi.org/project/chronovm/))

@@ -223,11 +223,11 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
 | GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
 | MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |
-| Free start (1-click) | [GitHub OAuth — `https://chronovm.com/edge/auth/github/start`](https://chronovm.com/edge/auth/github/start) | — | — |
+| Free start (1-click) | [GitHub OAuth — `https://chronovm.com/studio?tab=billing&mode=register`](https://chronovm.com/studio?tab=billing&mode=register) | — | — |
 
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
-- **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - **Python SDK:** `pip install chronovm` (v0.4.10 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)

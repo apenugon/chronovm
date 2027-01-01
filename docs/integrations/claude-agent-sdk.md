@@ -16,7 +16,7 @@ Install the zero-dependency npm package (Node 20+ native `fetch`, strict `.d.ts`
 npm install claude-agent-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=docs_claude_agent_sdk), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_claude_agent_sdk), or mint an instant zero-browser `$0.25` 24-hour autonomous agent trial key via:
 
 ```bash
 curl -sS -X POST https://chronovm.com/edge/v1/agent/trial \
@@ -151,7 +151,7 @@ async def run_parallel_swarm_agent(task_prompt: str) -> None:
 
 ## Pricing for Agent Swarm Builders
 
-- **Free Starter (`$0/mo`):** `$5` starter credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](https://chronovm.com/edge/auth/github/start?utm_source=docs_claude_agent_sdk)
+- **Free Starter (`$0/mo`):** `$5` starter credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_claude_agent_sdk)
 - **Builder (`$29/mo`):** `$30/mo` included credit · 8 concurrent VMs · 8-worker swarms → [chronovm.com/builder](https://chronovm.com/builder?utm_source=docs_claude_agent_sdk)
 - **Pro (`$149/mo`):** `$150/mo` included credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [chronovm.com/pro](https://chronovm.com/pro?utm_source=docs_claude_agent_sdk)
 - **Founding Swarm Partner:** Free Pro (6 mo) + `$500` credits for creators & power swarm builders → [chronovm.com/partners](https://chronovm.com/partners)

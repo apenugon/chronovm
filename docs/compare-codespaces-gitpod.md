@@ -59,7 +59,7 @@ pip install chronovm
 npm install chronovm
 ```
 
-- **Free Starter (`$0/mo` + `$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+- **Free Starter (`$0/mo` + `$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo` w/ `$30` credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo` w/ `$150` credit · 32 VMs · 32-vCPU burst · Blackwell GPU):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (6 mo Pro waived + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners)

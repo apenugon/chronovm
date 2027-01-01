@@ -69,7 +69,7 @@ scores come from the published weekly ComputeSDK public leaderboard as of
 
 | Tier | Price | Credit | Concurrency | Key Features | Link |
 |------|-------|--------|------------|--------------|------|
-| **Free Starter** | `$0/mo` | `$5` | 2 sandboxes, 4 vCPU / 8 GiB, `$0` idle | 1-click [GitHub OAuth](https://chronovm.com/edge/auth/github/start) | |
+| **Free Starter** | `$0/mo` | `$5` | 2 sandboxes, 4 vCPU / 8 GiB, `$0` idle | 1-click [GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) | |
 | **Builder** | `$29/mo` | `$30/mo` | 8 sandboxes, `2.75 ms` forks | 8-worker swarms + `50 ms` 3-way merge | [chronovm.com/builder](https://chronovm.com/builder) |
 | **Pro** | `$149/mo` | `$150/mo` | 32 sandboxes, up to 32 vCPU / 64 GiB, 16-worker swarms | Blackwell GPU teleport, `0-downtime` scaling | [chronovm.com/pro](https://chronovm.com/pro) |
 
@@ -121,7 +121,7 @@ await cvm.edge.sleep(base.vmId);
 
 ## 7. Try ChronoVM in 30 Seconds
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - **Zero-signup live 3-way merge playground:** [chronovm.com/#playground](https://chronovm.com/#playground)
 - **Start Builder (`$29/mo` with `$30/mo` included credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Start Pro (`$149/mo` with `$150/mo` included compute credit):** [chronovm.com/pro](https://chronovm.com/pro)

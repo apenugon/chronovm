@@ -63,7 +63,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint a `CHRONOVM_API_KEY` for live KVM microVM forks, live 32-vCPU scaling, and 3-way Merkle merges.
+> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/studio?tab=billing&mode=register) to mint a `CHRONOVM_API_KEY` for live KVM microVM forks, live 32-vCPU scaling, and 3-way Merkle merges.
 
 ---
 
@@ -142,7 +142,7 @@ async def run_autogen_swarm(template: str = "base") -> list[dict[str, object]]:
 
 | Plan | Monthly | Included Credit | Limits | Get Started |
 |---|---:|---:|---|---|
-| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/edge/auth/github/start) |
+| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/studio?tab=billing&mode=register) |
 | **Builder** | **`$29/mo`** | **`$30/mo`** | 8 concurrent VMs, 8-worker swarms + 50 ms 3-way merge, live scaling | [Start Builder →](https://chronovm.com/builder) |
 | **Pro** | **`$149/mo`** | **`$150/mo`** | 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport | [Start Pro →](https://chronovm.com/pro) |
 

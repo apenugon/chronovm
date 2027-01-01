@@ -145,7 +145,7 @@ runs 4-vCPU / 8 GiB for 720 hours/month, ChronoVM costs `$10.80` vs Daytona's
 `$30` credit included, 8 concurrent sandboxes, 4 vCPU / 8 GiB live SMP forks in
 **`2.75 ms`**, and 8-worker swarms with **50 ms** 3-way merge.
 
-**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
+**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) · Python SDK: `pip install chronovm`
 
 ---
 
@@ -205,7 +205,7 @@ Where ChronoVM **wins**:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)

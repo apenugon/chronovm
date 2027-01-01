@@ -25,5 +25,5 @@ Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM mic
 | **Agno** | [agno.md](./agno.md) | [/docs/agno](https://chronovm.com/docs/agno) | [MCP Quickstart](../mcp.md) |
 | **AWS Strands Agents** | [strands.md](./strands.md) | [/docs/strands](https://chronovm.com/docs/strands) | [MCP Quickstart](../mcp.md) |
 
-- **Start Free (`$5` credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Start Free (`$5` credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)

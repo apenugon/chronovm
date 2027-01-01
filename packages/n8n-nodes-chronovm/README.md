@@ -28,7 +28,7 @@ npm install n8n-nodes-chronovm
 
 ## Credentials
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=n8n_node), or use **Mint Agent Trial Key** directly inside n8n.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=n8n_node), or use **Mint Agent Trial Key** directly inside n8n.
 
 ## Links
 

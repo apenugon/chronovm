@@ -106,7 +106,7 @@ Request: `{}` -> Response (`200 OK`): `{"ok": true}`
 
 ## Links & Onboarding
 
-- **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder ($29/mo, $30 credit)** · **Pro ($149/mo, $150 credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP)**
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
 - **PyPI:** `pip install chronovm` ([pypi.org/project/chronovm](https://pypi.org/project/chronovm/))

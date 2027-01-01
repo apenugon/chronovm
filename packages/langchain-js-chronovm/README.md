@@ -12,7 +12,7 @@ Zero runtime dependencies (Node 20+ native `fetch`, strict TypeScript `.d.ts` de
 npm install langchain-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=npm_langchain_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_langchain_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ## Quickstart (`ChronoVMSandbox`)
 
@@ -56,4 +56,4 @@ console.log(out);
 - Python Package: https://pypi.org/project/langchain-chronovm/
 - Reproducible Benchmarks: https://chronovm.com/docs/benchmarks
 - Source: https://github.com/apenugon/chronovm/tree/main/packages/langchain-js-chronovm
-- Free Starter (`$5` credit): https://chronovm.com/edge/auth/github/start?utm_source=npm_langchain_chronovm
+- Free Starter (`$5` credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_langchain_chronovm

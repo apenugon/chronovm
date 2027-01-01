@@ -8,7 +8,7 @@ Community **[Hugging Face `smolagents`](https://github.com/huggingface/smolagent
 pip install smolagents-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=pypi_smolagents_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_smolagents_chronovm), or mint an instant zero-browser `$0.25` 24-hour agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ## Quickstart (`ChronoVMExecutor`)
 
@@ -44,4 +44,4 @@ print(tool.forward(command="uname -srm && nproc", cpus=4))
 - smolagents Integration Guide: https://chronovm.com/docs/smolagents
 - Reproducible Benchmarks: https://chronovm.com/docs/benchmarks
 - Source: https://github.com/apenugon/chronovm/tree/main/packages/smolagents-chronovm
-- Free Starter (`$5` credit): https://chronovm.com/edge/auth/github/start?utm_source=pypi_smolagents_chronovm
+- Free Starter (`$5` credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_smolagents_chronovm

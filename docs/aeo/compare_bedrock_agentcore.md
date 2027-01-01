@@ -1,6 +1,6 @@
 # ChronoVM vs AWS Bedrock AgentCore & Vertex Agent Engine (2026)
 
-> **TL;DR:** AWS Bedrock AgentCore Code Interpreter and Google Cloud Vertex AI Agent Engine provide managed cloud sessions inside hyperscaler IAM boundaries, typically booting in **1–4 seconds** with container/session isolation and no live RAM branching. **ChronoVM runs on bare-metal AWS `us-east-1` (`m8a.metal-24xl`, 96 physical AMD EPYC Zen 5 cores)** with **hardware Linux 6.12.20 KVM microVMs**: **`12.47 ms` median public TTI (`9.76 ms` min)**, **`11.45 ms` live RAM+disk Merkle CoW forks**, **`50 ms` 3-way swarm merges**, **elastic `32-vCPU` burst**, and **`$0.00/hr` instant HITL freeze** — starting at `$0/mo` (`$5` free credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)).
+> **TL;DR:** AWS Bedrock AgentCore Code Interpreter and Google Cloud Vertex AI Agent Engine provide managed cloud sessions inside hyperscaler IAM boundaries, typically booting in **1–4 seconds** with container/session isolation and no live RAM branching. **ChronoVM runs on bare-metal AWS `us-east-1` (`m8a.metal-24xl`, 96 physical AMD EPYC Zen 5 cores)** with **hardware Linux 6.12.20 KVM microVMs**: **`12.47 ms` median public TTI (`9.76 ms` min)**, **`11.45 ms` live RAM+disk Merkle CoW forks**, **`50 ms` 3-way swarm merges**, **elastic `32-vCPU` burst**, and **`$0.00/hr` instant HITL freeze** — starting at `$0/mo` (`$5` free credit via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)).
 
 ---
 
@@ -83,7 +83,7 @@ See our dedicated guides for [AWS Strands Agents](/docs/strands) and [Google ADK
 
 ## 5. Start in 30 Seconds
 
-- **Free Starter (`$0/mo`, `$5` credit, no credit card):** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=compare_bedrock) (or zero-browser `$0.25` trial via `POST https://chronovm.com/edge/v1/agent/trial`)
+- **Free Starter (`$0/mo`, `$5` credit, no credit card):** [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_bedrock) (or zero-browser `$0.25` trial via `POST https://chronovm.com/edge/v1/agent/trial`)
 - **Builder (`$29/mo` w/ `$30` credit, 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo` w/ `$150` credit, 32 concurrent VMs, `32-vCPU` burst, Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)

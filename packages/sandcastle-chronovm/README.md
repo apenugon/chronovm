@@ -10,7 +10,7 @@ npm install sandcastle-chronovm @ai-hero/sandcastle
 
 ## Quickstart
 
-Get a free `$5` starter API key (no credit card) via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=sandcastle), or mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Get a free `$5` starter API key (no credit card) via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=sandcastle), or mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ```ts
 import { run } from "@ai-hero/sandcastle";
@@ -43,4 +43,4 @@ Built directly on `createIsolatedSandboxProvider()` from `@ai-hero/sandcastle`:
 - Sandcastle Integration Guide: https://chronovm.com/docs/sandcastle
 - ChronoVM Docs & Benchmarks: https://chronovm.com/docs/benchmarks
 - ChronoVM Public Repo: https://github.com/apenugon/chronovm
-- Free Starter ($5 credit): https://chronovm.com/edge/auth/github/start?utm_source=sandcastle
+- Free Starter ($5 credit): https://chronovm.com/studio?tab=billing&mode=register&utm_source=sandcastle

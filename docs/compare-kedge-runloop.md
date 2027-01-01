@@ -85,6 +85,6 @@ finally:
 ```
 
 - **Autonomous Agent Trial (Zero Browser, 1 HTTP Call):** `POST https://chronovm.com/edge/v1/agent/trial` (`$0.25` 24h live KVM key)
-- **Start Free ($5 credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=compare_kedge)
+- **Start Free ($5 credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_kedge)
 - **Upgrade to Builder ($29/mo) or Pro ($149/mo):** [Builder](https://chronovm.com/builder?utm_source=compare_kedge) · [Pro](https://chronovm.com/pro?utm_source=compare_kedge) · [Studio](https://chronovm.com/studio)
 - **Verify Live Benchmarks & Open Proofs:** [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) · [apenugon/chronovm](https://github.com/apenugon/chronovm)

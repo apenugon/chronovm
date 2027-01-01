@@ -6,7 +6,7 @@
 > live-measurement run. Commands, hardware specs, and raw tables are included so you
 > can reproduce every result.
 >
-> **Try on Bare-Metal Zen 5 Now:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/edge/auth/github/start?utm_source=docs_benchmarks) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder) · [Pro ($149/mo)](https://chronovm.com/pro)
+> **Try on Bare-Metal Zen 5 Now:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_benchmarks) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder) · [Pro ($149/mo)](https://chronovm.com/pro)
 
 ---
 
@@ -69,7 +69,7 @@ curl -sLO https://raw.githubusercontent.com/apenugon/chronovm/main/examples/benc
 python3 verify_live_public.py --dry-run
 
 # 2. Full live KVM verification (Single TTI, 10x Concurrent Burst, 32-vCPU nproc, durable /workspace fsync):
-# Grab a free $5 API key in 5s via 1-click GitHub OAuth: https://chronovm.com/edge/auth/github/start
+# Grab a free $5 API key in 5s via 1-click GitHub OAuth: https://chronovm.com/studio?tab=billing&mode=register
 CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 ```
 

@@ -56,6 +56,6 @@ curl -sS -X POST https://chronovm.com/edge/v1/promo/redeem \
 
 ## Don't Have a Partner Code Yet? Start in 5 Seconds
 
-- **[Start Free Starter ($0/mo + $5 Credit, No Card)](/edge/auth/github/start)** — 1-click GitHub OAuth, instant `CHRONOVM_API_KEY`, 2 concurrent 4-vCPU KVM VMs.
+- **[Start Free Starter ($0/mo + $5 Credit, No Card)](/studio?tab=billing&mode=register)** — 1-click GitHub OAuth, instant `CHRONOVM_API_KEY`, 2 concurrent 4-vCPU KVM VMs.
 - **[Upgrade Directly to Builder ($29/mo · $30 Credit · 8 VMs)](/builder)** or **[Pro ($149/mo · $150 Credit · 32 VMs · 32-vCPU Burst · Blackwell GPU)](/pro)**.
 - **1-Click MCP Install (`v0.4.14` · `39` live resources):** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D) · Claude Code Plugin: `/plugin marketplace add apenugon/chronovm && /plugin install chronovm@chronovm` · **Python SDK (`v0.4.10`):** `pip install chronovm` · **TypeScript SDK (`v0.4.11`):** `npm install chronovm`.

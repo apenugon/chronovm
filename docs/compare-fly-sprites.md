@@ -130,7 +130,7 @@ verification/fuzz posture.
 |------------------------------|------------------------------------------|------------------------------------------|
 | 4-vCPU / 8 GiB KVM, list     | **`$0.01208/hr`** (`$0.0011/vCPU-hr` + `$0.00096/GB-hr`) | **`$0.0385/vCPU-hr`** → `$0.154/hr` at 4 vCPU |
 | Idle / paused                | **`$0.00/hr`** (ChronoGate, auto-sleep)  | billed while paused                      |
-| Free Starter                 | **`$5` credit**, 2 sandboxes, 4 vCPU / 8 GiB, [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) | none |
+| Free Starter                 | **`$5` credit**, 2 sandboxes, 4 vCPU / 8 GiB, [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) | none |
 | Builder ($29/mo)             | **`$30/mo` credit**, 8 sandboxes, `2.75 ms` forks, 8-worker swarms + `50 ms` merge | none |
 | Pro plan                     | **`$149/mo`** + **`$150`** included credit | usage-based, no included-credit plan   |
 | Pro concurrency              | **32 concurrent** swarm VMs, up to 32 vCPU / 64 GiB, 16-worker swarms + merge, Blackwell GPU teleport | per-org limits |
@@ -202,7 +202,7 @@ Where ChronoVM **wins**:
 
 ## 8. Links
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`

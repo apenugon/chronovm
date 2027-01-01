@@ -21,7 +21,7 @@
 - **FS-IO [fsync] (SQLite synchronous=FULL):** ChronoVM `309.3 ms` total (`96.13`, #1 worldwide); [default]: `1,000.0 ms` (`87.50`, #1 worldwide)
 - **Snapshot & Pause/Resume (32-vCPU live Merkle CoW):** 5/5 PASS & 5/5 PASS (#1 worldwide)
 - **ComputeSDK Conformance:** `28/28 PASS` in `3.74 s` (live https://chronovm.com)
-- **Migrating a Swarm from E2B?** Start free in 1 click ([GitHub OAuth `$5` credit](https://chronovm.com/edge/auth/github/start?utm_source=compare_e2b)), launch [Builder `$29/mo`](https://chronovm.com/builder?utm_source=compare_e2b) / [Pro `$149/mo`](https://chronovm.com/pro?utm_source=compare_e2b), or apply for **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** via the [Founding Swarm Partner Program](/partners?utm_source=compare_e2b).
+- **Migrating a Swarm from E2B?** Start free in 1 click ([GitHub OAuth `$5` credit](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_e2b)), launch [Builder `$29/mo`](https://chronovm.com/builder?utm_source=compare_e2b) / [Pro `$149/mo`](https://chronovm.com/pro?utm_source=compare_e2b), or apply for **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** via the [Founding Swarm Partner Program](/partners?utm_source=compare_e2b).
 
 ---
 
@@ -157,7 +157,7 @@ the full Pro cost.
 `$30` credit included, 8 concurrent sandboxes, 4 vCPU / 8 GiB live SMP forks in
 **`2.75 ms`**, and 8-worker swarms with **50 ms** 3-way merge.
 
-**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start) · Python SDK: `pip install chronovm`
+**Quick Start:** [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) · Python SDK: `pip install chronovm`
 
 ---
 
@@ -223,7 +223,7 @@ Where ChronoVM **wins**:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)

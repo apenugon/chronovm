@@ -21,7 +21,7 @@ Install the published PyPI package ([`pypi.org/project/langchain-chronovm`](http
 pip install langchain-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/edge/auth/github/start?utm_source=docs_langchain](https://chronovm.com/edge/auth/github/start?utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/edge/auth/github/start?utm_source=docs_langchain](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ```python
 from deepagents import create_deep_agent
@@ -115,7 +115,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start) to mint a `CHRONOVM_API_KEY` for live KVM microVM forks, live scaling, and 3-way Merkle merges.
+> Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/studio?tab=billing&mode=register) to mint a `CHRONOVM_API_KEY` for live KVM microVM forks, live scaling, and 3-way Merkle merges.
 
 ---
 
@@ -239,7 +239,7 @@ def run_in_chronovm(cmd: str, burst_cpus: int = 4) -> str:
 
 | Plan | Monthly | Included Credit | Limits | Get Started |
 |---|---:|---:|---|---|
-| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/edge/auth/github/start?utm_source=docs_langchain) |
+| **Free Starter** | `$0/mo` | `$5` credit | 2 concurrent VMs, up to 4 vCPU / 8 GiB, `$0/hr` idle | [Start Free with GitHub →](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_langchain) |
 | **Builder** | **`$29/mo`** | **`$30/mo`** | 8 concurrent VMs, 8-worker swarms + 50 ms 3-way merge, live scaling | [Start Builder →](https://chronovm.com/builder) |
 | **Pro** | **`$149/mo`** | **`$150/mo`** | 32 concurrent VMs, up to **32 vCPU / 64 GiB** live SMP, Blackwell GPU teleport | [Start Pro →](https://chronovm.com/pro) |
 

@@ -12,7 +12,7 @@ Replace Deno/Pyodide or local `PythonInterpreter` in **`dspy.RLM`**, **`dspy.Pro
 
 ```bash
 pip install "chronovm>=0.4.10" dspy
-export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key via GitHub OAuth: https://chronovm.com/edge/auth/github/start?utm_source=docs_dspy&utm_medium=docs
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key via GitHub OAuth: https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_dspy&utm_medium=docs
 ```
 
 ```python
@@ -65,7 +65,7 @@ Install the published out-of-tree PyPI package ([`pypi.org/project/llama-index-t
 
 ```bash
 pip install llama-index-tools-chronovm
-export CHRONOVM_API_KEY="cvm_..."   # Free $5 key: https://chronovm.com/edge/auth/github/start?utm_source=docs_llamaindex (or zero-browser POST /edge/v1/agent/trial)
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 key: https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_llamaindex (or zero-browser POST /edge/v1/agent/trial)
 ```
 
 ```python
@@ -135,7 +135,7 @@ if __name__ == "__main__":
 
 ## Pricing for Research, Workflow & Eval Swarms
 
-* **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](/edge/auth/github/start?utm_source=docs_dspy&utm_medium=docs)
+* **Free Starter (`$0/mo`):** `$5` credit · No card · 2 concurrent 4-vCPU KVM VMs → [Start Free with GitHub](/studio?tab=billing&mode=register&utm_source=docs_dspy&utm_medium=docs)
 * **Builder (`$29/mo`):** `$30/mo` credit · 8 concurrent VMs · 8-worker swarms → [/builder](/builder)
 * **Pro (`$149/mo`):** `$150/mo` credit · 32 concurrent VMs · 32-vCPU burst · Blackwell GPU → [/pro](/pro)
 * **Founding Swarm Partner:** Free Pro (6 mo) + `$500` credits → [/partners](/partners)
