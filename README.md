@@ -158,6 +158,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/praisonai-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/miles-openenv-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/shepherd-sandbox-chronovm"
+pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/camel-chronovm"
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
