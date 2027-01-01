@@ -1,4 +1,4 @@
-# `genkit-chronovm` — Bare-Metal Linux KVM MicroVM Tools for Google Genkit
+# `genkitx-chronovm` — Bare-Metal Linux KVM MicroVM Tools for Google Genkit
 
 Zero-dependency TypeScript plugin & 7-tool bundle for **[Google Genkit (`genkit-ai/genkit`)](https://github.com/genkit-ai/genkit)** powered by **[ChronoVM](https://chronovm.com)** bare-metal AMD Zen 5 KVM microVMs.
 
@@ -12,7 +12,7 @@ Zero-dependency TypeScript plugin & 7-tool bundle for **[Google Genkit (`genkit-
 ```ts
 import { genkit } from "genkit";
 import { googleAI } from "@genkit-ai/google-genai";
-import { registerChronoVMTools } from "genkit-chronovm";
+import { registerChronoVMTools, chronovmPlugin } from "genkitx-chronovm";
 
 const ai = genkit({ plugins: [googleAI()] });
 const chronovmTools = registerChronoVMTools(ai, {
