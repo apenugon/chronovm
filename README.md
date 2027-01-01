@@ -25,6 +25,8 @@
 [![A2A Pages](https://img.shields.io/badge/A2A_Pages-Merged-34d399)](https://a2apages.com)
 [![Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f)](https://github.com/LF3551/awesome-webmcp-sites)
 [![Awesome LLMOps](https://img.shields.io/badge/Awesome_LLMOps-Merged-34d399)](https://github.com/InftyAI/Awesome-LLMOps)
+[![Awesome MCP Servers](https://img.shields.io/badge/Awesome_MCP_Servers-Merged-34d399)](https://sagargupta.online/awesome-mcp-servers/?q=ChronoVM)
+[![Nix Flake](https://img.shields.io/badge/Nix_Flake-nix_run_github%3Aapenugon%2Fchronovm-5277C3?logo=nixos&logoColor=white)](./flake.nix)
 [![llms.txt Hub](https://img.shields.io/badge/llms.txt_Hub-Listed-34d399)](https://llmstxthub.com/websites/chronovm-llms-txt)
 [![HOL Codex Plugins](https://img.shields.io/badge/HOL_Codex_Plugins-Merged-34d399)](https://github.com/hashgraph-online/awesome-codex-plugins)
 [![UK AISI Inspect AI](https://img.shields.io/badge/UK_AISI_Inspect_AI-Official_Extension-34d399)](https://inspect.aisi.org.uk/extensions.html#sandboxes)
@@ -236,7 +238,8 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 # Pure-Rust crates (rustls-tls, zero OpenSSL):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
-#   packages/rig-remote-chronovm               (0xPlaygrounds/rig [remote.hosts] chronovm-rig-exec transport, 117 ms create / 127 ms CoW fork live E2E)
+#   packages/rig-remote-chronovm               (0xPlaygrounds/rig [remote.hosts] chronovm-rig-exec transport, 117 ms create / 127 ms CoW fork live E2E; `nix run github:apenugon/chronovm`)
+#   packages/zeroclaw-chronovm                 (zeroclaw-labs/zeroclaw CodingCliExecutor, 113 ms create / 25 ms ckpt / 67 ms fork live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
