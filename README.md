@@ -100,9 +100,23 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 
 ### OpenAI Codex CLI
 ```bash
+# Zero-auth discovery & trial (includes mint_agent_trial_key):
 codex mcp add chronovm --url https://chronovm.com/mcp
+
+# Authenticated with free $5 Studio key ($0/hr auto-sleep):
+codex mcp add chronovm --url https://chronovm.com/mcp --bearer-token-env-var CHRONOVM_API_KEY
 ```
-For authenticated microVMs, set `url = "https://chronovm.com/mcp"` with `bearer_token_env_var = "CHRONOVM_API_KEY"` in your Codex MCP server config.
+
+### Pure-Rust CLI via Nix Flake & Rig (`flake.nix` + `packages/rig-remote-chronovm`)
+```bash
+# Run the pure-Rust KVM microVM CLI / Rig [remote.hosts] transport with zero local setup:
+nix run github:apenugon/chronovm -- create
+```
+
+### Pi Coding Agent Extension (`packages/pi-chronovm-sandbox`)
+```bash
+pi -e ./packages/pi-chronovm-sandbox/extensions/chronovm.ts --chronovm new
+```
 
 ### Google Gemini CLI Extension (`gemini-extension.json` + `GEMINI.md`)
 ```bash
