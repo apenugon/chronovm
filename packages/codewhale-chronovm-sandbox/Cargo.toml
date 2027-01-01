@@ -1,0 +1,21 @@
+[package]
+name = "codewhale-chronovm-sandbox"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust SandboxBackend adapter (Adapter #63, 14th pure-Rust crate) for codewhale-hq/Codewhale remote code-execution sandboxing, backed by ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["codewhale", "chronovm", "sandbox", "microvm", "ai-agents"]
+categories = ["development-tools", "api-bindings"]
+
+[dependencies]
+async-trait = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

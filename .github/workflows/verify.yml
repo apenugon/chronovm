@@ -127,7 +127,7 @@ jobs:
       - name: Verify all 13 pure-Rust community adapters (cargo clippy & cargo test)
         run: |
           export CARGO_TARGET_DIR="$PWD/.cargo-adapters-target"
-          for pkg in reformed-agent-chronovm cua-contrib-chronovm rig-remote-chronovm zeroclaw-chronovm swiftide-chronovm-executor adk-rust-sandbox-chronovm autoagents-chronovm-tool moltis-sandbox-chronovm pinvou-sandbox-chronovm prime-agent-chronovm coral-chronovm-sandbox agentgateway-chronovm-transport nono-sandbox-chronovm; do
+          for pkg in reformed-agent-chronovm cua-contrib-chronovm rig-remote-chronovm zeroclaw-chronovm swiftide-chronovm-executor adk-rust-sandbox-chronovm autoagents-chronovm-tool moltis-sandbox-chronovm pinvou-sandbox-chronovm prime-agent-chronovm coral-chronovm-sandbox agentgateway-chronovm-transport nono-sandbox-chronovm codewhale-chronovm-sandbox; do
             (cd "packages/$pkg" && cargo clippy --all-targets -- -D warnings && cargo test)
           done
 

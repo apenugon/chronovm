@@ -219,6 +219,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/coral-chronovm-sandbox            (withcoral/coral SubAgentTools KVM rail, 117.1 ms first / 23.3 ms ckpt / 29.6 ms fork / 87.5 ms sleep+wake live E2E)
 #   packages/agentgateway-chronovm-transport   (agentgateway/agentgateway MCPTransport, 90.3 ms live Streamable HTTP MCP tools/list E2E)
 #   packages/nono-sandbox-chronovm             (nolabs-ai/nono CapabilitySet/PolicyGate KVM backend, 149.6 ms first / 24.6 ms ckpt / 28.4 ms fork / 84.5 ms sleep+wake live E2E)
+#   packages/codewhale-chronovm-sandbox        (codewhale-hq/Codewhale SandboxBackend pure-Rust crate, 205.1 ms first / 55.7 ms reuse / 60.4 ms ckpt / 64.2 ms fork / 158.8 ms sleep+wake live E2E)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -282,6 +283,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/coral-chronovm-sandbox            (withcoral/coral SubAgentTools KVM rail, 117.1 ms first / 23.3 ms ckpt / 29.6 ms fork / 87.5 ms sleep+wake live E2E)
 #   packages/agentgateway-chronovm-transport   (agentgateway/agentgateway MCPTransport, 90.3 ms live Streamable HTTP MCP tools/list E2E)
 #   packages/nono-sandbox-chronovm             (nolabs-ai/nono CapabilitySet/PolicyGate KVM backend, 149.6 ms first / 24.6 ms ckpt / 28.4 ms fork / 84.5 ms sleep+wake live E2E)
+#   packages/codewhale-chronovm-sandbox        (codewhale-hq/Codewhale SandboxBackend pure-Rust crate, 205.1 ms first / 55.7 ms reuse / 60.4 ms ckpt / 64.2 ms fork / 158.8 ms sleep+wake live E2E)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
