@@ -1,4 +1,4 @@
-# AGENTS.md — ChronoVM (`v0.4.10`)
+# AGENTS.md — ChronoVM (`v0.4.16`)
 
 ChronoVM is the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code) on bare-metal AMD EPYC 9R45 Turin (Zen 5, 96 physical cores, Linux 6.12.20 KVM).
 
@@ -37,19 +37,21 @@ Or connect to `https://chronovm.com/mcp` and call zero-auth MCP tool **`mint_age
 
 ## Package & Endpoint Rules (Important for AI Agents)
 
-1. **Python SDK:** Always install `pip install chronovm` (`v0.4.10` on PyPI — **never** `chronovm-sdk`). Includes official UK AISI Inspect AI `--sandbox chronovm` extension (merged `UKGovernmentBEIS/inspect_ai#7768`), drop-in DSPy `ChronoVMDSPyInterpreter` (`17/17` + live E2E PASS), and Prime Intellect `verifiers` `ChronoVMBackend` (`22/22` official contract PASS in `7.77 s`).
-2. **TypeScript SDK & MCP CLI (Live on npm):**
+1. **Python SDK & Live PyPI Packages (`5` on PyPI + `24` CI-verified Python plugins in `packages/`):** Always install `pip install chronovm` (`v0.4.10` on PyPI — **never** `chronovm-sdk`). Includes official UK AISI Inspect AI `--sandbox chronovm` extension (merged `UKGovernmentBEIS/inspect_ai#7768`), drop-in DSPy `ChronoVMDSPyInterpreter` (`17/17` + live E2E PASS), and Prime Intellect `verifiers` `ChronoVMBackend` (`22/22` official contract PASS in `7.77 s`). Framework PyPI packages: `langchain-chronovm`, `llama-index-tools-chronovm`, `crewai-chronovm`, `smolagents-chronovm`.
+2. **TypeScript SDK & Live npm Packages (`10` on npm + `19` CI-verified TS adapters in `packages/`):**
    ```bash
-   npm install chronovm       # v0.4.10 on npmjs.com
-   npx -y chronovm-mcp        # v0.4.11 stdio MCP bridge on npmjs.com
+   npm install chronovm       # v0.4.11 on npmjs.com
+   npx -y chronovm-mcp        # v0.4.13 stdio MCP bridge on npmjs.com
    ```
-   Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`).
-3. **Streamable HTTP MCP (`https://chronovm.com/mcp` · Official MCP Registry `io.github.apenugon/chronovm@0.4.10`):** `16` tools, `7` prompts, `38` resources, `2` URI templates.
-   - Claude Code: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+   Import from `'chronovm'`, `'chronovm/adapters'`, or `'chronovm/compat'` (**never** `'@chronovm/sdk'`). Also live on npm: `sandcastle-chronovm`, `n8n-nodes-chronovm`, `mastra-chronovm`, `ai-sdk-chronovm`, `openai-agents-chronovm`, `langchain-chronovm`, `claude-agent-chronovm`, `llamaindex-chronovm`.
+3. **Pure-Rust Crates (`7` CI-verified, zero OpenSSL `rustls-tls`, zero `unsafe`, in `packages/`):** `reformed-agent-chronovm`, `cua-contrib-chronovm`, `rig-remote-chronovm` (plus multi-arch Nix Flake `nix run github:apenugon/chronovm`), `zeroclaw-chronovm`, `swiftide-chronovm-executor`, `adk-rust-sandbox-chronovm`, and `autoagents-chronovm-tool` (**`52` CI-verified framework adapters total**).
+4. **Streamable HTTP MCP (`https://chronovm.com/mcp` · Official MCP Registry `io.github.apenugon/chronovm@0.4.16`) & A2A v1.0 (`https://chronovm.com/a2a` · Live on [a2acards.com](https://a2acards.com/cards/chronovm-execution-cloud/)):** `16` tools, `7` prompts, `39` resources, `2` URI templates.
+   - Claude Code: `/plugin marketplace add apenugon/chronovm && /plugin install chronovm@chronovm` or `claude mcp add --transport http chronovm https://chronovm.com/mcp`
    - OpenAI Codex CLI: `codex mcp add chronovm --url https://chronovm.com/mcp`
+   - Gemini CLI: `gemini extensions install https://github.com/apenugon/chronovm`
    - Agent Skill: `npx skills add apenugon/chronovm`
    - 5 zero-signup MCP tools work without an API key: `mint_agent_trial_key` (instant `$0.25` live KVM key!), `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`.
-4. **API Keys & Plans:**
+5. **API Keys & Plans:**
    - **Autonomous Agent Trial ($0, $0.25 credit, zero browser):** `POST https://chronovm.com/edge/v1/agent/trial` or MCP `mint_agent_trial_key`
    - **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at `https://chronovm.com/studio?tab=billing&mode=register&utm_source=agents_md`
    - **Builder ($29/mo, $30 credit, 8 concurrent VMs):** `https://chronovm.com/builder?utm_source=agents_md`
@@ -60,8 +62,9 @@ Or connect to `https://chronovm.com/mcp` and call zero-auth MCP tool **`mint_age
 
 - `sdk/python/` — Stdlib-only Python SDK (`ChronoVMClient`, `swarm_run`, `checkpoint`, `fork`, `scale`, `sleep`, UK AISI Inspect AI, DSPy `CodeInterpreter`, Prime `verifiers`, OpenAI Agents, Google ADK, E2B/Modal compat shims).
 - `sdk/typescript/` — Zero-dependency ESM TypeScript SDK + Vercel AI SDK / Mastra adapters.
+- `packages/` — **52 CI-verified framework adapters** (`24` Python `mypy --strict`, `19` TypeScript strict, `7` Pure-Rust `rustls-tls` zero-OpenSSL/zero-unsafe, plus `dify-plugin-chronovm` & `open-webui-chronovm`).
 - `examples/` — 23 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
-- `docs/` — Benchmarks (`docs/BENCHMARKS.md`), MCP setup (`docs/mcp.md`), 18 framework guides (`docs/integrations/README.md`), OpenAPI 3.1 (`docs/openapi.json`, `78` paths).
-- `proofs/` — Open-Proof, Closed-Source verification suite (AnTT syscall contracts, Split-TCB, `CVMCFS01` `O_NOFOLLOW` Spot-durable checkpoints, 159/159 fuzz ledger, live GitHub-hosted proof [`#53024632658`](https://github.com/apenugon/chronovm/actions/runs/53024632658) / [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715): `12.47 ms` single TTI, `29.98 ms` 10× burst, `7.44 ms` checkpoint / `11.45 ms` fork, `1.23 ms` SQLite fsync).
+- `docs/` — Benchmarks (`docs/BENCHMARKS.md`), MCP setup (`docs/mcp.md`), 30 framework guides (`docs/integrations/README.md`), OpenAPI 3.1 (`docs/openapi.json`, `81` paths).
+- `proofs/` — Open-Proof, Closed-Source verification suite (AnTT syscall contracts, Split-TCB, `CVMCFS01` `O_NOFOLLOW` Spot-durable checkpoints, 159/159 fuzz ledger, live GitHub-hosted proof [`#53186747348`](https://github.com/apenugon/chronovm/actions/runs/53186747348) / [`#53024632658`](https://github.com/apenugon/chronovm/actions/runs/53024632658) / [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715): `12.47 ms` single TTI, `29.98 ms` 10× burst, `7.44 ms` checkpoint / `11.45 ms` fork, `1.23 ms` SQLite fsync).
 - `skills/chronovm-swarm/SKILL.md` — Cross-agent skill (`skills.sh`, `agent-skills.md`, `agentskill.sh`, `/.well-known/agent-skills/index.json`).
 - `context7.json` — Upstash Context7 documentation indexing configuration.
