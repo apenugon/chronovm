@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openhands-workspace-chronovm"
+version = "0.1.0"
+description = "Zero-dependency OpenHands Software Agent SDK Workspace backed by ChronoVM bare-metal AMD Zen 5 KVM microVMs"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "ChronoVM", email = "akul@medexfinance.com" }]
+keywords = ["openhands", "software-agent-sdk", "workspace", "microvm", "kvm", "sandbox", "chronovm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://chronovm.com"
+Repository = "https://github.com/apenugon/chronovm"
+Issues = "https://github.com/OpenHands/software-agent-sdk/issues/7858"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["openhands_workspace_chronovm*"]
