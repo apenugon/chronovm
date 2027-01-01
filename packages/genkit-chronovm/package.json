@@ -1,0 +1,38 @@
+{
+  "name": "genkit-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency Google Genkit (genkit-ai/genkit) plugin & 7-tool bare-metal AMD Zen 5 KVM microVM sandbox client for ChronoVM",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "genkit",
+    "google-genkit",
+    "genkit-plugin",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/genkit-chronovm"
+  }
+}

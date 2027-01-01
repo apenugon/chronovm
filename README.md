@@ -235,6 +235,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/openclaw-sandbox-chronovm         (openclaw/openclaw registerSandboxBackend plugin + openclaw.plugin.json, 340 ms live E2E)
 #   packages/voltagent-sandbox-chronovm        (VoltAgent/voltagent WorkspaceSandbox provider w/ CoW fork & $0/hr sleep, 381 ms live E2E)
 #   packages/pi-chronovm-sandbox               (earendil-works/pi coding-agent extension & Pi package w/ /chronovm-fork, 31 ms fork / 499 ms live E2E)
+#   packages/genkit-chronovm                   (genkit-ai/genkit 7-tool plugin & sandbox client, 92 ms create / 32 ms ckpt / 37 ms fork live E2E)
 # Pure-Rust crates (rustls-tls, zero OpenSSL):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)

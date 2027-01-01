@@ -115,7 +115,7 @@ jobs:
           (cd packages/ag2-sandbox-chronovm && mypy --strict ag2_sandbox_chronovm tests && pytest -q)
           (cd packages/msswift-sandbox-chronovm && mypy --strict msswift_sandbox_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
-          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm opencowork-sandbox-chronovm openclaw-sandbox-chronovm voltagent-sandbox-chronovm pi-chronovm-sandbox; do
+          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm opencowork-sandbox-chronovm openclaw-sandbox-chronovm voltagent-sandbox-chronovm pi-chronovm-sandbox genkit-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
