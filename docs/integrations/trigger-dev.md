@@ -16,7 +16,7 @@ Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal A
 
 ## Zero-Install TypeScript Task (Trigger.dev v3 / Inngest / Node 22+)
 
-Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)** (or claim Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
+Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)** (or claim Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
 
 ```ts
 const API = "https://chronovm.com";

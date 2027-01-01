@@ -134,7 +134,7 @@ class ChronoVMEdgeHttp {
     if (!apiKey) {
       throw new Error(
         "chronovm: CHRONOVM_API_KEY is required. Mint a free $5 starter key at " +
-          "https://chronovm.com/edge/auth/github/start?utm_source=tanstack_ai_sandbox " +
+          "https://chronovm.com/studio?tab=billing&mode=register&utm_source=tanstack_ai_sandbox " +
           "or POST https://chronovm.com/edge/v1/agent/trial for a $0.25 trial key.",
       );
     }

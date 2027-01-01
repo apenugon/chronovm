@@ -6,7 +6,7 @@ Run parallel, hardware-isolated **Linux 6.12 KVM microVM swarms** directly from 
 
 ## Option A — Import into n8n in 10 Seconds
 
-1. Get a free `$5` starter API key (no credit card): **[1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)**
+1. Get a free `$5` starter API key (no credit card): **[1-Click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)**
 2. Set `CHRONOVM_API_KEY` in your n8n environment variables (or replace `Bearer {{$env.CHRONOVM_API_KEY}}` with an n8n Header Auth credential).
 3. In n8n, open **Workflows → Import from File** and upload [`chronovm_parallel_swarm.n8n.json`](./chronovm_parallel_swarm.n8n.json).
 4. Or attach ChronoVM directly to an **n8n AI Agent** via **MCP Client Tool**:

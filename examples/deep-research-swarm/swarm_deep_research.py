@@ -19,7 +19,7 @@ Usage:
   PYTHONPATH=sdk/python python3 examples/deep-research-swarm/swarm_deep_research.py --dry-run
 
   # Live cloud swarm against https://chronovm.com:
-  export CHRONOVM_API_KEY="cvm_..."   # Free $5 key: https://chronovm.com/edge/auth/github/start
+  export CHRONOVM_API_KEY="cvm_..."   # Free $5 key: https://chronovm.com/studio?tab=billing&mode=register
   python3 examples/deep-research-swarm/swarm_deep_research.py --topic "bare-metal microVM clouds"
 """
 
@@ -111,7 +111,7 @@ def run_dry_run(topic: str, tracks: List[ResearchTrack]) -> Dict[str, Any]:
         "idle_cost_usd_hr": 0.0,
         "active_rate_4vcpu_8gib_usd_hr": 0.015,
         "proof_run": "https://github.com/apenugon/chronovm/actions/runs/52901973839",
-        "free_starter_url": "https://chronovm.com/edge/auth/github/start",
+        "free_starter_url": "https://chronovm.com/studio?tab=billing&mode=register",
     }
 
 

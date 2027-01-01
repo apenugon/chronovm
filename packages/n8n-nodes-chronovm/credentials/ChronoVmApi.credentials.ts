@@ -33,7 +33,7 @@ export class ChronoVmApi {
       default: "",
       required: false,
       description:
-        "ChronoVM Bearer API key (cvm_org_* or cvm_trk_*). Mint a free $5 key at https://chronovm.com/edge/auth/github/start?utm_source=n8n_node or leave empty for Mint Agent Trial Key / Run Playground.",
+        "ChronoVM Bearer API key (cvm_org_* or cvm_trk_*). Mint a free $5 key at https://chronovm.com/studio?tab=billing&mode=register&utm_source=n8n_node or leave empty for Mint Agent Trial Key / Run Playground.",
     },
   ];
 

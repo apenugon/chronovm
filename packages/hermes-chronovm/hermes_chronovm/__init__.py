@@ -192,7 +192,7 @@ class ChronoVMTerminalProvider(_BaseProvider):
         if not api_key:
             raise RuntimeError(
                 "CHRONOVM_API_KEY is not set. Mint a free $5 starter key at "
-                "https://chronovm.com/edge/auth/github/start?utm_source=hermes_chronovm "
+                "https://chronovm.com/studio?tab=billing&mode=register&utm_source=hermes_chronovm "
                 "or POST https://chronovm.com/edge/v1/agent/trial for a $0.25 trial key."
             )
         base_url = self._base_url or os.environ.get("CHRONOVM_URL", "https://chronovm.com")

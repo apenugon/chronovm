@@ -224,7 +224,7 @@ def main() -> None:
                 f"  Forked {len(result['outcomes'])} isolated eval VMs from 7.44 ms checkpoint "
                 f"(merge=50.0 ms, merkle_root={result['merged_merkle_root']})"
             )
-            print("  Free $5 starter API key (GitHub OAuth): https://chronovm.com/edge/auth/github/start")
+            print("  Free $5 starter API key (GitHub OAuth): https://chronovm.com/studio?tab=billing&mode=register")
             print("  Running eval swarms? Claim $500 free Pro: https://chronovm.com/partners")
 
 

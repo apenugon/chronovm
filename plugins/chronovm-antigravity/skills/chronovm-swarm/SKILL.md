@@ -82,7 +82,7 @@ Call these MCP tools immediately on connect — **no human browser visit require
 
 ## 3. Get a Permanent Free `$5` Starter API Key (No Credit Card, 5 Seconds)
 
-1. Open [https://chronovm.com/edge/auth/github/start?utm_source=agent_skill](https://chronovm.com/edge/auth/github/start?utm_source=agent_skill) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio with 2 concurrent 4-vCPU / 8 GiB VMs).
+1. Open [https://chronovm.com/studio?tab=billing&mode=register&utm_source=agent_skill](https://chronovm.com/studio?tab=billing&mode=register&utm_source=agent_skill) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio with 2 concurrent 4-vCPU / 8 GiB VMs).
 2. Export `CHRONOVM_API_KEY="cvm_org_..."`.
 3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder?utm_source=agent_skill](https://chronovm.com/builder?utm_source=agent_skill) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro?utm_source=agent_skill](https://chronovm.com/pro?utm_source=agent_skill).
 4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners?utm_source=agent_skill](https://chronovm.com/partners?utm_source=agent_skill) (`16` tools incl. `mint_agent_trial_key` · `7` swarm prompts · `38` live `chronovm://` MCP resources · Official UK AISI Inspect AI extension · DSPy `ChronoVMDSPyInterpreter` · Prime Intellect `verifiers` 22/22 via `pip install chronovm==0.4.10`).

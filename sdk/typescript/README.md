@@ -1,7 +1,7 @@
 # `chronovm` TypeScript SDK (`v0.4.11`)
 
 [![npm](https://img.shields.io/npm/v/chronovm?color=34d399)](https://www.npmjs.com/package/chronovm)
-[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/edge/auth/github/start?utm_source=npm_chronovm)
+[![Free $5 Starter Key](https://img.shields.io/badge/Free_%245_API_Key-GitHub_OAuth-34d399)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_chronovm)
 
 Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.com)** — the fastest Linux microVM cloud for parallel agent swarms (bare-metal AMD EPYC Zen 5 Linux 6.12 KVM microVMs, live Merkle CoW forks, 32-vCPU burst, Spot-durable checkpoints, and `$0/hr` HITL freeze).
 
@@ -9,7 +9,7 @@ Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.co
 - **#1 ComputeSDK CPU-Burst (`93.98`)** · **#1 Burst TTI-10 (`41.4 ms` / `99.93`)** · **#1 FS-IO `[fsync]` (`96.13`)** · **#1 AWS DAX (`32.08 s`)** *(self-measured on AWS `us-east-1` `m8a.metal-24xl` while PR `#1609` awaits merge)*
 - **Official MCP Server (`16` tools · `38` live resources):** `claude mcp add --transport http chronovm https://chronovm.com/mcp` or `npx -y chronovm-mcp` ([Official MCP Registry `io.github.apenugon/chronovm`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm) · [Glama Verified](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm))
 - **Zero-Browser Autonomous Agent Trial:** `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`) immediately mints a 24h `cvm_trk_*` key with **`$0.25` credit** (`~30+` sandbox runs, no browser click required).
-- **Free Starter (`$0/mo`):** `$5.00` free starter credit, no credit card, instant API key via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=npm_chronovm) · **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners?utm_source=npm_chronovm)
+- **Free Starter (`$0/mo`):** `$5.00` free starter credit, no credit card, instant API key via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_chronovm) · **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners?utm_source=npm_chronovm)
 
 ## Install
 

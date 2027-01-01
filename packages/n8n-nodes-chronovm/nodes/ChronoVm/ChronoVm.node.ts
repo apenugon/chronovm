@@ -232,7 +232,7 @@ export class ChronoVm {
         headers.Authorization = `Bearer ${apiKey}`;
       } else if (requireAuth) {
         throw new Error(
-          "ChronoVM API key required. Configure ChronoVM API credentials (free $5 key at https://chronovm.com/edge/auth/github/start?utm_source=n8n_node) or run Mint Agent Trial Key first.",
+          "ChronoVM API key required. Configure ChronoVM API credentials (free $5 key at https://chronovm.com/studio?tab=billing&mode=register&utm_source=n8n_node) or run Mint Agent Trial Key first.",
         );
       }
       return headers;

@@ -51,7 +51,7 @@ Or connect to `https://chronovm.com/mcp` and call zero-auth MCP tool **`mint_age
    - 5 zero-signup MCP tools work without an API key: `mint_agent_trial_key` (instant `$0.25` live KVM key!), `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`.
 4. **API Keys & Plans:**
    - **Autonomous Agent Trial ($0, $0.25 credit, zero browser):** `POST https://chronovm.com/edge/v1/agent/trial` or MCP `mint_agent_trial_key`
-   - **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at `https://chronovm.com/edge/auth/github/start?utm_source=agents_md`
+   - **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at `https://chronovm.com/studio?tab=billing&mode=register&utm_source=agents_md`
    - **Builder ($29/mo, $30 credit, 8 concurrent VMs):** `https://chronovm.com/builder?utm_source=agents_md`
    - **Pro ($149/mo, $150 credit, 32 concurrent VMs, 32-vCPU burst, Blackwell GPU teleport):** `https://chronovm.com/pro?utm_source=agents_md`
    - **Founding Swarm Partner Program ($500 free Pro):** `https://chronovm.com/partners?utm_source=agents_md`

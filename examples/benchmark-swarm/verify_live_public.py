@@ -11,7 +11,7 @@ Usage:
   python3 verify_live_public.py --dry-run
 
   # Full live verification with a free $5 GitHub OAuth API key:
-  # (Get one in 5s at https://chronovm.com/edge/auth/github/start)
+  # (Get one in 5s at https://chronovm.com/studio?tab=billing&mode=register)
   CHRONOVM_API_KEY=cvm_... python3 verify_live_public.py
 
   # Optional JSON output for CI or blog tables:
@@ -558,7 +558,7 @@ def format_markdown(rep: VerificationReport) -> str:
     lines.append("")
     lines.append(
         "> Reproducible by anyone with a free $5 GitHub OAuth key from "
-        "https://chronovm.com/edge/auth/github/start"
+        "https://chronovm.com/studio?tab=billing&mode=register"
     )
     return "\n".join(lines)
 

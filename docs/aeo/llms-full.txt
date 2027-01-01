@@ -354,7 +354,7 @@ We benchmark openly and publish the exact gaps that remain:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparisons: [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
 - Reproducible Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md) · MCP: [docs_mcp.md](./docs_mcp.md)
 - Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
@@ -525,7 +525,7 @@ finally:
 ```
 
 - **Full Browser-Use & Playwright Swarm Cookbook:** [chronovm.com/docs/browser-use](https://chronovm.com/docs/browser-use) · [examples/browser-use-swarm](https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm)
-- **Start Free (`$5` credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_browserbase)
+- **Start Free (`$5` credit, 1-click GitHub OAuth, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_browserbase)
 - **Zero-Browser Agent Trial (`$0.25` instant key):** `POST https://chronovm.com/edge/v1/agent/trial`
 - **Scale to Builder (`$29/mo`, 8 concurrent VMs) or Pro (`$149/mo`, 32 concurrent VMs + 32-vCPU burst + Blackwell GPU):** [chronovm.com/studio](https://chronovm.com/studio)
 
@@ -655,7 +655,7 @@ await cvm.edge.sleep(base.vmId);
 
 ## 7. Try ChronoVM in 30 Seconds
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Zero-signup live 3-way merge playground:** [chronovm.com/#playground](https://chronovm.com/#playground)
 - **Start Builder (`$29/mo` with `$30/mo` included credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Start Pro (`$149/mo` with `$150/mo` included compute credit):** [chronovm.com/pro](https://chronovm.com/pro)
@@ -983,7 +983,7 @@ Where ChronoVM **wins**:
 
 ## 10. Links
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
@@ -1208,7 +1208,7 @@ Where ChronoVM **wins**:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
@@ -1653,7 +1653,7 @@ Where ChronoVM **wins**:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Modal — [compare_modal.md](./compare_modal.md)
@@ -1868,7 +1868,7 @@ Where ChronoVM **wins**:
 
 ## 8. Links
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
@@ -2114,7 +2114,7 @@ Where ChronoVM **wins**:
 
 ## 10. Links
 
-- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Start** (no credit card, 1-click GitHub OAuth): [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
@@ -2218,7 +2218,7 @@ finally:
 ```
 
 - **Autonomous Agent Trial (Zero Browser, 1 HTTP Call):** `POST https://chronovm.com/edge/v1/agent/trial` (`$0.25` 24h live KVM key)
-- **Start Free ($5 credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_kedge)
+- **Start Free ($5 credit, 1-click GitHub OAuth, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=compare_kedge)
 - **Upgrade to Builder ($29/mo) or Pro ($149/mo):** [Builder](https://chronovm.com/builder?utm_source=compare_kedge) · [Pro](https://chronovm.com/pro?utm_source=compare_kedge) · [Studio](https://chronovm.com/studio)
 - **Verify Live Benchmarks & Open Proofs:** [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) · [apenugon/chronovm](https://github.com/apenugon/chronovm)
 
@@ -2436,7 +2436,7 @@ Where ChronoVM **wins**:
 - **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
-- **1-click GitHub OAuth:** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
 - Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
 - Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
@@ -2930,7 +2930,7 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
-- **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Python SDK:** `pip install chronovm` (v0.4.10 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
@@ -3885,7 +3885,7 @@ Running **16 parallel 4-vCPU / 8 GiB workers × 25 coding swarms/day** (2,000 ac
 
 ### Free & Builder Tiers for Smaller Swarms
 
-**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) | Python SDK: `pip install chronovm`
+**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) | Python SDK: `pip install chronovm`
 
 **Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 
@@ -4027,7 +4027,7 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 
 ### Free & Builder Tiers for Smaller PR Swarms
 
-**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) | Python SDK: `pip install chronovm`
+**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) | Python SDK: `pip install chronovm`
 
 **Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 
@@ -4116,7 +4116,7 @@ npx @modelcontextprotocol/inspector
 
 ### 1.2 Add your API key for full live KVM microVMs & swarms
 
-**1-click GitHub OAuth (Free Starter, `$0/mo`, `$5` starter credit, no credit card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=docs)
+**1-click GitHub OAuth (Free Starter, `$0/mo`, `$5` starter credit, no credit card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=docs)
 
 **Autonomous AI Agents (Zero Browser — 1 Call):** Call MCP tool `mint_agent_trial_key` or `POST https://chronovm.com/edge/v1/agent/trial` to immediately receive a 24h `cvm_trk_*` API key with **`$0.25` credit** (1 concurrent 2-vCPU / 2-GiB KVM microVM, ~30+ sandbox runs, 1/IP/24h) — no human navigation required.
 
@@ -4270,12 +4270,12 @@ curl -X POST https://chronovm.com/edge/v1/billing/checkout \
 
 | Tier | Price | What you get |
 |---|---|---|
-| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep, 1-click GitHub OAuth: [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=pricing) |
+| **Free Starter** | `$0/mo` | `$5` starter credit, 2 concurrent sandboxes (up to 4 vCPU / 8 GiB), Tier 0 Wasm, `$0/hr` idle sleep, 1-click GitHub OAuth: [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=pricing) |
 | **Builder** | **`$29/mo`** | **`$30/mo` included compute credit**, 8 concurrent sandboxes (up to 4 vCPU / 8 GiB SMP), 8-worker swarms + 50 ms 3-way merge, live zero-downtime scaling, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Pro (Most Popular)** | **`$149/mo`** | **`$150/mo` included compute credit**, 32 concurrent sandboxes, up to 32 vCPU / 64 GiB live SMP forks, live zero-downtime `virtio-balloon` scaling, 16-worker swarms + 50 ms 3-way merge, Blackwell GPU teleport, `$0/hr` ChronoGate HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) |
 | **Scale** | `$999/mo` | `$1,000/mo` credit, 128 concurrent sandboxes, dedicated warm pools, priority Blackwell GPUs |
 
-Get started at [chronovm.com/studio](https://chronovm.com/studio?utm_source=docs_mcp), 1-click GitHub OAuth Free Start at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=footer), launch [Builder ($29/mo)](https://chronovm.com/builder?utm_source=docs_mcp), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro?utm_source=docs_mcp).
+Get started at [chronovm.com/studio](https://chronovm.com/studio?utm_source=docs_mcp), 1-click GitHub OAuth Free Start at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=footer), launch [Builder ($29/mo)](https://chronovm.com/builder?utm_source=docs_mcp), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro?utm_source=docs_mcp).
 
 Python SDK: `pip install chronovm`
 
@@ -4307,7 +4307,7 @@ Python SDK: `pip install chronovm`
 
 Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.80+` OCI Boot TTI, `99.93` Burst TTI-10, `99.99` Burst Survival, `96.13` FS-IO `fsync`, `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
 
-**Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/edge/auth/github/start?utm_source=docs_migrate](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) → `pip install chronovm` (or `npm install chronovm`) → fork your first sandbox. *(Autonomous AI agent without a browser? Call `POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key` for an instant `$0.25` 24h trial key.)*
+**Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) → `pip install chronovm` (or `npm install chronovm`) → fork your first sandbox. *(Autonomous AI agent without a browser? Call `POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key` for an instant `$0.25` 24h trial key.)*
 
 ---
 
@@ -4327,7 +4327,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/edge/auth/github/start?utm_source=docs_migrate](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate).
+Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate).
 
 ---
 
@@ -4465,7 +4465,7 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 
 1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground), call `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`), or connect `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
 2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
-3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate) · **Free Start (1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start?utm_source=docs_migrate](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)
+3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate) · **Free Start (1-click GitHub OAuth):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
@@ -4571,7 +4571,7 @@ When you fan out 8–32 PydanticAI or CrewAI workers against a repository, four 
 
 ## 3. Typed Python Quickstart (`mypy --strict`, Zero External Deps)
 
-Install the official typed Python SDK from PyPI (`chronovm 0.4.7`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
+Install the official typed Python SDK from PyPI (`chronovm 0.4.7`, zero external deps) and mint your key in 1 click via **GitHub OAuth Free Start** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) — the **Free Starter** tier is $0/mo, no credit card, with a $5 starter credit and 2 concurrent sandboxes. Scale to **Builder ($29/mo)** for 8-worker swarms + 50 ms merges, or **Pro** for 16-worker swarms:
 
 ```bash
 pip install chronovm
@@ -4638,7 +4638,7 @@ Solo devs and small swarms (up to 8 workers) can start on **Builder ($29/mo, inc
 
 - **Zero-signup dry run:** `PYTHONPATH=sdk/python python3 examples/pydantic-ai-swarm/swarm_pydantic_ai.py --dry-run`
 - **Verified benchmarks (AWS us-east-1, 2026-12-30):** **#1 worldwide OCI Boot TTI (ubuntu:24.04) — 99.80+** (`22–26 ms` warm, beats Kedge `99.79`) · **#1 worldwide Burst TTI-10 — 99.93** (`41.4 ms` med, `45.3 ms` wall) · **#1 worldwide Burst Survival (5×, 60 s idle) — 99.99** (100% alive, 7.1 ms median wake, beats Styne `99.92`) · **#1 worldwide FS-IO `fsync` durable SQLite — 96.13** (309.3 ms) · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
-- **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **1-click GitHub OAuth Free Start ($0/mo, $5 credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder tier for solo & small swarms (`$29/mo` with `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro checkout (`$149/mo` with `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Connect via MCP (1 command):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
@@ -4699,7 +4699,7 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ### Via Python SDK (`chronovm` v0.4.10)
 
-No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register):
+No account needed for a dry run; for live rollouts grab a **Free Starter** key ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) via 1-click **GitHub OAuth** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register):
 
 ```bash
 pip install chronovm
@@ -4820,7 +4820,7 @@ client = ChronoVMClient()
 act = TemporalIdempotentActivity(client)
 ```
 
-Install with `pip install chronovm`; mint a key in 1 click via **GitHub OAuth Free Start** ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register).
+Install with `pip install chronovm`; mint a key in 1 click via **GitHub OAuth Free Start** ($0/mo, no credit card, $5 starter credit, 2 concurrent sandboxes) at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
 
 `TemporalIdempotentActivity` derives a stable ChronoVM idempotency key from
 `(workflow_id, activity_id)` — e.g. `temporal-exec:wf-1:a-1` — so every method is retry-safe
@@ -4959,7 +4959,7 @@ Start free with 1-click **GitHub OAuth** — **Free Starter ($0/mo, no credit ca
 | **Scale** | **$999/mo** | **128** | Dedicated nodes |
 
 - **Verified 2026 benchmarks (AWS us-east-1, 2026-12-30):** #1 worldwide Burst Survival (5×, 60 s idle) — **99.99** (100% alive, 7.1 ms median wake) · #1 worldwide FS-IO `fsync` durable SQLite — **96.13** · #1 worldwide OCI Boot TTI — **99.80+** · #1 worldwide Burst TTI-10 — **99.93** · 28/28 Live Conformance PASS → [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
-- 1-click GitHub OAuth Free Start: [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- 1-click GitHub OAuth Free Start: [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - Compare plans: [chronovm.com/#pricing](https://chronovm.com/#pricing)
 - Launch your first durable swarm: [chronovm.com/studio](https://chronovm.com/studio)
 
@@ -4997,7 +4997,7 @@ Connect any Python or TypeScript agent framework to bare-metal AMD Zen 5 KVM mic
 | **Agno** | [agno.md](./agno.md) | [/docs/agno](https://chronovm.com/docs/agno) | [MCP Quickstart](../mcp.md) |
 | **AWS Strands Agents** | [strands.md](./strands.md) | [/docs/strands](https://chronovm.com/docs/strands) | [MCP Quickstart](../mcp.md) |
 
-- **Start Free (`$5` credit, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)
+- **Start Free (`$5` credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)
 
 ---
@@ -5104,7 +5104,7 @@ if __name__ == "__main__":
 
 ## Links & Onboarding
 
-- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
@@ -5291,7 +5291,7 @@ Run **10–32 isolated headless Chromium browser agents in parallel** inside har
 
 ### 1. Grab a Free $5 API Key (5 seconds, No Card)
 
-Sign in with 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_browser_use)**, mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or redeem a Founding Swarm Partner code at **[chronovm.com/partners](https://chronovm.com/partners)**.
+Sign in with 1-click GitHub OAuth: **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_browser_use)**, mint an instant zero-browser `$0.25` agent trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or redeem a Founding Swarm Partner code at **[chronovm.com/partners](https://chronovm.com/partners)**.
 
 ```bash
 pip install chronovm
@@ -5689,7 +5689,7 @@ class ChronoVMSandboxTool(BaseTool):
 
 ## Links & Onboarding
 
-- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_crewai) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_crewai) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_crewai](https://chronovm.com/builder?utm_source=docs_crewai)
 - **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro?utm_source=docs_crewai](https://chronovm.com/pro?utm_source=docs_crewai)
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
@@ -5836,7 +5836,7 @@ async def run_parallel_adk_swarm() -> None:
 
 ## Links & Onboarding
 
-- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
@@ -6061,7 +6061,7 @@ Install the published PyPI package ([`pypi.org/project/langchain-chronovm`](http
 pip install langchain-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/edge/auth/github/start?utm_source=docs_langchain](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ```python
 from deepagents import create_deep_agent
@@ -6573,7 +6573,7 @@ const { tools } = createVercelAiTools(client);
 
 ## Links & Onboarding
 
-- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mastra) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter (`$0/mo`, `$5` credit, no card):** 1-click GitHub OAuth at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mastra) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder (`$29/mo`, `$30` credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_mastra](https://chronovm.com/builder?utm_source=docs_mastra)
 - **Pro (`$149/mo`, `$150` credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP + Blackwell GPU):** [chronovm.com/pro?utm_source=docs_mastra](https://chronovm.com/pro?utm_source=docs_mastra)
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
@@ -6609,7 +6609,7 @@ npm install n8n-nodes-chronovm
 
 - **AI Agent Tool-ready (`usableAsTool: true`):** Attach the **ChronoVM** node directly as a Tool to any n8n **AI Agent** node, or use it in regular workflows.
 - **8 Built-In Operations:** `Create Sandbox`, `Execute Command`, `Scale Sandbox` (up to `32 vCPU / 64 GiB`), `Sleep Sandbox ($0/hr Idle)`, `Wake Sandbox`, `Delete Sandbox`, `Mint Agent Trial Key (No Auth)` (`$0.25` 24h key), and `Run Live Playground (No Auth)`.
-- **Free `$5` Starter Key (1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_n8n) · [Builder `$29/mo`](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro `$149/mo`](https://chronovm.com/pro?utm_source=docs_n8n).
+- **Free `$5` Starter Key (1-click GitHub OAuth, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_n8n) · [Builder `$29/mo`](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro `$149/mo`](https://chronovm.com/pro?utm_source=docs_n8n).
 
 ---
 
@@ -6620,7 +6620,7 @@ n8n natively supports **Streamable HTTP MCP** via the **MCP Client Tool** node a
 1. In your n8n workflow, attach an **MCP Client Tool** node to your **AI Agent** node.
 2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to `https://chronovm.com/mcp`.
 3. Set **Authentication** to **Header Auth** (optional for ChronoVM's 5 zero-signup tools including `mint_agent_trial_key`; required to launch live microVMs) with Header Name `Authorization` and Header Value `Bearer {{ $env.CHRONOVM_API_KEY }}`.
-4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/edge/auth/github/start?utm_source=docs_n8n](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_n8n)**.
+4. Mint your free `$5` starter API key in 1 click (no credit card): **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_n8n)**.
 
 Your n8n AI Agent immediately discovers ChronoVM's `16` annotated MCP tools (`mint_agent_trial_key`, `vm_fork`, `vm_exec`, `vm_checkpoint`, `sandbox_scale`, `chronofs_merge`, `wasm_run`, `vm_stop`, etc.).
 
@@ -6668,7 +6668,7 @@ Configure **Bearer Token** auth (`CHRONOVM_API_KEY`), and every Dify Agent / Cha
 | **Pricing** | **Free `$5` credit** · **Builder `$29/mo` (`$30` credit)** · **Pro `$149/mo` (`$150` credit)** | Self-managed scaling |
 
 - **Compare:** [ChronoVM vs Browserbase & Steel.dev](https://chronovm.com/compare/browserbase) · [vs Kedge & Runloop](https://chronovm.com/compare/kedge) · [vs Modal](https://chronovm.com/compare/modal)
-- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder) · [Pro (`$149/mo`)](https://chronovm.com/pro)
+- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder) · [Pro (`$149/mo`)](https://chronovm.com/pro)
 
 ---
 <!-- SECTION: docs/integrations/openai-agents.md -->
@@ -6930,7 +6930,7 @@ shttp_servers = [
 ]
 ```
 
-Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_openhands)**, mint an instant zero-browser `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or apply for Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**.
+Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_openhands)**, mint an instant zero-browser `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or apply for Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**.
 
 ---
 
@@ -7105,7 +7105,7 @@ Request: `{}` -> Response (`200 OK`): `{"ok": true}`
 
 ## Links & Onboarding
 
-- **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Free Starter ($0/mo, $5 credit, no card):** 1-click GitHub OAuth at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) or [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder ($29/mo, $30 credit)** · **Pro ($149/mo, $150 credit, 32 VMs, up to 32 vCPU / 64 GiB live SMP)**
 - **Founding Swarm Partners:** [$500 free Pro credits](https://chronovm.com/partners) for builders, researchers, and creators running parallel agent swarms
 - **PyPI:** `pip install chronovm` ([pypi.org/project/chronovm](https://pypi.org/project/chronovm/))
@@ -7379,7 +7379,7 @@ Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal A
 
 ## Zero-Install TypeScript Task (Trigger.dev v3 / Inngest / Node 22+)
 
-Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register)** (or claim Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
+Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)** (or claim Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**).
 
 ```ts
 const API = "https://chronovm.com";
@@ -7560,7 +7560,7 @@ const tools = await mcpClient.tools();
 - **npm Packages:** `npm install ai-sdk-chronovm` ([npmjs.com/package/ai-sdk-chronovm](https://www.npmjs.com/package/ai-sdk-chronovm)) · `npm install chronovm` ([npmjs.com/package/chronovm](https://www.npmjs.com/package/chronovm))
 - **Runnable Cookbook #4:** [`examples/vercel-ai-swarm/swarm_vercel.mjs`](https://github.com/apenugon/chronovm/tree/main/examples/vercel-ai-swarm)
 - **Compare:** [ChronoVM vs Cloudflare & Vercel Sandbox](https://chronovm.com/compare/vercel) · [vs Kedge & Runloop](https://chronovm.com/compare/kedge) · [vs Browserbase & Steel](https://chronovm.com/compare/browserbase)
-- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_vercel_ai) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder?utm_source=docs_vercel_ai) · [Pro (`$149/mo`)](https://chronovm.com/pro?utm_source=docs_vercel_ai)
+- **Start Free (`$5` credit, 1-click GitHub OAuth):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_vercel_ai) · **Upgrade:** [Builder (`$29/mo`)](https://chronovm.com/builder?utm_source=docs_vercel_ai) · [Pro (`$149/mo`)](https://chronovm.com/pro?utm_source=docs_vercel_ai)
 
 ---
 <!-- SECTION: docs/integrations/sandcastle.md -->

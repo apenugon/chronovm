@@ -11,7 +11,7 @@ configSchema:
   properties:
     chronovmApiKey:
       type: string
-      description: Optional ChronoVM API key (get $5 free via 1-click GitHub OAuth at https://chronovm.com/edge/auth/github/start, or $500 free Pro at https://chronovm.com/partners). Without a key, 4 playground/pricing tools, 6 prompts & 30 live resources work zero-signup.
+      description: Optional ChronoVM API key (get $5 free via 1-click GitHub OAuth at https://chronovm.com/studio?tab=billing&mode=register, or $500 free Pro at https://chronovm.com/partners). Without a key, 4 playground/pricing tools, 6 prompts & 30 live resources work zero-signup.
 commandFunction: |-
   (config) => ({
     type: "stdio",

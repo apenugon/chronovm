@@ -20,7 +20,7 @@ Run this from any external laptop or CI runner against live public `https://chro
 # Zero-signup smoke check against live /edge/playground/run:
 python3 examples/benchmark-swarm/verify_live_public.py --dry-run
 
-# Full live verification with a free $5 GitHub OAuth key (https://chronovm.com/edge/auth/github/start):
+# Full live verification with a free $5 GitHub OAuth key (https://chronovm.com/studio?tab=billing&mode=register):
 CHRONOVM_API_KEY="cvm_..." python3 examples/benchmark-swarm/verify_live_public.py
 ```
 

@@ -233,7 +233,7 @@ def main() -> None:
                 f"  Forked {len(result['workers'])} isolated KVM workers from 7.44 ms checkpoint "
                 f"(merkle_root={result['aggregated_merkle_root']}, SSRF firewall=ON)"
             )
-            print("  Get $5 free credit via GitHub OAuth: https://chronovm.com/edge/auth/github/start")
+            print("  Get $5 free credit via GitHub OAuth: https://chronovm.com/studio?tab=billing&mode=register")
             print("  Building browser/research swarms? Request $500 free Pro: https://chronovm.com/partners")
 
 

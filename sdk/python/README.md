@@ -10,7 +10,7 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 
 ## Get an Instant Free API Key (5 Seconds, No Credit Card)
 
-- **1-click GitHub OAuth ($5 free starter credit):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **1-click GitHub OAuth ($5 free starter credit):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
 - **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro ($149/mo · $150 credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (Free Pro 6 mo + $500 credits):** [chronovm.com/partners](https://chronovm.com/partners)
@@ -37,7 +37,7 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 
 ## Quickstart
 
-Export your API key from [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start) (`export CHRONOVM_API_KEY="cvm_live_..."`), and point `ChronoVMClient` at `https://chronovm.com` (or your self-hosted edge URL via `CHRONOVM_TRACKS_URL`):
+Export your API key from [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) (`export CHRONOVM_API_KEY="cvm_live_..."`), and point `ChronoVMClient` at `https://chronovm.com` (or your self-hosted edge URL via `CHRONOVM_TRACKS_URL`):
 
 ```python
 import os

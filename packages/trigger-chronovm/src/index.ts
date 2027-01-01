@@ -46,7 +46,7 @@ async function apiRequest(
   if (!apiKey) {
     throw new Error(
       'ChronoVM API key required: pass apiKey or set CHRONOVM_API_KEY ' +
-        '(free $5 key at https://chronovm.com/edge/auth/github/start?utm_source=npm_trigger_chronovm ' +
+        '(free $5 key at https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_trigger_chronovm ' +
         'or POST https://chronovm.com/edge/v1/agent/trial).',
     );
   }

@@ -128,7 +128,7 @@ All operations use the exact ChronoVM Edge API contract (zero invented endpoints
 - **AWS Strands Integration:** [/docs/strands](https://chronovm.com/docs/strands)
 - **vs. Bedrock AgentCore:** [/compare/bedrock-agentcore](https://chronovm.com/compare/bedrock-agentcore)
 - **GitHub Actions Proof:** [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715)
-- **Free Starter ($5 credit, 1-click GitHub OAuth):** [https://chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
+- **Free Starter ($5 credit, 1-click GitHub OAuth):** [https://chronovm.com/studio?tab=billing&mode=register](https://chronovm.com/studio?tab=billing&mode=register)
 - **Founding Swarm Partners ($500 free Pro):** [https://chronovm.com/partners](https://chronovm.com/partners)
 
 ## Type Safety

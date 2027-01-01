@@ -161,7 +161,7 @@ def _resolve_client(
     if not resolved_key:
         raise ValueError(
             "ChronoVM API key required: pass api_key=... or set CHRONOVM_API_KEY "
-            "(free $5 key at https://chronovm.com/edge/auth/github/start?utm_source=pypi_smolagents_chronovm "
+            "(free $5 key at https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_smolagents_chronovm "
             "or POST https://chronovm.com/edge/v1/agent/trial)."
         )
     resolved_url = base_url or os.environ.get("CHRONOVM_EDGE_URL") or DEFAULT_BASE_URL

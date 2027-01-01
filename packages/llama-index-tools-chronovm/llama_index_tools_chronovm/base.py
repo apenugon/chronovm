@@ -64,7 +64,7 @@ class ChronoVMToolSpec(BaseToolSpec):
         if not resolved_key:
             raise ValueError(
                 "ChronoVM API key required: pass api_key=... or set CHRONOVM_API_KEY "
-                "(free $5 key at https://chronovm.com/edge/auth/github/start?utm_source=pypi_llamaindex_chronovm "
+                "(free $5 key at https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_llamaindex_chronovm "
                 "or POST https://chronovm.com/edge/v1/agent/trial)."
             )
         resolved_url = (

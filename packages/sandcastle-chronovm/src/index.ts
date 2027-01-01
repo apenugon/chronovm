@@ -272,7 +272,7 @@ export function chronovm(
       const apiKey = options.apiKey ?? process.env.CHRONOVM_API_KEY ?? "";
       if (!options.transport && !apiKey) {
         throw new Error(
-          "CHRONOVM_API_KEY is required (get a free $5 starter key at https://chronovm.com/edge/auth/github/start?utm_source=sandcastle or mint a zero-browser $0.25 trial key via POST https://chronovm.com/edge/v1/agent/trial)",
+          "CHRONOVM_API_KEY is required (get a free $5 starter key at https://chronovm.com/studio?tab=billing&mode=register&utm_source=sandcastle or mint a zero-browser $0.25 trial key via POST https://chronovm.com/edge/v1/agent/trial)",
         );
       }
 

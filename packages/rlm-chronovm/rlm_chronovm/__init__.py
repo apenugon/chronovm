@@ -173,7 +173,7 @@ class ChronoVMREPL(_BaseIsolatedEnv):
         if not self._api_key:
             raise RuntimeError(
                 "CHRONOVM_API_KEY is required. Mint a free $5 starter key at "
-                "https://chronovm.com/edge/auth/github/start?utm_source=rlm_chronovm "
+                "https://chronovm.com/studio?tab=billing&mode=register&utm_source=rlm_chronovm "
                 "or POST https://chronovm.com/edge/v1/agent/trial for a $0.25 trial key."
             )
         client_cls: Any = ChronoVMClient

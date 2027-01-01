@@ -47,7 +47,7 @@ from chronovm.client import ChronoVMClient, ChronoVMError, TracksSandbox
 
 BASE_URL: Final[str] = "https://chronovm.com"
 PRICING_URL: Final[str] = "https://chronovm.com/#pricing"
-GITHUB_FREE_URL: Final[str] = "https://chronovm.com/edge/auth/github/start"
+GITHUB_FREE_URL: Final[str] = "https://chronovm.com/studio?tab=billing&mode=register"
 BUILDER_URL: Final[str] = "https://chronovm.com/builder"
 PRO_URL: Final[str] = "https://chronovm.com/pro"
 OPEN_PROOF_URL: Final[str] = (

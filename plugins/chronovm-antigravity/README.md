@@ -21,7 +21,7 @@ ln -s /path/to/chronovm/plugins/chronovm-antigravity .agents/plugins/chronovm-sw
 ## Zero-Signup Test vs Authenticated Sandboxes
 
 - **Zero signup (`0` credentials):** Four read-only tools (`playground_wasm_erp`, `playground_swarm_merge`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`) work immediately over HTTPS with no account.
-- **Full Linux 6.12 KVM microVMs & parallel swarms:** Set `CHRONOVM_API_KEY` in your shell environment (Free Starter includes `$5` starter credit via 1-click GitHub OAuth at `https://chronovm.com/edge/auth/github/start`; paid plans are Builder `$29/mo` and Pro `$149/mo`).
+- **Full Linux 6.12 KVM microVMs & parallel swarms:** Set `CHRONOVM_API_KEY` in your shell environment (Free Starter includes `$5` starter credit via 1-click GitHub OAuth at `https://chronovm.com/studio?tab=billing&mode=register`; paid plans are Builder `$29/mo` and Pro `$149/mo`).
 
 ## Scope & Security Notes
 

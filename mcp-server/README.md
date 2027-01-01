@@ -21,7 +21,7 @@ ChronoVM hosts a production MCP `2026-07-28` / `2025-11-25` / `2025-06-18` Strea
 [![Add to Cursor](https://img.shields.io/badge/Add_to_Cursor-MCP_1--Click-111827?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D)
 [![Install in VS Code](https://img.shields.io/badge/Install_in_VS_Code-MCP_1--Click-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 
-Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/edge/auth/github/start?utm_source=npm_mcp) to mint a permanent API key, or let your agent self-provision a `$0.25` trial key via `mint_agent_trial_key`.
+Start free in 5 seconds via [1-click GitHub OAuth (`$5` starter credit, no card)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_mcp) to mint a permanent API key, or let your agent self-provision a `$0.25` trial key via `mint_agent_trial_key`.
 
 ### Claude Code (1 command)
 
@@ -97,7 +97,7 @@ When connected to `https://chronovm.com/mcp`, ChronoVM exposes **15 annotated to
 
 ## Plans & Pricing
 
-- **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start), 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, `$0/hr` idle sleep
+- **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register), 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, `$0/hr` idle sleep
 - **Builder (`$29/mo` with `$30/mo` included credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms 3-way Merkle merge, live zero-reboot scaling, `$0/hr` HITL freeze · [Start Builder](https://chronovm.com/builder)
 - **Pro (`$149/mo` with `$150/mo` included credit):** 32 concurrent sandboxes, live SMP scaling up to **32 vCPU / 64 GiB** on bare-metal AMD Zen 5, 16-worker parallel swarms, Blackwell GPU teleport, `$0/hr` HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) · [Start Pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (`$0/mo` for 6 mo + `$500` credits):** Free Pro + `$500` bare-metal Zen 5 & Blackwell GPU credits for creators, OSS maintainers & power swarm builders · [chronovm.com/partners](https://chronovm.com/partners)

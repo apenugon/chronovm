@@ -21,7 +21,7 @@ Install the published PyPI package ([`pypi.org/project/langchain-chronovm`](http
 pip install langchain-chronovm
 ```
 
-Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/edge/auth/github/start?utm_source=docs_langchain](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
+Mint a free **`$5.00` starter API key** (no credit card) at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_langchain)**, or let an autonomous agent self-mint a 24h `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`.
 
 ```python
 from deepagents import create_deep_agent

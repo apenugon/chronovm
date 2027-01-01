@@ -15,7 +15,7 @@ PYTHONPATH=sdk/python python3 examples/openhands-swe-swarm/swarm_openhands.py --
 ### 2. Live Parallel Solver Swarm on ChronoVM
 ```bash
 pip install chronovm
-export CHRONOVM_API_KEY="cvm_live_..."  # Free $5 credit via https://chronovm.com/edge/auth/github/start
+export CHRONOVM_API_KEY="cvm_live_..."  # Free $5 credit via https://chronovm.com/studio?tab=billing&mode=register
 python3 examples/openhands-swe-swarm/swarm_openhands.py --solvers 4 --cap-usd 0.75
 ```
 

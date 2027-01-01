@@ -15,7 +15,7 @@ node examples/trigger-dev-inngest-swarm/swarm_workflow.mjs --dry-run --json
 ### 2. Live Durable Workflow Swarm on ChronoVM
 ```bash
 npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz
-export CHRONOVM_API_KEY="cvm_live_..."  # Free $5 credit via https://chronovm.com/edge/auth/github/start
+export CHRONOVM_API_KEY="cvm_live_..."  # Free $5 credit via https://chronovm.com/studio?tab=billing&mode=register
 node examples/trigger-dev-inngest-swarm/swarm_workflow.mjs --workers 4
 ```
 

@@ -105,7 +105,7 @@ class ChronoVMSandboxLauncher(_BaseLauncher):
         if not api_key:
             raise RuntimeError(
                 "CHRONOVM_API_KEY is not set. Mint a free $5 starter key at "
-                "https://chronovm.com/edge/auth/github/start?utm_source=omnigent_chronovm "
+                "https://chronovm.com/studio?tab=billing&mode=register&utm_source=omnigent_chronovm "
                 "or a zero-browser $0.25 trial key via POST https://chronovm.com/edge/v1/agent/trial."
             )
         client_cls: Any = ChronoVMClient

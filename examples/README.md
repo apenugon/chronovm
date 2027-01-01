@@ -17,7 +17,7 @@ npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chrono
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 ```
 
-- **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+- **Instant Free API Key (`$5` credit, no card):** [1-Click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)
 - **Founding Swarm Partners (`$500` free Pro credits for builders & researchers):** [chronovm.com/partners](https://chronovm.com/partners)
 
 ---

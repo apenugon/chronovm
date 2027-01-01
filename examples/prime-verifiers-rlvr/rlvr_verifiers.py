@@ -19,7 +19,7 @@ async def run_parallel_rlvr_rollouts(num_rollouts: int = 8) -> None:
     """Boot a seed environment, snapshot it, and fork N parallel rollouts."""
     if not os.environ.get("CHRONOVM_API_KEY"):
         raise SystemExit(
-            "Set CHRONOVM_API_KEY (free $5 starter key: https://chronovm.com/edge/auth/github/start)"
+            "Set CHRONOVM_API_KEY (free $5 starter key: https://chronovm.com/studio?tab=billing&mode=register)"
         )
 
     from verifiers.v1.configs.runtime import CustomRuntimeConfig  # type: ignore[import-not-found]

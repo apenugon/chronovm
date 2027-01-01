@@ -130,7 +130,7 @@ class ChronoVMSandbox(BaseSandbox):
         if not resolved_key:
             raise ValueError(
                 "ChronoVM API key required: pass api_key=... or set CHRONOVM_API_KEY "
-                "(mint a free $5 key at https://chronovm.com/edge/auth/github/start or "
+                "(mint a free $5 key at https://chronovm.com/studio?tab=billing&mode=register or "
                 "POST https://chronovm.com/edge/v1/agent/trial)."
             )
         resolved_url = (

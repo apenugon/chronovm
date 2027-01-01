@@ -216,7 +216,7 @@ def main() -> None:
                 f"  Forked {len(result['outcomes'])} KVM-isolated CodeAgents from 7.44 ms checkpoint "
                 f"(merkle_root={result['merged_merkle_root']})"
             )
-            print("  Free $5 starter API key (GitHub OAuth): https://chronovm.com/edge/auth/github/start")
+            print("  Free $5 starter API key (GitHub OAuth): https://chronovm.com/studio?tab=billing&mode=register")
             print("  Building eval/research swarms? Claim $500 free Pro: https://chronovm.com/partners")
 
 

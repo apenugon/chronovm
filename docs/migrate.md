@@ -2,7 +2,7 @@
 
 Switching an existing coding agent or parallel swarm from **E2B**, **Daytona**, **Modal**, or **Agent37** to **ChronoVM** takes under 5 minutes. You keep your existing repository, shell/test commands, and LLM loop — and immediately gain verified **AWS us-east-1 ComputeSDK #1 benchmarks** (`99.80+` OCI Boot TTI, `99.93` Burst TTI-10, `99.99` Burst Survival, `96.13` FS-IO `fsync`, `28/28` PASS — [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)), **2.75 ms live 4-vCPU / 8 GiB SMP forks**, **50 ms host-side 3-way Merkle merge**, **zero-reboot live CPU/RAM scaling**, and **`$0.00/hr` idle sleep** (`$0.015/hr` active 4-vCPU rate — 50–92% cheaper).
 
-**Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/edge/auth/github/start?utm_source=docs_migrate](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) → `pip install chronovm` (or `npm install chronovm`) → fork your first sandbox. *(Autonomous AI agent without a browser? Call `POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key` for an instant `$0.25` 24h trial key.)*
+**Quick-start:** 1-click GitHub OAuth Free Start ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) → `pip install chronovm` (or `npm install chronovm`) → fork your first sandbox. *(Autonomous AI agent without a browser? Call `POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key` for an instant `$0.25` 24h trial key.)*
 
 ---
 
@@ -22,7 +22,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/edge/auth/github/start?utm_source=docs_migrate](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate).
+Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate).
 
 ---
 
@@ -160,7 +160,7 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 
 1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground), call `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`), or connect `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
 2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
-3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate) · **Free Start (1-click GitHub OAuth):** [chronovm.com/edge/auth/github/start?utm_source=docs_migrate](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)
+3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate) · **Free Start (1-click GitHub OAuth):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.

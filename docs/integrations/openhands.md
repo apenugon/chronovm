@@ -17,7 +17,7 @@ shttp_servers = [
 ]
 ```
 
-Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_openhands)**, mint an instant zero-browser `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or apply for Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**.
+Grab a free `$5` starter key in 5 seconds via 1-click GitHub OAuth: **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_openhands)**, mint an instant zero-browser `$0.25` trial key via `POST https://chronovm.com/edge/v1/agent/trial`, or apply for Free Pro + `$500` credits at **[chronovm.com/partners](https://chronovm.com/partners)**.
 
 ---
 

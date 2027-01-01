@@ -6,7 +6,7 @@ Run parallel RLVR / GRPO trajectories in [`PrimeIntellect-ai/verifiers`](https:/
 
 ```bash
 pip install "chronovm>=0.4.9" verifiers
-export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/edge/auth/github/start
+export CHRONOVM_API_KEY="cvm_..."   # Free $5 starter key: https://chronovm.com/studio?tab=billing&mode=register
 ```
 
 ```toml

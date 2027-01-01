@@ -106,7 +106,7 @@ Running autonomous coding agents on external/untrusted PRs is historically dange
 
 ### Free & Builder Tiers for Smaller PR Swarms
 
-**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/edge/auth/github/start](https://chronovm.com/studio?tab=billing&mode=register) | Python SDK: `pip install chronovm`
+**Free Starter ($0/mo, no credit card):** $5 starter credit, 2 concurrent sandboxes, 1-click GitHub OAuth → [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) | Python SDK: `pip install chronovm`
 
 **Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 

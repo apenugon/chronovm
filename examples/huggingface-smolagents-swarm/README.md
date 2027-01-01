@@ -15,7 +15,7 @@ PYTHONPATH=sdk/python python3 examples/huggingface-smolagents-swarm/swarm_smolag
 ### 2. Live Parallel `smolagents` Swarm on ChronoVM
 ```bash
 pip install chronovm
-export CHRONOVM_API_KEY="cvm_live_..."  # Free $5 credit via https://chronovm.com/edge/auth/github/start
+export CHRONOVM_API_KEY="cvm_live_..."  # Free $5 credit via https://chronovm.com/studio?tab=billing&mode=register
 python3 examples/huggingface-smolagents-swarm/swarm_smolagents.py --workers 4 --cap-usd 0.40
 ```
 

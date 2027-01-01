@@ -419,7 +419,7 @@ export class ChronoVMSandbox {
 
   private async req<T>(path: string, body?: Record<string, unknown>): Promise<T> {
     if (!this.apiKey) {
-      throw new Error('CHRONOVM_API_KEY is required (get a free $5 key at https://chronovm.com/edge/auth/github/start)');
+      throw new Error('CHRONOVM_API_KEY is required (get a free $5 key at https://chronovm.com/studio?tab=billing&mode=register)');
     }
     const res = await fetch(`${this.baseUrl}${path}`, {
       method: 'POST',
