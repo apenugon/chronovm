@@ -44,9 +44,8 @@ from inspect_ai.util import ExecResult, SandboxEnvironment, sandboxenv
 class ChronoVMSandboxEnvironment(SandboxEnvironment):
     """Hardware-isolated bare-metal Zen 5 KVM microVM sandbox for Inspect AI evals."""
 
-    def __init__(self, client: ChronoVMClient, vm_id: str) -> None:
-        self._client = client
-        self._vm_id = vm_id
+    def __init__(self, sbx: Any) -> None:
+        self._sbx = sbx
 
     @classmethod
     async def sample_init(
@@ -60,16 +59,11 @@ class ChronoVMSandboxEnvironment(SandboxEnvironment):
             api_key=os.environ["CHRONOVM_API_KEY"],
         )
         template = metadata.get("chronovm_template", "base")
-        cpus = int(metadata.get("chronovm_cpus", "4"))
-        vm = await asyncio.to_thread(
-            client.fork_sandbox, template=template, cpus=cpus, memory_mib=8192
+        vcpus = int(metadata.get("chronovm_cpus", "4"))
+        sbx = await asyncio.to_thread(
+            client.create_sandbox, template=template, vcpus=vcpus, mem_mib=4096
         )
-        # Optionally lock grading paths at host FUSE layer (blocks guest root tampering)
-        protected = metadata.get("protected_paths", "")
-        if protected:
-            paths = [p.strip() for p in protected.split(",") if p.strip()]
-            await asyncio.to_thread(client.set_policy, vm.vm_id, protected_paths=paths)
-        return {"default": cls(client, vm.vm_id)}
+        return {"default": cls(sbx)}
 
     @classmethod
     async def sample_cleanup(
@@ -81,7 +75,7 @@ class ChronoVMSandboxEnvironment(SandboxEnvironment):
     ) -> None:
         for env in environments.values():
             if isinstance(env, ChronoVMSandboxEnvironment):
-                await asyncio.to_thread(env._client.stop_vm, env._vm_id)
+                await asyncio.to_thread(env._sbx.stop)
 
     async def exec(
         self,
@@ -98,12 +92,12 @@ class ChronoVMSandboxEnvironment(SandboxEnvironment):
         shell_cmd = " ".join(shlex.quote(c) for c in cmd)
         if cwd:
             shell_cmd = f"cd {shlex.quote(cwd)} && {shell_cmd}"
-        res = await asyncio.to_thread(self._client.exec_sandbox, self._vm_id, shell_cmd)
+        res = await asyncio.to_thread(self._sbx.exec, shell_cmd, timeout_secs=timeout)
         return ExecResult(
-            success=(res.exit_code == 0),
-            returncode=res.exit_code,
+            success=res.ok,
+            returncode=0 if res.ok else 1,
             stdout=res.stdout,
-            stderr=res.stderr,
+            stderr="",
         )
 
     async def write_file(self, file: str, contents: str | bytes) -> None:
@@ -112,17 +106,14 @@ class ChronoVMSandboxEnvironment(SandboxEnvironment):
         raw = contents.encode("utf-8") if isinstance(contents, str) else contents
         b64 = base64.b64encode(raw).decode("ascii")
         await asyncio.to_thread(
-            self._client.exec_sandbox,
-            self._vm_id,
+            self._sbx.exec,
             f"mkdir -p $(dirname {shlex.quote(file)}) && printf %s {shlex.quote(b64)} | base64 -d > {shlex.quote(file)}",
         )
 
     async def read_file(self, file: str, text: bool = True) -> Any:
         import shlex
 
-        res = await asyncio.to_thread(
-            self._client.exec_sandbox, self._vm_id, f"cat {shlex.quote(file)}"
-        )
+        res = await asyncio.to_thread(self._sbx.exec, f"cat {shlex.quote(file)}")
         return res.stdout if text else res.stdout.encode("utf-8")
 ```
 
@@ -152,21 +143,24 @@ client = ChronoVMClient(
 )
 
 
-def run_trial(task_ckpt: str, trial_idx: int, agent_cmd: str) -> dict[str, object]:
-    vm = client.fork_sandbox(template=task_ckpt, cpus=8, memory_mib=16384)
+def run_trial(task_template: str, trial_idx: int, agent_cmd: str) -> dict[str, object]:
+    sbx = client.create_sandbox(template=task_template, vcpus=8, mem_mib=8192)
     try:
-        out = vm.exec(agent_cmd)
-        ckpt = f"trial-{trial_idx}"
-        vm.checkpoint(ckpt)
-        diff = client.chronofs_diff(base_ckpt=task_ckpt, head_ckpt=ckpt)
-        return {"trial": trial_idx, "exit_code": out.exit_code, "diff_files": diff}
+        out = sbx.exec(agent_cmd)
+        return {
+            "trial": trial_idx,
+            "ok": out.ok,
+            "elapsed_ms": out.elapsed_ms,
+            "merkle_root": out.merkle_root,
+            "stdout": out.stdout,
+        }
     finally:
-        vm.stop()
+        sbx.stop()
 
 
 with ThreadPoolExecutor(max_workers=16) as pool:
     results = list(
-        pool.map(lambda i: run_trial("tb-task-042", i, "python3 /agent/solve.py"), range(16))
+        pool.map(lambda i: run_trial("base", i, "python3 -c 'print(42)'"), range(16))
     )
 ```
 

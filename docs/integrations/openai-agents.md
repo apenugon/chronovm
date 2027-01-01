@@ -136,42 +136,40 @@ client = ChronoVMClient(
 )
 
 
-def make_vm_tool(vm_id: str) -> object:
+def make_vm_tool(sbx: object) -> object:
     @function_tool
     def run_shell(cmd: str) -> str:
         """Run a shell command inside this agent's dedicated Linux 6.12 KVM microVM."""
-        res = client.exec_sandbox(vm_id=vm_id, cmd=cmd)
-        return res.stdout or res.stderr
+        res = sbx.exec(cmd)  # type: ignore[attr-defined]
+        return res.stdout
 
     return run_shell
 
 
-async def run_parallel_swarm(base_ckpt: str) -> dict[str, object]:
-    vm_a = client.fork_sandbox(template=base_ckpt, cpus=4, memory_mib=8192)
-    vm_b = client.fork_sandbox(template=base_ckpt, cpus=4, memory_mib=8192)
+async def run_parallel_swarm(template: str = "base") -> dict[str, str]:
+    vm_a = client.create_sandbox(template=template, vcpus=4, mem_mib=4096)
+    vm_b = client.create_sandbox(template=template, vcpus=4, mem_mib=4096)
     try:
         backend_agent = Agent(
             name="Backend Engineer",
             instructions="Implement /workspace/src/auth.py using run_shell.",
-            tools=[make_vm_tool(vm_a.vm_id)],
+            tools=[make_vm_tool(vm_a)],
         )
         qa_agent = Agent(
             name="QA Engineer",
             instructions="Write pytest tests in /workspace/tests/test_auth.py using run_shell.",
-            tools=[make_vm_tool(vm_b.vm_id)],
+            tools=[make_vm_tool(vm_b)],
         )
-        await asyncio.gather(
+        res_a, res_b = await asyncio.gather(
             Runner.run(backend_agent, "Add token verification helper to /workspace/src/auth.py"),
             Runner.run(qa_agent, "Add unit tests in /workspace/tests/test_auth.py"),
         )
-        vm_a.checkpoint("oa-branch-a")
-        vm_b.checkpoint("oa-branch-b")
-        return client.chronofs_merge(
-            base_ckpt=base_ckpt,
-            branch_a="oa-branch-a",
-            branch_b="oa-branch-b",
-            merged_ckpt="oa-merged",
-        )
+        return {
+            "backend": str(res_a.final_output),
+            "qa": str(res_b.final_output),
+            "merkle_a": vm_a.exec("sha256sum /workspace/src/auth.py 2>/dev/null || true").merkle_root,
+            "merkle_b": vm_b.exec("sha256sum /workspace/tests/test_auth.py 2>/dev/null || true").merkle_root,
+        }
     finally:
         vm_a.stop()
         vm_b.stop()

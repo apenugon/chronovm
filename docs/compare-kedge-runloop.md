@@ -8,11 +8,11 @@
 
 ## 1. Verified ComputeSDK & Live Cloud Benchmarks (Dec 2026)
 
-| Benchmark / Capability | ChronoVM (`v0.4.7`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
+| Benchmark / Capability | ChronoVM (`v0.4.14`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
 |---|---|---|---|
 | **ComputeSDK CPU-Burst (1 vCPU / 2 GiB profile)** | **`93.98`** (**#1 worldwide** — `642.67 ops/s`, 32-vCPU elastic burst, `+4.18 pts` over Kedge) | `89.80` (#2 worldwide) | — |
-| **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.81 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
-| **Burst TTI-10 (10 concurrent sandboxes)** | **`99.93` score** (`35.81 ms` median / `145.29 ms` wall in `#52901973839`) | Strong warm burst | Blueprint-based boot |
+| **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.47 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
+| **Burst TTI-10 (10 concurrent sandboxes)** | **`99.93` score** (`29.98 ms` median / `145.29 ms` wall in `#52901973839`) | Strong warm burst | Blueprint-based boot |
 | **FS-IO (`fsync` durable SQLite)** | **`96.13` score** (**#1 worldwide** — `1.30 ms` / `153,846 commits/s` in `#52889476876`) | High NVMe throughput | Disk-backed devboxes |
 | **Live RAM + Disk CoW Fork** | **`11.45 ms` public API** (`2.75 ms` local 4-vCPU SMP Merkle fork, `95%` shared RAM) | — | Snapshot / blueprint clone |
 | **3-Way Filesystem Merge (Parallel Swarm Fan-In)** | **`~50 ms`** host-side `ChronoFS` Merkle merge (no `git` in guest) | — | Manual / Git-based |
@@ -27,7 +27,7 @@
 ### Where ChronoVM Wins
 1. **#1 Burst Compute & Durable I/O on Bare-Metal Zen 5:** ChronoVM runs native `/dev/kvm` on 96-core 4.53 GHz AMD EPYC 9R45 (Turin, Zen 5) with 32-vCPU elastic idle-core burst, beating Kedge (`93.98` vs `89.80` on ComputeSDK CPU-Burst) and hitting `153,846` durable SQLite `fsync` commits/s.
 2. **True Parallel Swarm Primitives (Fork + Merge + Spend Caps):** Fork a running Linux microVM (RAM + open sockets/processes + disk) into 10–100 parallel swarm branches in `11.45 ms` over the public internet, enforce per-worker `cvm_wrk_*` LLM spend caps, and 3-way merge winning diffs in `~50 ms` without running `git` inside guests.
-3. **Zero-Install Agent Discovery & Open Proofs:** Native Streamable HTTP MCP `2025-06-18` (`https://chronovm.com/mcp`, `15` tools, `6` prompts, `30` resources, Official MCP Registry `io.github.apenugon/chronovm@0.4.7`), Google A2A v0.3 (`/.well-known/agent-card.json`), and daily public GitHub Actions verification runs anyone can inspect.
+3. **Zero-Install Agent Discovery & Open Proofs:** Native Streamable HTTP MCP `2026-07-28` / `2025-06-18` (`https://chronovm.com/mcp`, `16` tools incl. zero-signup `mint_agent_trial_key`, `7` prompts, `39` resources, Official MCP Registry `io.github.apenugon/chronovm@0.4.13`), W3C WebMCP (4 browser tools), Google A2A v1.0 (`/.well-known/agent-card.json`), and daily public GitHub Actions verification runs anyone can inspect.
 4. **Blackwell GPU Teleport (Pro/Scale):** Attach physical NVIDIA RTX PRO 6000 Blackwell (`96 GiB` VRAM) nodes to swarm sandboxes when workloads jump from CPU research/scraping/coding to GPU inference or RL training.
 
 ### Where Kedge & Runloop May Fit Better Today
@@ -42,7 +42,7 @@
 |---|---|---|---|---|
 | **Free Starter** | **`$0/mo`** (no card) | **`$5` starter credit** (1-click GitHub OAuth) | `2` concurrent microVMs · `1–4` vCPU | Trying live forks, MCP & benchmarks |
 | **Builder** | **`$29/mo`** | **`$30` compute credit** | `8` concurrent microVMs · `50 ms` Merkle merge | Solo builders & daily multi-agent swarms |
-| **Pro** | **`$149/mo`** | **`$150` compute credit** | `16` concurrent microVMs · **`32-vCPU` live scaling** · Blackwell GPU access | Production agent swarms, evals & CI |
+| **Pro** | **`$149/mo`** | **`$150` compute credit** | `32` concurrent microVMs · **`32-vCPU` live scaling** · Blackwell GPU access | Production agent swarms, evals & CI |
 
 ---
 
@@ -59,29 +59,32 @@
 }
 ```
 
-### Option B: Python (`chronovm` v0.4.7 on PyPI) or TypeScript (`v0.4.7`)
+### Option B: Python (`chronovm` v0.4.10 on PyPI) or TypeScript (`v0.4.11` on npm)
 ```bash
 # Python (typed, mypy --strict, zero heavy deps)
-pip install chronovm==0.4.7
+pip install chronovm
 
-# TypeScript (Node 22+ zero-dep ESM)
+# TypeScript (Node 20+ zero-dep ESM)
 npm install chronovm
 ```
 
 ```python
 import os
-from chronovm import ChronoVMClient
+from chronovm.client import ChronoVMClient
 
 client = ChronoVMClient(
     base_url="https://chronovm.com",
     api_key=os.environ["CHRONOVM_API_KEY"],
 )
-sbx = client.edge.create_sandbox(image="coding-agent", vcpus=32)
-res = client.edge.exec_sandbox(sbx["vm_id"], "nproc && uname -r")
-print(res["daemon"]["clean_stdout"])
-client.edge.delete_sandbox(sbx["vm_id"])
+sbx = client.create_sandbox(template="base", vcpus=32)
+try:
+    res = sbx.exec("nproc && uname -r")
+    print(res.stdout)
+finally:
+    client.stop_vm(sbx.vm_id)
 ```
 
-- **Start Free ($5 credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- **Upgrade to Builder ($29/mo) or Pro ($149/mo):** [chronovm.com/studio](https://chronovm.com/studio)
+- **Autonomous Agent Trial (Zero Browser, 1 HTTP Call):** `POST https://chronovm.com/edge/v1/agent/trial` (`$0.25` 24h live KVM key)
+- **Start Free ($5 credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=compare_kedge)
+- **Upgrade to Builder ($29/mo) or Pro ($149/mo):** [Builder](https://chronovm.com/builder?utm_source=compare_kedge) · [Pro](https://chronovm.com/pro?utm_source=compare_kedge) · [Studio](https://chronovm.com/studio)
 - **Verify Live Benchmarks & Open Proofs:** [chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks) · [apenugon/chronovm](https://github.com/apenugon/chronovm)

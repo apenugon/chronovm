@@ -121,12 +121,14 @@ async def run_parallel_swarm_agent(task_prompt: str) -> None:
             }
         },
         allowed_tools=[
-            "mcp__chronovm__create_sandbox",
-            "mcp__chronovm__exec_command",
-            "mcp__chronovm__checkpoint_sandbox",
-            "mcp__chronovm__swarm_fanout_merge",
-            "mcp__chronovm__scale_sandbox",
-            "mcp__chronovm__stop_sandbox",
+            "mcp__chronovm__mint_agent_trial_key",
+            "mcp__chronovm__vm_fork",
+            "mcp__chronovm__vm_exec",
+            "mcp__chronovm__vm_checkpoint",
+            "mcp__chronovm__chronofs_diff",
+            "mcp__chronovm__chronofs_merge",
+            "mcp__chronovm__sandbox_scale",
+            "mcp__chronovm__vm_stop",
         ],
     )
     async for msg in query(prompt=task_prompt, options=options):

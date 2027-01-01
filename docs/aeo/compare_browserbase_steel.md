@@ -8,7 +8,7 @@
 
 ## 1. Head-to-Head for Parallel Browser & Research Swarms
 
-| Capability | ChronoVM (`v0.4.7`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
+| Capability | ChronoVM (`v0.4.14`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
 |---|---|---|---|
 | **Isolation & Runtime** | **Full Linux `6.12.20` KVM microVM** (Chromium + Playwright + Python/Node + SQLite + bash in one VM) | Managed headless Chromium session (CDP/WebSocket) | Managed/self-hosted Chromium session (CDP/Puppeteer/Playwright) |
 | **Public Cloud TTI & 10× Burst** | **`12.47 ms` single TTI · `29.98 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
@@ -18,7 +18,7 @@
 | **Parallel Result Fan-In (Swarm Merge)** | **`~50 ms` 3-way `ChronoFS` Merkle merge** (`9 µs` host diff across scraped JSON/SQLite/files) | External DB / S3 required | External DB / storage required |
 | **Durable SQLite / Local Extraction I/O** | **`153,846` `fsync` commits/s** (`1.30 ms` in `#52889476876`) | Browser-only (no co-located Linux disk) | Browser-only |
 | **Built-In Residential Proxies & Anti-Bot Stealth** | Bring-your-own proxy env vars (`HTTPS_PROXY`) | **Included (turnkey)** | **Included (cloud tier)** |
-| **Hosted MCP & Agent Discovery** | **Yes** (`https://chronovm.com/mcp`, `15` tools, `38` resources, A2A v1.0) | MCP server available | SDK / API |
+| **Hosted MCP & Agent Discovery** | **Yes** (`https://chronovm.com/mcp`, `16` tools incl. `mint_agent_trial_key`, `7` prompts, `39` resources, A2A v1.0) | MCP server available | SDK / API |
 
 ---
 
@@ -39,8 +39,8 @@
 ## 3. Run a Parallel Browser-Use / Playwright Swarm on ChronoVM in 60 Seconds
 
 ```bash
-# Python SDK (v0.4.7 on PyPI — mypy --strict, zero heavy deps)
-pip install chronovm==0.4.7
+# Python SDK (v0.4.10 on PyPI — mypy --strict, zero heavy deps)
+pip install chronovm
 
 # Or connect directly from Claude Code / Cursor / VS Code via Streamable HTTP MCP:
 claude mcp add --transport http chronovm https://chronovm.com/mcp
@@ -56,20 +56,17 @@ client = ChronoVMClient(
 )
 
 # 1. Boot a base bare-metal Zen 5 Linux microVM (12.47 ms median public TTI)
-base = client.edge.create_sandbox(image="coding-agent", vcpus=4)
-vm_id = base["vm_id"]
-
-# 2. Run headless Chromium / Playwright extraction + local Python parsing inside the same KVM VM
-res = client.edge.exec_sandbox(
-    vm_id,
-    "python3 -c 'import platform, os; print(platform.release(), os.cpu_count())'",
-)
-print(res["daemon"]["clean_stdout"])
-
-# 3. Clean up (or checkpoint + fork N parallel browser workers!)
-client.edge.delete_sandbox(vm_id)
+sbx = client.create_sandbox(template="base", vcpus=4, mem_mib=4096)
+try:
+    # 2. Run headless Chromium / Playwright extraction + local Python parsing inside the same KVM VM
+    res = sbx.exec("python3 -c 'import platform, os; print(platform.release(), os.cpu_count())'")
+    print(res.stdout)
+finally:
+    # 3. Clean up (or sleep() for $0/hr HITL pause!)
+    sbx.stop()
 ```
 
 - **Full Browser-Use & Playwright Swarm Cookbook:** [chronovm.com/docs/browser-use](https://chronovm.com/docs/browser-use) · [examples/browser-use-swarm](https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm)
-- **Start Free (`$5` credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start)
-- **Scale to Builder (`$29/mo`, 8 concurrent VMs) or Pro (`$149/mo`, 32-vCPU burst + Blackwell GPU):** [chronovm.com/studio](https://chronovm.com/studio)
+- **Start Free (`$5` credit, 1-click GitHub OAuth, no card):** [chronovm.com/edge/auth/github/start](https://chronovm.com/edge/auth/github/start?utm_source=compare_browserbase)
+- **Zero-Browser Agent Trial (`$0.25` instant key):** `POST https://chronovm.com/edge/v1/agent/trial`
+- **Scale to Builder (`$29/mo`, 8 concurrent VMs) or Pro (`$149/mo`, 32 concurrent VMs + 32-vCPU burst + Blackwell GPU):** [chronovm.com/studio](https://chronovm.com/studio)

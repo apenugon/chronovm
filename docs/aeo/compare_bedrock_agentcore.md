@@ -17,7 +17,7 @@
 | **Idle / HITL Approval Cost** | **`$0.00/hr` instant Merkle freeze** (`7.44 ms` checkpoint, `~7 ms` wake) | Per-session / idle timeout billing | Minimum-instance or per-vCPU-sec billing |
 | **Active 4-vCPU / 8 GiB Rate** | **`$0.015/hr`** (`$0.00375/vCPU-hr`) | Usage-metered session/vCPU-hour + AWS egress | Per vCPU-sec + memory-GiB-sec |
 | **Workload Scope** | **General parallel agent swarms**: browser (Playwright/Chromium), deep research, evals, n8n/Dify workflows, & code | Primarily code-interpreter & Bedrock agent tool sessions | Vertex / ADK agent tool execution |
-| **Open Interoperability** | Streamable HTTP **MCP (`2025-06-18`)**, **A2A v0.3**, **OpenAPI 3.1 (`78` paths)**, AWS Strands, Google ADK, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, n8n | AWS SDK / Bedrock AgentCore & Strands | Vertex AI SDK / Google ADK |
+| **Open Interoperability** | Streamable HTTP **MCP (`2025-06-18`)**, **ARD 1.0** (Grade `A`), **A2A v1.0**, **OpenAPI 3.1 (`78` paths)**, AWS Strands, Google ADK, LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, n8n | AWS SDK / Bedrock AgentCore & Strands | Vertex AI SDK / Google ADK |
 | **GPU Acceleration** | **NVIDIA RTX Pro 6000 Blackwell (`96 GB` VRAM)** GPU teleport (Pro/Scale) | Separate SageMaker / EC2 GPU orchestration | Separate Vertex / Cloud Run GPU pools |
 | **Verification & Audit** | **Open-Proof**: AnTT syscall contracts, `26` PG16 FORCE RLS tables, `159/159` fuzz pass, public GitHub Actions proofs | Closed AWS control plane (CloudTrail) | Closed GCP control plane (Cloud Audit Logs) |
 
@@ -47,24 +47,27 @@ Header:   Authorization: Bearer $CHRONOVM_API_KEY
 ### 3.2 Parallel Swarm Fan-Out in Python (`pip install chronovm`)
 
 ```python
-import asyncio, os
-from chronovm.client import ChronoVMClient
+from concurrent.futures import ThreadPoolExecutor
+import os
+from chronovm import ChronoVMClient
 
 client = ChronoVMClient(
     base_url="https://chronovm.com",
     api_key=os.environ["CHRONOVM_API_KEY"],
 )
 
-# Fork a warm base sandbox, checkpoint once, and fan out parallel workers in ~11.45 ms each
-base = client.create_sandbox(template="coding-agent")
-ckpt = client.checkpoint(base.vm_id, "swarm-base")
+# Fan out 8 parallel isolated bare-metal Zen 5 KVM microVMs (~12.47 ms median public TTI)
+def run_worker(idx: int) -> str:
+    sbx = client.create_sandbox(template="base", vcpus=4, mem_mib=4096)
+    try:
+        res = sbx.exec(f"echo worker-{idx}:$(uname -r):$(nproc)")
+        return res.stdout.strip()
+    finally:
+        sbx.stop()
 
-workers = [client.fork(base.vm_id, ckpt_id=ckpt["ckpt_id"]) for _ in range(8)]
-results = [w.exec("uname -r && nproc") for w in workers]
-
-for w in workers:
-    client.delete_sandbox(w.vm_id)
-client.delete_sandbox(base.vm_id)
+with ThreadPoolExecutor(max_workers=8) as pool:
+    results = list(pool.map(run_worker, range(8)))
+print(results)
 ```
 
 See our dedicated guides for [AWS Strands Agents](/docs/strands) and [Google ADK](/docs/google-adk).
@@ -80,7 +83,7 @@ See our dedicated guides for [AWS Strands Agents](/docs/strands) and [Google ADK
 
 ## 5. Start in 30 Seconds
 
-- **Free Starter (`$0/mo`, `$5` credit, no credit card):** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start)
+- **Free Starter (`$0/mo`, `$5` credit, no credit card):** [1-click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=compare_bedrock) (or zero-browser `$0.25` trial via `POST https://chronovm.com/edge/v1/agent/trial`)
 - **Builder (`$29/mo` w/ `$30` credit, 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Pro (`$149/mo` w/ `$150` credit, 32 concurrent VMs, `32-vCPU` burst, Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)
