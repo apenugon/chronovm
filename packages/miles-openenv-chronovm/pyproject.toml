@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miles-openenv-chronovm"
+version = "0.1.0"
+description = "Radixark Miles OpenEnv / Terminal-Bench-2 sandbox provider for ChronoVM bare-metal AMD Zen 5 KVM microVMs with Merkle CoW template checkpoints"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["mypy>=1.10", "pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["miles_openenv_chronovm*"]
+
+[tool.mypy]
+strict = true

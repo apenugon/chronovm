@@ -91,7 +91,7 @@ jobs:
         run: |
           pip install --quiet pytest
           pip install --quiet --no-deps -e sdk/python
-          for pkg in omnigent-chronovm rlm-chronovm agentscope-chronovm hermes-chronovm rllm-chronovm praisonai-chronovm; do
+          for pkg in omnigent-chronovm rlm-chronovm agentscope-chronovm hermes-chronovm rllm-chronovm praisonai-chronovm miles-openenv-chronovm; do
             pip install --quiet --no-deps -e "packages/$pkg"
           done
           (cd packages/omnigent-chronovm && mypy --strict --namespace-packages --explicit-package-bases omnigent/community/sandbox/chronovm tests && pytest -q)
@@ -100,6 +100,7 @@ jobs:
           (cd packages/hermes-chronovm && mypy --strict hermes_chronovm tests && pytest -q)
           (cd packages/rllm-chronovm && mypy --strict rllm_chronovm tests && pytest -q)
           (cd packages/praisonai-chronovm && mypy --strict praisonai_chronovm tests && pytest -q)
+          (cd packages/miles-openenv-chronovm && mypy --strict miles_openenv_chronovm tests && pytest -q)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
           for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm trigger-chronovm; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
