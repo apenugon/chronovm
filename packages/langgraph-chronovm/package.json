@@ -1,0 +1,42 @@
+{
+  "name": "langgraph-chronovm",
+  "version": "0.1.0",
+  "description": "Zero-dependency strict TypeScript LangGraph.js adapter backed by ChronoVM bare-metal AMD Zen 5 KVM microVMs (Merkle CoW checkpoint/fork & $0/hr sleep/wake), with a Send()-fan-out swarm branch runner",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "langgraph",
+    "langgraphjs",
+    "langchain",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "kvm",
+    "ai-agents",
+    "swarm"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/langgraph-chronovm"
+  }
+}
