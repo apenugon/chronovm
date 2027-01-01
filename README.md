@@ -182,6 +182,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/trigger-chronovm                  (Trigger.dev v3/v4 durable task helpers)
 #   packages/tanstack-ai-sandbox-chronovm      (@tanstack/ai-sandbox SandboxProvider + SandboxHandle)
 #   packages/rivet-sandbox-adapter-chronovm    (@rivet-dev/sandbox-adapter SandboxProvider w/ $0/hr sleep/wake)
+#   packages/agentbox-provider-chronovm        (AgentBox CloudBackend plugin w/ $0/hr pause/resume)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

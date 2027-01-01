@@ -269,7 +269,7 @@ export class ChronoVMHandle implements SandboxHandle {
       ): Promise<Array<{ name: string; path: string; type: "file" | "dir" }>> => {
         const target = this.resolvePath(path);
         const res = await this.execCommand(
-          `find ${shellQuote(target)} -mindepth 1 -maxdepth 1 -printf '%y\\t%f\\n'`,
+          `ls -1Ap ${shellQuote(target)}`,
           { signal: options?.signal },
         );
         if (res.exitCode !== 0) {
@@ -282,15 +282,17 @@ export class ChronoVMHandle implements SandboxHandle {
           path: string;
           type: "file" | "dir";
         }> = [];
+        const base = target.replace(/\/+$/, "");
         for (const line of res.stdout.split("\n")) {
           const trimmed = line.trim();
           if (!trimmed) continue;
-          const [kind, name] = trimmed.split("\t");
+          const isDir = trimmed.endsWith("/");
+          const name = isDir ? trimmed.slice(0, -1) : trimmed;
           if (!name) continue;
           entries.push({
             name,
-            path: `${target.replace(/\/+$/, "")}/${name}`,
-            type: kind === "d" ? "dir" : "file",
+            path: `${base}/${name}`,
+            type: isDir ? "dir" : "file",
           });
         }
         return entries;
