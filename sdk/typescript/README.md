@@ -5,11 +5,11 @@
 
 Zero-dependency TypeScript / JavaScript SDK for **[ChronoVM](https://chronovm.com)** — the fastest Linux microVM cloud for parallel agent swarms (bare-metal AMD EPYC Zen 5 Linux 6.12 KVM microVMs, live Merkle CoW forks, 32-vCPU burst, Spot-durable checkpoints, and `$0/hr` HITL freeze).
 
-- **Verified Microsoft GitHub-Hosted Public Proof ([Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658) · [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715)):** **`12.47 ms`** median Single TTI (`5/5`) · **`29.98 ms`** median `10×` Burst (`10/10`, `142.1 ms` wall) · **`7.44 ms`** Checkpoint / **`11.45 ms`** Live Merkle CoW Fork (`7/7` Conformance PASS) · `nproc=32` in `42.59 ms`
+- **Verified Microsoft GitHub-Hosted Public Proof ([Run #53283483023 (`2027-01-02`)](https://github.com/apenugon/chronovm/actions/runs/53283483023) · [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715)):** **`12.47 ms`** median Single TTI (`5/5`) · **`29.98 ms`** median `10×` Burst (`10/10`, `142.1 ms` wall) · **`7.44 ms`** Checkpoint / **`11.45 ms`** Live Merkle CoW Fork (`7/7` Conformance PASS) · `nproc=32` in `42.59 ms`
 - **#1 ComputeSDK CPU-Burst (`93.98`)** · **#1 Burst TTI-10 (`41.4 ms` / `99.93`)** · **#1 FS-IO `[fsync]` (`96.13`)** · **#1 AWS DAX (`32.08 s`)** *(self-measured on AWS `us-east-1` `m8a.metal-24xl` while PR `#1609` awaits merge)*
-- **Official MCP Server (`16` tools · `38` live resources):** `claude mcp add --transport http chronovm https://chronovm.com/mcp` or `npx -y chronovm-mcp` ([Official MCP Registry `io.github.apenugon/chronovm`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm) · [Glama Verified](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm))
+- **Official MCP Server (`v0.4.22` · `17` tools · `7` prompts · `39` live resources):** `claude mcp add --transport http chronovm https://chronovm.com/mcp` or `npx -y chronovm-mcp` ([Official MCP Registry `io.github.apenugon/chronovm@0.4.22`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm) · [Glama Verified](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm))
 - **Zero-Browser Autonomous Agent Trial:** `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`) immediately mints a 24h `cvm_trk_*` key with **`$0.25` credit** (`~30+` sandbox runs, no browser click required).
-- **Free Starter (`$0/mo`):** `$5.00` free starter credit, no credit card, instant API key via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_chronovm) · **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners?utm_source=npm_chronovm)
+- **Free Starter (`$0/mo`):** `$5.00` free starter credit, no credit card, **unlimited team seats (billed per org)** & **hard per-worker HTTP 402 spend caps**, instant API key via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register&utm_source=npm_chronovm) · [Interactive Cost Calculator](https://chronovm.com/#calculator) · **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners?utm_source=npm_chronovm)
 
 ## Install
 
@@ -61,8 +61,9 @@ Using **`@ai-hero/sandcastle`**? Install our dedicated community provider: `npm 
 
 ## Links
 
-- Website & Free `$5` Credit: [https://chronovm.com](https://chronovm.com?utm_source=npm_chronovm)
+- Website & Free `$5` Credit: [https://chronovm.com](https://chronovm.com?utm_source=npm_chronovm) · [Cost Calculator](https://chronovm.com/#calculator)
 - Founding Swarm Partner Program (`$500` free credit): [https://chronovm.com/partners](https://chronovm.com/partners?utm_source=npm_chronovm)
 - Benchmarks & GitHub-Hosted Proof: [https://chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
-- MCP Docs (`16` tools · `38` resources): [https://chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)
+- MCP Docs (`v0.4.22` · `17` tools · `7` prompts · `39` resources): [https://chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)
+- Also available: [Python SDK (`pip install chronovm`)](../python) · [Official Rust Edition 2024 SDK (`sdk/rust`)](../rust)
 - GitHub & Cookbooks: [https://github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)

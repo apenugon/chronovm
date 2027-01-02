@@ -1,6 +1,6 @@
 # chronovm
 
-**ChronoVM Python SDK v0.4.7** — zero-dependency, stdlib-only, PEP 561 typed Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (**`12.47 ms`** public GitHub-hosted TTI, **`29.98 ms`** `10×` burst, `11.45 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for **OpenAI Agents SDK (`ChronoVMSandboxClient`)**, **Google ADK (`ChronoVMEnvironment`)**, **Inspect AI built-in entry-point plugin (`inspect eval --sandbox chronovm`)**, Claude Agent SDK, Browser-Use, LangGraph, Temporal, CrewAI, AWS Strands, and PydanticAI (`22` CI-verified cookbooks).
+**ChronoVM Python SDK v0.4.10** — zero-dependency, stdlib-only, PEP 561 typed Python client for **ChronoVM**, the fastest Linux microVM cloud for parallel agent swarms (browser, research, evals, workflows, and code). Bare-metal Zen 5 Linux 6.12 KVM microVMs & Tier-0 Wasm sandboxes (**`12.47 ms`** public GitHub-hosted TTI, **`29.98 ms`** `10×` burst, `11.45 ms` live Merkle CoW fork, `50 ms` 3-way Merkle merge, zero-reboot live CPU/RAM scaling up to 32 vCPU / 64 GiB, `<0.5 ms` Tier 0 Wasm, `$0/hr` HITL freeze) with drop-in adapters for **OpenAI Agents SDK (`ChronoVMSandboxClient`)**, **Google ADK (`ChronoVMEnvironment`)**, **Inspect AI built-in entry-point plugin (`inspect eval --sandbox chronovm`)**, DSPy `CodeInterpreter`, Prime Intellect `verifiers`, Claude Agent SDK, Browser-Use, LangGraph, Temporal, CrewAI, AWS Strands, and PydanticAI. Also available: [TypeScript SDK (`npm install chronovm`)](../typescript) and [Official Rust Edition 2024 SDK (`sdk/rust`)](../rust).
 
 ```bash
 pip install chronovm
@@ -8,18 +8,19 @@ pip install chronovm
 
 Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `hashlib`.
 
-## Get an Instant Free API Key (5 Seconds, No Credit Card)
+## Get an Instant Free API Key (Zero Credit Card)
 
-- **1-click GitHub OAuth ($5 free starter credit):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- **Builder ($29/mo · $30 credit · 8 concurrent VMs):** [chronovm.com/builder](https://chronovm.com/builder)
-- **Pro ($149/mo · $150 credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport):** [chronovm.com/pro](https://chronovm.com/pro)
-- **Founding Swarm Partners (Free Pro 6 mo + $500 credits):** [chronovm.com/partners](https://chronovm.com/partners)
-- **Claude Code MCP (`v0.4.6` · `38` live `chronovm://` resources · ARD 1.0 Grade `A` · `78` OpenAPI paths):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
+- **Zero-Browser Autonomous Agent Trial (`$0.25` credit, no human click):** `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`) mints a 24h `cvm_trk_*` key for ~30+ real sandbox runs.
+- **Free Starter (`$5.00` credit · unlimited team seats per org · hard per-worker HTTP 402 spend caps):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_chronovm)
+- **Builder (`$29/mo` · `$30` credit · 8 concurrent VMs · unlimited seats):** [chronovm.com/builder](https://chronovm.com/builder?utm_source=pypi_chronovm)
+- **Pro (`$149/mo` · `$150` credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport · unlimited seats):** [chronovm.com/pro](https://chronovm.com/pro?utm_source=pypi_chronovm) · [Interactive Cost Calculator](https://chronovm.com/#calculator)
+- **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners?utm_source=pypi_chronovm)
+- **Claude Code MCP (`v0.4.22` · `17` tools · `7` prompts · `39` live `chronovm://` resources · ARD 1.0 Grade `A` · `82` OpenAPI paths):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **OpenAI Codex CLI MCP:** `codex mcp add chronovm --url https://chronovm.com/mcp`
 
 ## Verified Public & Bare-Metal Zen 5 Benchmarks ([Full Methodology](https://chronovm.com/docs/benchmarks))
 
-> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Runs ([Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715), [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722) & [Run #52970877258](https://github.com/apenugon/chronovm/actions/runs/52970877258), `2026-12-31`):** **`12.47 ms`** median (`9.76 ms` all-time min) Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · **`11.45 ms` Live CoW Fork (`7/7` Conformance & Isolation PASS)** · `nproc=32` in `42.59 ms` · durable `/workspace` SQLite `fsync` **`1.23 ms` (`162,601` commits/s)** · MCP `v0.4.6` (`38` resources) / A2A v1.0 / ARD 1.0 / Agent Skills RFC v0.2.0 verified.
+> **Independent Microsoft GitHub-Hosted `ubuntu-latest` Public Runs ([Run #53283483023 (`2027-01-02`)](https://github.com/apenugon/chronovm/actions/runs/53283483023), [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722)):** **`12.47 ms`** median (`9.76 ms` all-time min) Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · **`11.45 ms` Live CoW Fork (`7/7` Conformance & Isolation PASS)** · `nproc=32` in `42.59 ms` · durable `/workspace` SQLite `fsync` **`1.23 ms` (`162,601` commits/s)** · MCP `v0.4.22` (`17` tools / `7` prompts / `39` resources) / A2A v1.0 / ARD 1.0 / Agent Skills RFC v0.2.0 / OpenAPI 3.1 (`82` paths) verified.
 
 | Benchmark (`https://chronovm.com`, `m8a.metal-24xl` Zen 5) | Measured Result | Standing |
 |---|---|---|
