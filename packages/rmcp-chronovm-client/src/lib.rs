@@ -1209,7 +1209,7 @@ pub fn rmcp_transport_snippet(api_key: Option<&str>) -> String {
     format!(
         r#"use rmcp::transport::StreamableHttpClientTransportConfig;
 
-// ChronoVM live MCP server: 16 tools / 7 prompts / 39 resources.
+// ChronoVM live MCP server: 17 tools / 7 prompts / 39 resources.
 let config = StreamableHttpClientTransportConfig::with_uri("https://chronovm.com/mcp");{auth_lines}
 let transport = config.build().expect("valid ChronoVM MCP transport");
 let service = rmcp::Service::new(transport);

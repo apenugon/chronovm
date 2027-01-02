@@ -148,7 +148,7 @@ Response:
 ## MCP Endpoint
 
 XERJ exposes a Streamable HTTP MCP server at `https://chronovm.com/mcp` with
-16 tools, 7 prompts, 39 resources, and 2 URI templates. Zero-signup tools work
+17 tools, 7 prompts, 39 resources, and 2 URI templates. Zero-signup tools work
 without an API key:
 
 - `mint_agent_trial_key` (instant `$0.25` live KVM key!)

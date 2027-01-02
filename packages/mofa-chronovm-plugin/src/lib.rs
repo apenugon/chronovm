@@ -108,7 +108,7 @@
 //! # MCP Endpoint
 //!
 //! The same lifecycle is exposed over Streamable HTTP MCP at
-//! `https://chronovm.com/mcp` (16 tools, 7 prompts, 39 resources), including
+//! `https://chronovm.com/mcp` (17 tools, 7 prompts, 39 resources), including
 //! the zero-auth `mint_agent_trial_key` tool.
 //!
 //! # Purity

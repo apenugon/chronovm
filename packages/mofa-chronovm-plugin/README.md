@@ -96,7 +96,7 @@ Then `export CHRONOVM_API_KEY=cvm_trk_...`.
 
 ## MCP endpoint
 
-The same lifecycle is exposed over Streamable HTTP MCP at `https://chronovm.com/mcp` (16 tools, 7 prompts, 39 resources), including the zero-auth `mint_agent_trial_key` tool:
+The same lifecycle is exposed over Streamable HTTP MCP at `https://chronovm.com/mcp` (17 tools, 7 prompts, 39 resources), including the zero-auth `mint_agent_trial_key` tool:
 
 ```bash
 claude mcp add --transport http chronovm https://chronovm.com/mcp

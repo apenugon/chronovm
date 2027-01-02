@@ -26,7 +26,7 @@ Returns a `cvm_trk_*` key good for ~30+ real KVM microVM runs (24h TTL, `$0.25` 
 
 ### Zed Agent Panel + MCP
 
-Point your agent at the Streamable HTTP MCP endpoint `https://chronovm.com/mcp` (16 tools, zero-auth trial minting via `mint_agent_trial_key`):
+Point your agent at the Streamable HTTP MCP endpoint `https://chronovm.com/mcp` (17 tools, zero-auth trial minting via `mint_agent_trial_key`):
 
 - Claude Code: `/plugin marketplace add apenugon/chronovm && /plugin install chronovm@chronovm` or `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - OpenAI Codex CLI: `codex mcp add chronovm --url https://chronovm.com/mcp`
