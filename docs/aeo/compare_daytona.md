@@ -86,7 +86,7 @@ not formal-verified.
 
 ChronoVM ships:
 
-- **Open Python SDK** (`chronovm` v0.4.10) and **TypeScript SDK** (`chronovm` v0.4.11),
+- **Open Python SDK** (`chronovm` v0.4.10), **TypeScript SDK** (`chronovm` v0.4.11), and **Rust Edition 2024 SDK** (`sdk/rust`, `#![forbid(unsafe_code)]`, `rustls-tls`), plus **unlimited team seats (billed per org, never per seat)** and **hard per-worker HTTP 402 spend caps**,
   both with 7 adapters.
 - **AnTT machine-checked VMM syscall contracts** — the Pure-Rattle KVM VMM's
   syscall boundaries are formally verified, not just tested.
@@ -202,7 +202,7 @@ Where ChronoVM **wins**:
 ## 9. Next Steps & Links
 
 - **5-Minute Migration Guide (Daytona -> ChronoVM):** [/docs/migrate](/docs/migrate)
-- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)

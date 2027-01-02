@@ -12,7 +12,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 
 ## 1. Why ChronoVM Dominates Best-of-N Rollouts & SWE-bench Evals
 
-| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.14) |
+| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.22) |
 | --- | --- | --- | --- | --- |
 | **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
 | **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **97,890.7 MB/s** (STREAM Triad, AWS `us-east-1`) |
@@ -42,7 +42,7 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ---
 
-## 3. Runnable Python SDK & MCP Examples (v0.4.14)
+## 3. Runnable Python SDK & MCP Examples (v0.4.22)
 
 ### Via Python SDK (`chronovm` v0.4.10)
 
@@ -102,7 +102,7 @@ ChronoVM's live MCP server includes dedicated evaluation & RL tools out of the b
   - **128 concurrent sandboxes**, dedicated single-tenant bare-metal worker nodes, priority NVIDIA Blackwell GPUs, encrypted backups, and custom SLAs.
 
 - [Start ChronoVM Pro ($149/mo — $150 Credit Included)](/studio?tab=billing&mode=register&plan=pro) · [1-click GitHub OAuth Free Start ($0/mo)](https://chronovm.com/studio?tab=billing&mode=register) · [Builder ($29/mo)](https://chronovm.com/builder)
-- [Interactive Swarm ROI Calculator](/pricing) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
+- [Interactive Swarm Cost Calculator](/?view=calculator) · [Reproducible 2026 Benchmarks](/docs/benchmarks) · [Open-Proof Security Ledger (159/159)](/docs/proofs)
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted):** [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 

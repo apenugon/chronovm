@@ -17,12 +17,15 @@ npm install chronovm               # v0.4.11 zero-dependency ESM SDK + Vercel AI
 npx -y chronovm-mcp                # v0.4.13 Official MCP Registry verified stdio bridge
 npm install sandcastle-chronovm    # v0.1.0 @ai-hero/sandcastle IsolatedSandboxProvider
 
-# Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry v0.4.13 & Glama Verified)
+# Rust SDK (Edition 2024 — #![forbid(unsafe_code)], rustls-tls, zero OpenSSL)
+# Cargo.toml: chronovm = { git = "https://github.com/apenugon/chronovm", package = "chronovm" }
+
+# Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry v0.4.22 & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) — Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate).
+Get your API key in 1 click via **GitHub OAuth** ([chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)) — **unlimited team seats (billed per org, never per seat)** and **hard per-worker HTTP 402 spend caps** across every tier: Free Starter (`$5` starter credit, no credit card), **Builder `$29/mo` w/ `$30/mo` credit & 8 concurrent VMs** at [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate), or **Pro `$149/mo` w/ `$150/mo` credit, 32 concurrent VMs & RTX PRO 6000 Blackwell GPU burst** at [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate). ([Estimate your monthly swarm cost →](https://chronovm.com/?view=calculator))
 
 ---
 
@@ -159,7 +162,7 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 ## 6. Side-by-Side Migration Checklist
 
 1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground), call `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`), or connect `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
-2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
+2. **Estimate your exact savings:** Use the interactive Swarm Cost Calculator at [chronovm.com/?view=calculator](https://chronovm.com/?view=calculator).
 3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate) · **Free Start (1-click GitHub OAuth):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
 

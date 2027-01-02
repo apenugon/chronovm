@@ -12,11 +12,11 @@ Local IDE coding agents (**Cursor Agent / Composer**, **Windsurf Cascade**, **Op
 
 ## 1. 1-Click & 30-Second MCP Setup
 
-ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.14`, `16` tools, `7` prompts, `39` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
+ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.22`, `17` tools, `7` prompts, `39` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
 
 - **1-Click IDE Install:** [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 - **Claude Code / Codex CLI:** `claude mcp add --transport http chronovm https://chronovm.com/mcp` · `codex mcp add chronovm --url https://chronovm.com/mcp`
-- **Cline / Roo Code / Goose:** Add Remote Streamable HTTP server URL `https://chronovm.com/mcp` (`Authorization: Bearer ${CHRONOVM_API_KEY}`, optional for 4 zero-signup benchmark/ROI tools).
+- **Cline / Roo Code / Goose:** Add Remote Streamable HTTP server URL `https://chronovm.com/mcp` (`Authorization: Bearer ${CHRONOVM_API_KEY}`, optional for 6 zero-signup trial/feedback/benchmark/ROI tools).
 
 ### Cursor (`.cursor/mcp.json` or `~/.cursor/mcp.json`)
 
@@ -76,7 +76,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-> **Zero-Signup Test:** Even without an `Authorization` header, `https://chronovm.com/mcp` immediately exposes **4 zero-signup tools** (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`), **6 Agent Swarm prompts**, and **30 live `chronovm://` resources**. Create a free org ($5 starter credit) or upgrade to **Pro ($149/mo w/ $150 included credit)** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
+> **Zero-Signup Test:** Even without an `Authorization` header, `https://chronovm.com/mcp` immediately exposes **6 zero-signup tools** (`mint_agent_trial_key`, `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`, `submit_feedback`), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Create a free org ($5 starter credit) or upgrade to **Pro ($149/mo w/ $150 included credit)** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
 
 ---
 
@@ -132,7 +132,7 @@ Running **16 parallel 4-vCPU / 8 GiB workers × 25 coding swarms/day** (2,000 ac
 
 **Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 
-Use the live interactive ROI calculator at [chronovm.com/pricing](https://chronovm.com/pricing) or call the zero-signup MCP tool `agent_swarm_cost_calculator` directly inside Cursor or Windsurf.
+Use the live interactive ROI calculator at [chronovm.com/#calculator](https://chronovm.com/#calculator) or call the zero-signup MCP tool `agent_swarm_cost_calculator` directly inside Cursor or Windsurf.
 
 ### Verified Benchmark Leadership (2026-12-30, AWS us-east-1)
 

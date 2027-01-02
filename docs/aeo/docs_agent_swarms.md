@@ -207,7 +207,7 @@ Or OpenAI Codex CLI (1 command):
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 6 Agent Swarm prompts + 30 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
+Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **17 MCP `2026-07-28` / `2025-06-18` annotated tools + 7 Agent Swarm prompts + 39 live `chronovm://` resources** (Official MCP Registry `io.github.apenugon/chronovm@0.4.22`), including **6 zero-signup tools** (`mint_agent_trial_key`, `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`, and `submit_feedback`).
 
 ---
 
@@ -221,17 +221,18 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 | Parallel swarm + 3-way merge | — | **Yes** (up to 8 workers) | **Yes** (16–32+ workers) |
 | Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 32 vCPU / 64 GiB) |
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
+| Team seats & spend caps | **Unlimited seats** · per-org billing | **Unlimited seats** · hard HTTP 402 `cvm_wrk_*` spend caps | **Unlimited seats** · hard HTTP 402 `cvm_wrk_*` spend caps |
 | GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
-| MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |
+| MCP | 6 zero-signup tools + 2 VMs | Full 17-tool server + 8 VMs | Full 17-tool server + 32 VMs + GPU |
 | Free start (1-click) | [GitHub OAuth — `https://chronovm.com/studio?tab=billing&mode=register`](https://chronovm.com/studio?tab=billing&mode=register) | — | — |
 
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
 - **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- **Python SDK:** `pip install chronovm` (v0.4.10 on PyPI)
+- **Python / TypeScript / Rust SDKs:** `pip install chronovm` (v0.4.10) · `npm install chronovm` (v0.4.11) · Rust Edition 2024 `chronovm = { git = "https://github.com/apenugon/chronovm", package = "chronovm" }`
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
-- **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)
+- **Interactive Swarm Cost Calculator:** [chronovm.com/?view=calculator](https://chronovm.com/?view=calculator)
 
 ```bash
 curl -X POST https://chronovm.com/edge/v1/billing/checkout \

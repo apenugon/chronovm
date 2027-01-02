@@ -196,7 +196,7 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 ## 8. Next Steps & Links
 
 - **5-Minute Migration Guide (Docker / gVisor / Firecracker → ChronoVM):** [/docs/migrate](/docs/migrate)
-- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [https://chronovm.com/pro](https://chronovm.com/pro)
 - **Reproducible Benchmarks:** [docs_benchmarks.md](./docs_benchmarks.md)

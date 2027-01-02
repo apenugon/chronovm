@@ -13,7 +13,7 @@
 
 **Key Results:**
 - **Independent Microsoft GitHub-Hosted Public Proof ([Run #53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** **`12.47 ms`** median Single TTI (`5/5 PASS`, incl. public internet RTT) · **`29.98 ms`** median `10×` Concurrent Burst (`10/10`, `145.29 ms` wall) · **`7.44 ms`** Live Merkle CoW Checkpoint · **`11.45 ms`** Live CoW Fork (`7/7` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`
-- **Autonomous Agent Zero-Browser Trial (Unique to ChronoVM):** Agents can self-mint a 24h `$0.25` live KVM API key in 1 call (`POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key`) with zero human browser flow; plus live W3C WebMCP (`4` browser tools verified on Awesome WebMCP Sites), Official MCP Registry `io.github.apenugon/chronovm@0.4.13` (`npx -y chronovm-mcp`), TypeScript SDK (`npm install chronovm`), Sandcastle provider (`npm install sandcastle-chronovm`), and Python SDK (`pip install chronovm`).
+- **Autonomous Agent Zero-Browser Trial (Unique to ChronoVM):** Agents can self-mint a 24h `$0.25` live KVM API key in 1 call (`POST https://chronovm.com/edge/v1/agent/trial` or MCP tool `mint_agent_trial_key`) with zero human browser flow; plus live W3C WebMCP (`5` browser tools incl. zero-login `submit_feedback` — verified on Awesome WebMCP Sites), Official MCP Registry `io.github.apenugon/chronovm@0.4.22` (`npx -y chronovm-mcp`, `17` tools), Official Rust Edition 2024 SDK (`sdk/rust`), TypeScript SDK (`npm install chronovm`), Sandcastle provider (`npm install sandcastle-chronovm`), and Python SDK (`pip install chronovm`). Unlimited team seats (per-org billing) and hard per-worker HTTP 402 spend caps (`cvm_wrk_*` tokens) are included on every tier.
 - **CPU-Burst (1 vCPU / 2 GiB):** ChronoVM `93.98` (#1 worldwide — 40.49x burst headroom, `668.1 ops/s`, 0 OOMs) vs E2B `68.43`
 - **DAX (cold clone + bun install + turbo typecheck, 8 vCPU):** ChronoVM `32.08 s` (#1 on AWS / #4 worldwide, `83.96` score) vs E2B `89.09 s` (`55.45`)
 - **Burst TTI-10 (10 concurrent sandboxes):** ChronoVM `41.4 ms` median / `45.3 ms` wall (`99.93` score, #1 worldwide)
@@ -46,9 +46,9 @@
 | Idle HITL freeze       | **`$0` idle** (ChronoGate)                | Pay-per-second while paused                  | **ChronoVM**    |
 | Tier 0 Wasm            | **`0.083 ms` / `$0.50 / 1M`**             | No native Wasm tier                          | **ChronoVM**    |
 | Pricing & Builder/Pro  | **Free Starter `$0/mo` (`$5` credit · 1-click GitHub OAuth) · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU) · Zero-signup MCP** | Pro `$150/mo` + usage | **ChronoVM** |
-| Language SDKs          | Python `chronovm` v0.4.10, TS `chronovm` v0.4.11, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
+| Language SDKs          | Python `chronovm` v0.4.10, TS `chronovm` v0.4.11, Rust Edition 2024 `sdk/rust`, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
-| MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 30 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
+| MCP / agent wiring     | `https://chronovm.com/mcp`, 17 annotated tools + 7 prompts + 39 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | **RTX PRO 6000 Blackwell Cross-WAN Merkle Teleport (`271 ms` E2E, Pro/Scale)** | GPU sandboxes (limited)                      | **ChronoVM**    |
 | SOC 2 / audit          | Type I in progress, Type II late 2027     | SOC 2 Type II (achieved)                     | **E2B**         |
 
@@ -213,14 +213,14 @@ Where ChronoVM **wins**:
 5. Tier 0 Wasm (`0.083 ms` / `$0.50 / 1M`).
 6. Cost: `$0.01208/hr` vs ~`$0.05/hr`.
 7. Split-TCB + AnTT-proved VMM + 159/159 fuzz.
-8. MCP-first: `https://chronovm.com/mcp` (Official MCP Registry & Glama Verified), 15 MCP 2025-03-26 annotated tools + 3 prompts + 10 live resources, 4 zero-signup read-only tools.
+8. MCP-first: `https://chronovm.com/mcp` (Official MCP Registry `io.github.apenugon/chronovm@0.4.22` & Glama Verified), `17` MCP `2026-07-28`/`2025-06-18` annotated tools + `7` prompts + `39` live resources (`6` zero-signup tools including `mint_agent_trial_key` & `submit_feedback`), plus A2A v1.0 `/a2a`, unlimited team seats, and hard HTTP 402 per-worker spend caps.
 
 ---
 
 ## 9. Next Steps & Links
 
 - **5-Minute Migration Guide (E2B -> ChronoVM):** [/docs/migrate](/docs/migrate)
-- **Interactive Agent Swarm ROI Calculator:** [/pricing](/pricing)
+- **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
