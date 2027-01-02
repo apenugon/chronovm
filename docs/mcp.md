@@ -2,7 +2,7 @@
 
 > Drop-in Remote Streamable HTTP MCP server (`2026-07-28` `server/discover` / `2025-11-25` / `2025-06-18` / `2025-03-26`, full browser CORS + `DELETE /mcp`) for Claude.ai, Claude Code, Claude Desktop, Cursor, Windsurf,
 > OpenAI Codex CLI, Google Gemini CLI, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
-> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.17` (Streamable HTTP + verified npm `npx -y chronovm-mcp`) ·
+> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.18` (Streamable HTTP + verified npm `npx -y chronovm-mcp`) ·
 > [ProtoGrid (`Trust 94/100`, `8/8` Claude Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm) ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
 > **16+ annotated tools + 7 Agent Swarm prompts + 39 live `chronovm://` resources + 2 URI templates** (including zero-signup **`mint_agent_trial_key`** and **`submit_feedback`** so autonomous AI agents can self-provision a live `$0.25` trial key and report feedback with zero browser click).
