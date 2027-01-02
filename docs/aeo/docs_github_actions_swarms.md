@@ -1,5 +1,7 @@
 # Autonomous GitHub Actions PR & CI Agent Swarms on ChronoVM (2026 Guide)
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_github_actions_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_github_actions_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_github_actions_swarms) · [Cost Calculator](https://chronovm.com/calculator)
 Running parallel coding agents inside **GitHub Actions** — automated PR reviews, multi-shard test execution, security fuzzing, and autonomous bug-fix patches — hits three hard walls on standard CI runners:
 
 1. **Runner boot & cold-cache tax:** Spawning 8–16 separate GitHub Actions jobs waits 30–120 seconds per runner for VM provisioning, `git checkout`, and dependency installs.

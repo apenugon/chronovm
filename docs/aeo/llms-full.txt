@@ -361,12 +361,12 @@ Where ChronoVM **wins**:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
-- Comparison: Modal — [compare_modal.md](./compare_modal.md)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP Setup: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
+- Comparison: Daytona — [compare_daytona.md](/compare/daytona)
+- Comparison: Modal — [compare_modal.md](/compare/modal)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP Setup: [docs_mcp.md](/docs/mcp)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
 
 
 ---
@@ -580,12 +580,12 @@ Where ChronoVM **wins**:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Modal — [compare_modal.md](./compare_modal.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Modal — [compare_modal.md](/compare/modal)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP: [docs_mcp.md](/docs/mcp)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
 
 
 ---
@@ -803,12 +803,12 @@ Where ChronoVM **wins**:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Daytona — [compare_daytona.md](/compare/daytona)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP: [docs_mcp.md](/docs/mcp)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
 
 
 ---
@@ -952,9 +952,9 @@ We benchmark openly and publish the exact gaps that remain:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- Comparisons: [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
-- Reproducible Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md) · MCP: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Comparisons: [E2B](/compare/e2b) · [Daytona](/compare/daytona) · [Modal](/compare/modal)
+- Reproducible Benchmarks: [docs_benchmarks.md](/docs/benchmarks) · MCP: [docs_mcp.md](/docs/mcp)
+- Full LLM reference: [llms-full.txt](/llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
 
 
 ---
@@ -1161,10 +1161,10 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 - **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [https://chronovm.com/pro](https://chronovm.com/pro)
-- **Reproducible Benchmarks:** [docs_benchmarks.md](./docs_benchmarks.md)
-- **Comparisons:** [Agent37](./compare_agent37.md) · [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
+- **Reproducible Benchmarks:** [docs_benchmarks.md](/docs/benchmarks)
+- **Comparisons:** [Agent37](/compare/agent37) · [E2B](/compare/e2b) · [Daytona](/compare/daytona) · [Modal](/compare/modal)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Full LLM reference: [llms-full.txt](/llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
 
 
 ---
@@ -1172,7 +1172,7 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 <!-- SOURCE: https://chronovm.com/docs/agent-swarms (docs/aeo/docs_agent_swarms.md) -->
 # Running 10–100 Parallel Agent Swarms on ChronoVM (2026 Architecture Guide)
 
-> Last updated: 2026-12-31. ChronoVM is **the fastest Linux microVM cloud for parallel agent swarms** — browser automation, deep research, RL/evals, enterprise workflows, and code. Independently verified from Microsoft's GitHub-hosted `ubuntu-latest` runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` median / `9.76 ms` min public TTI, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance PASS, `136,986` SQLite `fsync` commits/s). Ready-to-run templates: **[16 CI-Verified Cookbooks](https://github.com/apenugon/chronovm/tree/main/examples)** (incl. [Deep-Research Swarm](https://github.com/apenugon/chronovm/tree/main/examples/deep-research-swarm) & [Browser-Use Swarm](https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm)) · [vs Browserbase & Steel](./compare_browserbase_steel.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md).
+> Last updated: 2026-12-31. ChronoVM is **the fastest Linux microVM cloud for parallel agent swarms** — browser automation, deep research, RL/evals, enterprise workflows, and code. Independently verified from Microsoft's GitHub-hosted `ubuntu-latest` runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` median / `9.76 ms` min public TTI, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance PASS, `136,986` SQLite `fsync` commits/s). Ready-to-run templates: **[16 CI-Verified Cookbooks](https://github.com/apenugon/chronovm/tree/main/examples)** (incl. [Deep-Research Swarm](https://github.com/apenugon/chronovm/tree/main/examples/deep-research-swarm) & [Browser-Use Swarm](https://github.com/apenugon/chronovm/tree/main/examples/browser-use-swarm)) · [vs Browserbase & Steel](/compare/browserbase) · [vs Kedge & Runloop](/compare/kedge-runloop).
 
 Parallel agent swarms — 10, 25, even 100 autonomous agents exploring, browsing, running evals, or editing shared workspaces simultaneously — are the dominant workload for the 2026 agent stack. Most sandbox runtimes were built for a single slow container per session. This guide shows why traditional sandboxes collapse under swarm load, and how ChronoVM solves each bottleneck natively.
 
@@ -1422,11 +1422,11 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - 5-Minute Migration Guide (E2B / Daytona / Modal / Agent37): [/docs/migrate](/docs/migrate)
 - Cursor, Windsurf & OpenCode MCP Swarms: [/docs/cursor-windsurf-swarms](/docs/cursor-windsurf-swarms)
 - RLVR / GRPO & SWE-bench Rollout Swarms: [/docs/rl-eval-swarms](/docs/rl-eval-swarms)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](/compare/fly-sprites)
 - Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
@@ -5923,13 +5923,13 @@ Where ChronoVM **wins**:
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
 - 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
-- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
+- Agent swarms guide: [docs_agent_swarms.md](/docs/agent-swarms)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP guide: [docs_mcp.md](/docs/mcp)
 - Zero-signup MCP: `claude mcp add --transport http chronovm https://chronovm.com/mcp`
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
 - Security whitepaper: [chronovm.com/docs/security](https://chronovm.com/docs/security)
 
 
@@ -6170,12 +6170,12 @@ Where ChronoVM **wins**:
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
 - 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
-- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Agent swarms guide: [docs_agent_swarms.md](/docs/agent-swarms)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](/compare/fly-sprites)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
 - Proofs: [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs)
 - MCP endpoint: `https://chronovm.com/mcp`
 
@@ -7027,12 +7027,12 @@ Where ChronoVM **wins**:
 - Start Builder (`$29/mo` w/ `$30/mo` credit): [chronovm.com/builder](https://chronovm.com/builder)
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
-- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: Freestyle.sh & Blaxel — [compare_freestyle.md](./compare_freestyle.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Agent swarms guide: [docs_agent_swarms.md](/docs/agent-swarms)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: Freestyle.sh & Blaxel — [compare_freestyle.md](/compare/freestyle)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
 - Proofs: [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs)
 - MCP endpoint: `https://chronovm.com/mcp`
 - ChronoVM Studio: [chronovm.com/studio](https://chronovm.com/studio)
@@ -7943,8 +7943,8 @@ Python SDK: `pip install chronovm`
 - SDKs, **22 CI-Verified Agent Swarm Cookbooks** & Open Proofs: [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
 - Machine Discovery Manifests: [`/.well-known/mcp.json`](https://chronovm.com/.well-known/mcp.json) · [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) (ARD 1.0 Grade `A`, `#1` on WellKnown & Neuronto) · [`/.well-known/ai-catalog.json`](https://chronovm.com/.well-known/ai-catalog.json) · [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) (A2A v1.0) · [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json) (2 SHA-256 RFC v0.2.0 skills: `chronovm-swarm` & `chronovm-browser-swarm`) · [`/openapi.json`](https://chronovm.com/openapi.json) (`82` paths) · [`/llms.txt`](https://chronovm.com/llms.txt) · [`/AGENTS.md`](https://chronovm.com/AGENTS.md) · [`/context7.json`](https://chronovm.com/context7.json)
 - Framework Integration Guides (**28 total**): [Codex CLI](/docs/codex) · [Future AGI Omega](/docs/omega) · [OpenSandbox](/docs/opensandbox) · [Google Genkit](/docs/genkit) · [ZeroClaw (Pure Rust)](/docs/zeroclaw) · [Flowise](/docs/flowise) · [Pi Coding Agent](/docs/pi) · [Rig (Pure Rust)](/docs/rig) · [Sandcastle](/docs/sandcastle) · [DSPy](/docs/dspy) · [Vercel AI SDK & Next.js](/docs/vercel-ai) · [n8n & Dify Workflows](/docs/n8n) · [Browser-Use & Playwright](/docs/browser-use) · [Claude Agent SDK & Codex](/docs/claude-agent-sdk) · [HF smolagents](/docs/smolagents) · [OpenHands & SWE-Agent](/docs/openhands) · [LlamaIndex](/docs/llamaindex) · [Trigger.dev & Inngest](/docs/trigger-dev) · [LangChain & LangGraph](/docs/langchain) · [OpenAI Agents SDK](/docs/openai-agents) · [AutoGen (AG2)](/docs/autogen) · [Inspect AI & Harbor](/docs/inspect-ai) · [CrewAI](/docs/crewai) · [Google ADK](/docs/google-adk) · [Agno](/docs/agno) · [Pydantic AI](/docs/pydantic-ai) · [AWS Strands Agents](/docs/strands) · [Mastra](/docs/mastra)
-- Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
-- Comparisons (**15 guides**): [vs E2B](./compare_e2b.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md) · [vs Morph & Koyeb](./compare_morph_koyeb.md) · [vs Codespaces & Gitpod](./compare_codespaces_gitpod.md) · [vs RunPod & Prime Intellect](/compare/runpod) · [vs Browserbase & Steel](./compare_browserbase_steel.md) · [vs Bedrock AgentCore](./compare_bedrock_agentcore.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
+- Guides: [Agent Swarms](/docs/agent-swarms) · [Claude & LangGraph Swarms](/docs/claude-code-swarms) · [Temporal Swarms](/docs/temporal-swarms) · [Benchmarks](/docs/benchmarks) · [Full LLM Reference](/llms-full.txt)
+- Comparisons (**15 guides**): [vs E2B](/compare/e2b) · [vs Kedge & Runloop](/compare/kedge-runloop) · [vs Morph & Koyeb](/compare/morph) · [vs Codespaces & Gitpod](/compare/codespaces) · [vs RunPod & Prime Intellect](/compare/runpod) · [vs Browserbase & Steel](/compare/browserbase) · [vs Bedrock AgentCore](/compare/bedrock-agentcore) · [vs Daytona](/compare/daytona) · [vs Modal](/compare/modal) · [vs Agent37](/compare/agent37) · [vs Fly.io Sprites](/compare/fly-sprites) · [vs Freestyle & Blaxel](/compare/freestyle)
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted, 2027-01-01):** [Run #53061644862](https://github.com/apenugon/chronovm/actions/runs/53061644862), [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658), [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722) (**`12.47 ms`** median single TTI / `11.33 ms` min `5/5`, **`9.76 ms`** all-time min on `#52901973839`, **`29.98 ms`** `10×` burst median `10/10` / `142.08 ms` wall, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance + FORCE-RLS `GET`/`DELETE`, `nproc=32` in `42.59 ms`, **`1.23 ms` (`162,601` commits/s)** SQLite `fsync`, `550 ms` cold boot + `CVMCFS01` Spot-durable checkpoints, `1.25 ms` zero-auth playground, live MCP `v0.4.22` `2026-07-28`/`2025-06-18` `OPTIONS`/`DELETE` CORS — `17` tools / `7` prompts / `39` resources / `2` templates).
 
@@ -8571,10 +8571,10 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 - **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **5-Minute Migration Guide (E2B / Daytona / Modal / Agent37):** [/docs/migrate](/docs/migrate)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
-- Comparison: Modal — [compare_modal.md](./compare_modal.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Daytona — [compare_daytona.md](/compare/daytona)
+- Comparison: Modal — [compare_modal.md](/compare/modal)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
 - Security whitepaper & 159/159 fuzz report: [/docs/security](/docs/security) · [/docs/proofs](/docs/proofs)

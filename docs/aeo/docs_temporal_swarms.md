@@ -4,6 +4,8 @@
 > (`bench/agent37_comparison_results.json`, `docs/SECURITY_WHITEPAPER.md`) or the
 > public proofs directory at [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs).
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_temporal_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_temporal_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_temporal_swarms) · [Cost Calculator](https://chronovm.com/calculator)
+
 **TL;DR:** Temporal guarantees durable workflow orchestration. ChronoVM guarantees durable,
 replay-safe, hardware-isolated execution. Together: a 30-agent swarm whose every side effect
 (ERP writes, payments, shell commands) lands exactly once across retries, with 2.751 ms VM

@@ -8,6 +8,8 @@
 >
 > **Try on Bare-Metal Zen 5 Now:** [Free $5 Starter Key (GitHub OAuth)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_benchmarks) · [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Builder ($29/mo)](https://chronovm.com/builder) · [Pro ($149/mo)](https://chronovm.com/pro)
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_benchmarks) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_benchmarks) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_benchmarks) · [Cost Calculator](https://chronovm.com/calculator)
+
 ---
 
 ## 0.0 Independent Third-Party Public Cloud Verification (Microsoft GitHub-Hosted `ubuntu-latest` → `https://chronovm.com`)
@@ -501,10 +503,10 @@ Every row below was executed live over public TLS 1.3 + HTTP/2 against **`https:
 - **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **5-Minute Migration Guide (E2B / Daytona / Modal / Agent37):** [/docs/migrate](/docs/migrate)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
-- Comparison: Modal — [compare_modal.md](./compare_modal.md)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Daytona — [compare_daytona.md](/compare/daytona)
+- Comparison: Modal — [compare_modal.md](/compare/modal)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
 - Security whitepaper & 159/159 fuzz report: [/docs/security](/docs/security) · [/docs/proofs](/docs/proofs)

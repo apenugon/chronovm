@@ -2,6 +2,8 @@
 
 > Last updated: 2026-12-31. All ChronoVM performance figures are grounded in live AWS `us-east-1` bare-metal Zen 5 (`m8a.metal-24xl`) measurements or reproducible Microsoft GitHub-hosted Actions proofs ([Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) and [Run `#52889476876`](https://github.com/apenugon/chronovm/actions/runs/52889476876)). Browserbase and Steel.dev characteristics reflect their public documentation and published pricing as of late 2026.
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_browserbase_steel) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_browserbase_steel) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_browserbase_steel) · [Cost Calculator](https://chronovm.com/calculator)
+
 **Browserbase** and **Steel.dev** are purpose-built headless browser clouds designed to give AI agents managed CDP/Playwright browser sessions with built-in proxies and session recordings. **ChronoVM** is the fastest Linux microVM cloud for **parallel agent swarms** — giving every Browser-Use, Playwright, Stagehand, or research agent a full hardware-isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVM (browser + Python/Node + SQLite + filesystem) at `$0.015/hr`, with `11.45 ms` live memory+disk forks and `50 ms` 3-way Merkle merges.
 
 ---

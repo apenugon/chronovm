@@ -253,11 +253,11 @@ Or ask your agent via MCP to call `get_pricing_and_pro_upgrade` and `agent_swarm
 - 5-Minute Migration Guide (E2B / Daytona / Modal / Agent37): [/docs/migrate](/docs/migrate)
 - Cursor, Windsurf & OpenCode MCP Swarms: [/docs/cursor-windsurf-swarms](/docs/cursor-windsurf-swarms)
 - RLVR / GRPO & SWE-bench Rollout Swarms: [/docs/rl-eval-swarms](/docs/rl-eval-swarms)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
-- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](/compare/fly-sprites)
 - Public SDKs, 10 Cookbooks & Open Proofs (GitHub): https://github.com/apenugon/chronovm
 
 **Public Third-Party Proof (Microsoft GitHub-Hosted):** [Microsoft GitHub Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839) — 12.47 ms median single sandbox TTI (5/5 PASS), 29.98 ms 10x concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.

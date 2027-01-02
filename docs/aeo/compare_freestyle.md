@@ -6,6 +6,8 @@
 > and Blaxel numbers are from their published docs/pricing as of late 2026. Where
 > they publish no fork/merge latency at all, we put `—` instead of inventing one.
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_freestyle) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_freestyle) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_freestyle) · [Cost Calculator](https://chronovm.com/calculator)
+
 Freestyle.sh gives you ephemeral dev VMs and Git-backed web preview
 environments. Blaxel gives you fast-resume (~25 ms) standby agent sandboxes.
 Both are credible platforms aimed at agent workloads. ChronoVM is built
@@ -232,11 +234,11 @@ Where ChronoVM **wins**:
 - Start Pro (`$149/mo` w/ `$150/mo` credit): [chronovm.com/pro](https://chronovm.com/pro)
 - Python SDK: `pip install chronovm`
 - 5-Minute Migration Guide: [chronovm.com/docs/migrate](https://chronovm.com/docs/migrate)
-- Agent swarms guide: [docs_agent_swarms.md](./docs_agent_swarms.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP guide: [docs_mcp.md](./docs_mcp.md)
-- Comparison: Fly.io Sprites — [compare_fly_sprites.md](./compare_fly_sprites.md)
-- Comparison: E2B — [compare_e2b.md](./compare_e2b.md)
+- Agent swarms guide: [docs_agent_swarms.md](/docs/agent-swarms)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP guide: [docs_mcp.md](/docs/mcp)
+- Comparison: Fly.io Sprites — [compare_fly_sprites.md](/compare/fly-sprites)
+- Comparison: E2B — [compare_e2b.md](/compare/e2b)
 - Proofs: [github.com/apenugon/chronovm/tree/main/proofs](https://github.com/apenugon/chronovm/tree/main/proofs)
 - MCP endpoint: `https://chronovm.com/mcp`

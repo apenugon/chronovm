@@ -9,6 +9,8 @@
 > public leaderboard scores as of `2026-12-29`. Where harness definitions differ or
 > Agent37 still leads, we state it explicitly.
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_agent37) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_agent37) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_agent37) · [Cost Calculator](https://chronovm.com/calculator)
+
 ---
 
 ## TL;DR — Exact Measured Head-to-Head
@@ -136,6 +138,6 @@ We benchmark openly and publish the exact gaps that remain:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- Comparisons: [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
-- Reproducible Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md) · MCP: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Comparisons: [E2B](/compare/e2b) · [Daytona](/compare/daytona) · [Modal](/compare/modal)
+- Reproducible Benchmarks: [docs_benchmarks.md](/docs/benchmarks) · MCP: [docs_mcp.md](/docs/mcp)
+- Full LLM reference: [llms-full.txt](/llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`

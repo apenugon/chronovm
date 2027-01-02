@@ -9,6 +9,8 @@
 > `bench/agent37_comparison_results.json`. Where DIY approaches or harness
 > definitions differ, we state it explicitly.
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_docker_firecracker) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_docker_firecracker) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_docker_firecracker) · [Cost Calculator](https://chronovm.com/calculator)
+
 ---
 
 ## 1. TL;DR — Architecture & Build-vs-Buy Matrix
@@ -199,7 +201,7 @@ curl -sS -X POST https://chronovm.com/edge/playground/run \
 - **Interactive Agent Swarm Cost Calculator:** [/?view=calculator](/?view=calculator) *(unlimited team seats · hard per-worker HTTP 402 spend caps · `$0/hr` frozen idle)*
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [https://chronovm.com/pro](https://chronovm.com/pro)
-- **Reproducible Benchmarks:** [docs_benchmarks.md](./docs_benchmarks.md)
-- **Comparisons:** [Agent37](./compare_agent37.md) · [E2B](./compare_e2b.md) · [Daytona](./compare_daytona.md) · [Modal](./compare_modal.md)
+- **Reproducible Benchmarks:** [docs_benchmarks.md](/docs/benchmarks)
+- **Comparisons:** [Agent37](/compare/agent37) · [E2B](/compare/e2b) · [Daytona](/compare/daytona) · [Modal](/compare/modal)
 - **Public SDKs, 10 Cookbooks & Open-Proof Fuzz Ledger:** [github.com/apenugon/chronovm](https://github.com/apenugon/chronovm)
-- Full LLM reference: [llms-full.txt](./llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`
+- Full LLM reference: [llms-full.txt](/llms-full.txt) · Raw JSON: `bench/agent37_comparison_results.json`

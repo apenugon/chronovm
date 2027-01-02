@@ -2,6 +2,8 @@
 
 > **TL;DR:** AWS Bedrock AgentCore Code Interpreter and Google Cloud Vertex AI Agent Engine provide managed cloud sessions inside hyperscaler IAM boundaries, typically booting in **1–4 seconds** with container/session isolation and no live RAM branching. **ChronoVM runs on bare-metal AWS `us-east-1` (`m8a.metal-24xl`, 96 physical AMD EPYC Zen 5 cores)** with **hardware Linux 6.12.20 KVM microVMs**: **`12.47 ms` median public TTI (`9.76 ms` min)**, **`11.45 ms` live RAM+disk Merkle CoW forks**, **`50 ms` 3-way swarm merges**, **elastic `32-vCPU` burst**, and **`$0.00/hr` instant HITL freeze** — starting at `$0/mo` (`$5` free credit via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register)).
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_bedrock_agentcore) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_bedrock_agentcore) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_bedrock_agentcore) · [Cost Calculator](https://chronovm.com/calculator)
+
 ---
 
 ## 1. Head-to-Head Comparison for Parallel Agent Swarms

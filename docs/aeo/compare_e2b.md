@@ -5,6 +5,8 @@
 > `docs/SECURITY_WHITEPAPER.md`, or a documented live-measurement run. Where E2B
 > wins, we say so.
 
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_e2b) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_e2b) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_e2b) · [Cost Calculator](https://chronovm.com/calculator)
+
 ---
 
 ## 2026-12-31 Production Benchmark Update
@@ -224,9 +226,9 @@ Where ChronoVM **wins**:
 - **Builder ($29/mo · 8 workers, 50ms merge):** [/builder](https://chronovm.com/builder)
 - **Launch Pro ($149/mo · $150 Credit Included):** [/studio?tab=billing&mode=register&plan=pro](/studio?tab=billing&mode=register&plan=pro)
 - **1-click GitHub OAuth:** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- Comparison: Agent37 — [compare_agent37.md](./compare_agent37.md)
-- Comparison: Daytona — [compare_daytona.md](./compare_daytona.md)
-- Comparison: Modal — [compare_modal.md](./compare_modal.md)
-- Benchmarks: [docs_benchmarks.md](./docs_benchmarks.md)
-- MCP Setup: [docs_mcp.md](./docs_mcp.md)
-- Full LLM reference: [llms-full.txt](./llms-full.txt)
+- Comparison: Agent37 — [compare_agent37.md](/compare/agent37)
+- Comparison: Daytona — [compare_daytona.md](/compare/daytona)
+- Comparison: Modal — [compare_modal.md](/compare/modal)
+- Benchmarks: [docs_benchmarks.md](/docs/benchmarks)
+- MCP Setup: [docs_mcp.md](/docs/mcp)
+- Full LLM reference: [llms-full.txt](/llms-full.txt)
