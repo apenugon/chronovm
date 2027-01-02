@@ -242,6 +242,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/dsh-chronovm-sandbox              (DeepSeek Harness dsh.bundle plugin: Streamable HTTP MCP + bundled microVM swarm skills, 15/15 tests)
 #   packages/openbitfun-chronovm-runtime       (openBitFun/OpenBitFun PtcRuntime + SessionExecutionTarget pure-Rust crate, 46 tests + 3/3 live E2E in 2.99 s)
 #   packages/zeroshot-chronovm-worker          (the-open-engine/zeroshot openengine.cluster/v6 worker pure-Rust crate, 58 tests + 2/2 live E2E in 2.91 s)
+#   packages/spiceai-chronovm-tool             (spiceai/spiceai SpiceModelTool + SpiceToolCatalog 9-tool pure-Rust crate, 74 tests + 3/3 live E2E in 5.04 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -330,6 +331,7 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/dsh-chronovm-sandbox              (DeepSeek Harness dsh.bundle plugin: Streamable HTTP MCP + bundled microVM swarm skills, 15/15 tests)
 #   packages/openbitfun-chronovm-runtime       (openBitFun/OpenBitFun PtcRuntime + SessionExecutionTarget pure-Rust crate, 46 tests + 3/3 live E2E in 2.99 s)
 #   packages/zeroshot-chronovm-worker          (the-open-engine/zeroshot openengine.cluster/v6 worker pure-Rust crate, 58 tests + 2/2 live E2E in 2.91 s)
+#   packages/spiceai-chronovm-tool             (spiceai/spiceai SpiceModelTool + SpiceToolCatalog 9-tool pure-Rust crate, 74 tests + 3/3 live E2E in 5.04 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
