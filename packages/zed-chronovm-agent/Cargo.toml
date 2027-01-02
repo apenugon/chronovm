@@ -1,0 +1,27 @@
+[package]
+name = "zed-chronovm-agent"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community adapter crate for zed-industries/zed: run the Zed Agent Panel / ACP coding agent inside isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVMs on ChronoVM with Merkle CoW speculative edit branching and $0/hr idle workspace freezing"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["zed", "acp", "chronovm", "microvm", "agent", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "zed_chronovm_agent"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

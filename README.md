@@ -264,6 +264,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/sandstorm-chronovm-provider       (deeplethe/sandstorm high-density fleet burst KVM provider & parallel CoW clone pure-Rust crate, 83 tests + 2/2 live E2E in 2.93 s)
 #   packages/wasmtime-chronovm-escalation      (bytecodealliance/wasmtime WASI Preview 2 to Linux KVM escalation bridge & CoW fork pure-Rust crate, 97 tests + 2/2 live E2E PASS)
 #   packages/zeroboot-chronovm-cloud           (zerobootdev/zeroboot hosted bare-metal Zen 5 KVM overflow & parallel CoW fork batch pure-Rust crate, 96 tests + 2/2 live E2E in 3.11 s)
+#   packages/zed-chronovm-agent                (zed-industries/zed Agent Panel / ACP remote KVM workspace & speculative CoW branch backend pure-Rust crate, 122 tests + 2/2 live E2E in 5.25 s)
+#   packages/turborepo-chronovm-runner         (vercel/turborepo warm-cache monorepo 32-vCPU KVM CoW task fanout runner pure-Rust crate, 113 tests + 2/2 live E2E in 3.43 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -374,6 +376,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/sandstorm-chronovm-provider       (deeplethe/sandstorm high-density fleet burst KVM provider & parallel CoW clone pure-Rust crate, 83 tests + 2/2 live E2E in 2.93 s)
 #   packages/wasmtime-chronovm-escalation      (bytecodealliance/wasmtime WASI Preview 2 to Linux KVM escalation bridge & CoW fork pure-Rust crate, 97 tests + 2/2 live E2E PASS)
 #   packages/zeroboot-chronovm-cloud           (zerobootdev/zeroboot hosted bare-metal Zen 5 KVM overflow & parallel CoW fork batch pure-Rust crate, 96 tests + 2/2 live E2E in 3.11 s)
+#   packages/zed-chronovm-agent                (zed-industries/zed Agent Panel / ACP remote KVM workspace & speculative CoW branch backend pure-Rust crate, 122 tests + 2/2 live E2E in 5.25 s)
+#   packages/turborepo-chronovm-runner         (vercel/turborepo warm-cache monorepo 32-vCPU KVM CoW task fanout runner pure-Rust crate, 113 tests + 2/2 live E2E in 3.43 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

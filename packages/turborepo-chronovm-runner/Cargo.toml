@@ -1,0 +1,27 @@
+[package]
+name = "turborepo-chronovm-runner"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust community runner crate for vercel/turborepo: warm-snapshot a monorepo with node_modules/.turbo cache once in a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, fan out parallel Turborepo package tasks or agent verification branches via Merkle CoW fork up to 32 vCPU, and freeze warm caches at $0/hr between runs"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["turborepo", "monorepo", "chronovm", "microvm", "cow", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "turborepo_chronovm_runner"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
