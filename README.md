@@ -254,6 +254,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/fulling-chronovm-worker           (FullAgent/fulling isolated KVM data-agent job worker pure-Rust crate, 71 tests + 2/2 live E2E in 3.00 s)
 #   packages/herdr-chronovm-provider           (herdrdev/herdr remote workspace/pane & CoW handoff KVM pure-Rust crate, 45 tests + 2/2 live E2E in 3.05 s)
 #   packages/obscura-chronovm-runner           (h4ckf0r0day/obscura headless browser/SSRF KVM runner & CoW fanout pure-Rust crate, 75 tests + 3/3 live E2E in 9.31 s)
+#   packages/xerj-chronovm-indexer             (xerj-org/xerj isolated KVM repo auto-indexing & /__memory CoW pure-Rust crate, 81 tests + 2/2 live E2E in 7.20 s)
+#   packages/moli-chronovm-profile             (lexmount/moli isolated KVM browser profiles, cookie cache & CDP fanout pure-Rust crate, 69 tests + 3/3 live E2E in 4.99 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -354,6 +356,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/fulling-chronovm-worker           (FullAgent/fulling isolated KVM data-agent job worker pure-Rust crate, 71 tests + 2/2 live E2E in 3.00 s)
 #   packages/herdr-chronovm-provider           (herdrdev/herdr remote workspace/pane & CoW handoff KVM pure-Rust crate, 45 tests + 2/2 live E2E in 3.05 s)
 #   packages/obscura-chronovm-runner           (h4ckf0r0day/obscura headless browser/SSRF KVM runner & CoW fanout pure-Rust crate, 75 tests + 3/3 live E2E in 9.31 s)
+#   packages/xerj-chronovm-indexer             (xerj-org/xerj isolated KVM repo auto-indexing & /__memory CoW pure-Rust crate, 81 tests + 2/2 live E2E in 7.20 s)
+#   packages/moli-chronovm-profile             (lexmount/moli isolated KVM browser profiles, cookie cache & CDP fanout pure-Rust crate, 69 tests + 3/3 live E2E in 4.99 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
