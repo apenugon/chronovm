@@ -1,0 +1,27 @@
+[package]
+name = "hyperfine-chronovm-bench"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community adapter crate for sharkdp/hyperfine (command-line benchmarking tool written in Rust): stage a build/repo once inside a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, snapshot the warm workspace via Merkle CoW, fan out parallel A/B commit or parameter-sweep `hyperfine` microbenchmark shards (up to 32 vCPU, hardware isolation, JSON/Markdown/CSV export), and freeze warm benchmark workspaces at $0/hr"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["hyperfine", "benchmark", "microvm", "chronovm", "kvm"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "hyperfine_chronovm_bench"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

@@ -1,0 +1,27 @@
+[package]
+name = "jj-chronovm-workspace"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community adapter crate for jj-vcs/jj (Jujutsu — Git-compatible DVCS in Rust with first-class conflicts & operation log): clone & snapshot a warm `jj` repo workspace once inside a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, fan out parallel isolated agent change-evaluation / test / rebase workspaces via Merkle CoW forks up to 32 vCPU without touching the developer laptop, and freeze idle workspaces at $0/hr"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["jj", "jujutsu", "dvcs", "chronovm", "microvm"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "jj_chronovm_workspace"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

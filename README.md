@@ -290,6 +290,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/foundry-chronovm-runner           (foundry-rs/foundry warm Solidity build snapshot, isolated KVM CoW forge test/fuzz/invariant shards w/ explicit --no-ffi & $0/hr freeze pure-Rust crate, 158 tests + 2/2 live E2E in 7.36 s)
 #   packages/datafusion-chronovm-worker        (apache/datafusion warm Parquet/Arrow dataset snapshot, 32-vCPU KVM CoW SQL/TPC-H analytics fanout & $0/hr freeze pure-Rust crate, 95 tests + 2/2 live E2E in 13.40 s)
 #   packages/pixi-chronovm-runner              (prefix-dev/pixi warm solved .pixi/ Conda/PyPI env snapshot, parallel KVM CoW task/env matrix & $0/hr freeze pure-Rust crate, 124 tests + 2/2 live E2E in 7.44 s)
+#   packages/jj-chronovm-workspace             (jj-vcs/jj warm Jujutsu repo snapshot, parallel KVM CoW agent-change eval/rebase fanout & $0/hr freeze pure-Rust crate, 131 tests + 2/2 live E2E in 11.51 s)
+#   packages/hyperfine-chronovm-bench          (sharkdp/hyperfine quiet bare-metal Zen 5 KVM microbenchmark snapshot, parallel A/B CoW matrix w/ JSON/MD export & $0/hr freeze pure-Rust crate, 127 tests + 2/2 live E2E in 9.39 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -426,6 +428,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/foundry-chronovm-runner           (foundry-rs/foundry warm Solidity build snapshot, isolated KVM CoW forge test/fuzz/invariant shards w/ explicit --no-ffi & $0/hr freeze pure-Rust crate, 158 tests + 2/2 live E2E in 7.36 s)
 #   packages/datafusion-chronovm-worker        (apache/datafusion warm Parquet/Arrow dataset snapshot, 32-vCPU KVM CoW SQL/TPC-H analytics fanout & $0/hr freeze pure-Rust crate, 95 tests + 2/2 live E2E in 13.40 s)
 #   packages/pixi-chronovm-runner              (prefix-dev/pixi warm solved .pixi/ Conda/PyPI env snapshot, parallel KVM CoW task/env matrix & $0/hr freeze pure-Rust crate, 124 tests + 2/2 live E2E in 7.44 s)
+#   packages/jj-chronovm-workspace             (jj-vcs/jj warm Jujutsu repo snapshot, parallel KVM CoW agent-change eval/rebase fanout & $0/hr freeze pure-Rust crate, 131 tests + 2/2 live E2E in 11.51 s)
+#   packages/hyperfine-chronovm-bench          (sharkdp/hyperfine quiet bare-metal Zen 5 KVM microbenchmark snapshot, parallel A/B CoW matrix w/ JSON/MD export & $0/hr freeze pure-Rust crate, 127 tests + 2/2 live E2E in 9.39 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
