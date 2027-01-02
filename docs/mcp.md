@@ -7,7 +7,7 @@
 > [Awesome WebMCP Sites (4 browser-verified tools)](https://github.com/LF3551/awesome-webmcp-sites) ·
 > [ProtoGrid (`Trust 94/100`, `8/8` Claude Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm) ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **16 annotated tools + 7 Agent Swarm prompts + 39 live `chronovm://` resources + 2 URI templates** (including **5 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision a live `$0.25` trial key with zero browser click).
+> **17 annotated tools + 7 Agent Swarm prompts + 39 live `chronovm://` resources + 2 URI templates** (including **6 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision a live `$0.25` trial key with zero browser click, plus **`submit_feedback`**).
 
 ---
 
