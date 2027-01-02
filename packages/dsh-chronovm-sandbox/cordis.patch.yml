@@ -1,0 +1,26 @@
+# cordis.patch.yml — DeepSeek Harness (dsh) bundle patch for dsh-chronovm-sandbox
+# Wires ChronoVM remote Streamable HTTP MCP and bundled microVM swarm skills
+# into any DeepSeek Harness profile using the official `- insert:` patch format.
+- insert:
+    - id: chronovm-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: chronovm
+        transport: streamable-http
+        url: !!js process.env.CHRONOVM_MCP_URL || 'https://chronovm.com/mcp'
+        headers: !!js "process.env.CHRONOVM_API_KEY ? { Authorization: 'Bearer ' + process.env.CHRONOVM_API_KEY } : {}"
+        startupTimeoutMs: 15000
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 1000
+          maxDelayMs: 15000
+          maxAttempts: 5
+    - id: chronovm-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: chronovm
+        includeDefaultRoots: false
+        customSkillDirs: !!js "[process.env.CHRONOVM_SKILL_ROOT || process.getBuiltinModule('node:url').fileURLToPath(new URL('node_modules/dsh-chronovm-sandbox/skills', ctx.baseUrl))]"
+        watch: false

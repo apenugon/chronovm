@@ -238,6 +238,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/openshell-chronovm-isolation      (ai-openshell/openshell isolation contract pure-Rust crate, 71 tests + 2/2 live E2E in 2.15 s)
 #   packages/switchyard-chronovm-algorithm     (NVIDIA-NeMo/Switchyard Algorithm routing pure-Rust crate, 69 tests + 2/2 live E2E in 3.03 s)
 #   packages/acp-chronovm-terminal             (agentclientprotocol/agent-client-protocol ACP terminal/fs client pure-Rust crate, 73 tests + 2/2 live E2E in 5.40 s)
+#   packages/exo-chronovm-backend              (exoharness/exo AgentBackend managed-agent sandbox pure-Rust crate, 81 tests + 3/3 live E2E in 3.12 s)
+#   packages/dsh-chronovm-sandbox              (DeepSeek Harness dsh.bundle plugin: Streamable HTTP MCP + bundled microVM swarm skills, 15/15 tests)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -322,6 +324,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/openshell-chronovm-isolation      (ai-openshell/openshell isolation contract pure-Rust crate, 71 tests + 2/2 live E2E in 2.15 s)
 #   packages/switchyard-chronovm-algorithm     (NVIDIA-NeMo/Switchyard Algorithm routing pure-Rust crate, 69 tests + 2/2 live E2E in 3.03 s)
 #   packages/acp-chronovm-terminal             (agentclientprotocol/agent-client-protocol ACP terminal/fs client pure-Rust crate, 73 tests + 2/2 live E2E in 5.40 s)
+#   packages/exo-chronovm-backend              (exoharness/exo AgentBackend managed-agent sandbox pure-Rust crate, 81 tests + 3/3 live E2E in 3.12 s)
+#   packages/dsh-chronovm-sandbox              (DeepSeek Harness dsh.bundle plugin: Streamable HTTP MCP + bundled microVM swarm skills, 15/15 tests)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

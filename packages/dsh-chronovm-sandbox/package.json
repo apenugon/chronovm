@@ -1,0 +1,41 @@
+{
+  "name": "dsh-chronovm-sandbox",
+  "version": "0.1.0",
+  "description": "ChronoVM bare-metal Linux microVM sandbox plugin for DeepSeek Harness (dsh): streamable-HTTP MCP integration (zero-signup trial or API key) and bundled microVM swarm skills.",
+  "main": "index.cjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "files": [
+    "index.cjs",
+    "cordis.patch.yml",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/bundle.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apenugon/chronovm.git",
+    "directory": "packages/dsh-chronovm-sandbox"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "chronovm",
+    "sandbox",
+    "microvm",
+    "mcp",
+    "agent-swarm"
+  ]
+}
