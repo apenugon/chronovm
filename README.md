@@ -280,6 +280,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/typst-chronovm-compiler           (typst/typst untrusted .typ KVM sandbox, warm font-cache snapshot & parallel CoW batch PDF/SVG/PNG compiler pure-Rust crate, 141 tests + 2/2 live E2E in 7.41 s)
 #   packages/qdrant-chronovm-worker            (qdrant/qdrant warm collection snapshot, isolated KVM CoW RAG/quantization benchmark fanout & $0/hr freeze pure-Rust crate, 138 tests + 2/2 live E2E in 7.35 s)
 #   packages/ratatui-chronovm-harness          (ratatui/ratatui warm build snapshot, headless PTY geometry/color-profile CoW matrix harness & $0/hr freeze pure-Rust crate, 114 tests + 2/2 live E2E in 7.42 s)
+#   packages/tauri-chronovm-builder            (tauri-apps/tauri warm Cargo/WebKit build-cache snapshot, 32-vCPU KVM CoW bundle matrix & $0/hr freeze pure-Rust crate, 125 tests + 2/2 live E2E in 7.35 s)
+#   packages/helix-chronovm-workspace          (helix-editor/helix remote KVM languages.toml/LSP snapshot, parallel CoW check/grammar fanout & $0/hr freeze pure-Rust crate, 115 tests + 2/2 live E2E in 7.57 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -406,6 +408,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/typst-chronovm-compiler           (typst/typst untrusted .typ KVM sandbox, warm font-cache snapshot & parallel CoW batch PDF/SVG/PNG compiler pure-Rust crate, 141 tests + 2/2 live E2E in 7.41 s)
 #   packages/qdrant-chronovm-worker            (qdrant/qdrant warm collection snapshot, isolated KVM CoW RAG/quantization benchmark fanout & $0/hr freeze pure-Rust crate, 138 tests + 2/2 live E2E in 7.35 s)
 #   packages/ratatui-chronovm-harness          (ratatui/ratatui warm build snapshot, headless PTY geometry/color-profile CoW matrix harness & $0/hr freeze pure-Rust crate, 114 tests + 2/2 live E2E in 7.42 s)
+#   packages/tauri-chronovm-builder            (tauri-apps/tauri warm Cargo/WebKit build-cache snapshot, 32-vCPU KVM CoW bundle matrix & $0/hr freeze pure-Rust crate, 125 tests + 2/2 live E2E in 7.35 s)
+#   packages/helix-chronovm-workspace          (helix-editor/helix remote KVM languages.toml/LSP snapshot, parallel CoW check/grammar fanout & $0/hr freeze pure-Rust crate, 115 tests + 2/2 live E2E in 7.57 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
