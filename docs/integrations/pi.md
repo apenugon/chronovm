@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_pi) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_pi) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_pi) · [Cost Calculator](https://chronovm.com/calculator)
+
 Run [Pi Coding Agent (`earendil-works/pi`)](https://github.com/earendil-works/pi) file and shell tools (`read`, `write`, `edit`, `bash`, and `!` user bash) inside hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` boot, **`~31 ms` HTTPS Merkle CoW fork**, `$0/hr` auto-sleep) via the live npm package **`npm install pi-chronovm-sandbox`** ([source](https://github.com/apenugon/chronovm/tree/main/packages/pi-chronovm-sandbox)).
 
 ## 1-Minute Setup

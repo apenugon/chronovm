@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_smolagents) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_smolagents) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_smolagents) · [Cost Calculator](https://chronovm.com/calculator)
+
 Run Hugging Face **`smolagents`** (`CodeAgent` and `ToolCallingAgent` swarms) inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — replacing slow container/E2B cold starts with **12.47 ms public Single TTI**, **11.45 ms live Merkle CoW forks**, **32-vCPU elastic burst**, and **$0.00/hr idle freeze**.
 
 > **Verified Public Proof ([GitHub Actions Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215)):** `12.47 ms` Single TTI (`5/5`) · `29.98 ms` `10×` Concurrent Burst (`10/10`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`7/7` Conformance & Isolation PASS) · `nproc=32` in `42.59 ms`.

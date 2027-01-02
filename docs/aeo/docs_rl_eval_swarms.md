@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_rl_eval_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_rl_eval_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_rl_eval_swarms) · [Cost Calculator](https://chronovm.com/calculator)
+
 Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N rollouts**, and **SWE-bench / repository-scale agent evaluations** fail on traditional container clouds for three structural reasons:
 
 1. **Cold-boot & copy overhead destroys rollout throughput:** Booting or cloning 16–64 isolated Linux environments per prompt takes 3–30 seconds on Docker, E2B, Modal, or Agent37 — starving GPUs during every RL step.

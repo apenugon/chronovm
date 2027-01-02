@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_vercel_ai) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_vercel_ai) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_vercel_ai) · [Cost Calculator](https://chronovm.com/calculator)
+
 Give every **Vercel AI SDK** (`generateText`, `streamText`, `ToolLoopAgent`) or **Next.js App Router** agent a hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVM** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, live-forking running state in **`11.45 ms`**, bursting up to **`32 vCPU / 64 GiB`** with zero reboot, and freezing at **`$0.00/hr`** while waiting for user input or LLM streaming.
 
 > **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Runs `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [`#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `142.08 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · `162,601` SQLite `fsync` commits/s · Hosted MCP `2026-07-28` / `2025-06-18` (`16` tools, `7` prompts, `39` resources).

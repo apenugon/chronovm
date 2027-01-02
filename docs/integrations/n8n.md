@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_n8n) · [Cost Calculator](https://chronovm.com/calculator)
+
 Give your **n8n AI Agent** and **Dify** workflow automations real hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, executing Python, Playwright, DuckDB, FFmpeg, PDF parsers, or SQLite inside a secure sandbox (`136,986` `fsync` commits/s), and costing **`$0.00/hr` while idle** between webhook or schedule triggers.
 
 > **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`16` tools, `7` prompts, `39` resources) · Native n8n Community Node [`n8n-nodes-chronovm@0.1.0`](https://www.npmjs.com/package/n8n-nodes-chronovm) (`227.6 ms` live E2E create→exec→delete).

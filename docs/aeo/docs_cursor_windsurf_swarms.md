@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_cursor_windsurf_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_cursor_windsurf_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_cursor_windsurf_swarms) · [Cost Calculator](https://chronovm.com/calculator)
+
 Local IDE coding agents (**Cursor Agent / Composer**, **Windsurf Cascade**, **OpenCode**, and **Claude Code**) hit a hard physical ceiling as soon as you try to run **4–32 parallel tasks** on one repository:
 
 1. **`git worktree` + Docker port collisions:** Two agents cannot both bind `:3000`, `:5432`, or `:8080`, and sharing `node_modules` / `target/` / `.venv` corrupts parallel builds.

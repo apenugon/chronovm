@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_microsoft_agent_framework) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_microsoft_agent_framework) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_microsoft_agent_framework) · [Cost Calculator](https://chronovm.com/calculator)
+
 Run **[Microsoft Agent Framework (`microsoft/agent-framework`)](https://github.com/microsoft/agent-framework)** CodeAct Python sessions inside **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** from any OS (including macOS Apple Silicon, Linux, Windows, Python 3.10–3.14+, CI, and serverless) — with persistent session state, live Merkle CoW `snapshot()` / `fork()`, and **`$0/hr` idle `sleep()` / `wake()`**.
 
 ## 1-Minute Setup

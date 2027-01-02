@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_rig) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_rig) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_rig) · [Cost Calculator](https://chronovm.com/calculator)
+
 Give [Rig (`0xPlaygrounds/rig`)](https://github.com/0xPlaygrounds/rig) `[remote.hosts]` hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` create, `~12–127 ms` copy-on-write forks, `$0/hr` auto-sleep) using the pure-Rust, zero-OpenSSL (`reqwest` + `rustls-tls`) binary **`chronovm-rig-exec`** in [packages/rig-remote-chronovm](https://github.com/apenugon/chronovm/tree/main/packages/rig-remote-chronovm).
 
 ## 1-Command Install (Nix Flake or Cargo)

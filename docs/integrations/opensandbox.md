@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_opensandbox) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_opensandbox) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_opensandbox) · [Cost Calculator](https://chronovm.com/calculator)
+
 Pair **[OpenSandbox (`opensandbox-group/OpenSandbox`, AAIF Project)](https://github.com/opensandbox-group/OpenSandbox)** with **ChronoVM** bare-metal AMD Zen 5 Linux 6.12 KVM microVMs for hardware-isolated execution, sub-10ms live Merkle CoW RAM+disk snapshots & forks, zero-ext4 ChronoFS OCI image boots, and `$0/hr` idle sleep/wake — without managing local Docker or Kubernetes/Kata clusters.
 
 ## Lifecycle Mapping (`SandboxService` → ChronoVM Edge REST)

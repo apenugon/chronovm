@@ -2,6 +2,7 @@
 
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_codex) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_codex) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_codex) · [Cost Calculator](https://chronovm.com/calculator)
+
 Give [OpenAI Codex CLI (`openai/codex`)](https://github.com/openai/codex) isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80 ms` cold create, `~12 ms` Merkle CoW forks, 32-vCPU burst SMP, `$0/hr` auto-sleep, and conflict-free 3-way `chronofs_merge`) via Codex's native Streamable HTTP MCP client.
 
 ## 1-Line Setup
