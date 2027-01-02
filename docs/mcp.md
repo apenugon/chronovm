@@ -65,7 +65,7 @@ pi -e ./packages/pi-chronovm-sandbox/extensions/chronovm.ts --chronovm new
 gemini extensions install https://github.com/apenugon/chronovm
 ```
 
-Automatically wires the Streamable HTTP MCP server (`https://chronovm.com/mcp`, including 5 zero-signup tools such as `mint_agent_trial_key`) and loads `GEMINI.md` swarm context.
+Automatically wires the Streamable HTTP MCP server (`https://chronovm.com/mcp`, including 6 zero-signup tools such as `mint_agent_trial_key` & `submit_feedback`) and loads `GEMINI.md` swarm context.
 
 **Cursor / Windsurf / Claude Desktop / Cline (`mcp.json`):**
 
