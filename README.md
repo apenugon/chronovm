@@ -248,6 +248,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/aichat-chronovm-tool              (sigoden/aichat llm-functions 9-tool pure-Rust crate + CLI, 48 tests + 2/2 live E2E in 2.99 s)
 #   packages/maka-chronovm-sandbox             (apache/maka Sandbox::External KVM isolation contract pure-Rust crate, 54 tests + 5/5 live E2E in 7.01 s)
 #   packages/thclaws-chronovm-tool             (thClaws/thClaws Tool trait + 9-tool ChronoVmToolset pure-Rust crate, 69 tests + 2/2 live E2E in 3.07 s)
+#   packages/spider-agent-chronovm-sandbox     (spider-rs/spider spider_agent concurrent KVM crawl/CoW fanout pure-Rust crate, 54 tests + 3/3 live E2E in 7.03 s)
+#   packages/mofa-chronovm-plugin              (mofa-org/mofa AgentPlugin + ToolPluginAdapter + HITL $0/hr freeze pure-Rust crate, 102 tests + 2/2 live E2E in 3.17 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -342,6 +344,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/aichat-chronovm-tool              (sigoden/aichat llm-functions 9-tool pure-Rust crate + CLI, 48 tests + 2/2 live E2E in 2.99 s)
 #   packages/maka-chronovm-sandbox             (apache/maka Sandbox::External KVM isolation contract pure-Rust crate, 54 tests + 5/5 live E2E in 7.01 s)
 #   packages/thclaws-chronovm-tool             (thClaws/thClaws Tool trait + 9-tool ChronoVmToolset pure-Rust crate, 69 tests + 2/2 live E2E in 3.07 s)
+#   packages/spider-agent-chronovm-sandbox     (spider-rs/spider spider_agent concurrent KVM crawl/CoW fanout pure-Rust crate, 54 tests + 3/3 live E2E in 7.03 s)
+#   packages/mofa-chronovm-plugin              (mofa-org/mofa AgentPlugin + ToolPluginAdapter + HITL $0/hr freeze pure-Rust crate, 102 tests + 2/2 live E2E in 3.17 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
