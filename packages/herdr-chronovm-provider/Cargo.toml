@@ -1,0 +1,27 @@
+[package]
+name = "herdr-chronovm-provider"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community provider crate for Herdr: persistent remote panes, sub-10 ms Merkle CoW handoffs, and $0/hr hibernation backed by ChronoVM Linux 6.12 KVM microVMs"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["herdr", "chronovm", "microvm", "panes", "agent-runtime"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "herdr_chronovm_provider"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
