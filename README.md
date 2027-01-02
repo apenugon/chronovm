@@ -228,6 +228,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/nemoclaw-chronovm-backend         (NVIDIA/NemoClaw Backend/Mutation/Row reconciliation pure-Rust crate, 36 tests + 2/2 live E2E in 2.80 s)
 #   packages/vibe-kanban-chronovm-executor     (BloopAI/vibe-kanban StandardCodingAgentExecutor + SessionFork CoW pure-Rust crate, 22 tests + 3/3 live E2E in 4.61 s)
 #   packages/openinterpreter-chronovm-sandbox  (openinterpreter/openinterpreter SandboxManager/SandboxPolicy pure-Rust crate, 42 tests + 2/2 live E2E in 2.77 s)
+#   packages/warp-chronovm-remote-runner       (warpdotdev/warp OrchestrationExecutionMode::Remote pure-Rust crate, 35 tests + 3/3 live E2E in 2.49 s)
+#   packages/agent-desktop-chronovm-backend    (vercel-labs/agent-desktop desktop-agent Linux KVM pure-Rust crate, 36 tests + 2/2 live E2E in 3.05 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -302,6 +304,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/nemoclaw-chronovm-backend         (NVIDIA/NemoClaw Backend/Mutation/Row reconciliation pure-Rust crate, 36 tests + 2/2 live E2E in 2.80 s)
 #   packages/vibe-kanban-chronovm-executor     (BloopAI/vibe-kanban StandardCodingAgentExecutor + SessionFork CoW pure-Rust crate, 22 tests + 3/3 live E2E in 4.61 s)
 #   packages/openinterpreter-chronovm-sandbox  (openinterpreter/openinterpreter SandboxManager/SandboxPolicy pure-Rust crate, 42 tests + 2/2 live E2E in 2.77 s)
+#   packages/warp-chronovm-remote-runner       (warpdotdev/warp OrchestrationExecutionMode::Remote pure-Rust crate, 35 tests + 3/3 live E2E in 2.49 s)
+#   packages/agent-desktop-chronovm-backend    (vercel-labs/agent-desktop desktop-agent Linux KVM pure-Rust crate, 36 tests + 2/2 live E2E in 3.05 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
