@@ -224,7 +224,9 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/claw-code-chronovm-executor       (ultraworkers/claw-code ToolExecutor pure-Rust crate, 146.5 ms first / 127.8 ms UTF-8 R/W / 65.9 ms ckpt / 64.5 ms fork / 162.1 ms sleep+wake live E2E)
 #   packages/codex-chronovm-exec-provider      (openai/codex EnvironmentProvider pure-Rust crate, 149.7 ms first / 61.0 ms ckpt / 63.3 ms fork / 166.4 ms sleep+wake live E2E)
 #   packages/agent-of-empires-sandbox-chronovm (agent-of-empires/agent-of-empires SandboxBackend pure-Rust crate, 42 tests + 2/2 live E2E prepare/run_launch/ckpt/fork/sleep+wake)
-#   packages/mesh-llm-chronovm-plugin          (Mesh-LLM/mesh-llm 9-op declarative MCP/HTTP plugin pure-Rust crate, 36 tests + 0.46 s full 9-op live E2E)
+#   packages/mesh-llm-chronovm-plugin          (Mesh-LLM/mesh-llm 9-op declarative MCP/HTTP plugin pure-Rust crate + standalone native binary repo apenugon/mesh-chronovm-plugin, 36 tests + 0.46 s live E2E)
+#   packages/nemoclaw-chronovm-backend         (NVIDIA/NemoClaw Backend/Mutation/Row reconciliation pure-Rust crate, 36 tests + 2/2 live E2E in 2.80 s)
+#   packages/vibe-kanban-chronovm-executor     (BloopAI/vibe-kanban StandardCodingAgentExecutor + SessionFork CoW pure-Rust crate, 22 tests + 3/3 live E2E in 4.61 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -294,7 +296,9 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/claw-code-chronovm-executor       (ultraworkers/claw-code ToolExecutor pure-Rust crate, 146.5 ms first / 127.8 ms UTF-8 R/W / 65.9 ms ckpt / 64.5 ms fork / 162.1 ms sleep+wake live E2E)
 #   packages/codex-chronovm-exec-provider      (openai/codex EnvironmentProvider pure-Rust crate, 149.7 ms first / 61.0 ms ckpt / 63.3 ms fork / 166.4 ms sleep+wake live E2E)
 #   packages/agent-of-empires-sandbox-chronovm (agent-of-empires/agent-of-empires SandboxBackend pure-Rust crate, 42 tests + 2/2 live E2E prepare/run_launch/ckpt/fork/sleep+wake)
-#   packages/mesh-llm-chronovm-plugin          (Mesh-LLM/mesh-llm 9-op declarative MCP/HTTP plugin pure-Rust crate, 36 tests + 0.46 s full 9-op live E2E)
+#   packages/mesh-llm-chronovm-plugin          (Mesh-LLM/mesh-llm 9-op declarative MCP/HTTP plugin pure-Rust crate + standalone native binary repo apenugon/mesh-chronovm-plugin, 36 tests + 0.46 s live E2E)
+#   packages/nemoclaw-chronovm-backend         (NVIDIA/NemoClaw Backend/Mutation/Row reconciliation pure-Rust crate, 36 tests + 2/2 live E2E in 2.80 s)
+#   packages/vibe-kanban-chronovm-executor     (BloopAI/vibe-kanban StandardCodingAgentExecutor + SessionFork CoW pure-Rust crate, 22 tests + 3/3 live E2E in 4.61 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
