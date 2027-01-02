@@ -236,6 +236,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/agentos-chronovm-host             (rivet-dev/agentos HostExecution trait pure-Rust crate, 46 tests + live E2E in 1.74 s)
 #   packages/jcode-chronovm-worker             (1jehuang/jcode JCODE_EXEC_WORKER NDJSON pure-Rust lib+CLI crate, 56 tests + live E2E in 4.59 s)
 #   packages/openshell-chronovm-isolation      (ai-openshell/openshell isolation contract pure-Rust crate, 71 tests + 2/2 live E2E in 2.15 s)
+#   packages/switchyard-chronovm-algorithm     (NVIDIA-NeMo/Switchyard Algorithm routing pure-Rust crate, 69 tests + 2/2 live E2E in 3.03 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -318,6 +319,7 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/agentos-chronovm-host             (rivet-dev/agentos HostExecution trait pure-Rust crate, 46 tests + live E2E in 1.74 s)
 #   packages/jcode-chronovm-worker             (1jehuang/jcode JCODE_EXEC_WORKER NDJSON pure-Rust lib+CLI crate, 56 tests + live E2E in 4.59 s)
 #   packages/openshell-chronovm-isolation      (ai-openshell/openshell isolation contract pure-Rust crate, 71 tests + 2/2 live E2E in 2.15 s)
+#   packages/switchyard-chronovm-algorithm     (NVIDIA-NeMo/Switchyard Algorithm routing pure-Rust crate, 69 tests + 2/2 live E2E in 3.03 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
