@@ -2,6 +2,15 @@
 
 All notable releases of **ChronoVM** SDKs, MCP server, cookbooks, and verified public proofs.
 
+## [0.4.17] — 2027-01-02
+
+### Highlights
+- **97 CI-Verified Framework Adapters (`46` Pure-Rust Crates + DeepSeek Harness Plugin Bundle + `20` Live on npm + `9` Live on PyPI):** Every pure-Rust crate enforces `#![forbid(unsafe_code)]`, zero OpenSSL (`rustls-tls`), `0` clippy warnings (`-D warnings`), and passes Live E2E against `https://chronovm.com` (including `apache/maka`, `thClaws`, `dora-rs/dora`, `sigoden/aichat`, `spider-rs/spider`, `mofa-org/mofa`, `fcwu/deskduet`, `FullAgent/fulling`, `EricLBuehler/mistral.rs`, `spiceai/spiceai`, `agentclientprotocol`, `exoharness/exo`, `openBitFun`, `zeroshot`, and `DeepSeek Harness` `dsh.bundle`).
+- **Official MCP Registry `io.github.apenugon/chronovm@0.4.17` & Multi-Protocol Discovery:** Published via GitHub OIDC (`registry.modelcontextprotocol.io`), synced across Claude Code, Cursor, Codex, and Gemini CLI manifests, plus merged listing on `haoruilee/awesome-agent-native-services#683`.
+- **Autonomous Zero-Browser Trial & Built-In Agent Feedback Loop:** Agents can self-provision a 24h `$0.25` live KVM key via `POST /edge/v1/agent/trial` or MCP `mint_agent_trial_key`, and report DX/ergonomics feedback via inline `"feedback"` param, `X-ChronoVM-Feedback` header, `POST /edge/v1/feedback`, or zero-signup MCP tool `submit_feedback`.
+- **Zero-Disruption Edge Resilience & Honest Billing:** Running customer microVMs survive `chronovm-edge` deploys (`KillMode=process` + `setsid` + `SO_PEERCRED` daemon reattach), and execs against expired/stopped sandboxes return HTTP `404` (`sandbox_not_found`) with zero billing.
+- **Fresh Third-Party GitHub-Hosted Proof ([Run #53245041221](https://github.com/apenugon/chronovm/actions/runs/53245041221)):** All live latency, Merkle CoW fork, 32-vCPU SMP burst, durable SQLite `fsync`, and 6-protocol checks green on `2027-01-02`.
+
 ## [0.4.4] — 2026-12-31
 
 ### Verified Public Proofs & Agent Discovery

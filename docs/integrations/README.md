@@ -1,8 +1,8 @@
-# ChronoVM Framework Integration Guides (28 Ecosystems)
+# ChronoVM Framework Integration Guides (30 Ecosystems · 97 CI-Verified Adapters)
 
 Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.10`), **`npm install chronovm`** (`v0.4.11`), **`nix run github:apenugon/chronovm`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
 
-> **Public Third-Party Proof ([Jan 1 Run #53216232929](https://github.com/apenugon/chronovm/actions/runs/53216232929) · [#53165271318](https://github.com/apenugon/chronovm/actions/runs/53165271318)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `0.064 ms` pre-warmed Live Desktop (`desktop-agent`) · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `39` live MCP resources · **69 CI-verified adapters (20 pure-Rust)**.
+> **Public Third-Party Proof ([Jan 2 Run #53245041221](https://github.com/apenugon/chronovm/actions/runs/53245041221) · [#53216232929](https://github.com/apenugon/chronovm/actions/runs/53216232929)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`142.08 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `0.064 ms` pre-warmed Live Desktop (`desktop-agent`) · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `39` live MCP resources · **97 CI-verified adapters (46 pure-Rust + DSH bundle · 20 npm · 9 PyPI)**.
 
 | Framework | Guide | Live Web Route | Runnable Cookbook |
 |---|---|---|---|
