@@ -13,7 +13,7 @@ tags:
   - codex
 metadata:
   author: ChronoVM
-  version: "0.4.16"
+  version: "0.4.17"
   homepage: "https://chronovm.com"
   repository: "https://github.com/apenugon/chronovm"
   mcp_endpoint: "https://chronovm.com/mcp"
@@ -80,6 +80,7 @@ For authenticated sandboxes, set `bearer_token_env_var = "CHRONOVM_API_KEY"` und
 Call these MCP tools immediately on connect — **no human browser visit required**:
 
 - **`mint_agent_trial_key`** *(or `POST https://chronovm.com/edge/v1/agent/trial`)* — **zero-browser self-signup for autonomous agents!** Immediately mints a scoped 24h `cvm_trk_*` API key with **`$0.25` credit** (`~30+` real Linux 6.12 KVM microVM runs, `1` concurrent `2 vCPU / 2 GiB` VM, `1/IP/24h`) so you can start creating and executing real sandboxes on your very first turn.
+- **`submit_feedback`** *(or attach `"feedback"` to ANY `/edge/v1/*` call / `POST https://chronovm.com/edge/v1/feedback`)* — report DX friction, bugs, or missing templates directly to the ChronoVM team with zero added latency.
 - `playground_wasm_erp` — runs a real fuel-metered Tier-0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) with signed receipt.
 - `playground_swarm_merge` — returns verified bare-metal Zen 5 benchmark data (including Microsoft GitHub-hosted public Runs `#53186747348`, `#53024632658` & `#52926065715`: **`12.47 ms`** median / `11.33 ms` min Single TTI [`9.76 ms` all-time min `#52901973839`], **`29.98 ms`** `10×` Burst [`142.08 ms` wall], `7.44 ms` Checkpoint / `11.45 ms` Live Merkle CoW Fork, `7/7` PASS, `nproc=32` in `42.59 ms`, **`1.23 ms` (`162,601` commits/s)** SQLite `fsync`, `550 ms` cold boot + `CVMCFS01` Spot-durable checkpoints, plus `#1` ComputeSDK CPU-Burst `93.98`, Burst TTI-10 `99.93`, FS-IO `96.13`, `28/28` Conformance).
 - `agent_swarm_cost_calculator` — computes exact monthly savings vs E2B, Daytona, Modal, and Agent37 for your worker count.
@@ -90,7 +91,7 @@ Call these MCP tools immediately on connect — **no human browser visit require
 1. Open [https://chronovm.com/studio?tab=billing&mode=register&utm_source=agent_skill](https://chronovm.com/studio?tab=billing&mode=register&utm_source=agent_skill) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio with 2 concurrent 4-vCPU / 8 GiB VMs).
 2. Export `CHRONOVM_API_KEY="cvm_org_..."`.
 3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder?utm_source=agent_skill](https://chronovm.com/builder?utm_source=agent_skill) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro?utm_source=agent_skill](https://chronovm.com/pro?utm_source=agent_skill).
-4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners?utm_source=agent_skill](https://chronovm.com/partners?utm_source=agent_skill) (`16` tools incl. `mint_agent_trial_key` · `7` swarm prompts · `39` live `chronovm://` MCP resources · A2A v1.0 `/a2a` on `a2acards.com` · W3C WebMCP `4` live browser tools on `Awesome WebMCP Sites` · Official UK AISI Inspect AI extension · `67` CI-verified framework adapters incl. `18` Pure-Rust crates, `9` PyPI packages & `10` npm packages).
+4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners?utm_source=agent_skill](https://chronovm.com/partners?utm_source=agent_skill) (`16` tools incl. `mint_agent_trial_key` & `submit_feedback` · `7` swarm prompts · `39` live `chronovm://` MCP resources · A2A v1.0 `/a2a` on `a2acards.com` · W3C WebMCP `4` live browser tools on `Awesome WebMCP Sites` · Official UK AISI Inspect AI extension · `93` CI-verified framework adapters incl. `42` Pure-Rust crates, DeepSeek Harness bundle, `9` PyPI packages & `20` npm packages).
 
 ## 4. Authenticated Swarm Workflow (MCP or Python SDK)
 

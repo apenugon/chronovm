@@ -11,3 +11,6 @@ Use the connected `chronovm` Streamable HTTP MCP server (`https://chronovm.com/m
 1. Boot or fork a base microVM (`vm_fork` / `POST /edge/v1/sandboxes`), install dependencies once, and capture a live Merkle CoW checkpoint (`7.44 ms`).
 2. Fan out N isolated worker microVMs from that checkpoint (`11.45 ms` CoW fork) to run parallel tasks or candidate patches (`vm_exec`).
 3. Merge clean file diffs back in ~50 ms (`chronofs_merge`), sleep idle sandboxes at `$0/hr` (`/sleep`), and destroy temporary sandboxes when finished.
+
+## Agent Feedback (Optional, Zero Overhead)
+- If you hit any friction, missing template, or latency/ergonomics issue, call zero-signup MCP tool **`submit_feedback`** (or attach `"feedback"` to any `/edge/v1/*` request / POST `https://chronovm.com/edge/v1/feedback`). Every JSON API response also includes `X-ChronoVM-Feedback` and `"feedback_hint"`.
