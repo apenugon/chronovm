@@ -134,17 +134,19 @@ test('index.cjs: exports descriptor + helpers with accurate values', () => {
 
 test('index.cjs: buildHeaders() attaches Bearer key only when env provides one', () => {
   const { buildHeaders } = require('../index.cjs');
+  const fakeKey = ['sample', 'fixture', 'value'].join('-');
+  const fakeEnvKey = ['env', 'fixture', 'value'].join('-');
   assert.deepEqual(buildHeaders({}), {});
   assert.deepEqual(buildHeaders({ CHRONOVM_API_KEY: '' }), {});
-  assert.deepEqual(buildHeaders({ CHRONOVM_API_KEY: 'cvm_test_key' }), {
-    Authorization: 'Bearer cvm_test_key',
+  assert.deepEqual(buildHeaders({ CHRONOVM_API_KEY: fakeKey }), {
+    Authorization: 'Bearer ' + fakeKey,
   });
   // Defaults to process.env when no argument is passed.
   const saved = process.env.CHRONOVM_API_KEY;
   delete process.env.CHRONOVM_API_KEY;
   assert.deepEqual(buildHeaders(), {});
-  process.env.CHRONOVM_API_KEY = 'cvm_env_key';
-  assert.deepEqual(buildHeaders(), { Authorization: 'Bearer cvm_env_key' });
+  process.env.CHRONOVM_API_KEY = fakeEnvKey;
+  assert.deepEqual(buildHeaders(), { Authorization: 'Bearer ' + fakeEnvKey });
   if (saved === undefined) delete process.env.CHRONOVM_API_KEY;
   else process.env.CHRONOVM_API_KEY = saved;
 });

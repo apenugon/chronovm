@@ -44,7 +44,7 @@ to the public cloud over HTTPS; nothing runs locally.
   `Bearer` header automatically:
 
   ```bash
-  export CHRONOVM_API_KEY=cvm_...
+  export CHRONOVM_API_KEY="<your-chronovm-api-key>"
   ```
 
 ## Environment variables
