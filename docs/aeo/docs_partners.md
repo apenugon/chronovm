@@ -10,20 +10,20 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 
 | Benefit | Included |
 |---|---|
-| **Plan Tier** | **Pro ($149/mo waived for 6 months)** |
+| **Plan Tier** | **Pro ($149/mo waived for 6 months)** — **unlimited team seats ($0/seat)** & **hard per-worker HTTP 402 spend caps** |
 | **Compute & GPU Credits** | **$500.00 included credit** (active 4 vCPU / 8 GiB KVM = `$0.015/hr`; idle freeze = `$0.00/hr`) |
 | **Concurrency** | **32 concurrent Linux 6.12 KVM microVMs** |
 | **Elastic Burst Compute** | **Up to 32 vCPU / 64 GiB live scaling** on 96-core bare-metal AMD EPYC 9R45 Zen 5 (`nproc=32`) |
 | **Memory Snapshots & Fork** | **7.44 ms live RAM+Disk Merkle checkpoint · 11.45 ms live CoW fork** (public cloud verified) |
 | **GPU Teleport** | **NVIDIA RTX Pro 6000 Blackwell (96 GB VRAM)** |
-| **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`, `v0.4.22` · `8/8` Claude Directory PASS), Native Claude Code Plugin (`/plugin marketplace add apenugon/chronovm`), Python (`pip install chronovm` w/ Inspect AI `--sandbox chronovm`), Codex, LangGraph, CrewAI, Browser-Use |
+| **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`, `v0.4.22` · `17` tools · `39` resources · `8/8` Claude Directory PASS), Native Claude Code Plugin (`/plugin marketplace add apenugon/chronovm`), Gemini CLI Extension (`Piebald-AI/awesome-gemini-cli` merged), Official Rust Edition 2024 SDK (`sdk/rust`), Python (`pip install chronovm==0.4.10` w/ UK AISI Inspect AI `--sandbox chronovm`), TypeScript (`npm install chronovm@0.4.11`), Codex, LangGraph, CrewAI, Browser-Use |
 | **Audience / Community Code** | Optional custom code (e.g., `YOURNAME`) giving your viewers **free Builder tier ($29/mo) + $30 credit** |
 
 ---
 
 ## Independent Public Proof (Microsoft GitHub-Hosted `ubuntu-latest` Runner)
 
-Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #52926065715**](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [**Run #52926671722**](https://github.com/apenugon/chronovm/actions/runs/52926671722)):
+Don't take our word for it — every metric below was measured over the public internet from Microsoft's GitHub-hosted `ubuntu-latest` cloud runner against live `https://chronovm.com` ([**Run #53314468030**](https://github.com/apenugon/chronovm/actions/runs/53314468030), [**Run #52926065715**](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [**Run #52926671722**](https://github.com/apenugon/chronovm/actions/runs/52926671722)):
 
 - **Single Sandbox TTI (`5/5 PASS`):** **`12.47 ms` median** (`11.33 ms` min; **`9.76 ms`** all-time min on `#52901973839`, including public internet RTT)
 - **`10×` Concurrent Burst TTI (`10/10 PASS`):** **`29.98 ms` median** (**`142.08 ms`** fastest total wall for 10 simultaneous KVM microVMs)
@@ -52,7 +52,7 @@ curl -sS -X POST https://chronovm.com/edge/v1/promo/redeem \
   -d '{"code":"FOUNDING-SWARM"}'
 ```
 
-3. **Request a Dedicated Partner Code or Custom Audience Code:** Email **`akul@medexfinance.com`** with your GitHub handle, YouTube/X/blog link, or swarm project.
+3. **Request a Dedicated Partner Code or Custom Audience Code:** Email **[akul@medexfinance.com](mailto:akul@medexfinance.com?subject=ChronoVM%20Founding%20Swarm%20Partner%20Request)** with your GitHub handle, YouTube/X/blog link, or swarm project.
 
 ---
 
