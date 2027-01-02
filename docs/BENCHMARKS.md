@@ -1,6 +1,6 @@
 # ChronoVM — Reproducible 2026 Benchmark Methodology & Results
 
-> Last updated: 2027-01-02 (`v0.4.21`). Every number below is grounded in
+> Last updated: 2027-01-02 (`v0.4.22`). Every number below is grounded in
 > `bench/agent37_comparison_results.json`,
 > `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, or a documented
 > live-measurement run. Commands, hardware specs, and raw tables are included so you
@@ -12,7 +12,7 @@
 
 ## 0.0 Independent Third-Party Public Cloud Verification (Microsoft GitHub-Hosted `ubuntu-latest` → `https://chronovm.com`)
 
-Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53283483023`](https://github.com/apenugon/chronovm/actions/runs/53283483023)** (`2027-01-02 10:16Z`), **[Run `#53269095874`](https://github.com/apenugon/chronovm/actions/runs/53269095874)** (`2027-01-02`), **[Run `#53262102813`](https://github.com/apenugon/chronovm/actions/runs/53262102813)** (`2027-01-02`), **[Run `#53256109692`](https://github.com/apenugon/chronovm/actions/runs/53256109692)** (`2027-01-02`), **[Run `#53245041221`](https://github.com/apenugon/chronovm/actions/runs/53245041221)** (`2027-01-02`), **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, and **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)** (`v0.4.14`–`v0.4.21` full protocol proof, incl. full public internet RTT):
+Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53296736095`](https://github.com/apenugon/chronovm/actions/runs/53296736095)** (`2027-01-02 12:22Z`), **[Run `#53283483023`](https://github.com/apenugon/chronovm/actions/runs/53283483023)** (`2027-01-02 10:16Z`), **[Run `#53269095874`](https://github.com/apenugon/chronovm/actions/runs/53269095874)** (`2027-01-02`), **[Run `#53262102813`](https://github.com/apenugon/chronovm/actions/runs/53262102813)** (`2027-01-02`), **[Run `#53256109692`](https://github.com/apenugon/chronovm/actions/runs/53256109692)** (`2027-01-02`), **[Run `#53245041221`](https://github.com/apenugon/chronovm/actions/runs/53245041221)** (`2027-01-02`), **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, and **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)** (`v0.4.14`–`v0.4.22` full protocol proof, incl. full public internet RTT):
 
 | Live Public Benchmark (GitHub `ubuntu-latest` → AWS `us-east-1`) | Verified Public Cloud Record | Run Proof |
 |---|---|---|
@@ -21,8 +21,8 @@ Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu
 | **Live Merkle CoW Checkpoint + Fork (`7/7` Conformance PASS)** | **`7.44 ms` checkpoint · `11.45 ms` live fork** (full RAM+disk CoW + FORCE-RLS `GET`/`DELETE`) | [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) |
 | **Elastic `32-vCPU` SMP Burst (`nproc=32`)** | **`42.48–42.59 ms` wall** (32 physical AMD EPYC Zen 5 cores visible inside guest) | [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) · [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) |
 | **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits)** | **`1.23 ms` (`162,601` commits/s!)** | [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) |
-| **Zero-Auth Live Playground (`swarm_merge`)** | **`1.25–1.88 ms` wall** (signed SHA-256 receipt) | [`#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722) |
-| **Live 5-Protocol Proof (`MCP v0.4.21` · `ARD 1.0` · `A2A v1.0` · `Agent Skills RFC v0.2.0` · `OpenAPI 3.1`)** | **MCP `2026-07-28` `server/discover` + `CORS+DELETE` (`17`t / `7`p / `39`r / `2`rt · `6` zero-signup incl. `mint_agent_trial_key` & `submit_feedback` · ProtoGrid `Trust 94/100`, `8/8` Claude Directory PASS) · ARD 1.0 Grade `A` `70/70` (`/.well-known/ard.json`) · A2A v1.0 (`2` interfaces) · Agent Skills SHA-256 PASS · OpenAPI (`82` paths)** | [`#53283483023`](https://github.com/apenugon/chronovm/actions/runs/53283483023) |
+| **Zero-Auth Live Playground (`swarm_merge`)** | **`1.10–1.88 ms` wall** (signed SHA-256 receipt) | [`#53296736095`](https://github.com/apenugon/chronovm/actions/runs/53296736095) · [`#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722) |
+| **Live 5-Protocol Proof (`MCP v0.4.22` · `ARD 1.0` · `A2A v1.0` · `Agent Skills RFC v0.2.0` · `OpenAPI 3.1`)** | **MCP `2026-07-28` `server/discover` + `CORS+DELETE` (`17`t / `7`p / `39`r / `2`rt · `6` zero-signup incl. `mint_agent_trial_key` & `submit_feedback` · ProtoGrid `Trust 94/100`, `8/8` Claude Directory PASS) · ARD 1.0 Grade `A` `70/70` (`/.well-known/ard.json`) · A2A v1.0 · Agent Skills SHA-256 PASS · OpenAPI (`82` paths)** | [`#53296736095`](https://github.com/apenugon/chronovm/actions/runs/53296736095) · [`#53283483023`](https://github.com/apenugon/chronovm/actions/runs/53283483023) |
 
 ---
 
