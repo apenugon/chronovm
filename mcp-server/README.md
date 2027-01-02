@@ -99,7 +99,7 @@ When connected to `https://chronovm.com/mcp`, ChronoVM exposes **17 annotated to
 
 - **Free Starter (`$0/mo`):** `$5` starter credit via [1-click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register), 2 concurrent sandboxes, up to 4 vCPU / 8 GiB, unlimited team seats, hard per-worker spend caps, `$0/hr` idle sleep
 - **Builder (`$29/mo` with `$30/mo` included credit):** 8 concurrent sandboxes, 8-worker swarms + 50 ms 3-way Merkle merge, unlimited team seats, hard HTTP 402 spend caps, live zero-reboot scaling, `$0/hr` HITL freeze · [Start Builder](https://chronovm.com/builder)
-- **Pro (`$149/mo` with `$150/mo` included credit):** 32 concurrent sandboxes, live SMP scaling up to **32 vCPU / 64 GiB** on bare-metal AMD Zen 5, 16-worker parallel swarms, unlimited team seats & spend caps, Blackwell GPU teleport, `$0/hr` HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) · [Start Pro](https://chronovm.com/pro) · [Cost Calculator](https://chronovm.com/#calculator)
+- **Pro (`$149/mo` with `$150/mo` included credit):** 32 concurrent sandboxes, live SMP scaling up to **32 vCPU / 64 GiB** on bare-metal AMD Zen 5, 16-worker parallel swarms, unlimited team seats & spend caps, Blackwell GPU teleport, `$0/hr` HITL freeze (`$0.015/hr` active 4-vCPU/8 GiB KVM) · [Start Pro](https://chronovm.com/pro) · [Cost Calculator](https://chronovm.com/?view=calculator)
 - **Founding Swarm Partners (`$0/mo` for 6 mo + `$500` credits):** Free Pro + `$500` bare-metal Zen 5 & Blackwell GPU credits for creators, OSS maintainers & power swarm builders · [chronovm.com/partners](https://chronovm.com/partners)
 
 ## Docker
@@ -127,7 +127,7 @@ jq . server.json
 
 ## Links
 
-- **Docs**: https://chronovm.com/docs/mcp · [Cost Calculator](https://chronovm.com/#calculator)
+- **Docs**: https://chronovm.com/docs/mcp · [Cost Calculator](https://chronovm.com/?view=calculator)
 - **Repository, Official SDKs (Python, TypeScript, Rust 2024) & 23 Swarm Cookbooks**: https://github.com/apenugon/chronovm
 - **Official MCP Registry**: [`io.github.apenugon/chronovm@0.4.22`](https://registry.modelcontextprotocol.io/v0/servers?search=chronovm)
 - **Glama Verified Connector**: https://glama.ai/mcp/connectors/io.github.apenugon/chronovm

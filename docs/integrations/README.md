@@ -39,6 +39,6 @@ Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 
 | **Agno** | [agno.md](./agno.md) | [/docs/agno](https://chronovm.com/docs/agno) | [MCP Quickstart](../mcp.md) |
 | **AWS Strands Agents** | [strands.md](./strands.md) | [/docs/strands](https://chronovm.com/docs/strands) | [MCP Quickstart](../mcp.md) |
 
-- **Start Free (`$5` credit, no card · unlimited team seats · hard HTTP 402 spend caps):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) · [Interactive Cost Calculator](https://chronovm.com/#calculator)
+- **Start Free (`$5` credit, no card · unlimited team seats · hard HTTP 402 spend caps):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) · [Interactive Cost Calculator](https://chronovm.com/?view=calculator)
 - **Builder (`$29/mo` · `$30` credit · 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Pro (`$149/mo` · `$150` credit · 32 VMs · 32-vCPU burst · GPU):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)

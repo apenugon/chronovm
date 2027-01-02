@@ -61,7 +61,7 @@ Using **`@ai-hero/sandcastle`**? Install our dedicated community provider: `npm 
 
 ## Links
 
-- Website & Free `$5` Credit: [https://chronovm.com](https://chronovm.com?utm_source=npm_chronovm) · [Cost Calculator](https://chronovm.com/#calculator)
+- Website & Free `$5` Credit: [https://chronovm.com](https://chronovm.com?utm_source=npm_chronovm) · [Cost Calculator](https://chronovm.com/?view=calculator)
 - Founding Swarm Partner Program (`$500` free credit): [https://chronovm.com/partners](https://chronovm.com/partners?utm_source=npm_chronovm)
 - Benchmarks & GitHub-Hosted Proof: [https://chronovm.com/docs/benchmarks](https://chronovm.com/docs/benchmarks)
 - MCP Docs (`v0.4.22` · `17` tools · `7` prompts · `39` resources): [https://chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)

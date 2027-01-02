@@ -135,7 +135,7 @@ Running **16 parallel 4-vCPU / 8 GiB workers × 25 coding swarms/day** (2,000 ac
 
 **Builder ($29/mo — Solo & Small Swarms):** $30/mo included credit, 8 concurrent sandboxes, 8-worker swarms + 50 ms merge → [chronovm.com/builder](https://chronovm.com/builder)
 
-Use the live interactive ROI calculator at [chronovm.com/#calculator](https://chronovm.com/#calculator) or call the zero-signup MCP tool `agent_swarm_cost_calculator` directly inside Cursor or Windsurf.
+Use the live interactive ROI calculator at [chronovm.com/?view=calculator](https://chronovm.com/?view=calculator) or call the zero-signup MCP tool `agent_swarm_cost_calculator` directly inside Cursor or Windsurf.
 
 ### Verified Benchmark Leadership (2026-12-30, AWS us-east-1)
 
