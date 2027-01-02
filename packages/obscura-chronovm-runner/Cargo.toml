@@ -1,0 +1,27 @@
+[package]
+name = "obscura-chronovm-runner"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community sandbox runner for Obscura (h4ckf0r0day/obscura): headless Rust browser rendering, CDP/V8 scripting, and web scraping executed inside hardware-isolated ChronoVM Linux 6.12 KVM microVMs with SSRF preflight validation, Merkle CoW auth-state checkpoints, and $0/hr idle sleep"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["obscura", "chronovm", "browser", "microvm", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "obscura_chronovm_runner"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
