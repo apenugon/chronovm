@@ -276,6 +276,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/oxc-chronovm-linter               (oxc-project/oxc warm .oxlintrc.json snapshot, parallel KVM CoW oxlint rule/shard sweep & $0/hr freeze pure-Rust crate, 85 tests + 2/2 live E2E in 7.34 s)
 #   packages/candle-chronovm-runner            (huggingface/candle warm model-weight snapshot, 32-vCPU AVX-512 KVM CoW eval fanout & $0/hr freeze pure-Rust crate, 139 tests + 2/2 live E2E in 7.38 s)
 #   packages/lancedb-chronovm-worker           (lancedb/lancedb warm LanceDB index snapshot, isolated KVM CoW RAG/query eval fanout & $0/hr freeze pure-Rust crate, 132 tests + 2/2 live E2E in 7.29 s)
+#   packages/ruff-chronovm-runner              (astral-sh/ruff warm ruff.toml snapshot, 32-vCPU KVM CoW Python lint/format shard fanout & $0/hr freeze pure-Rust crate, 135 tests + 2/2 live E2E in 7.35 s)
+#   packages/typst-chronovm-compiler           (typst/typst untrusted .typ KVM sandbox, warm font-cache snapshot & parallel CoW batch PDF/SVG/PNG compiler pure-Rust crate, 141 tests + 2/2 live E2E in 7.41 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -398,6 +400,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/oxc-chronovm-linter               (oxc-project/oxc warm .oxlintrc.json snapshot, parallel KVM CoW oxlint rule/shard sweep & $0/hr freeze pure-Rust crate, 85 tests + 2/2 live E2E in 7.34 s)
 #   packages/candle-chronovm-runner            (huggingface/candle warm model-weight snapshot, 32-vCPU AVX-512 KVM CoW eval fanout & $0/hr freeze pure-Rust crate, 139 tests + 2/2 live E2E in 7.38 s)
 #   packages/lancedb-chronovm-worker           (lancedb/lancedb warm LanceDB index snapshot, isolated KVM CoW RAG/query eval fanout & $0/hr freeze pure-Rust crate, 132 tests + 2/2 live E2E in 7.29 s)
+#   packages/ruff-chronovm-runner              (astral-sh/ruff warm ruff.toml snapshot, 32-vCPU KVM CoW Python lint/format shard fanout & $0/hr freeze pure-Rust crate, 135 tests + 2/2 live E2E in 7.35 s)
+#   packages/typst-chronovm-compiler           (typst/typst untrusted .typ KVM sandbox, warm font-cache snapshot & parallel CoW batch PDF/SVG/PNG compiler pure-Rust crate, 141 tests + 2/2 live E2E in 7.41 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
