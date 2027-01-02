@@ -262,6 +262,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/zellij-chronovm-pane              (zellij-org/zellij isolated KVM microVM panes, 1-call CoW pane split & $0/hr detach freeze pure-Rust crate, 71 tests + 2/2 live E2E in 2.92 s)
 #   packages/nushell-chronovm-plugin           (nushell/nushell structured JSON/table KVM microVM & parallel CoW swarm plugin pure-Rust crate, 84 tests + 2/2 live E2E in 5.37 s)
 #   packages/sandstorm-chronovm-provider       (deeplethe/sandstorm high-density fleet burst KVM provider & parallel CoW clone pure-Rust crate, 83 tests + 2/2 live E2E in 2.93 s)
+#   packages/wasmtime-chronovm-escalation      (bytecodealliance/wasmtime WASI Preview 2 to Linux KVM escalation bridge & CoW fork pure-Rust crate, 97 tests + 2/2 live E2E PASS)
+#   packages/zeroboot-chronovm-cloud           (zerobootdev/zeroboot hosted bare-metal Zen 5 KVM overflow & parallel CoW fork batch pure-Rust crate, 96 tests + 2/2 live E2E in 3.11 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -370,6 +372,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/zellij-chronovm-pane              (zellij-org/zellij isolated KVM microVM panes, 1-call CoW pane split & $0/hr detach freeze pure-Rust crate, 71 tests + 2/2 live E2E in 2.92 s)
 #   packages/nushell-chronovm-plugin           (nushell/nushell structured JSON/table KVM microVM & parallel CoW swarm plugin pure-Rust crate, 84 tests + 2/2 live E2E in 5.37 s)
 #   packages/sandstorm-chronovm-provider       (deeplethe/sandstorm high-density fleet burst KVM provider & parallel CoW clone pure-Rust crate, 83 tests + 2/2 live E2E in 2.93 s)
+#   packages/wasmtime-chronovm-escalation      (bytecodealliance/wasmtime WASI Preview 2 to Linux KVM escalation bridge & CoW fork pure-Rust crate, 97 tests + 2/2 live E2E PASS)
+#   packages/zeroboot-chronovm-cloud           (zerobootdev/zeroboot hosted bare-metal Zen 5 KVM overflow & parallel CoW fork batch pure-Rust crate, 96 tests + 2/2 live E2E in 3.11 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

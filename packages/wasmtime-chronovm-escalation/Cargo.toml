@@ -1,0 +1,27 @@
+[package]
+name = "wasmtime-chronovm-escalation"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community escalation crate for bytecodealliance/wasmtime: run fast WASI Preview 2 components locally and deterministically escalate capability-exceeding steps (native toolchains, nested builds, full Linux syscalls, headless Chromium) into isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVMs with Merkle CoW fork and $0/hr idle sleep"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["wasmtime", "wasi", "chronovm", "microvm", "escalation", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "wasmtime_chronovm_escalation"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
