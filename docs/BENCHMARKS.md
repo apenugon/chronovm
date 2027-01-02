@@ -12,7 +12,7 @@
 
 ## 0.0 Independent Third-Party Public Cloud Verification (Microsoft GitHub-Hosted `ubuntu-latest` → `https://chronovm.com`)
 
-Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)**, and **[Run `#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008)** (`v0.4.14` full protocol proof, incl. full public internet RTT):
+Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53227767010`](https://github.com/apenugon/chronovm/actions/runs/53227767010)** (`2027-01-02`), **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)**, and **[Run `#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008)** (`v0.4.14` full protocol proof, incl. full public internet RTT):
 
 | Live Public Benchmark (GitHub `ubuntu-latest` → AWS `us-east-1`) | Verified Public Cloud Record | Run Proof |
 |---|---|---|
