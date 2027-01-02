@@ -2,7 +2,7 @@
 
 > Remote Streamable HTTP MCP server (`2026-07-28` / `2025-11-25` / `2025-06-18`, full CORS + `DELETE /mcp`) for Claude.ai, Claude Code, Cursor, Windsurf, OpenAI Codex CLI, Gemini CLI, and Cline.
 > Endpoint: `https://chronovm.com/mcp` · Registry: `io.github.apenugon/chronovm@0.4.22` (`npx -y chronovm-mcp@0.4.13`) · **17 tools · 7 prompts · 39 resources** (incl. 6 zero-signup tools: `mint_agent_trial_key`, `submit_feedback`, live playground) ·
-> Verified on [UK AISI Inspect AI](https://inspect.aisi.org.uk/extensions.html#sandboxes) · [ProtoGrid (94/100, 8/8 Claude PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm) · [Glama](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) · [Awesome WebMCP (5 tools)](https://github.com/LF3551/awesome-webmcp-sites).
+> Verified on [UK AISI Inspect AI](https://inspect.aisi.org.uk/extensions.html#sandboxes) · [Awesome Gemini CLI](https://github.com/Piebald-AI/awesome-gemini-cli) · [ProtoGrid (94/100, 8/8 Claude PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm) · [Glama](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) · [Awesome WebMCP (5 tools)](https://github.com/LF3551/awesome-webmcp-sites).
 
 **Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_mcp) · [Manage Active MicroVMs & Keys in Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_mcp) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_mcp) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
