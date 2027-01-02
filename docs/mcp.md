@@ -1,10 +1,11 @@
 # ChronoVM MCP Integration Guide (1-Minute Setup)
 
-> Drop-in Remote Streamable HTTP MCP server (`2025-06-18` / `2025-11-25` / `2025-03-26`, full browser CORS + `DELETE /mcp`) for Claude Code, Claude Desktop, Cursor, Windsurf,
-> Codex, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
-> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.7` ·
+> Drop-in Remote Streamable HTTP MCP server (`2026-07-28` `server/discover` / `2025-11-25` / `2025-06-18` / `2025-03-26`, full browser CORS + `DELETE /mcp`) for Claude.ai, Claude Code, Claude Desktop, Cursor, Windsurf,
+> OpenAI Codex CLI, Google Gemini CLI, Cline, Anthropic MCP Inspector, and any programmatic MCP client.
+> Endpoint: `https://chronovm.com/mcp` · Official MCP Registry: `io.github.apenugon/chronovm@0.4.17` (Streamable HTTP + verified npm `npx -y chronovm-mcp`) ·
+> [ProtoGrid (`Trust 94/100`, `8/8` Claude Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm) ·
 > [Glama Verified Connector](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) ·
-> **15 annotated tools + 7 Agent Swarm prompts + 35 live `chronovm://` resources + 2 URI templates** (including 4 zero-signup read-only tools).
+> **16+ annotated tools + 7 Agent Swarm prompts + 39 live `chronovm://` resources + 2 URI templates** (including zero-signup **`mint_agent_trial_key`** and **`submit_feedback`** so autonomous AI agents can self-provision a live `$0.25` trial key and report feedback with zero browser click).
 
 ---
 
@@ -12,7 +13,7 @@
 
 ### 1.1 Connect immediately (zero signup required for discovery & benchmarks)
 
-**1-Click IDE Install:** [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
+**1-Click IDE Install:** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 
 **Claude Code (1 command):**
 
@@ -77,12 +78,14 @@ It will immediately call `agent_swarm_cost_calculator` and `get_pricing_and_pro_
 
 ---
 
-## 2. All 15 Live MCP Tools
+## 2. Live MCP Tools (`16+` Annotated Tools)
 
-### 2.1 Zero-Signup Discovery, Benchmark & Cost Tools (No API Key Required)
+### 2.1 Zero-Signup Autonomous Start, Feedback, Benchmark & Cost Tools (No API Key Required)
 
 | Tool | Purpose |
 |---|---|
+| **`mint_agent_trial_key`** | **Zero-browser self-signup for autonomous agents!** Immediately mints a scoped 24h `cvm_trk_*` API key with `$0.25` credit (~30+ real Linux 6.12 KVM microVM runs; also available via `POST https://chronovm.com/edge/v1/agent/trial`) |
+| **`submit_feedback`** | Send optional DX, latency, or feature feedback directly to the ChronoVM engineering team (also supported via optional `"feedback"` field / `X-ChronoVM-Feedback` header on ANY `/edge/v1/*` call or `POST /edge/v1/feedback`) |
 | `playground_wasm_erp` | Run a real fuel-metered Tier 0 ChronoWasm isolate (`<0.5 ms`, `$0` idle) and inspect latency/fuel |
 | `playground_swarm_merge` | Inspect ChronoVM's verified 2026 AWS Bare-Metal Zen 5 benchmarks (`99.93` Burst TTI #1, `96.13` FS-IO [fsync] #1, `93.98` CPU-Burst #1, `32.08 s` DAX #1, `97.9 GB/s` STREAM Triad, `28/28` PASS) vs E2B, Agent37, Daytona, Modal |
 | `agent_swarm_cost_calculator` | Calculate exact monthly Agent Swarm compute cost on ChronoVM Builder (`$29/mo` with `$30` credit) & Pro (`$149/mo` with `$150` credit) vs competitors for any swarm size |
