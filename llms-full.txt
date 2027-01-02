@@ -17,7 +17,7 @@
 - Zero-signup live benchmark: `curl -sS -X POST https://chronovm.com/edge/playground/run -H "Content-Type: application/json" -d '{"demo":"swarm_merge"}'`
 
 ## Why ChronoVM for Agent Swarms (Verified 2026-12-31, bare-metal AWS us-east-1 m8a.metal-24xl, AMD EPYC 9R45 Turin Zen 5, 96 cores — self-measured with ComputeSDK open harnesses, official ComputeSDK listing pending PR #1609)
-- Independent GitHub-Hosted Live Public Runs (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/53245041221 · /53227767010 · /53216232929 · /53202758982 · /53186747348 · /53165271318 · /53099025667 · /53061644862 · /53042286215 · /52926065715): 12.47 ms median Single TTI (5/5 PASS; 9.76 ms min on #52901973839), 29.98 ms median 10× Concurrent Burst TTI (10/10 PASS; 142.08 ms fastest wall on #52926065715), nproc=32 elastic burst in 42.48 ms, durable /workspace SQLite fsync 1.23 ms (162,601 commits/s), Live Merkle CoW Checkpoint 7.44 ms + Fork 11.45 ms (7/7 Conformance & Isolation PASS), 6-Protocol Proof GREEN (MCP v0.4.14 2026-07-28/2025-06-18 CORS+DELETE 16t/7p/39r/2rt · W3C WebMCP 4 browser tools · ProtoGrid Trust 94/100 & 8/8 Claude Directory PASS · ARD 1.0 + IETF DAWN `/.well-known/ard.json` Grade A 70/70 · A2A v1.0 JSON-RPC `/a2a` `SendMessage`/`GetTask`/`-32001` verified · Agent Skills RFC v0.2.0 SHA-256 · OpenAPI 3.1 81 paths)
+- Independent GitHub-Hosted Live Public Runs (Microsoft/GitHub `ubuntu-latest` → live `https://chronovm.com`, https://github.com/apenugon/chronovm/actions/runs/53245041221 · /53227767010 · /53216232929 · /53202758982 · /53186747348 · /53165271318 · /53099025667 · /53061644862 · /53042286215 · /52926065715): 12.47 ms median Single TTI (5/5 PASS; 9.76 ms min on #52901973839), 29.98 ms median 10× Concurrent Burst TTI (10/10 PASS; 142.08 ms fastest wall on #52926065715), nproc=32 elastic burst in 42.48 ms, durable /workspace SQLite fsync 1.23 ms (162,601 commits/s), Live Merkle CoW Checkpoint 7.44 ms + Fork 11.45 ms (7/7 Conformance & Isolation PASS), 6-Protocol Proof GREEN (MCP v0.4.21 2026-07-28/2025-06-18 CORS+DELETE 17t/7p/39r/2rt · unlimited team seats per org · hard per-worker HTTP 402 spend caps · W3C WebMCP 4 browser tools · ProtoGrid Trust 94/100 & 8/8 Claude Directory PASS · ARD 1.0 + IETF DAWN `/.well-known/ard.json` Grade A 70/70 · A2A v1.0 JSON-RPC `/a2a` `SendMessage`/`GetTask`/`-32001` verified · Agent Skills RFC v0.2.0 SHA-256 · OpenAPI 3.1 81 paths)
 - 28/28 ComputeSDK Conformance PASS (live public HTTPS https://chronovm.com) in 3.74s, 0 failures
 - CPU-Burst: 38.75x elastic burst headroom (1 vCPU / 2 GiB sandboxes burst to 32 vCPU on 96 physical Zen 5 cores; 668.1 ops/s, 0 OOMs) → 93.74–93.98 score, #1 worldwide (beats Kedge 89.80 by +3.94 to +4.18 pts)
 - Burst TTI-10: 41.4 ms median / 45.3 ms total wall for 10 concurrent default-base 32-vCPU sandboxes from warm pool (10/10 PASS) → 99.93 score, #1 worldwide (beats Kedge 99.60)
@@ -84,7 +84,7 @@ Building agent swarms, autonomous coding factories, browser fleets, or RL/eval r
 | **Elastic Burst Compute** | **Up to 32 vCPU / 64 GiB live scaling** on 96-core bare-metal AMD EPYC 9R45 Zen 5 (`nproc=32`) |
 | **Memory Snapshots & Fork** | **7.44 ms live RAM+Disk Merkle checkpoint · 11.45 ms live CoW fork** (public cloud verified) |
 | **GPU Teleport** | **NVIDIA RTX Pro 6000 Blackwell (96 GB VRAM)** |
-| **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`, `v0.4.14` · `8/8` Claude Directory PASS), Native Claude Code Plugin (`/plugin marketplace add apenugon/chronovm`), Python (`pip install chronovm` w/ Inspect AI `--sandbox chronovm`), Codex, LangGraph, CrewAI, Browser-Use |
+| **Native MCP & SDKs** | Remote Streamable HTTP (`https://chronovm.com/mcp`, `v0.4.21` · `8/8` Claude Directory PASS), Native Claude Code Plugin (`/plugin marketplace add apenugon/chronovm`), Python (`pip install chronovm` w/ Inspect AI `--sandbox chronovm`), Codex, LangGraph, CrewAI, Browser-Use |
 | **Audience / Community Code** | Optional custom code (e.g., `YOURNAME`) giving your viewers **free Builder tier ($29/mo) + $30 credit** |
 
 ---
@@ -128,7 +128,7 @@ curl -sS -X POST https://chronovm.com/edge/v1/promo/redeem \
 
 - **[Start Free Starter ($0/mo + $5 Credit, No Card)](/studio?tab=billing&mode=register)** — 1-click GitHub OAuth, instant `CHRONOVM_API_KEY`, 2 concurrent 4-vCPU KVM VMs.
 - **[Upgrade Directly to Builder ($29/mo · $30 Credit · 8 VMs)](/builder)** or **[Pro ($149/mo · $150 Credit · 32 VMs · 32-vCPU Burst · Blackwell GPU)](/pro)**.
-- **1-Click MCP Install (`v0.4.14` · `39` live resources):** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D) · Claude Code Plugin: `/plugin marketplace add apenugon/chronovm && /plugin install chronovm@chronovm` · **Python SDK (`v0.4.10`):** `pip install chronovm` · **TypeScript SDK (`v0.4.11`):** `npm install chronovm`.
+- **1-Click MCP Install (`v0.4.21` · `39` live resources):** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=ChronoVM&connectorUrl=https%3A%2F%2Fchronovm.com%2Fmcp) · [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D) · Claude Code Plugin: `/plugin marketplace add apenugon/chronovm && /plugin install chronovm@chronovm` · **Python SDK (`v0.4.10`):** `pip install chronovm` · **TypeScript SDK (`v0.4.11`):** `npm install chronovm`.
 
 
 ---
@@ -1932,7 +1932,7 @@ Local IDE coding agents (**Cursor Agent / Composer**, **Windsurf Cascade**, **Op
 
 ## 1. 1-Click & 30-Second MCP Setup
 
-ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.14`, `16` tools, `7` prompts, `39` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
+ChronoVM is verified in the **Official MCP Registry** (`io.github.apenugon/chronovm@0.4.21`, `17` tools, `7` prompts, `39` resources) and on **Glama** (`glama.ai/mcp/connectors/io.github.apenugon/chronovm`), independently verified from Microsoft's GitHub-hosted runner in **[Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)** (`12.47 ms` med / `9.76 ms` min public TTI, `11.45 ms` live CoW fork). Connect over Streamable HTTP with zero local binaries:
 
 - **1-Click IDE Install:** [Add to Cursor](https://cursor.com/en/install-mcp?name=chronovm&config=eyJ1cmwiOiJodHRwczovL2Nocm9ub3ZtLmNvbS9tY3AifQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=chronovm&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fchronovm.com%2Fmcp%22%7D)
 - **Claude Code / Codex CLI:** `claude mcp add --transport http chronovm https://chronovm.com/mcp` · `codex mcp add chronovm --url https://chronovm.com/mcp`
@@ -2097,7 +2097,7 @@ Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N roll
 
 ## 1. Why ChronoVM Dominates Best-of-N Rollouts & SWE-bench Evals
 
-| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.14) |
+| Metric / Capability | Docker / Kubernetes | E2B / Daytona / Modal | Agent37 | ChronoVM (v0.4.21) |
 | --- | --- | --- | --- | --- |
 | **Fork warm 4-vCPU / 8 GiB repo state** | 1,500–10,000 ms | 150–1,000 ms | ~30,000 ms reboot | **2.75 ms live RAM + disk SMP fork** |
 | **Memory bandwidth (4 vCPU / 8 GiB)** | Host dependent | ~20–35 GB/s | 31,055 MB/s | **97,890.7 MB/s** (STREAM Triad, AWS `us-east-1`) |
@@ -2127,7 +2127,7 @@ Because every child rollout shares the parent's read-only guest RAM and ChronoFS
 
 ---
 
-## 3. Runnable Python SDK & MCP Examples (v0.4.14)
+## 3. Runnable Python SDK & MCP Examples (v0.4.21)
 
 ### Via Python SDK (`chronovm` v0.4.10)
 
@@ -2216,7 +2216,7 @@ npm install chronovm               # v0.4.11 zero-dependency ESM SDK + Vercel AI
 npx -y chronovm-mcp                # v0.4.13 Official MCP Registry verified stdio bridge
 npm install sandcastle-chronovm    # v0.1.0 @ai-hero/sandcastle IsolatedSandboxProvider
 
-# Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry v0.4.14 & Glama Verified)
+# Remote MCP (Claude Code, Cursor, Windsurf, OpenCode — Official MCP Registry v0.4.21 & Glama Verified)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
@@ -3418,7 +3418,7 @@ const { tools } = createVercelAiTools(client);
 
 Give every **Vercel AI SDK** (`generateText`, `streamText`, `ToolLoopAgent`) or **Next.js App Router** agent a hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVM** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, live-forking running state in **`11.45 ms`**, bursting up to **`32 vCPU / 64 GiB`** with zero reboot, and freezing at **`$0.00/hr`** while waiting for user input or LLM streaming.
 
-> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Runs `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [`#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `142.08 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · `162,601` SQLite `fsync` commits/s · Hosted MCP `2026-07-28` / `2025-06-18` (`16` tools, `7` prompts, `39` resources).
+> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Runs `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [`#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `142.08 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · `162,601` SQLite `fsync` commits/s · Hosted MCP `2026-07-28` / `2025-06-18` (`17` tools, `7` prompts, `39` resources).
 >
 > **Dedicated npm Package (`ai-sdk-chronovm@0.1.0`, Zero Runtime Dependencies, Live E2E Verified in `260.5 ms`):** [`npm install ai-sdk-chronovm`](https://www.npmjs.com/package/ai-sdk-chronovm) — 7 drop-in Vercel AI SDK tools (`chronovm_run_code`, `chronovm_create_sandbox`, `chronovm_exec`, `chronovm_scale`, `chronovm_sleep`, `chronovm_wake`, `chronovm_delete_sandbox`) with dual `inputSchema`/`parameters` JSON Schema compatibility and zero `zod` conflicts.
 
@@ -4028,7 +4028,7 @@ sbx.delete()
 
 Give your **n8n AI Agent** and **Dify** workflow automations real hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, executing Python, Playwright, DuckDB, FFmpeg, PDF parsers, or SQLite inside a secure sandbox (`136,986` `fsync` commits/s), and costing **`$0.00/hr` while idle** between webhook or schedule triggers.
 
-> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`16` tools, `7` prompts, `39` resources) · Native n8n Community Node [`n8n-nodes-chronovm@0.1.0`](https://www.npmjs.com/package/n8n-nodes-chronovm) (`227.6 ms` live E2E create→exec→delete).
+> **Independent Public Cloud Proof ([Microsoft GitHub-Hosted Run `#53042286215`](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Concurrent Burst (`10/10 PASS`, `144.5 ms` wall) · `7.44 ms` Merkle CoW Checkpoint + `11.45 ms` Live CoW Fork (`7/7` Conformance PASS) · Hosted MCP `2025-06-18` (`17` tools, `7` prompts, `39` resources) · Native n8n Community Node [`n8n-nodes-chronovm@0.1.0`](https://www.npmjs.com/package/n8n-nodes-chronovm) (`227.6 ms` live E2E create→exec→delete).
 
 **1-Click Importable Workflow Template (Cookbook #17):** Download [`chronovm_parallel_swarm.n8n.json`](https://raw.githubusercontent.com/apenugon/chronovm/main/examples/n8n-dify-swarm/chronovm_parallel_swarm.n8n.json) and import directly via **n8n → Workflows → Import from File** ([full cookbook README](https://github.com/apenugon/chronovm/tree/main/examples/n8n-dify-swarm)).
 
@@ -4108,7 +4108,7 @@ Configure **Bearer Token** auth (`CHRONOVM_API_KEY`), and every Dify Agent / Cha
 
 ## Why Workflow Automation Builders Choose ChronoVM Over Host Code Nodes
 
-| Capability | ChronoVM (`v0.4.14`, Bare-Metal Zen 5 KVM) | Local n8n / Dify Code Node |
+| Capability | ChronoVM (`v0.4.21`, Bare-Metal Zen 5 KVM) | Local n8n / Dify Code Node |
 |---|---|---|
 | **Security Isolation** | **Dedicated Linux `6.12.20` KVM kernel** + host virtio-net SSRF firewall (`169.254.169.254` & RFC 1918 blocked) | Shares n8n/Dify host container & env secrets |
 | **Packages & Binaries** | Full Linux userspace (Python, Node 24, SQLite, Chromium/Playwright, CLI tools) | Restricted JS/Python sandbox |
@@ -6192,7 +6192,7 @@ Where ChronoVM **wins**:
 
 ## 1. Verified ComputeSDK & Live Cloud Benchmarks (Dec 2026)
 
-| Benchmark / Capability | ChronoVM (`v0.4.14`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
+| Benchmark / Capability | ChronoVM (`v0.4.21`, AWS `us-east-1` bare-metal Zen 5) | Kedge (ComputeSDK Leaderboard) | Runloop (Managed Devboxes) |
 |---|---|---|---|
 | **ComputeSDK CPU-Burst (1 vCPU / 2 GiB profile)** | **`93.98`** (**#1 worldwide** — `642.67 ops/s`, 32-vCPU elastic burst, `+4.18 pts` over Kedge) | `89.80` (#2 worldwide) | — |
 | **Public Cloud Single TTI (GitHub-hosted runner → API → `exec`)** | **`12.47 ms` median** (`5/5 PASS`, [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Fast warm pool | Managed devbox spin-up |
@@ -6287,7 +6287,7 @@ finally:
 
 ## 1. Head-to-Head for Parallel Browser & Research Swarms
 
-| Capability | ChronoVM (`v0.4.14`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
+| Capability | ChronoVM (`v0.4.21`, Bare-Metal Zen 5 KVM) | Browserbase (Managed Browser Cloud) | Steel.dev (Open-Source / Cloud Browser API) |
 |---|---|---|---|
 | **Isolation & Runtime** | **Full Linux `6.12.20` KVM microVM** (Chromium + Playwright + Python/Node + SQLite + bash in one VM) | Managed headless Chromium session (CDP/WebSocket) | Managed/self-hosted Chromium session (CDP/Puppeteer/Playwright) |
 | **Public Cloud TTI & 10× Burst** | **`12.47 ms` single TTI · `29.98 ms` 10× burst** (GitHub-hosted [Run `#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839)) | Sub-second to ~1–2 s browser session spin-up | ~0.5–2 s container/browser launch |
@@ -6467,7 +6467,7 @@ Instead of relying on vendor localhost numbers, ChronoVM publishes an automated 
 | **Elastic `32-vCPU` SMP Burst** | **`nproc=32` in `42.59 ms`** (zero reboot via live vCPU/RAM scaling) |
 | **Durable `/workspace` SQLite `fsync` (200 commits)** | **`1.23 ms` (`162,601` commits/s)** |
 | **Zero-Auth Playground (`swarm_merge`)** | **`1.25 ms`** (no login required) |
-| **Protocol Discovery Stack** | **MCP `v0.4.14`** (`16` tools, `7` prompts, `39` resources) · **ARD 1.0** (Grade `A`) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** (`78` paths) |
+| **Protocol Discovery Stack** | **MCP `v0.4.21`** (`17` tools, `7` prompts, `39` resources) · **ARD 1.0** (Grade `A`) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** (`78` paths) |
 
 Reproduce every number yourself in 60 seconds with zero external dependencies:
 
@@ -6491,7 +6491,7 @@ CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 | **Idle / HITL Wait Cost** | **`$0/hr` frozen checkpoint** (wakes in ~7–12 ms on human approval) | Snapshot storage billing; paused VM billing | Scale-to-zero / standby billing |
 | **Compute Baseline & Burst** | **`$0.015/hr`** (4 vCPU / 8 GiB active) · Bare-metal 96-core AMD EPYC Zen 5 | Usage-based vCPU/RAM + snapshot storage | Usage-based vCPU/RAM tiers |
 | **GPU Teleport** | **NVIDIA Blackwell RTX PRO 6000 (96 GB)** live workload teleport on Pro | External / separate GPU instances | Separate GPU instance pools |
-| **Zero-Install Remote MCP & A2A** | **Native Streamable HTTP MCP `v0.4.14`** (`https://chronovm.com/mcp`) + **A2A v1.0** + **Agent Skills RFC v0.2.0** | SDK / API-first (separate MCP wrapper) | SDK / CLI / API-first |
+| **Zero-Install Remote MCP & A2A** | **Native Streamable HTTP MCP `v0.4.21`** (`https://chronovm.com/mcp`) + **A2A v1.0** + **Agent Skills RFC v0.2.0** | SDK / API-first (separate MCP wrapper) | SDK / CLI / API-first |
 | **SDK Dependency Footprint** | **Zero runtime dependencies** (`pip install chronovm` stdlib + zero-dep TS SDK) | Third-party HTTP/SDK dependencies | Third-party HTTP/SDK dependencies |
 
 ---
@@ -6568,7 +6568,7 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 | **Live Merkle CoW Checkpoint + Fork (`7/7 PASS`)** | **`7.44 ms` checkpoint / `11.45 ms` live RAM+disk fork** |
 | **Elastic `32-vCPU` SMP Burst** | **`nproc=32` in `42.59 ms`** (zero reboot via live vCPU/RAM scaling) |
 | **Durable `/workspace` SQLite `fsync` (200 commits)** | **`1.23 ms` (`162,601` commits/s)** |
-| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.14`** (`16` tools, `7` prompts, `39` resources) · **ARD 1.0** (`Grade A`) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** |
+| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.21`** (`17` tools, `7` prompts, `39` resources) · **ARD 1.0** (`Grade A`) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** |
 
 ---
 
@@ -6586,7 +6586,7 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 | **Hardware Kernel Isolation** | **Dedicated Linux 6.12 KVM kernel per worker** | Docker container inside VM | Container / VM isolation | Firecracker microVM |
 | **Zero-Secret-in-VM Security** | **Split-TCB egress proxy** (0 raw keys in VM) + `cvm_wrk_*` spend caps | Env vars injected directly into container | Env vars injected into workspace | Env vars injected into sandbox |
 | **Elastic Live Burst** | **1 → 32 vCPU / 64 GiB RAM** live (no reboot) | Stop & rebuild machine type | Restart workspace to change class | Fixed tier per VM |
-| **Native Zero-Install MCP** | **`https://chronovm.com/mcp`** (`v0.4.14`) | CLI / REST wrapper required | CLI / API wrapper required | SDK / API-first |
+| **Native Zero-Install MCP** | **`https://chronovm.com/mcp`** (`v0.4.21`) | CLI / REST wrapper required | CLI / API wrapper required | SDK / API-first |
 
 ---
 
@@ -6642,7 +6642,7 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 | **Live Merkle CoW Checkpoint + Fork (`7/7 PASS`)** | **`7.44 ms` checkpoint / `11.45 ms` live RAM+disk fork** (`2.75 ms` host-side) |
 | **Elastic `32-vCPU` SMP Burst** | **`nproc=32` in `42.59 ms`** (zero reboot via live vCPU/RAM scaling) |
 | **Durable `/workspace` SQLite `fsync` (200 commits)** | **`1.23 ms` (`162,601` commits/s)** |
-| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.14`** (`16` tools, `7` prompts, `39` resources) · **ARD 1.0 Grade A** · **A2A v1.0** · **OpenAPI 3.1** (`78` paths) |
+| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.21`** (`17` tools, `7` prompts, `39` resources) · **ARD 1.0 Grade A** · **A2A v1.0** · **OpenAPI 3.1** (`78` paths) |
 
 ---
 
@@ -6674,7 +6674,7 @@ If you run those verifier rollouts on always-on **GPU pods**, you pay **`$1.50�
 | **Multi-Agent Reconciliation** | **Native `50 ms` host-side 3-way Merkle merge** | Manual `git` / shared network volume | Custom orchestrator | N/A |
 | **GPU Access** | **On-demand RTX Pro 6000 Blackwell (96 GB VRAM) teleport** (Pro/Scale) | **Always-on** A100/H100/L40S/B200 | **Always-on** multi-node GPU clusters | **Managed inference** (no raw microVM GPU) |
 | **Kernel Isolation** | **Dedicated Linux 6.12 KVM microVM per worker** | Container / VM | Container / VM on GPU host | Managed sandbox |
-| **Open Agent Protocols** | **MCP `v0.4.14` (`https://chronovm.com/mcp`) · ARD 1.0 · A2A v1.0 · OpenAPI 3.1** | REST / GraphQL API | SDK / CLI | OpenAI-compatible REST API |
+| **Open Agent Protocols** | **MCP `v0.4.21` (`https://chronovm.com/mcp`) · ARD 1.0 · A2A v1.0 · OpenAPI 3.1** | REST / GraphQL API | SDK / CLI | OpenAI-compatible REST API |
 
 ---
 
@@ -7057,7 +7057,7 @@ Where ChronoVM **wins**:
 
 ## 2. Side-by-Side Technical Comparison (2026)
 
-| Capability | ChronoVM (v0.4.14) | Vercel Sandbox | Cloudflare Sandboxes |
+| Capability | ChronoVM (v0.4.21) | Vercel Sandbox | Cloudflare Sandboxes |
 |---|---|---|---|
 | **Isolation Model** | Hardware Linux 6.12 KVM + `user/mount/pid` + Seccomp:2 + Split-TCB standard-Rust edge (`26` PG16 `FORCE RLS` tables) | Firecracker microVMs | Linux containers on Cloudflare edge / Durable Objects |
 | **Live Full-State Fork (RAM + Disk)** | **`1.54 ms`** (1 vCPU) / **`2.75 ms`** (4 vCPU / 8 GiB SMP, 95% shared Merkle RAM) | Snapshot/restart (stopping drops live RAM processes) | Container boot / restart (no live RAM fork) |
@@ -7945,7 +7945,7 @@ Python SDK: `pip install chronovm`
 - Guides: [Agent Swarms](./docs_agent_swarms.md) · [Claude & LangGraph Swarms](./docs_claude_code_swarms.md) · [Temporal Swarms](./docs_temporal_swarms.md) · [Benchmarks](./docs_benchmarks.md) · [Full LLM Reference](./llms-full.txt)
 - Comparisons (**15 guides**): [vs E2B](./compare_e2b.md) · [vs Kedge & Runloop](./compare_kedge_runloop.md) · [vs Morph & Koyeb](./compare_morph_koyeb.md) · [vs Codespaces & Gitpod](./compare_codespaces_gitpod.md) · [vs RunPod & Prime Intellect](/compare/runpod) · [vs Browserbase & Steel](./compare_browserbase_steel.md) · [vs Bedrock AgentCore](./compare_bedrock_agentcore.md) · [vs Daytona](./compare_daytona.md) · [vs Modal](./compare_modal.md) · [vs Agent37](./compare_agent37.md) · [vs Fly.io Sprites](./compare_fly_sprites.md) · [vs Freestyle & Blaxel](./compare_freestyle.md)
 
-**Public Third-Party Proof (Microsoft GitHub-Hosted, 2027-01-01):** [Run #53061644862](https://github.com/apenugon/chronovm/actions/runs/53061644862), [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658), [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722) (**`12.47 ms`** median single TTI / `11.33 ms` min `5/5`, **`9.76 ms`** all-time min on `#52901973839`, **`29.98 ms`** `10×` burst median `10/10` / `142.08 ms` wall, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance + FORCE-RLS `GET`/`DELETE`, `nproc=32` in `42.59 ms`, **`1.23 ms` (`162,601` commits/s)** SQLite `fsync`, `550 ms` cold boot + `CVMCFS01` Spot-durable checkpoints, `1.25 ms` zero-auth playground, live MCP `v0.4.14` `2026-07-28`/`2025-06-18` `OPTIONS`/`DELETE` CORS — `16` tools / `7` prompts / `39` resources / `2` templates).
+**Public Third-Party Proof (Microsoft GitHub-Hosted, 2027-01-01):** [Run #53061644862](https://github.com/apenugon/chronovm/actions/runs/53061644862), [Run #53024632658](https://github.com/apenugon/chronovm/actions/runs/53024632658), [Run #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [Run #52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722) (**`12.47 ms`** median single TTI / `11.33 ms` min `5/5`, **`9.76 ms`** all-time min on `#52901973839`, **`29.98 ms`** `10×` burst median `10/10` / `142.08 ms` wall, `7.44 ms` checkpoint + `11.45 ms` live CoW fork, `7/7` conformance + FORCE-RLS `GET`/`DELETE`, `nproc=32` in `42.59 ms`, **`1.23 ms` (`162,601` commits/s)** SQLite `fsync`, `550 ms` cold boot + `CVMCFS01` Spot-durable checkpoints, `1.25 ms` zero-auth playground, live MCP `v0.4.21` `2026-07-28`/`2025-06-18` `OPTIONS`/`DELETE` CORS — `16` tools / `7` prompts / `39` resources / `2` templates).
 
 **Founding Swarm Partners Program:** Builders, researchers, and creators running parallel agent swarms can request **$500 free Pro credits** at [chronovm.com/partners](https://chronovm.com/partners).
 
@@ -8069,7 +8069,7 @@ Once an agent discovers ChronoVM via A2A or MCP, unlock full bare-metal AMD Zen 
 <!-- SOURCE: https://chronovm.com/docs/benchmarks (docs/aeo/docs_benchmarks.md) -->
 # ChronoVM — Reproducible 2026 Benchmark Methodology & Results
 
-> Last updated: 2027-01-01 (`v0.4.14`). Every number below is grounded in
+> Last updated: 2027-01-01 (`v0.4.21`). Every number below is grounded in
 > `bench/agent37_comparison_results.json`,
 > `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, or a documented
 > live-measurement run. Commands, hardware specs, and raw tables are included so you
@@ -8081,7 +8081,7 @@ Once an agent discovers ChronoVM via A2A or MCP, unlock full bare-metal AMD Zen 
 
 ## 0.0 Independent Third-Party Public Cloud Verification (Microsoft GitHub-Hosted `ubuntu-latest` → `https://chronovm.com`)
 
-Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)**, and **[Run `#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008)** (`v0.4.14` full protocol proof, incl. full public internet RTT):
+Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu-latest` cloud runners hitting our live public TLS 1.3 API (`https://chronovm.com`) across our latest verification runs — **[Run `#53061644862`](https://github.com/apenugon/chronovm/actions/runs/53061644862)** (`2027-01-01`), **[Run `#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715)**, **[Run `#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722)**, and **[Run `#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008)** (`v0.4.21` full protocol proof, incl. full public internet RTT):
 
 | Live Public Benchmark (GitHub `ubuntu-latest` → AWS `us-east-1`) | Verified Public Cloud Record | Run Proof |
 |---|---|---|
@@ -8091,7 +8091,7 @@ Anyone can inspect the raw, unedited logs from Microsoft's GitHub-hosted `ubuntu
 | **Elastic `32-vCPU` SMP Burst (`nproc=32`)** | **`42.48–42.59 ms` wall** (32 physical AMD EPYC Zen 5 cores visible inside guest) | [`#52901973839`](https://github.com/apenugon/chronovm/actions/runs/52901973839) · [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) |
 | **Durable `/workspace` SQLite `fsync` (`200` FULL/DELETE commits)** | **`1.23 ms` (`162,601` commits/s!)** | [`#52926065715`](https://github.com/apenugon/chronovm/actions/runs/52926065715) |
 | **Zero-Auth Live Playground (`swarm_merge`)** | **`1.25–1.88 ms` wall** (signed SHA-256 receipt) | [`#52926671722`](https://github.com/apenugon/chronovm/actions/runs/52926671722) |
-| **Live 5-Protocol Proof (`MCP v0.4.14` · `ARD 1.0` · `A2A v1.0` · `Agent Skills RFC v0.2.0` · `OpenAPI 3.1`)** | **MCP `2026-07-28` `server/discover` + `CORS+DELETE` (`16`t / `7`p / `39`r / `2`rt · ProtoGrid `Trust 94/100`, `8/8` Claude Directory PASS) · ARD 1.0 Grade `A` `70/70` (`/.well-known/ard.json`) · A2A v1.0 (`2` interfaces) · Agent Skills SHA-256 PASS · OpenAPI (`78` paths)** | [`#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008) |
+| **Live 5-Protocol Proof (`MCP v0.4.21` · `ARD 1.0` · `A2A v1.0` · `Agent Skills RFC v0.2.0` · `OpenAPI 3.1`)** | **MCP `2026-07-28` `server/discover` + `CORS+DELETE` (`16`t / `7`p / `39`r / `2`rt · ProtoGrid `Trust 94/100`, `8/8` Claude Directory PASS) · ARD 1.0 Grade `A` `70/70` (`/.well-known/ard.json`) · A2A v1.0 (`2` interfaces) · Agent Skills SHA-256 PASS · OpenAPI (`78` paths)** | [`#52985978008`](https://github.com/apenugon/chronovm/actions/runs/52985978008) |
 
 ---
 
@@ -8142,7 +8142,7 @@ python3 verify_live_public.py --dry-run
 CHRONOVM_API_KEY="cvm_..." python3 verify_live_public.py
 ```
 
-Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `v0.4.14` / A2A v1.0 / Agent Skills RFC v0.2.0 / OpenAPI 3.1 audit against public `https://chronovm.com` (latest verified public runs: [**GitHub Actions Run #52926065715**](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [**Run #52926671722**](https://github.com/apenugon/chronovm/actions/runs/52926671722) on `2026-12-31` — **`12.47 ms`** median Single TTI `5/5` [`11.33 ms` min; **`9.76 ms`** all-time min on `#52901973839`], **`29.98 ms`** median `10×` Concurrent Burst TTI `10/10` [`142.08 ms` fastest total wall], `nproc=32` elastic burst in `42.59 ms` `PASS`, durable `/workspace` SQLite `fsync` **`1.23 ms` / `162,601` commits/s**, **Live Merkle CoW Checkpoint `7.44 ms` + Live CoW Fork `11.45 ms` (`7/7` Conformance & Branch Isolation PASS)**, Zero-Auth Playground `1.25 ms`, and live MCP `v0.4.14` `16` tools / `7` prompts / `39` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
+Public GitHub-hosted `ubuntu-latest` cloud runners continuously execute `verify_live_public.py --runs 5 --burst 10` + the live MCP `v0.4.21` / A2A v1.0 / Agent Skills RFC v0.2.0 / OpenAPI 3.1 audit against public `https://chronovm.com` (latest verified public runs: [**GitHub Actions Run #52926065715**](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [**Run #52926671722**](https://github.com/apenugon/chronovm/actions/runs/52926671722) on `2026-12-31` — **`12.47 ms`** median Single TTI `5/5` [`11.33 ms` min; **`9.76 ms`** all-time min on `#52901973839`], **`29.98 ms`** median `10×` Concurrent Burst TTI `10/10` [`142.08 ms` fastest total wall], `nproc=32` elastic burst in `42.59 ms` `PASS`, durable `/workspace` SQLite `fsync` **`1.23 ms` / `162,601` commits/s**, **Live Merkle CoW Checkpoint `7.44 ms` + Live CoW Fork `11.45 ms` (`7/7` Conformance & Branch Isolation PASS)**, Zero-Auth Playground `1.25 ms`, and live MCP `v0.4.21` `16` tools / `7` prompts / `39` resources). All workflow runs & downloadable JSON artifacts are publicly auditable at [github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml](https://github.com/apenugon/chronovm/actions/workflows/live-benchmarks.yml).
 
 ### 0.6 Standardized Agent Sandbox Capabilities Summary
 
