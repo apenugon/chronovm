@@ -2,6 +2,14 @@
 
 All notable releases of **ChronoVM** SDKs, MCP server, cookbooks, and verified public proofs.
 
+## [0.4.19] — 2027-01-02
+
+### Highlights
+- **107 CI-Verified Framework Adapters (`56` Pure-Rust Crates + DeepSeek Harness Bundle + `20` Live on npm + `9` Live on PyPI):** Added 10 new `#![forbid(unsafe_code)]`, zero-OpenSSL (`rustls-tls`), live-E2E-verified pure-Rust crates since `v0.4.17`:
+  - `herdr-chronovm-provider` (`herdrdev/herdr`), `obscura-chronovm-runner` (`h4ckf0r0day/obscura`), `xerj-chronovm-indexer` (`xerj-org/xerj`), `moli-chronovm-profile` (`lexmount/moli`), `rust-anything-chronovm-harness` (`erkamyaman/rust-anything`), `wasmer-chronovm-escalation` (`wasmerio/wasmer`), `openhuman-chronovm-sandbox` (`tinyhumansai/openhuman`), `zellij-chronovm-pane` (`zellij-org/zellij`), `nushell-chronovm-plugin` (`nushell/nushell`), and `sandstorm-chronovm-provider` (`deeplethe/sandstorm`).
+- **Official MCP Registry `io.github.apenugon/chronovm@0.4.19`:** Synced across all 7 plugin/registry manifests (`.claude-plugin`, `.codex-plugin`, `.cursor-plugin`, `gemini-extension.json`, `mcp-server/server.json`, `server.json`), live `context7.json`, OpenAPI (`82` paths incl. `/edge/v1/agent/trial` & `/edge/v1/feedback`), and `llms.txt`.
+- **Fresh Third-Party GitHub-Hosted Proof ([Run #53256109692](https://github.com/apenugon/chronovm/actions/runs/53256109692)):** All live latency, Merkle CoW fork, 32-vCPU SMP burst, durable SQLite `fsync`, and 6-protocol checks green on `2027-01-02`.
+
 ## [0.4.17] — 2027-01-02
 
 ### Highlights
