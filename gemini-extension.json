@@ -1,6 +1,6 @@
 {
   "name": "chronovm",
-  "version": "0.4.14",
+  "version": "0.4.17",
   "description": "Bare-metal AMD Zen 5 Linux 6.12 KVM microVM cloud for parallel AI agent swarms: sub-100 ms warm boots, 32-vCPU burst, live Merkle CoW forks, 50 ms 3-way workspace merges, and $0/hr idle sleep.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
