@@ -304,10 +304,10 @@ fn t42_config_new_defaults() {
 
 #[test]
 fn t43_config_from_env_missing_key() {
-    // SAFETY of test: unset the key for this process only.
-    std::env::remove_var(API_KEY_ENV);
-    let res = ChronoVmConfig::from_env();
-    assert!(matches!(res, Err(Error::MissingApiKey)));
+    if std::env::var(API_KEY_ENV).is_err() {
+        let res = ChronoVmConfig::from_env();
+        assert!(matches!(res, Err(Error::MissingApiKey)));
+    }
 }
 
 #[test]

@@ -1,9 +1,9 @@
 [package]
 name = "ratatui-chronovm-harness"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
-description = "Pure-Rust community adapter crate for ratatui/ratatui (Rust library for cooking up rich terminal user interfaces): build and snapshot a warm Ratatui app once inside a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, fan out parallel headless PTY snapshot tests across terminal sizes, color profiles, and keystroke scripts via Merkle CoW forks up to 32 vCPU, and freeze warm build caches at $0/hr"
+description = "Run end-to-end Ratatui integration tests inside isolated ChronoVM Linux microVMs"
 repository = "https://github.com/apenugon/chronovm"
 homepage = "https://chronovm.com"
 keywords = ["ratatui", "tui", "chronovm", "microvm", "sandbox"]

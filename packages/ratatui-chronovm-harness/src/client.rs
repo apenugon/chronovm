@@ -387,10 +387,10 @@ pub fn extract_exit_code(raw: &str) -> (String, i32) {
             continue;
         }
         if let Some(rest) = trimmed.strip_prefix(CMD_DONE_PREFIX) {
-            if let Ok(parsed) = rest.trim().parse::<i32>() {
-                if code.is_none() {
-                    code = Some(parsed);
-                }
+            if let Ok(parsed) = rest.trim().parse::<i32>()
+                && code.is_none()
+            {
+                code = Some(parsed);
             }
             continue;
         }
