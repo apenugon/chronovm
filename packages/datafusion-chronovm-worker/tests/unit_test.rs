@@ -363,8 +363,11 @@ fn t43_config_builders() {
     assert_eq!(cfg.workdir, "/other");
 }
 
+static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[test]
 fn t44_config_from_env_missing_key() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // Ensure the env var is absent for the test process.
     std::env::remove_var(API_KEY_ENV);
     let err = ChronoVmConfig::from_env().expect_err("must fail");
@@ -373,6 +376,7 @@ fn t44_config_from_env_missing_key() {
 
 #[test]
 fn t45_config_from_env_with_key() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     std::env::set_var(API_KEY_ENV, "  cvm_test_key  ");
     let cfg = ChronoVmConfig::from_env();
     std::env::remove_var(API_KEY_ENV);
