@@ -305,7 +305,7 @@ curl -X POST https://chronovm.com/edge/v1/billing/checkout \
 
 Get started at [chronovm.com/studio](https://chronovm.com/studio?utm_source=docs_mcp), 1-click GitHub OAuth Free Start at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_mcp&utm_medium=footer), launch [Builder ($29/mo)](https://chronovm.com/builder?utm_source=docs_mcp), or upgrade to [Pro ($149/mo)](https://chronovm.com/pro?utm_source=docs_mcp).
 
-Python SDK: `pip install chronovm`
+Python SDK: `pip install chronovm` · Rust SDK (Edition 2024): `chronovm = { git = "https://github.com/apenugon/chronovm", package = "chronovm" }`
 
 ---
 

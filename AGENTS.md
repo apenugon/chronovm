@@ -62,6 +62,7 @@ Or connect to `https://chronovm.com/mcp` and call zero-auth MCP tool **`mint_age
 ## Architecture & Directory Map
 
 - `sdk/python/` — Stdlib-only Python SDK (`ChronoVMClient`, `swarm_run`, `checkpoint`, `fork`, `scale`, `sleep`, UK AISI Inspect AI, DSPy `CodeInterpreter`, Prime `verifiers`, OpenAI Agents, Google ADK, E2B/Modal compat shims).
+- `sdk/rust/` — Official Rust Edition 2024 SDK (`chronovm`, `#![forbid(unsafe_code)]`, `rustls-tls`, 40 unit + 3/3 live E2E verified).
 - `sdk/typescript/` — Zero-dependency ESM TypeScript SDK + Vercel AI SDK / Mastra adapters.
 - `packages/` — **137 CI-verified framework adapters** (`24` Python `mypy --strict`, `24` TypeScript strict [`20` live on npm], `86` Pure-Rust `rustls-tls` zero-OpenSSL/zero-unsafe, plus `dsh-chronovm-sandbox`, `dify-plugin-chronovm` & `open-webui-chronovm`).
 - `examples/` — 23 CI-verified parallel agent swarm cookbooks (see `examples/README.md`).
