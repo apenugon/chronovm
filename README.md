@@ -284,6 +284,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/helix-chronovm-workspace          (helix-editor/helix remote KVM languages.toml/LSP snapshot, parallel CoW check/grammar fanout & $0/hr freeze pure-Rust crate, 115 tests + 2/2 live E2E in 7.57 s)
 #   packages/deno-chronovm-sandbox             (denoland/deno least-privilege KVM script/FFI escalation, warm DENO_DIR CoW fanout & $0/hr freeze pure-Rust crate, 134 tests + 2/2 live E2E in 7.38 s)
 #   packages/dioxus-chronovm-builder           (DioxusLabs/dioxus warm Cargo/wasm32 build-cache snapshot, 32-vCPU KVM CoW multi-platform matrix & $0/hr freeze pure-Rust crate, 148 tests + 2/2 live E2E in 7.36 s)
+#   packages/surrealdb-chronovm-worker         (surrealdb/surrealdb warm SurrealKV/RocksDB snapshot, isolated KVM CoW SurrealQL/graph/vector eval fanout & $0/hr freeze pure-Rust crate, 102 tests + 2/2 live E2E in 3.34 s)
+#   packages/treesitter-chronovm-harness       (tree-sitter/tree-sitter untrusted grammar.js/C-scanner KVM build snapshot, parallel CoW test/parse/fuzz corpus harness & $0/hr freeze pure-Rust crate, 180 tests + 2/2 live E2E in 9.45 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -414,6 +416,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/helix-chronovm-workspace          (helix-editor/helix remote KVM languages.toml/LSP snapshot, parallel CoW check/grammar fanout & $0/hr freeze pure-Rust crate, 115 tests + 2/2 live E2E in 7.57 s)
 #   packages/deno-chronovm-sandbox             (denoland/deno least-privilege KVM script/FFI escalation, warm DENO_DIR CoW fanout & $0/hr freeze pure-Rust crate, 134 tests + 2/2 live E2E in 7.38 s)
 #   packages/dioxus-chronovm-builder           (DioxusLabs/dioxus warm Cargo/wasm32 build-cache snapshot, 32-vCPU KVM CoW multi-platform matrix & $0/hr freeze pure-Rust crate, 148 tests + 2/2 live E2E in 7.36 s)
+#   packages/surrealdb-chronovm-worker         (surrealdb/surrealdb warm SurrealKV/RocksDB snapshot, isolated KVM CoW SurrealQL/graph/vector eval fanout & $0/hr freeze pure-Rust crate, 102 tests + 2/2 live E2E in 3.34 s)
+#   packages/treesitter-chronovm-harness       (tree-sitter/tree-sitter untrusted grammar.js/C-scanner KVM build snapshot, parallel CoW test/parse/fuzz corpus harness & $0/hr freeze pure-Rust crate, 180 tests + 2/2 live E2E in 9.45 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

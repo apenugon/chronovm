@@ -1,6 +1,6 @@
 {
   "name": "chronovm",
-  "version": "0.4.20",
+  "version": "0.4.21",
   "description": "The fastest Linux microVM sandbox cloud for parallel AI agent swarms (browser automation, research, evals, RLVR rollouts, workflows, and code) \u2014 bare-metal Zen 5 KVM microVMs, 32-vCPU burst SMP, CoW instant forks, and Tier-0 Wasm via remote HTTP MCP.",
   "author": {
     "name": "ChronoVM",

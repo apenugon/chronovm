@@ -1,0 +1,27 @@
+[package]
+name = "surrealdb-chronovm-worker"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community adapter crate for surrealdb/surrealdb (multi-model Rust database for relational, graph, document, and vector AI agent memory): seed and snapshot a warm SurrealDB RocksDB/SurrealKV store once inside a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, fan out parallel isolated SurrealQL migration/graph/vector evals via Merkle CoW forks up to 32 vCPU without mutating the baseline DB, and freeze warm DB workspaces at $0/hr"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["surrealdb", "database", "chronovm", "microvm", "sandbox"]
+categories = ["database", "api-bindings"]
+
+[lib]
+name = "surrealdb_chronovm_worker"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

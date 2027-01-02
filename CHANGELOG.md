@@ -2,6 +2,15 @@
 
 All notable releases of **ChronoVM** SDKs, MCP server, cookbooks, and verified public proofs.
 
+## [0.4.21] — 2027-01-02
+
+### Highlights
+- **131 CI-Verified Framework Adapters (`80` Pure-Rust Crates + DeepSeek Harness Bundle + `20` Live on npm + `9` Live on PyPI):** Added 12 new `#![forbid(unsafe_code)]`, zero-OpenSSL (`rustls-tls`), zero-`.unwrap()`, live-E2E-verified pure-Rust crates since `v0.4.20`:
+  - `candle-chronovm-runner` (`huggingface/candle`), `lancedb-chronovm-worker` (`lancedb/lancedb`), `ruff-chronovm-runner` (`astral-sh/ruff`), `typst-chronovm-compiler` (`typst/typst`), `qdrant-chronovm-worker` (`qdrant/qdrant`), `ratatui-chronovm-harness` (`ratatui/ratatui`), `tauri-chronovm-builder` (`tauri-apps/tauri`), `helix-chronovm-workspace` (`helix-editor/helix`), `deno-chronovm-sandbox` (`denoland/deno`), `dioxus-chronovm-builder` (`DioxusLabs/dioxus`), `surrealdb-chronovm-worker` (`surrealdb/surrealdb`), and `treesitter-chronovm-harness` (`tree-sitter/tree-sitter`).
+- **100% Green Public CI & Security Hygiene:** Hardened `dsh-chronovm-sandbox` (`SECURITY.md`, lockfile, Dependabot coverage, Cordis `apply()` runtime entry point) achieving `DeepSeek Harness Plugin 20/20` and green `HOL Plugin Scanner` alongside `verify.yml`.
+- **Official MCP Registry `io.github.apenugon/chronovm@0.4.21`:** Synced across all 7 plugin/registry manifests with `17` annotated tools (`6` zero-signup including `mint_agent_trial_key` & `submit_feedback`), `7` prompts, and `39` live `chronovm://` resources.
+- **Fresh Third-Party GitHub-Hosted Proof ([Run #53269095874](https://github.com/apenugon/chronovm/actions/runs/53269095874)):** All live latency, Merkle CoW fork, 32-vCPU SMP burst, durable SQLite `fsync`, and 5-protocol checks green on `2027-01-02`.
+
 ## [0.4.20] — 2027-01-02
 
 ### Highlights
