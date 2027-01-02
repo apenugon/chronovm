@@ -1,0 +1,27 @@
+[package]
+name = "rust-anything-chronovm-harness"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust community differential-testing harness for Rust Anything: byte-for-byte original vs Rust-port parity checks in forked ChronoVM Linux 6.12 KVM microVMs"
+repository = "https://github.com/erkamyaman/rust-anything"
+homepage = "https://chronovm.com"
+keywords = ["rust-anything", "chronovm", "microvm", "differential-testing", "parity"]
+categories = ["development-tools", "testing", "api-bindings"]
+
+[lib]
+name = "rust_anything_chronovm_harness"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

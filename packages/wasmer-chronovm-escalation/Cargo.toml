@@ -1,0 +1,27 @@
+[package]
+name = "wasmer-chronovm-escalation"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust community escalation crate for Wasmer: Tier-0 Wasm workloads seamlessly escalate to Tier-1 Linux 6.12 KVM microVMs with Merkle CoW checkpoints and $0/hr idle sleep"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["wasmer", "chronovm", "microvm", "kvm", "escalation", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "wasmer_chronovm_escalation"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
