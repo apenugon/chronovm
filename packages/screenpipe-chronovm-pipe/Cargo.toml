@@ -1,0 +1,27 @@
+[package]
+name = "screenpipe-chronovm-pipe"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community adapter crate for screenpipe/screenpipe: offload untrusted Screenpipe community pipes, browser actions, and parallel agent verification workflows into isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVMs on ChronoVM with Merkle CoW pipe-state checkpoints, CoW fanout, and $0/hr sleep between pipe triggers"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["screenpipe", "pipes", "chronovm", "microvm", "agent", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "screenpipe_chronovm_pipe"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
