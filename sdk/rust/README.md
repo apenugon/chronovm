@@ -120,6 +120,9 @@ async fn main() -> Result<(), chronovm::Error> {
 ## Testing
 
 ```bash
+# Run the live quickstart example (auto-mints a $0.25 trial key if CHRONOVM_API_KEY is unset)
+cargo run --example quickstart
+
 # Unit tests (no network)
 cargo test
 
