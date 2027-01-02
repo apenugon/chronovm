@@ -305,6 +305,25 @@ sbx.scale(vcpus=1, mem_mib=2048, net_mbps=50)  # live zero-reboot shrink (reclai
 sbx.sleep()  # $0/hr while waiting on LLM
 ```
 
+### Rust (Official SDK — `sdk/rust`, Rust Edition 2024, `#![forbid(unsafe_code)]`, `rustls-tls`)
+
+```toml
+[dependencies]
+chronovm = { git = "https://github.com/apenugon/chronovm", package = "chronovm" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+```rust
+use chronovm::{ChronoVmClient, CreateSandboxRequest, ExecRequest};
+
+let client = ChronoVmClient::from_env()?; // or client.mint_trial_key("agent", "eval").await?
+let vm = client.create_sandbox(&CreateSandboxRequest {
+    template: Some("coding-agent".into()), vcpus: Some(2), mem_mib: Some(2048), feedback: None,
+}).await?;
+let res = client.exec(&vm.vm_id, &ExecRequest { cmd: "echo ok:$(nproc)".into(), idempotency_key: None, timeout_secs: None }).await?;
+client.destroy(&vm.vm_id).await?;
+```
+
 ### TypeScript (`20` Live on npm: `chronovm` v0.4.11 · `chronovm-mcp` v0.4.13 · `sandcastle-chronovm` · `n8n-nodes-chronovm` · `mastra-chronovm` · `ai-sdk-chronovm` · `openai-agents-chronovm` · `langchain-chronovm` · `claude-agent-chronovm` · `llamaindex-chronovm` · `agent-browser-chronovm-sandbox` · `browserless-chronovm-backend` · `langgraph-chronovm` · `openclaw-sandbox-chronovm` · `voltagent-sandbox-chronovm` · `genkitx-chronovm` · `pi-chronovm-sandbox` · `opencode-workspace-chronovm` · `sim-sandbox-chronovm` · `xmcp-chronovm-tools` — Zero-Dep Strict ESM)
 ```bash
 npm install chronovm                        # TypeScript SDK (zero-dep ESM)
