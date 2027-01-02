@@ -268,6 +268,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/turborepo-chronovm-runner         (vercel/turborepo warm-cache monorepo 32-vCPU KVM CoW task fanout runner pure-Rust crate, 113 tests + 2/2 live E2E in 3.43 s)
 #   packages/rtk-chronovm-proxy                (rtk-ai/rtk LLM token-saving CLI compaction proxy + KVM CoW branch runner pure-Rust crate, 67 tests + 2/2 live E2E in 5.23 s)
 #   packages/dagger-chronovm-engine            (dagger/dagger container-use & pipeline layer-checkpoint KVM CoW fanout engine pure-Rust crate, 141 tests + 2/2 live E2E in 3.34 s)
+#   packages/windmill-chronovm-worker          (windmill-labs/windmill isolated KVM script/flow worker, CoW fanout & $0/hr HITL suspension pure-Rust crate, 141 tests + 2/2 live E2E in 7.53 s)
+#   packages/mise-chronovm-runner              (jdx/mise warm mise.toml toolchain snapshot & parallel CoW task fanout runner pure-Rust crate, 120 tests + 2/2 live E2E in 7.31 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -382,6 +384,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/turborepo-chronovm-runner         (vercel/turborepo warm-cache monorepo 32-vCPU KVM CoW task fanout runner pure-Rust crate, 113 tests + 2/2 live E2E in 3.43 s)
 #   packages/rtk-chronovm-proxy                (rtk-ai/rtk LLM token-saving CLI compaction proxy + KVM CoW branch runner pure-Rust crate, 67 tests + 2/2 live E2E in 5.23 s)
 #   packages/dagger-chronovm-engine            (dagger/dagger container-use & pipeline layer-checkpoint KVM CoW fanout engine pure-Rust crate, 141 tests + 2/2 live E2E in 3.34 s)
+#   packages/windmill-chronovm-worker          (windmill-labs/windmill isolated KVM script/flow worker, CoW fanout & $0/hr HITL suspension pure-Rust crate, 141 tests + 2/2 live E2E in 7.53 s)
+#   packages/mise-chronovm-runner              (jdx/mise warm mise.toml toolchain snapshot & parallel CoW task fanout runner pure-Rust crate, 120 tests + 2/2 live E2E in 7.31 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

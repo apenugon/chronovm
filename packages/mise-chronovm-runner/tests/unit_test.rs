@@ -1,0 +1,1037 @@
+//! Comprehensive unit tests for the mise ChronoVM runner crate.
+
+use mise_chronovm_runner::{
+    build_command_with_timeout, build_env_and_cwd_command, build_env_export, build_mkdir_script,
+    build_mise_run_command, build_read_file_script, build_wrapped_command,
+    build_write_file_script, decode_base64_lenient, derive_cache_key, encode_base64,
+    extract_checkpoint_id, extract_exit_code, is_timeout_exit, map_status_error, shell_quote,
+    ChronoVmClient, ChronoVmConfig, ChronoVmEngine, ChronoVmMiseRunner, CreateSandboxRequest,
+    Error, ErrorKind, ExecOutcome, MiseEnvReason, MiseFanoutReport, MiseKvmRunner,
+    MiseTaskOutcome, MiseTaskSpec, MiseToolchain, MiseToolchainSnapshot, MiseToolchainSpec,
+    API_KEY_ENV, CMD_DONE_PREFIX, DEFAULT_BASE_URL, DEFAULT_MEM_MIB, DEFAULT_TEMPLATE,
+    DEFAULT_VCPUS, DEFAULT_WORKDIR, EXIT_SENTINEL_PREFIX, MAX_FANOUT_WIDTH, UNKNOWN_EXIT_CODE,
+};
+
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t01_default_template_is_coding_agent() {
+    assert_eq!(DEFAULT_TEMPLATE, "coding-agent");
+}
+
+#[test]
+fn t02_default_base_url() {
+    assert_eq!(DEFAULT_BASE_URL, "https://chronovm.com");
+}
+
+#[test]
+fn t03_default_sizing() {
+    assert_eq!(DEFAULT_VCPUS, 2);
+    assert_eq!(DEFAULT_MEM_MIB, 2048);
+    assert_eq!(DEFAULT_WORKDIR, "/workspace");
+}
+
+#[test]
+fn t04_sentinel_constants() {
+    assert_eq!(EXIT_SENTINEL_PREFIX, "__MISE_CVM_EXIT__:");
+    assert_eq!(CMD_DONE_PREFIX, "__CMD_DONE__:");
+    assert_eq!(UNKNOWN_EXIT_CODE, 0);
+}
+
+#[test]
+fn t05_max_fanout_width() {
+    assert_eq!(MAX_FANOUT_WIDTH, 32);
+}
+
+#[test]
+fn t06_env_var_names() {
+    assert_eq!(API_KEY_ENV, "CHRONOVM_API_KEY");
+    assert_eq!(mise_chronovm_runner::BASE_URL_ENV, "CHRONOVM_BASE_URL");
+    assert_eq!(mise_chronovm_runner::WORKDIR_ENV, "CHRONOVM_WORKDIR");
+}
+
+// ---------------------------------------------------------------------------
+// shell quoting
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t07_shell_quote_plain() {
+    assert_eq!(shell_quote("hello"), "'hello'");
+}
+
+#[test]
+fn t08_shell_quote_empty() {
+    assert_eq!(shell_quote(""), "''");
+}
+
+#[test]
+fn t09_shell_quote_embedded_single_quote() {
+    assert_eq!(shell_quote("it's"), r"'it'\''s'");
+}
+
+#[test]
+fn t10_shell_quote_spaces_and_dollars() {
+    assert_eq!(shell_quote("a b $HOME"), "'a b $HOME'");
+}
+
+#[test]
+fn t11_shell_quote_newline_preserved_inside_quotes() {
+    let q = shell_quote("line1\nline2");
+    assert!(q.starts_with('\''));
+    assert!(q.ends_with('\''));
+    assert!(q.contains('\n'));
+}
+
+// ---------------------------------------------------------------------------
+// export env wrapping
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t12_build_env_export_simple() {
+    assert_eq!(build_env_export("FOO", "bar"), "export 'FOO'='bar'");
+}
+
+#[test]
+fn t13_build_env_export_quoting() {
+    assert_eq!(
+        build_env_export("MSG", "it's $1"),
+        r"export 'MSG'='it'\''s $1'"
+    );
+}
+
+#[test]
+fn t14_build_env_and_cwd_command_cwd_only() {
+    let cmd = build_env_and_cwd_command("mise run build", Some("/workspace"), &[]);
+    assert_eq!(cmd, "cd '/workspace' && mise run build");
+}
+
+#[test]
+fn t15_build_env_and_cwd_command_env_only() {
+    let cmd = build_env_and_cwd_command("mise run test", None, &[("CI", "true")]);
+    assert_eq!(cmd, "export 'CI'='true' && mise run test");
+}
+
+#[test]
+fn t16_build_env_and_cwd_command_both() {
+    let cmd = build_env_and_cwd_command(
+        "mise run lint",
+        Some("/src"),
+        &[("A", "1"), ("B", "2")],
+    );
+    assert_eq!(
+        cmd,
+        "cd '/src' && export 'A'='1' && export 'B'='2' && mise run lint"
+    );
+}
+
+#[test]
+fn t17_build_env_and_cwd_command_no_cwd() {
+    let cmd = build_env_and_cwd_command("echo hi", None, &[]);
+    assert_eq!(cmd, "echo hi");
+}
+
+#[test]
+fn t18_build_env_and_cwd_command_blank_cwd_ignored() {
+    let cmd = build_env_and_cwd_command("echo hi", Some("   "), &[]);
+    assert_eq!(cmd, "echo hi");
+}
+
+// ---------------------------------------------------------------------------
+// mise run CLI rendering
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t19_build_mise_run_command_no_args() {
+    let cmd = build_mise_run_command("build", &[]).expect("cmd");
+    assert_eq!(cmd, "mise run 'build'");
+}
+
+#[test]
+fn t20_build_mise_run_command_with_args() {
+    let cmd = build_mise_run_command(
+        "test",
+        &["--release".to_string(), "unit".to_string()],
+    )
+    .expect("cmd");
+    assert_eq!(cmd, "mise run 'test' '--release' 'unit'");
+}
+
+#[test]
+fn t21_build_mise_run_command_quotes_args() {
+    let cmd = build_mise_run_command("deploy", &["a b".to_string()]).expect("cmd");
+    assert_eq!(cmd, "mise run 'deploy' 'a b'");
+}
+
+#[test]
+fn t22_build_mise_run_command_empty_task_errors() {
+    let err = build_mise_run_command("  ", &[]).expect_err("should fail");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+}
+
+#[test]
+fn t23_task_spec_rendered_command() {
+    let task = MiseTaskSpec::new("fmt").with_args(["--check"]);
+    let cmd = task.rendered_command().expect("cmd");
+    assert_eq!(cmd, "mise run 'fmt' '--check'");
+}
+
+#[test]
+fn t24_task_spec_rendered_command_empty_errors() {
+    let task = MiseTaskSpec::new("");
+    assert!(task.rendered_command().is_err());
+}
+
+// ---------------------------------------------------------------------------
+// mise.toml snippet generation
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t25_render_mise_toml_empty() {
+    let spec = MiseToolchainSpec::new("e", "/workspace");
+    let toml = spec.render_mise_toml();
+    assert!(toml.contains("[tools]"));
+    assert!(toml.contains("[tasks]"));
+    assert!(toml.starts_with("# managed by mise-chronovm-runner"));
+}
+
+#[test]
+fn t26_render_mise_toml_with_tools() {
+    let spec = MiseToolchainSpec::new("e", "/workspace")
+        .with_tool("node", "22")
+        .with_tool("python", "3.12");
+    let toml = spec.render_mise_toml();
+    assert!(toml.contains("'node' = '22'"));
+    assert!(toml.contains("'python' = '3.12'"));
+}
+
+#[test]
+fn t27_mise_toml_path() {
+    let spec = MiseToolchainSpec::new("e", "/workspace");
+    assert_eq!(spec.mise_toml_path(), "/workspace/mise.toml");
+}
+
+#[test]
+fn t28_mise_toml_path_trailing_slash() {
+    let spec = MiseToolchainSpec::new("e", "/workspace/");
+    assert_eq!(spec.mise_toml_path(), "/workspace/mise.toml");
+}
+
+// ---------------------------------------------------------------------------
+// toolchain spec validation
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t29_toolchain_spec_valid() {
+    let spec = MiseToolchainSpec::new("e", "/workspace")
+        .with_tool("node", "22")
+        .with_env("CI", "true");
+    assert!(spec.validate().is_ok());
+}
+
+#[test]
+fn t30_toolchain_spec_empty_env_id() {
+    let spec = MiseToolchainSpec::new("", "/workspace");
+    assert!(spec.validate().is_err());
+}
+
+#[test]
+fn t31_toolchain_spec_relative_workdir() {
+    let spec = MiseToolchainSpec::new("e", "relative/path");
+    let err = spec.validate().expect_err("err");
+    assert!(err.to_string().contains("absolute"));
+}
+
+#[test]
+fn t32_toolchain_spec_empty_template() {
+    let spec = MiseToolchainSpec::new("e", "/w").with_template("");
+    assert!(spec.validate().is_err());
+}
+
+#[test]
+fn t33_toolchain_spec_zero_vcpus() {
+    let spec = MiseToolchainSpec::new("e", "/w").with_sizing(0, 1024);
+    assert!(spec.validate().is_err());
+}
+
+#[test]
+fn t34_toolchain_spec_zero_mem() {
+    let spec = MiseToolchainSpec::new("e", "/w").with_sizing(2, 0);
+    assert!(spec.validate().is_err());
+}
+
+#[test]
+fn t35_toolchain_spec_empty_tool_name() {
+    let spec = MiseToolchainSpec::new("e", "/w").with_tool("", "22");
+    assert!(spec.validate().is_err());
+}
+
+#[test]
+fn t36_toolchain_spec_empty_env_key() {
+    let spec = MiseToolchainSpec::new("e", "/w").with_env("", "v");
+    assert!(spec.validate().is_err());
+}
+
+// ---------------------------------------------------------------------------
+// task spec validation
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t37_task_spec_valid() {
+    let task = MiseTaskSpec::new("build")
+        .with_args(["--release"])
+        .with_cwd("/workspace")
+        .with_env("A", "1")
+        .with_timeout(60);
+    assert!(task.validate().is_ok());
+}
+
+#[test]
+fn t38_task_spec_empty_name() {
+    let task = MiseTaskSpec::new("   ");
+    assert!(task.validate().is_err());
+}
+
+#[test]
+fn t39_task_spec_empty_arg() {
+    let task = MiseTaskSpec::new("t").with_args(["ok", " "]);
+    assert!(task.validate().is_err());
+}
+
+#[test]
+fn t40_task_spec_empty_env_key() {
+    let task = MiseTaskSpec::new("t").with_env("", "v");
+    assert!(task.validate().is_err());
+}
+
+#[test]
+fn t41_task_spec_zero_timeout() {
+    let task = MiseTaskSpec::new("t").with_timeout(0);
+    assert!(task.validate().is_err());
+}
+
+// ---------------------------------------------------------------------------
+// timeout wrapping
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t42_build_command_with_timeout() {
+    let cmd = build_command_with_timeout("mise run build", Some("/w"), Some(30));
+    assert_eq!(
+        cmd,
+        r"timeout 30 sh -c 'cd '\''/w'\'' && mise run build'"
+    );
+}
+
+#[test]
+fn t43_build_command_no_timeout() {
+    let cmd = build_command_with_timeout("mise run build", None, None);
+    assert_eq!(cmd, "mise run build");
+}
+
+#[test]
+fn t44_build_command_zero_timeout_ignored() {
+    let cmd = build_command_with_timeout("echo", None, Some(0));
+    assert_eq!(cmd, "echo");
+}
+
+#[test]
+fn t45_is_timeout_exit() {
+    assert!(is_timeout_exit(124));
+    assert!(is_timeout_exit(137));
+    assert!(!is_timeout_exit(0));
+    assert!(!is_timeout_exit(1));
+}
+
+// ---------------------------------------------------------------------------
+// sentinel wrapping & extraction
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t46_build_wrapped_command_contains_sentinel() {
+    let wrapped = build_wrapped_command("echo hi");
+    assert!(wrapped.contains(EXIT_SENTINEL_PREFIX));
+    assert!(wrapped.contains("__rc=$?"));
+    assert!(wrapped.starts_with("(echo hi)"));
+}
+
+#[test]
+fn t47_extract_exit_code_mise_sentinel() {
+    let raw = "output line\n__MISE_CVM_EXIT__:0\n";
+    let (clean, code) = extract_exit_code(raw);
+    assert_eq!(code, 0);
+    assert_eq!(clean, "output line\n");
+    assert!(!clean.contains("__MISE_CVM_EXIT__"));
+}
+
+#[test]
+fn t48_extract_exit_code_nonzero() {
+    let (clean, code) = extract_exit_code("boom\n__MISE_CVM_EXIT__:42\n");
+    assert_eq!(code, 42);
+    assert_eq!(clean, "boom\n");
+}
+
+#[test]
+fn t49_extract_exit_code_cmd_done_fallback() {
+    let (clean, code) = extract_exit_code("out\n__CMD_DONE__:7\n");
+    assert_eq!(code, 7);
+    assert_eq!(clean, "out\n");
+}
+
+#[test]
+fn t50_extract_exit_code_mise_wins_over_cmd_done() {
+    let raw = "out\n__CMD_DONE__:7\n__MISE_CVM_EXIT__:3\n";
+    let (clean, code) = extract_exit_code(raw);
+    assert_eq!(code, 3);
+    assert_eq!(clean, "out\n");
+}
+
+#[test]
+fn t51_extract_exit_code_missing_defaults_zero() {
+    let (clean, code) = extract_exit_code("just output\n");
+    assert_eq!(code, UNKNOWN_EXIT_CODE);
+    assert_eq!(clean, "just output\n");
+}
+
+#[test]
+fn t52_extract_exit_code_empty_input() {
+    let (clean, code) = extract_exit_code("");
+    assert_eq!(code, 0);
+    assert_eq!(clean, "");
+}
+
+#[test]
+fn t53_extract_exit_code_malformed_sentinel_ignored() {
+    let (clean, code) = extract_exit_code("x\n__MISE_CVM_EXIT__:not-a-number\n");
+    assert_eq!(code, 0);
+    assert_eq!(clean, "x\n");
+}
+
+// ---------------------------------------------------------------------------
+// base64 I/O
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t54_base64_roundtrip() {
+    let data = b"hello mise toolchain\x00\xff";
+    let enc = encode_base64(data);
+    let dec = decode_base64_lenient(&enc).expect("decode");
+    assert_eq!(dec, data);
+}
+
+#[test]
+fn t55_decode_base64_lenient_strips_whitespace() {
+    let dec = decode_base64_lenient(" aGVs bG8=\n").expect("decode");
+    assert_eq!(dec, b"hello");
+}
+
+#[test]
+fn t56_decode_base64_empty_is_empty_vec() {
+    let dec = decode_base64_lenient("  \n ").expect("empty");
+    assert!(dec.is_empty());
+}
+
+#[test]
+fn t57_decode_base64_invalid_returns_none() {
+    assert!(decode_base64_lenient("!!!!not-base64!!!!").is_none());
+}
+
+#[test]
+fn t58_write_and_read_file_scripts() {
+    let w = build_write_file_script("/w/mise.toml", "aGVsbG8=");
+    assert!(w.contains("base64 -d"));
+    assert!(w.contains("/w/mise.toml"));
+    assert!(w.contains("mkdir -p"));
+    let r = build_read_file_script("/w/mise.toml");
+    assert_eq!(r, "base64 '/w/mise.toml'");
+}
+
+#[test]
+fn t59_mkdir_script_quoted() {
+    assert_eq!(build_mkdir_script("/my dir"), "mkdir -p '/my dir'");
+}
+
+// ---------------------------------------------------------------------------
+// error mapping & classification
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t60_map_status_error_auth() {
+    let e = map_status_error(reqwest::StatusCode::UNAUTHORIZED, "nope", "exec");
+    assert_eq!(e.kind(), ErrorKind::Denied);
+    let e2 = map_status_error(reqwest::StatusCode::FORBIDDEN, "nope", "exec");
+    assert_eq!(e2.kind(), ErrorKind::Denied);
+}
+
+#[test]
+fn t61_map_status_error_not_found() {
+    let e = map_status_error(reqwest::StatusCode::NOT_FOUND, "gone", "exec");
+    assert_eq!(e.kind(), ErrorKind::Unavailable);
+}
+
+#[test]
+fn t62_map_status_error_conflict() {
+    let e = map_status_error(reqwest::StatusCode::CONFLICT, "dupe", "create sandbox");
+    assert_eq!(e.kind(), ErrorKind::Invalid);
+}
+
+#[test]
+fn t63_map_status_error_rate_limit() {
+    let e = map_status_error(reqwest::StatusCode::TOO_MANY_REQUESTS, "slow", "exec");
+    assert_eq!(e.kind(), ErrorKind::Unavailable);
+    let e2 = map_status_error(reqwest::StatusCode::SERVICE_UNAVAILABLE, "down", "exec");
+    assert_eq!(e2.kind(), ErrorKind::Unavailable);
+}
+
+#[test]
+fn t64_map_status_error_other_is_http() {
+    let e = map_status_error(reqwest::StatusCode::BAD_GATEWAY, "bad", "exec");
+    assert_eq!(e.kind(), ErrorKind::Failed);
+    assert!(e.to_string().contains("502"));
+}
+
+#[test]
+fn t65_error_kind_display() {
+    assert_eq!(ErrorKind::Invalid.to_string(), "invalid");
+    assert_eq!(ErrorKind::Timeout.to_string(), "timeout");
+    assert_eq!(ErrorKind::CleanupUnconfirmed.to_string(), "cleanup_unconfirmed");
+}
+
+#[test]
+fn t66_error_variants_classify() {
+    assert_eq!(Error::Invalid("x".into()).kind(), ErrorKind::Invalid);
+    assert_eq!(Error::MissingApiKey.kind(), ErrorKind::Invalid);
+    assert_eq!(Error::Buffer("x".into()).kind(), ErrorKind::Buffer);
+    assert_eq!(Error::Denied("x".into()).kind(), ErrorKind::Denied);
+    assert_eq!(Error::Unavailable("x".into()).kind(), ErrorKind::Unavailable);
+    assert_eq!(Error::Process("x".into()).kind(), ErrorKind::Failed);
+    assert_eq!(Error::State("x".into()).kind(), ErrorKind::Failed);
+    assert_eq!(Error::Timeout("x".into()).kind(), ErrorKind::Timeout);
+    assert_eq!(Error::Io("x".into()).kind(), ErrorKind::Io);
+    assert_eq!(
+        Error::CleanupUnconfirmed("x".into()).kind(),
+        ErrorKind::CleanupUnconfirmed
+    );
+    assert_eq!(
+        Error::Decode { operation: "exec", message: "x".into() }.kind(),
+        ErrorKind::Failed
+    );
+    assert_eq!(
+        Error::Http { operation: "exec", message: "x".into() }.kind(),
+        ErrorKind::Failed
+    );
+}
+
+#[test]
+fn t67_missing_api_key_message_mentions_env() {
+    let msg = Error::MissingApiKey.to_string();
+    assert!(msg.contains("CHRONOVM_API_KEY"));
+    assert!(msg.contains("chronovm.com"));
+}
+
+#[test]
+fn t68_from_serde_json_error() {
+    let e: Error = serde_json::from_str::<u32>("not-an-int").expect_err("err").into();
+    assert_eq!(e.kind(), ErrorKind::Failed);
+}
+
+// ---------------------------------------------------------------------------
+// config builders
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t69_config_strips_trailing_slash() {
+    let cfg = ChronoVmConfig::new("https://chronovm.com///", "k");
+    assert_eq!(cfg.base_url, "https://chronovm.com");
+}
+
+#[test]
+fn t70_config_builder_overrides() {
+    let cfg = ChronoVmConfig::new("https://x", "k")
+        .with_template("t")
+        .with_vcpus(8)
+        .with_mem_mib(4096)
+        .with_workdir("/data");
+    assert_eq!(cfg.template, "t");
+    assert_eq!(cfg.vcpus, 8);
+    assert_eq!(cfg.mem_mib, 4096);
+    assert_eq!(cfg.workdir, "/data");
+}
+
+#[test]
+fn t71_config_from_env_missing_key() {
+    // Ensure the env var is unset for this test.
+    std::env::remove_var(API_KEY_ENV);
+    let err = ChronoVmConfig::from_env().expect_err("missing key");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+}
+
+#[test]
+fn t72_config_from_lookup_filters_blank() {
+    std::env::remove_var("MISE_CVM_UNIT_BLANK");
+    assert!(ChronoVmConfig::from_lookup("MISE_CVM_UNIT_BLANK").is_none());
+    std::env::set_var("MISE_CVM_UNIT_BLANK", "   ");
+    assert!(ChronoVmConfig::from_lookup("MISE_CVM_UNIT_BLANK").is_none());
+    std::env::set_var("MISE_CVM_UNIT_BLANK", " value ");
+    assert_eq!(
+        ChronoVmConfig::from_lookup("MISE_CVM_UNIT_BLANK").as_deref(),
+        Some("value")
+    );
+    std::env::remove_var("MISE_CVM_UNIT_BLANK");
+}
+
+// ---------------------------------------------------------------------------
+// client builders & offline behavior
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t73_client_builds_offline() {
+    let client = ChronoVmClient::from_api_key("cvm_trk_test").expect("client");
+    assert_eq!(client.base_url(), DEFAULT_BASE_URL);
+    assert_eq!(client.config().api_key, "cvm_trk_test");
+}
+
+#[test]
+fn t74_client_url_helpers() {
+    let client = ChronoVmClient::from_api_key("k").expect("client");
+    assert_eq!(
+        client.collection_url("/edge/v1/sandboxes"),
+        "https://chronovm.com/edge/v1/sandboxes"
+    );
+    assert_eq!(
+        client.collection_url("edge/v1/sandboxes/"),
+        "https://chronovm.com/edge/v1/sandboxes/"
+    );
+    assert_eq!(
+        client.sandbox_subpath("sb-1", "/exec"),
+        "https://chronovm.com/edge/v1/sandboxes/sb-1/exec"
+    );
+    assert_eq!(
+        client.sandbox_subpath("sb-1", "exec"),
+        "https://chronovm.com/edge/v1/sandboxes/sb-1/exec"
+    );
+}
+
+#[test]
+fn t75_engine_builds_offline_with_defaults() {
+    let engine = ChronoVmEngine::from_api_key("cvm_trk_test").expect("engine");
+    assert_eq!(engine.config().template, DEFAULT_TEMPLATE);
+    assert_eq!(engine.config().vcpus, DEFAULT_VCPUS);
+    assert_eq!(engine.config().workdir, DEFAULT_WORKDIR);
+}
+
+#[test]
+fn t76_engine_clone_for_parallel_has_fresh_registry() {
+    let engine = ChronoVmEngine::from_api_key("k").expect("engine");
+    let clone = engine.clone_for_parallel();
+    // The clone shares config but not registry contents.
+    assert_eq!(clone.config().api_key, engine.config().api_key);
+    assert_ne!(
+        std::ptr::from_ref(&clone) as usize,
+        std::ptr::from_ref(&engine) as usize
+    );
+}
+
+#[test]
+fn t77_exec_response_outcome_no_sentinel() {
+    // Deserialize a plain exec response and normalize.
+    let resp: mise_chronovm_runner::ExecResponse = serde_json::from_str(
+        r#"{"stdout": "hello", "stderr": "", "exit_code": 0}"#,
+    )
+    .expect("json");
+    let out = resp.into_outcome();
+    assert_eq!(out.exit_code, 0);
+    assert_eq!(out.stdout, "hello\n");
+    assert!(out.is_success());
+}
+
+#[test]
+fn t78_exec_response_outcome_with_sentinel() {
+    let resp: mise_chronovm_runner::ExecResponse = serde_json::from_str(
+        r#"{"stdout": "hi\n__MISE_CVM_EXIT__:5\n"}"#,
+    )
+    .expect("json");
+    let out = resp.into_outcome();
+    assert_eq!(out.exit_code, 5);
+    assert_eq!(out.stdout, "hi\n");
+    assert!(!out.is_success());
+}
+
+#[test]
+fn t79_exec_response_daemon_priority() {
+    let resp: mise_chronovm_runner::ExecResponse = serde_json::from_str(
+        r#"{"stdout": "top", "daemon": {"clean_stdout": "clean", "exit_code": 3}}"#,
+    )
+    .expect("json");
+    let out = resp.into_outcome();
+    assert_eq!(out.stdout, "clean\n");
+    assert_eq!(out.exit_code, 3);
+}
+
+#[test]
+fn t80_create_request_serialization() {
+    let req = CreateSandboxRequest {
+        template: "coding-agent".to_string(),
+        vcpus: 4,
+        mem_mib: 4096,
+    };
+    let json = serde_json::to_value(&req).expect("serialize");
+    assert_eq!(json["template"], "coding-agent");
+    assert_eq!(json["vcpus"], 4);
+    assert_eq!(json["mem_mib"], 4096);
+}
+
+// ---------------------------------------------------------------------------
+// checkpoint id extraction
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t81_extract_checkpoint_id_daemon() {
+    let v: serde_json::Value = serde_json::from_str(r#"{"daemon": {"ckpt_id": "c-1"}}"#)
+        .expect("json");
+    assert_eq!(extract_checkpoint_id(&v).as_deref(), Some("c-1"));
+}
+
+#[test]
+fn t82_extract_checkpoint_id_top_level() {
+    let v: serde_json::Value =
+        serde_json::from_str(r#"{"checkpoint_id": "c-2"}"#).expect("json");
+    assert_eq!(extract_checkpoint_id(&v).as_deref(), Some("c-2"));
+}
+
+#[test]
+fn t83_extract_checkpoint_id_missing() {
+    let v: serde_json::Value = serde_json::from_str(r#"{"other": true}"#).expect("json");
+    assert!(extract_checkpoint_id(&v).is_none());
+}
+
+#[test]
+fn t84_extract_checkpoint_id_prefers_daemon() {
+    let v: serde_json::Value = serde_json::from_str(
+        r#"{"daemon": {"ckpt_id": "d-1"}, "id": "t-1"}"#,
+    )
+    .expect("json");
+    assert_eq!(extract_checkpoint_id(&v).as_deref(), Some("d-1"));
+}
+
+// ---------------------------------------------------------------------------
+// serde roundtrips
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t85_toolchain_spec_serde_roundtrip() {
+    let spec = MiseToolchainSpec::new("e", "/workspace")
+        .with_tool("node", "22")
+        .with_env("CI", "true")
+        .with_sizing(4, 4096);
+    let json = serde_json::to_string(&spec).expect("ser");
+    let back: MiseToolchainSpec = serde_json::from_str(&json).expect("de");
+    assert_eq!(back, spec);
+}
+
+#[test]
+fn t86_task_spec_serde_roundtrip() {
+    let task = MiseTaskSpec::new("test").with_args(["a"]).with_timeout(10);
+    let json = serde_json::to_string(&task).expect("ser");
+    let back: MiseTaskSpec = serde_json::from_str(&json).expect("de");
+    assert_eq!(back, task);
+}
+
+#[test]
+fn t87_task_outcome_serde_roundtrip() {
+    let outcome = MiseTaskOutcome {
+        task_name: "build".to_string(),
+        env_id: "e".to_string(),
+        sandbox_id: "s".to_string(),
+        exit_code: 0,
+        stdout: "ok\n".to_string(),
+        stderr: String::new(),
+        duration_ms: 12,
+    };
+    let json = serde_json::to_string(&outcome).expect("ser");
+    let back: MiseTaskOutcome = serde_json::from_str(&json).expect("de");
+    assert_eq!(back, outcome);
+}
+
+#[test]
+fn t88_snapshot_serde_roundtrip() {
+    let snap = MiseToolchainSnapshot::new("e", "ckpt-1", "mise:e:k");
+    let json = serde_json::to_string(&snap).expect("ser");
+    let back: MiseToolchainSnapshot = serde_json::from_str(&json).expect("de");
+    assert_eq!(back, snap);
+}
+
+#[test]
+fn t89_env_reason_serde_snake_case() {
+    let r = MiseEnvReason::ParallelCoWFanout;
+    let json = serde_json::to_string(&r).expect("ser");
+    assert_eq!(json, "\"parallel_co_w_fanout\"");
+    assert_eq!(r.as_str(), "parallel_cow_fanout");
+    let back: MiseEnvReason = serde_json::from_str(&json).expect("de");
+    assert_eq!(back, r);
+}
+
+#[test]
+fn t90_toolchain_handle_serde_roundtrip() {
+    let tc = MiseToolchain {
+        env_id: "e".to_string(),
+        sandbox_id: "s".to_string(),
+        template: DEFAULT_TEMPLATE.to_string(),
+        workdir: "/workspace".to_string(),
+        vcpus: 2,
+        mem_mib: 2048,
+        tools: vec![("node".to_string(), "22".to_string())],
+        env_vars: vec![],
+        mise_toml_path: "/workspace/mise.toml".to_string(),
+        frozen: false,
+    };
+    let json = serde_json::to_string(&tc).expect("ser");
+    let back: MiseToolchain = serde_json::from_str(&json).expect("de");
+    assert_eq!(back, tc);
+    assert!(back.is_ready());
+}
+
+// ---------------------------------------------------------------------------
+// report tallies & domain helpers
+// ---------------------------------------------------------------------------
+
+fn outcome(name: &str, code: i32) -> MiseTaskOutcome {
+    MiseTaskOutcome {
+        task_name: name.to_string(),
+        env_id: "e".to_string(),
+        sandbox_id: "s".to_string(),
+        exit_code: code,
+        stdout: String::new(),
+        stderr: String::new(),
+        duration_ms: 1,
+    }
+}
+
+#[test]
+fn t91_report_retally_all_pass() {
+    let mut report = MiseFanoutReport {
+        checkpoint_id: "c".to_string(),
+        outcomes: vec![outcome("a", 0), outcome("b", 0)],
+        passed: 0,
+        failed: 0,
+    };
+    report.retally();
+    assert_eq!(report.passed, 2);
+    assert_eq!(report.failed, 0);
+    assert!(report.all_passed());
+}
+
+#[test]
+fn t92_report_retally_mixed() {
+    let mut report = MiseFanoutReport {
+        checkpoint_id: "c".to_string(),
+        outcomes: vec![outcome("a", 0), outcome("b", 1), outcome("c", 127)],
+        passed: 0,
+        failed: 0,
+    };
+    report.retally();
+    assert_eq!(report.passed, 1);
+    assert_eq!(report.failed, 2);
+    assert!(!report.all_passed());
+}
+
+#[test]
+fn t93_report_empty_not_all_passed() {
+    let report = MiseFanoutReport {
+        checkpoint_id: "c".to_string(),
+        outcomes: vec![],
+        passed: 0,
+        failed: 0,
+    };
+    assert!(!report.all_passed());
+}
+
+#[test]
+fn t94_outcome_is_success() {
+    assert!(outcome("a", 0).is_success());
+    assert!(!outcome("a", 1).is_success());
+}
+
+#[test]
+fn t95_snapshot_validation() {
+    assert!(MiseToolchainSnapshot::new("e", "c", "k").validate().is_ok());
+    assert!(MiseToolchainSnapshot::new("", "c", "k").validate().is_err());
+    assert!(MiseToolchainSnapshot::new("e", "", "k").validate().is_err());
+    assert!(MiseToolchainSnapshot::new("e", "c", "").validate().is_err());
+}
+
+#[test]
+fn t96_toolchain_helpers() {
+    let tc = MiseToolchain {
+        env_id: "e".to_string(),
+        sandbox_id: "s".to_string(),
+        template: DEFAULT_TEMPLATE.to_string(),
+        workdir: "/workspace".to_string(),
+        vcpus: 2,
+        mem_mib: 2048,
+        tools: vec![],
+        env_vars: vec![("A".to_string(), "1".to_string())],
+        mise_toml_path: "/workspace/mise.toml".to_string(),
+        frozen: true,
+    };
+    assert!(!tc.is_ready());
+    assert_eq!(tc.env_pairs(), vec![("A", "1")]);
+}
+
+#[test]
+fn t97_derive_cache_key_deterministic_and_sensitive() {
+    let k1 = derive_cache_key(&[("a.toml", b"x".as_slice()), ("b.toml", b"y".as_slice())]);
+    let k2 = derive_cache_key(&[("a.toml", b"x".as_slice()), ("b.toml", b"y".as_slice())]);
+    let k3 = derive_cache_key(&[("a.toml", b"x".as_slice()), ("b.toml", b"z".as_slice())]);
+    assert!(k1.starts_with("fnv1a:"));
+    assert_eq!(k1, k2);
+    assert_ne!(k1, k3);
+}
+
+#[test]
+fn t98_derive_cache_key_order_sensitive() {
+    let k1 = derive_cache_key(&[("a", b"1".as_slice()), ("b", b"2".as_slice())]);
+    let k2 = derive_cache_key(&[("b", b"2".as_slice()), ("a", b"1".as_slice())]);
+    assert_ne!(k1, k2);
+}
+
+#[test]
+fn t99_derive_cache_key_empty() {
+    let k = derive_cache_key(&[]);
+    assert!(k.starts_with("fnv1a:"));
+}
+
+// ---------------------------------------------------------------------------
+// offline runner behavior
+// ---------------------------------------------------------------------------
+
+#[tokio::test]
+async fn t100_runner_builds_offline() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    assert_eq!(runner.runner_name(), "chronovm-mise-runner");
+    assert_eq!(runner.tracked_toolchain_count().await, 0);
+    assert_eq!(runner.tracked_snapshot_count().await, 0);
+}
+
+#[tokio::test]
+async fn t101_runner_unknown_toolchain_state_error() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    let err = runner
+        .run_mise_task("nope", &MiseTaskSpec::new("build"))
+        .await
+        .expect_err("unknown env");
+    assert_eq!(err.kind(), ErrorKind::Failed);
+    assert!(err.to_string().contains("unknown toolchain"));
+}
+
+#[tokio::test]
+async fn t102_runner_run_task_empty_env_id() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    let err = runner
+        .run_mise_task("", &MiseTaskSpec::new("build"))
+        .await
+        .expect_err("empty env");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+}
+
+#[tokio::test]
+async fn t103_runner_read_file_empty_paths() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    assert!(runner.read_workspace_file("", "/w/a").await.is_err());
+}
+
+#[tokio::test]
+async fn t104_runner_snapshot_empty_cache_key() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    let err = runner.snapshot_toolchain("e", " ").await.expect_err("err");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+}
+
+#[tokio::test]
+async fn t105_runner_fanout_empty_tasks() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    let snap = MiseToolchainSnapshot::new("e", "c", "k");
+    let err = runner
+        .fanout_tasks_cow("e", &snap, &[])
+        .await
+        .expect_err("empty");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+}
+
+#[tokio::test]
+async fn t106_runner_fanout_too_wide() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    let snap = MiseToolchainSnapshot::new("e", "c", "k");
+    let tasks: Vec<MiseTaskSpec> = (0..=MAX_FANOUT_WIDTH)
+        .map(|i| MiseTaskSpec::new(format!("t{i}")))
+        .collect();
+    let err = runner
+        .fanout_tasks_cow("e", &snap, &tasks)
+        .await
+        .expect_err("too wide");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+    assert!(err.to_string().contains("32"));
+}
+
+#[tokio::test]
+async fn t107_runner_fanout_snapshot_env_mismatch() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    // Provision a tracked toolchain so require_toolchain succeeds, then
+    // fanout with a snapshot for a DIFFERENT env id.
+    let snap = MiseToolchainSnapshot::new("other-env", "c", "k");
+    // Register a toolchain manually via the domain: unknown env means the
+    // fanout must fail on the snapshot mismatch OR unknown state — either
+    // way it is an error, but the mismatch message is deterministic when the
+    // parent exists. Here the parent does not exist, so expect a state error.
+    let err = runner
+        .fanout_tasks_cow("e", &snap, &[MiseTaskSpec::new("t")])
+        .await
+        .expect_err("mismatch");
+    assert!(err.to_string().contains("unknown toolchain")
+        || err.to_string().contains("belongs to toolchain"));
+}
+
+#[tokio::test]
+async fn t108_runner_destroy_unknown_toolchain_is_idempotent() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    // No tracked sandbox: destroy must succeed (offline DELETE never reached).
+    runner.destroy_toolchain("never-existed").await.expect("idempotent");
+}
+
+#[tokio::test]
+async fn t109_runner_destroy_all_offline_clean() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    runner.destroy_all().await.expect("clean");
+    assert_eq!(runner.tracked_toolchain_count().await, 0);
+}
+
+#[tokio::test]
+async fn t110_runner_sync_mise_toml_empty_env_id() {
+    let runner = ChronoVmMiseRunner::from_api_key("cvm_trk_test").expect("runner");
+    let spec = MiseToolchainSpec::new("e", "/workspace");
+    let err = runner.sync_mise_toml("", &spec).await.expect_err("err");
+    assert_eq!(err.kind(), ErrorKind::Invalid);
+}
+
+// ---------------------------------------------------------------------------
+// exec outcome helper
+// ---------------------------------------------------------------------------
+
+#[test]
+fn t111_exec_outcome_struct() {
+    let out = ExecOutcome {
+        stdout: "ok\n".to_string(),
+        stderr: String::new(),
+        exit_code: 0,
+    };
+    assert!(out.is_success());
+}
+
+#[test]
+fn t112_task_spec_with_args_types() {
+    let task = MiseTaskSpec::new("t").with_args(vec!["a".to_string(), "b".to_string()]);
+    assert_eq!(task.args, vec!["a".to_string(), "b".to_string()]);
+    let task2 = MiseTaskSpec::new("t").with_args(["x", "y"]);
+    assert_eq!(task2.args, vec!["x".to_string(), "y".to_string()]);
+}
