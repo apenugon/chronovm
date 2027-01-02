@@ -272,6 +272,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/mise-chronovm-runner              (jdx/mise warm mise.toml toolchain snapshot & parallel CoW task fanout runner pure-Rust crate, 120 tests + 2/2 live E2E in 7.31 s)
 #   packages/just-chronovm-runner              (casey/just warm justfile snapshot, 32-vCPU KVM CoW recipe fanout & $0/hr freeze pure-Rust crate, 121 tests + 2/2 live E2E in 7.35 s)
 #   packages/screenpipe-chronovm-pipe          (screenpipe/screenpipe untrusted agent pipe KVM sandbox, JSON OCR/audio sync & CoW swarm pure-Rust crate, 136 tests + 2/2 live E2E in 5.37 s)
+#   packages/biome-chronovm-check              (biomejs/biome warm biome.json snapshot, 32-vCPU KVM CoW sharded lint/format fanout & $0/hr freeze pure-Rust crate, 126 tests + 2/2 live E2E in 9.43 s)
+#   packages/oxc-chronovm-linter               (oxc-project/oxc warm .oxlintrc.json snapshot, parallel KVM CoW oxlint rule/shard sweep & $0/hr freeze pure-Rust crate, 85 tests + 2/2 live E2E in 7.34 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -390,6 +392,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/mise-chronovm-runner              (jdx/mise warm mise.toml toolchain snapshot & parallel CoW task fanout runner pure-Rust crate, 120 tests + 2/2 live E2E in 7.31 s)
 #   packages/just-chronovm-runner              (casey/just warm justfile snapshot, 32-vCPU KVM CoW recipe fanout & $0/hr freeze pure-Rust crate, 121 tests + 2/2 live E2E in 7.35 s)
 #   packages/screenpipe-chronovm-pipe          (screenpipe/screenpipe untrusted agent pipe KVM sandbox, JSON OCR/audio sync & CoW swarm pure-Rust crate, 136 tests + 2/2 live E2E in 5.37 s)
+#   packages/biome-chronovm-check              (biomejs/biome warm biome.json snapshot, 32-vCPU KVM CoW sharded lint/format fanout & $0/hr freeze pure-Rust crate, 126 tests + 2/2 live E2E in 9.43 s)
+#   packages/oxc-chronovm-linter               (oxc-project/oxc warm .oxlintrc.json snapshot, parallel KVM CoW oxlint rule/shard sweep & $0/hr freeze pure-Rust crate, 85 tests + 2/2 live E2E in 7.34 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

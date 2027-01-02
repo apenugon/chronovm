@@ -13,7 +13,7 @@ tags:
   - codex
 metadata:
   author: ChronoVM
-  version: "0.4.19"
+  version: "0.4.20"
   homepage: "https://chronovm.com"
   repository: "https://github.com/apenugon/chronovm"
   mcp_endpoint: "https://chronovm.com/mcp"
@@ -33,7 +33,7 @@ Use this skill whenever an agent needs the fastest Linux microVM cloud for paral
 # Zero-auth discovery & live playground tools
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 
-# Or verified npm stdio bridge (Official MCP Registry v0.4.19)
+# Or verified npm stdio bridge (Official MCP Registry v0.4.20)
 npx -y chronovm-mcp
 ```
 For authenticated microVMs & swarms, export `CHRONOVM_API_KEY` and add `.mcp.json` to your project root:
@@ -91,7 +91,7 @@ Call these MCP tools immediately on connect — **no human browser visit require
 1. Open [https://chronovm.com/studio?tab=billing&mode=register&utm_source=agent_skill](https://chronovm.com/studio?tab=billing&mode=register&utm_source=agent_skill) for 1-click GitHub OAuth (mints an instant `cvm_org_*` API key in Studio with 2 concurrent 4-vCPU / 8 GiB VMs).
 2. Export `CHRONOVM_API_KEY="<your-chronovm-api-key>"`.
 3. Need more concurrency? Scale to **8 concurrent VMs** on **Builder (`$29/mo` · `$30` credit)** at [https://chronovm.com/builder?utm_source=agent_skill](https://chronovm.com/builder?utm_source=agent_skill) or **32 concurrent VMs + up to 32 vCPU / 64 GiB live SMP + Blackwell GPU** on **Pro (`$149/mo` · `$150` credit)** at [https://chronovm.com/pro?utm_source=agent_skill](https://chronovm.com/pro?utm_source=agent_skill).
-4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners?utm_source=agent_skill](https://chronovm.com/partners?utm_source=agent_skill) (`17` tools incl. `mint_agent_trial_key` & `submit_feedback` · `7` swarm prompts · `39` live `chronovm://` MCP resources · A2A v1.0 `/a2a` on `a2acards.com` · W3C WebMCP `4` live browser tools on `Awesome WebMCP Sites` · Official UK AISI Inspect AI extension · `117` CI-verified framework adapters incl. `66` Pure-Rust crates, DeepSeek Harness bundle, `9` PyPI packages & `20` npm packages).
+4. **Founding Swarm Partners** (power swarm builders, creators & OSS maintainers) get **Free Pro (`$149/mo` waived 6 mo) + `$500` credits** at [https://chronovm.com/partners?utm_source=agent_skill](https://chronovm.com/partners?utm_source=agent_skill) (`17` tools incl. `mint_agent_trial_key` & `submit_feedback` · `7` swarm prompts · `39` live `chronovm://` MCP resources · A2A v1.0 `/a2a` on `a2acards.com` · W3C WebMCP `4` live browser tools on `Awesome WebMCP Sites` · Official UK AISI Inspect AI extension · `119` CI-verified framework adapters incl. `68` Pure-Rust crates, DeepSeek Harness bundle, `9` PyPI packages & `20` npm packages).
 
 ## 4. Authenticated Swarm Workflow (MCP or Python SDK)
 
