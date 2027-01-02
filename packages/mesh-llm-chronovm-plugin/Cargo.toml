@@ -1,0 +1,22 @@
+[package]
+name = "mesh-llm-chronovm-plugin"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust Mesh-LLM plugin adapter (Crate #20) modeled on Mesh-LLM/mesh-llm's mesh-llm-plugin architecture (PluginMetadata, declarative OperationSpec/ToolRouter, structured ToolCallRequest/ToolCallResult for MCP & HTTP host-side projections) backed by ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["mesh-llm", "chronovm", "plugin", "microvm", "ai-agents"]
+categories = ["development-tools", "api-bindings"]
+
+[dependencies]
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
+
+[dev-dependencies]
+base64 = "0.22"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
