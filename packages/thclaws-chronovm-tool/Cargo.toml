@@ -1,0 +1,27 @@
+[package]
+name = "thclaws-chronovm-tool"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Pure-Rust community tool adapter for thClaws/thClaws implementing the native Tool trait + ToolRegistry seam over ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs: 9 tools (create/exec/write_file/read_file/checkpoint/fork/sleep/wake/destroy) with approval gating, audit metadata, and parallelism hints"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["thclaws", "chronovm", "tool", "microvm", "agents"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "thclaws_chronovm_tool"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }

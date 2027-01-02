@@ -1,0 +1,441 @@
+//! ChronoVM Edge REST client: configuration, wire payloads, sentinel exit-code
+//! framing, `DaemonExec` / top-level stdout normalization, checkpoint id
+//! extraction, lenient base64, and POSIX shell helpers shared by the thClaws
+//! tool seam.
+
+use std::env;
+
+use serde::{Deserialize, Serialize};
+
+use crate::error::Error;
+
+/// Default ChronoVM Edge REST base URL.
+pub const DEFAULT_BASE_URL: &str = "https://chronovm.com";
+
+/// Environment variable name for the ChronoVM API key.
+pub const API_KEY_ENV: &str = "CHRONOVM_API_KEY";
+
+/// Environment variable name for overriding the ChronoVM Edge base URL.
+pub const BASE_URL_ENV: &str = "CHRONOVM_BASE_URL";
+
+/// Default sandbox template on ChronoVM Edge.
+pub const DEFAULT_TEMPLATE: &str = "coding-agent";
+
+/// Default vCPU count for newly created sandboxes.
+pub const DEFAULT_VCPUS: u32 = 2;
+
+/// Default memory (MiB) for newly created sandboxes.
+pub const DEFAULT_MEM_MIB: u32 = 2048;
+
+/// Default absolute workspace directory inside the microVM.
+pub const DEFAULT_WORKSPACE_DIR: &str = "/workspace";
+
+/// Adapter exit sentinel emitted by the in-VM wrapper so the inner command's
+/// exit code survives ChronoVM's own daemon framing.
+pub const EXIT_SENTINEL_PREFIX: &str = "__THCLAWS_CVM_EXIT__:";
+
+/// Exit code reported when no sentinel is present at all.
+pub const UNKNOWN_EXIT_CODE: i32 = 0;
+
+/// Configuration for the thClaws ChronoVM tool adapter.
+#[derive(Debug, Clone)]
+pub struct ChronoVmConfig {
+    /// Full base URL of the ChronoVM Edge REST API.
+    pub base_url: String,
+    /// Bearer API key.
+    pub api_key: String,
+    /// Template id used when provisioning new sandboxes.
+    pub template: String,
+    /// vCPU count for newly created sandboxes.
+    pub vcpus: u32,
+    /// Memory (MiB) for newly created sandboxes.
+    pub mem_mib: u32,
+    /// Default workspace directory created inside each microVM.
+    pub workspace_dir: String,
+}
+
+impl ChronoVmConfig {
+    /// Build a config with explicit values.
+    #[must_use]
+    pub fn new(base_url: impl Into<String>, api_key: impl Into<String>) -> Self {
+        Self {
+            base_url: base_url.into().trim_end_matches('/').to_string(),
+            api_key: api_key.into(),
+            template: DEFAULT_TEMPLATE.to_string(),
+            vcpus: DEFAULT_VCPUS,
+            mem_mib: DEFAULT_MEM_MIB,
+            workspace_dir: DEFAULT_WORKSPACE_DIR.to_string(),
+        }
+    }
+
+    /// Safe environment lookup helper.
+    #[must_use]
+    pub fn from_lookup(key: &str) -> Option<String> {
+        env::var(key)
+            .ok()
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+    }
+
+    /// Build a config from environment variables.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::MissingApiKey`] when [`API_KEY_ENV`] is unset or
+    /// empty.
+    pub fn from_env() -> Result<Self, Error> {
+        let api_key = Self::from_lookup(API_KEY_ENV).ok_or(Error::MissingApiKey)?;
+        let base_url = Self::from_lookup(BASE_URL_ENV).unwrap_or_else(|| DEFAULT_BASE_URL.to_string());
+        let workspace_dir = Self::from_lookup("CHRONOVM_WORKSPACE_DIR")
+            .unwrap_or_else(|| DEFAULT_WORKSPACE_DIR.to_string());
+        Ok(Self {
+            base_url: base_url.trim_end_matches('/').to_string(),
+            api_key,
+            template: DEFAULT_TEMPLATE.to_string(),
+            vcpus: DEFAULT_VCPUS,
+            mem_mib: DEFAULT_MEM_MIB,
+            workspace_dir,
+        })
+    }
+}
+
+// ---- Wire payloads (ChronoVM Edge contract) ----
+
+/// Request body for `POST /edge/v1/sandboxes` (create and fork).
+///
+/// CRITICAL: the fields are `template` / `vcpus` / `mem_mib` — never `vcpu`
+/// or `memory_mb`.
+#[derive(Debug, Clone, Serialize)]
+pub struct CreateSandboxRequest {
+    /// Template id (or a checkpoint id when forking).
+    pub template: String,
+    /// vCPU count.
+    pub vcpus: u32,
+    /// Memory in MiB.
+    pub mem_mib: u32,
+}
+
+/// Decoded `POST /edge/v1/sandboxes` response.
+#[derive(Debug, Deserialize)]
+pub struct CreateSandboxResponse {
+    #[serde(default)]
+    vm_id: Option<String>,
+    #[serde(default)]
+    id: Option<String>,
+    #[serde(default)]
+    sandbox_id: Option<String>,
+    #[serde(default)]
+    daemon: Option<DaemonCreate>,
+}
+
+/// Nested `daemon` object in a create response.
+#[derive(Debug, Deserialize)]
+pub struct DaemonCreate {
+    #[serde(default)]
+    vm_id: Option<String>,
+}
+
+impl CreateSandboxResponse {
+    /// Extract the public sandbox id from the response.
+    ///
+    /// Wire rule: ALWAYS parse top-level `vm_id` -> `sandbox_id` -> `id`
+    /// FIRST (NEVER prefer `daemon.vm_id`!).
+    #[must_use]
+    pub fn extract_sandbox_id(&self) -> Option<String> {
+        fn pick(v: &Option<String>) -> Option<String> {
+            v.as_ref()
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+        }
+        pick(&self.vm_id)
+            .or_else(|| pick(&self.sandbox_id))
+            .or_else(|| pick(&self.id))
+            .or_else(|| self.daemon.as_ref().and_then(|d| pick(&d.vm_id)))
+    }
+}
+
+/// Request body for `POST /edge/v1/sandboxes/{id}/exec`.
+///
+/// CRITICAL: the field is `command` — never `cmd`.
+#[derive(Debug, Clone, Serialize)]
+pub struct ExecRequestPayload {
+    /// Shell command to run.
+    pub command: String,
+}
+
+/// Decoded `POST /edge/v1/sandboxes/{id}/exec` response.
+#[derive(Debug, Deserialize)]
+pub struct ExecResponse {
+    #[serde(default)]
+    stdout: Option<String>,
+    #[serde(default)]
+    stderr: Option<String>,
+    #[serde(default)]
+    exit_code: Option<i32>,
+    #[serde(default)]
+    daemon: Option<DaemonExec>,
+}
+
+/// Nested `daemon` object returned by ChronoVM Edge `/exec`.
+#[derive(Debug, Deserialize)]
+pub struct DaemonExec {
+    #[serde(default)]
+    clean_stdout: Option<String>,
+    #[serde(default)]
+    stdout: Option<String>,
+    #[serde(default)]
+    stderr: Option<String>,
+    #[serde(default)]
+    exit_code: Option<i32>,
+}
+
+/// Outcome of a normalized exec call.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct ExecOutcome {
+    /// Clean stdout (sentinels stripped).
+    pub stdout: String,
+    /// Raw stderr.
+    pub stderr: String,
+    /// Exit code.
+    pub exit_code: i32,
+}
+
+impl ExecOutcome {
+    /// Check if the execution succeeded.
+    #[must_use]
+    pub fn is_success(&self) -> bool {
+        self.exit_code == 0
+    }
+}
+
+impl ExecResponse {
+    /// Raw stdout: prefer `daemon.clean_stdout`, then `daemon.stdout`, then
+    /// top-level `stdout`.
+    #[must_use]
+    pub fn raw_stdout(&self) -> String {
+        if let Some(d) = self.daemon.as_ref() {
+            if let Some(s) = d.clean_stdout.as_deref() {
+                return s.to_string();
+            }
+            if let Some(s) = d.stdout.as_deref() {
+                return s.to_string();
+            }
+        }
+        self.stdout.clone().unwrap_or_default()
+    }
+
+    /// Raw stderr: prefer `daemon.stderr`, then top-level `stderr`.
+    #[must_use]
+    pub fn raw_stderr(&self) -> String {
+        self.daemon
+            .as_ref()
+            .and_then(|d| d.stderr.as_deref())
+            .or(self.stderr.as_deref())
+            .unwrap_or_default()
+            .to_string()
+    }
+
+    /// Exit code fallback when no sentinel is present.
+    #[must_use]
+    pub fn daemon_exit_code(&self) -> i32 {
+        self.daemon
+            .as_ref()
+            .and_then(|d| d.exit_code)
+            .or(self.exit_code)
+            .unwrap_or(UNKNOWN_EXIT_CODE)
+    }
+
+    /// Normalize the response into an [`ExecOutcome`].
+    #[must_use]
+    pub fn into_outcome(self) -> ExecOutcome {
+        let stdout_raw = self.raw_stdout();
+        let (clean_stdout, sentinel_code) = extract_exit_code(&stdout_raw);
+        let exit_code = if stdout_raw.contains(EXIT_SENTINEL_PREFIX) {
+            sentinel_code
+        } else {
+            self.daemon_exit_code()
+        };
+        ExecOutcome {
+            stdout: clean_stdout,
+            stderr: self.raw_stderr(),
+            exit_code,
+        }
+    }
+}
+
+// ---- POSIX shell helpers ----
+
+/// Quote `val` for POSIX `sh`: wrap in single quotes, escaping embedded
+/// single quotes as `'\''`.
+#[must_use]
+pub fn shell_quote(val: &str) -> String {
+    let mut out = String::with_capacity(val.len() + 2);
+    out.push('\'');
+    for ch in val.chars() {
+        if ch == '\'' {
+            out.push_str(r"'\''");
+        } else {
+            out.push(ch);
+        }
+    }
+    out.push('\'');
+    out
+}
+
+/// Build a POSIX shell command applying the `cd` + `timeout` rules.
+///
+/// Without a timeout:
+///
+/// ```text
+/// cd <cwd> && <cmd>
+/// ```
+///
+/// With a timeout, the whole `cd && cmd` pipeline is wrapped so POSIX `timeout`
+/// NEVER tries to exec the shell builtin `cd` directly:
+///
+/// ```text
+/// timeout <secs> sh -c '<inner>'
+/// ```
+#[must_use]
+pub fn build_command_with_timeout(cmd: &str, cwd: Option<&str>, timeout_secs: Option<u64>) -> String {
+    let inner = match cwd.map(str::trim).filter(|s| !s.is_empty()) {
+        Some(dir) => format!("cd {} && {cmd}", shell_quote(dir)),
+        None => cmd.to_string(),
+    };
+    if let Some(secs) = timeout_secs.filter(|&s| s > 0) {
+        format!("timeout {secs} sh -c {}", shell_quote(&inner))
+    } else {
+        inner
+    }
+}
+
+/// Wrap `cmd` with the `__THCLAWS_CVM_EXIT__` exit-code sentinel footer.
+///
+/// CRITICAL: the `printf` format MUST use `%s` with `"$__rc"` passed as a
+/// separate argv — never `$__rc` interpolated inside single quotes.
+#[must_use]
+pub fn build_wrapped_command(cmd: &str) -> String {
+    format!(
+        "({cmd})\n__rc=$?; printf '\\n{EXIT_SENTINEL_PREFIX}%s\\n' \"$__rc\""
+    )
+}
+
+/// Render a base64 file-write script.
+#[must_use]
+pub fn build_write_file_script(path: &str, base64_payload: &str) -> String {
+    let quoted_path = shell_quote(path);
+    let quoted_b64 = shell_quote(base64_payload);
+    format!(
+        "mkdir -p \"$(dirname {quoted_path})\" && printf '%s' {quoted_b64} | base64 -d > {quoted_path}"
+    )
+}
+
+/// Render a base64 file-read script.
+#[must_use]
+pub fn build_read_file_script(path: &str) -> String {
+    format!("base64 {}", shell_quote(path))
+}
+
+/// Render a `mkdir -p` script for `path`.
+#[must_use]
+pub fn build_mkdir_script(path: &str) -> String {
+    format!("mkdir -p {}", shell_quote(path))
+}
+
+/// Extract the exit code from a raw stdout blob and strip the sentinel.
+#[must_use]
+pub fn extract_exit_code(raw: &str) -> (String, i32) {
+    let mut code: Option<i32> = None;
+    let mut lines: Vec<&str> = Vec::new();
+    for line in raw.lines() {
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix(EXIT_SENTINEL_PREFIX) {
+            if let Ok(parsed) = rest.trim().parse::<i32>() {
+                code = Some(parsed);
+            }
+            continue;
+        }
+        lines.push(line);
+    }
+    let mut clean = lines.join("\n");
+    if !clean.is_empty() {
+        clean.push('\n');
+    }
+    (clean, code.unwrap_or(UNKNOWN_EXIT_CODE))
+}
+
+/// Normalize a raw base64 payload (with or without whitespace/newlines) into
+/// decoded bytes.
+#[must_use]
+pub fn decode_base64_lenient(payload: &str) -> Option<Vec<u8>> {
+    use base64::Engine;
+    let cleaned: String = payload
+        .chars()
+        .filter(|c| !c.is_ascii_whitespace())
+        .collect();
+    if cleaned.is_empty() {
+        return Some(Vec::new());
+    }
+    base64::engine::general_purpose::STANDARD
+        .decode(cleaned)
+        .ok()
+}
+
+/// Encode bytes as standard base64 (single line).
+#[must_use]
+pub fn encode_base64(bytes: &[u8]) -> String {
+    use base64::Engine;
+    base64::engine::general_purpose::STANDARD.encode(bytes)
+}
+
+/// Extract a checkpoint id from a `POST .../checkpoint` JSON response.
+#[must_use]
+pub fn extract_checkpoint_id(resp: &serde_json::Value) -> Option<String> {
+    fn pick(v: &serde_json::Value) -> Option<String> {
+        v.as_str().map(ToOwned::to_owned).filter(|s| !s.is_empty())
+    }
+    fn first_id(v: &serde_json::Value) -> Option<String> {
+        ["ckpt_id", "checkpoint_id", "id"]
+            .iter()
+            .filter_map(|k| pick(v.get(k).unwrap_or(&serde_json::Value::Null)))
+            .next()
+    }
+    resp.get("daemon")
+        .and_then(first_id)
+        .or_else(|| first_id(resp))
+}
+
+/// Map an HTTP error status into the [`Error`] taxonomy.
+#[must_use]
+pub fn map_status_error(status: reqwest::StatusCode, body: &str, operation: &'static str) -> Error {
+    match status.as_u16() {
+        401 | 403 => Error::Denied(format!("ChronoVM {operation}: HTTP {status}: {body}")),
+        404 => Error::Unavailable(format!("ChronoVM {operation}: HTTP {status}: {body}")),
+        409 => Error::Invalid(format!("ChronoVM {operation}: HTTP {status}: {body}")),
+        410 => Error::Terminated(format!("ChronoVM {operation}: HTTP {status}: {body}")),
+        429 | 503 => Error::Unavailable(format!("ChronoVM {operation}: HTTP {status}: {body}")),
+        _ => Error::Remote {
+            operation,
+            message: format!("HTTP {status}: {body}"),
+        },
+    }
+}
+
+/// Map a transport-level `reqwest` error.
+#[must_use]
+pub fn map_transport_error(e: reqwest::Error, operation: &'static str) -> Error {
+    if e.is_connect() {
+        Error::Unavailable(format!("ChronoVM {operation} connect failed: {e}"))
+    } else {
+        Error::Remote {
+            operation,
+            message: e.to_string(),
+        }
+    }
+}
+
+/// Whether an exec exit code means the command hit its wall-clock timeout.
+#[must_use]
+pub const fn is_timeout_exit(exit_code: i32) -> bool {
+    exit_code == 124 || exit_code == 137
+}
