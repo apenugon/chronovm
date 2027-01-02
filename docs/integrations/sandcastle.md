@@ -1,5 +1,7 @@
 # Using ChronoVM with Sandcastle (`@ai-hero/sandcastle`) — Bare-Metal KVM MicroVMs
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_sandcastle) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_sandcastle) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_sandcastle) · [Cost Calculator](https://chronovm.com/calculator)
 Run every **Sandcastle** (`@ai-hero/sandcastle`) coding or research agent inside a hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVM** via the published **`sandcastle-chronovm`** community sandbox provider (`npm install sandcastle-chronovm`).
 
 > **Live End-to-End Proof (`@ai-hero/sandcastle@0.21.0` + `sandcastle-chronovm@0.1.0`):** `549.5 ms` end-to-end `createSandbox()` (provision KVM microVM → clone git repo into `/workspace/repo` → `execCommand` with `ENV` forwarding → clean destroy) on live `https://chronovm.com` bare-metal Zen 5 (`32` host threads, Linux `6.12.20`). See [`mattpocock/sandcastle#1980`](https://github.com/mattpocock/sandcastle/issues/1980).

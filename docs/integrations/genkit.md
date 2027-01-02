@@ -1,5 +1,7 @@
 # Google Genkit (`@genkit-ai/mcp`) + ChronoVM Bare-Metal KVM MicroVMs
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_genkit) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_genkit) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_genkit) · [Cost Calculator](https://chronovm.com/calculator)
 Give [Google Genkit (`genkit-ai/genkit`)](https://github.com/genkit-ai/genkit) flows and Gemini/Claude/OpenAI tool calls isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** (`~80–115 ms` create, `~12–67 ms` Merkle CoW forks, 32-vCPU burst SMP, `$0/hr` auto-sleep) via Genkit's official **`@genkit-ai/mcp`** plugin (`defineMcpHost` / `defineMcpClient`) over Streamable HTTP.
 
 ## 1-Minute Setup
@@ -63,9 +65,9 @@ const mcpHost = defineMcpHost(ai, {
 
 Without a Bearer token, Genkit still loads all 16 tool schemas and 39 `chronovm://` resources, including `mint_agent_trial_key` (instant `$0.25` 24h trial key) and `agent_swarm_cost_calculator`.
 
-### Native Typed 7-Tool Plugin (`packages/genkit-chronovm`)
+### Native Typed 7-Tool Plugin (`npm install genkitx-chronovm`)
 
-Prefer direct programmatic control over Merkle CoW checkpoint/fork trees without an MCP bridge? Use our zero-dependency strict-TypeScript plugin ([`packages/genkit-chronovm`](https://github.com/apenugon/chronovm/tree/main/packages/genkit-chronovm) — live-E2E verified: `92 ms` create, `32 ms` checkpoint, `37 ms` fork):
+Prefer direct programmatic control over Merkle CoW checkpoint/fork trees without an MCP bridge? Install our zero-dependency strict-TypeScript plugin directly from npm (`npm install genkitx-chronovm` — live-E2E verified: `92 ms` create, `32 ms` checkpoint, `37 ms` fork):
 
 ```ts
 import { genkit } from 'genkit';

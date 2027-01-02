@@ -1,5 +1,7 @@
 # Using ChronoVM with LangChain, Deep Agents & LangGraph
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_langchain) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_langchain) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_langchain) · [Cost Calculator](https://chronovm.com/calculator)
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [LangChain Deep Agents](https://github.com/langchain-ai/deepagents), [LangChain](https://python.langchain.com), and [LangGraph](https://langchain-ai.github.io/langgraph/) agents with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots during LangGraph `interrupt()` human approvals.
 
 > **Public Verified Proof** — [Microsoft GitHub-hosted Runs #53042286215](https://github.com/apenugon/chronovm/actions/runs/53042286215) & [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
@@ -62,6 +64,28 @@ try {
   await sandbox.close();
 }
 ```
+
+#### LangGraph.js `Send()` Parallel CoW Swarm Runner (`packages/langgraph-chronovm`)
+
+For zero-dependency **LangGraph.js** `ToolNode` + `Send()` parallel fan-out across isolated Linux 6.12 KVM branches (live-E2E verified in `183.5 ms` for a full 2× parallel Merkle CoW checkpoint + fork + concurrent exec + cleanup; proposed in [`langchain-ai/langgraphjs#3698`](https://github.com/langchain-ai/langgraphjs/issues/3698)):
+
+```ts
+import { createChronoVMLangGraphTools, createSwarmBranchRunner } from 'langgraph-chronovm';
+
+const tools = createChronoVMLangGraphTools({ template: 'coding-agent', vcpus: 4 });
+const runner = createSwarmBranchRunner({ template: 'coding-agent', vcpus: 4 });
+
+// Checkpoint base VM once -> fork N isolated Linux 6.12 branches concurrently -> clean up in finally{}
+const results = await runner.run({
+  baseVmId,
+  branches: [
+    { branchId: 'patch-a', cmd: 'npm test -- --grep auth' },
+    { branchId: 'patch-b', cmd: 'npm test -- --grep billing' },
+  ],
+});
+```
+
+Source: [`packages/langgraph-chronovm`](https://github.com/apenugon/chronovm/tree/main/packages/langgraph-chronovm) (`Apache-2.0`, zero runtime deps, `strict: true`, Node 22+ / Bun / Deno / Workers).
 
 ---
 

@@ -1,13 +1,37 @@
 # Using ChronoVM with Pydantic AI
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_pydantic_ai) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_pydantic_ai) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_pydantic_ai) · [Cost Calculator](https://chronovm.com/calculator)
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for [Pydantic AI](https://ai.pydantic.dev/) agents with sub-10 ms snapshot fork/restore, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-sandbox spend caps (`HTTP 402`), and `$0/hr` frozen snapshots.
 
-> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) & [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
+> **Public Verified Proof** — [Microsoft GitHub-hosted Runs #53202758982](https://github.com/apenugon/chronovm/actions/runs/53202758982), [#53186747348](https://github.com/apenugon/chronovm/actions/runs/53186747348) & [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715): 12.47 ms median single-sandbox TTI (5/5 PASS), 29.98 ms 10× concurrent burst TTI (10/10 PASS), 7.44 ms Merkle CoW checkpoint + 11.45 ms live CoW fork, 32-vCPU SMP burst in 42.59 ms, 7/7 conformance PASS.
 
-You can use ChronoVM with Pydantic AI today in two ways:
+You can use ChronoVM with Pydantic AI today in three ways:
 
-1. **Hosted Streamable HTTP MCP (`MCPServerStreamableHTTP`)** — zero extra packages, works immediately without an API key for public tools.
-2. **Direct Python SDK (`pip install chronovm`) or HTTPS REST API** — full KVM microVM lifecycle for custom toolsets or workspace capabilities.
+1. **Dedicated `pydantic-ai-backend` / `pydantic-deepagents` Sandbox (`pip install pydantic-ai-backend-chronovm`)** — drop-in `ChronoVMSandbox` (`v0.1.0` live on PyPI, zero deps, `mypy --strict`, live E2E verified: `165.9 ms` boot, `115.1 ms` Merkle checkpoint, `$0/hr` sleep/wake).
+2. **Hosted Streamable HTTP MCP (`MCPServerStreamableHTTP`)** — zero extra packages, works immediately without an API key for public tools (including `mint_agent_trial_key`).
+3. **Direct Python SDK (`pip install chronovm`) or HTTPS REST API** — full KVM microVM lifecycle for custom toolsets or workspace capabilities.
+
+---
+
+## Option 0: Drop-In `pydantic-ai-backend-chronovm` (Live on PyPI)
+
+```bash
+pip install pydantic-ai-backend-chronovm
+```
+
+```python
+from pydantic_ai_backend_chronovm import ChronoVMSandbox
+
+with ChronoVMSandbox(template="coding-agent", vcpus=4, mem_mib=2048) as sbx:
+    res = sbx.execute("python3 -c 'import os; print(os.cpu_count())'")
+    print(res.output)
+    ckpt = sbx.checkpoint()   # live Merkle CoW snapshot
+    sbx.sleep()               # $0/hr idle hibernation
+    sbx.wake()
+```
+
+- **PyPI (`v0.1.0`):** [pypi.org/project/pydantic-ai-backend-chronovm](https://pypi.org/project/pydantic-ai-backend-chronovm/) · **Source:** [`packages/pydantic-ai-backend-chronovm`](https://github.com/apenugon/chronovm/tree/main/packages/pydantic-ai-backend-chronovm) · **Upstream RFC:** [vstorm-co/pydantic-ai-backend#201](https://github.com/vstorm-co/pydantic-ai-backend/issues/201)
 
 ---
 
