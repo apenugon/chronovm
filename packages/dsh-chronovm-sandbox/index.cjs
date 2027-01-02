@@ -53,6 +53,23 @@ function buildHeaders(env) {
   return { Authorization: 'Bearer ' + key };
 }
 
+/**
+ * Cordis runtime plugin entry point for DeepSeek Harness hosts that load
+ * the module directly rather than applying `cordis.patch.yml`.
+ * @param {unknown} [_ctx]
+ * @param {Record<string, unknown>} [_config]
+ */
+function apply(_ctx, _config) {
+  return {
+    name: NAME,
+    version: VERSION,
+    kind: 'bundle',
+    patch: './cordis.patch.yml',
+    mcpUrl: mcpUrl(),
+    skillsDir: skillsDir(),
+  };
+}
+
 module.exports = {
   /** Package name (matches package.json#name). */
   name: NAME,
@@ -66,6 +83,8 @@ module.exports = {
   mcpUrl: mcpUrl(),
   /** Absolute path to bundled skills directory. */
   skillsDir: skillsDir(),
+  /** Cordis runtime entry point. */
+  apply,
   /** Runtime helpers. */
   buildHeaders,
   mcpUrlFor: mcpUrl,

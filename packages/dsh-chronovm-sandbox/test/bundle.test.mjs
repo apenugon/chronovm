@@ -129,6 +129,8 @@ test('index.cjs: exports descriptor + helpers with accurate values', () => {
   assert.equal(mod.mcpUrl, 'https://chronovm.com/mcp');
   assert.ok(existsSync(mod.skillsDir), 'skillsDir must resolve to a real directory');
   assert.equal(mod.skillsDir, join(pkgRoot, 'skills'));
+  assert.equal(typeof mod.apply, 'function');
+  assert.equal(mod.apply().name, 'dsh-chronovm-sandbox');
   assert.equal(typeof mod.buildHeaders, 'function');
 });
 
