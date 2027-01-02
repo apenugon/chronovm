@@ -1,0 +1,27 @@
+[package]
+name = "candle-chronovm-runner"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure-Rust community adapter crate for huggingface/candle: cache model weights/tokenizers once inside an isolated bare-metal AMD Zen 5 Linux 6.12 KVM microVM, snapshot the warm model workspace once via Merkle CoW, fan out parallel CPU/AVX-512 inference & eval shards up to 32 vCPU via CoW forks, and freeze warm model VMs at $0/hr between eval batches"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["candle", "inference", "chronovm", "microvm", "sandbox"]
+categories = ["science", "api-bindings"]
+
+[lib]
+name = "candle_chronovm_runner"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
