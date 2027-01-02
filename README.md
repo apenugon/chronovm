@@ -154,19 +154,20 @@ agy plugin enable chronovm-swarm
 ```
 *(In Cline, use `"Bearer ${env:CHRONOVM_API_KEY}"`. Get an instant free `$5` starter API key — no credit card — via **[ChronoVM Console (1-click GitHub OAuth)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme&utm_medium=mcp_setup)**.)*
 
-Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`). Exposes **16 annotated tools** (including **5 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision an instant `$0.25` 24h trial key via MCP or `POST https://chronovm.com/edge/v1/agent/trial` with zero browser click!), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
+Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`). Exposes **17 annotated tools** (including **6 zero-signup tools**, featuring **`mint_agent_trial_key`** so autonomous AI agents can self-provision an instant `$0.25` 24h trial key via MCP or `POST https://chronovm.com/edge/v1/agent/trial` with zero browser click, plus **`submit_feedback`**), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Full guide: **[chronovm.com/docs/mcp](https://chronovm.com/docs/mcp)**.
 
-### Protocol-First Agent Discovery (6 Open Standards Verified Live in CI — [Run #53061644862](https://github.com/apenugon/chronovm/actions/runs/53061644862))
-- **MCP `v0.4.22` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.22` (Streamable HTTP + verified npm `chronovm-mcp@0.4.13`, `17` tools incl. zero-signup `mint_agent_trial_key`) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
+### Protocol-First Agent Discovery (6 Open Standards Verified Live in CI — [Run #53283483023](https://github.com/apenugon/chronovm/actions/runs/53283483023))
+- **MCP `v0.4.22` (`2026-07-28` `server/discover` & `2025-06-18` Streamable HTTP):** [`https://chronovm.com/mcp`](https://chronovm.com/mcp) · [`/.well-known/mcp/server-card.json`](https://chronovm.com/.well-known/mcp/server-card.json) · Official MCP Registry `io.github.apenugon/chronovm@0.4.22` (Streamable HTTP + verified npm `chronovm-mcp@0.4.13`, `17` tools incl. zero-signup `mint_agent_trial_key`) · [Glama](https://glama.ai/mcp/connectors/io.github.apenugon/chronovm) · [MCP.so](https://mcp.so/server/chronovm) · [Smithery](https://smithery.ai) · [MCPServers.org](https://mcpservers.org) · [ProtoGrid (`Trust 94/100`, `8/8` Claude Connectors Directory PASS)](https://protogrid.dev/servers/io.github.apenugon/chronovm)
 - **W3C WebMCP (`document.modelContext` + `navigator.modelContext`):** 4 live browser-agent tools registered on load at [`https://chronovm.com/`](https://chronovm.com/) (`mint_agent_trial_key`, `run_live_playground`, `estimate_swarm_cost`, `get_pricing_and_benchmarks`) · Verified & merged on [Awesome WebMCP Sites (`LF3551/awesome-webmcp-sites#83`)](https://github.com/LF3551/awesome-webmcp-sites)
 - **ARD 1.0 + IETF DAWN (`application/ard+json` + `Link:` header):** [`/.well-known/ard.json`](https://chronovm.com/.well-known/ard.json) · **Grade `A` LIVE `#1`** on [WellKnown Open ARD Registry](https://wellknownhq.com/registry?q=chronovm) & [Neuronto](https://neuronto.com)
-- **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org` & `a2apages.com`
-- **Agent Skills Discovery RFC v0.2.0 (2 MIT skills, SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json) (`chronovm-swarm`, `chronovm-browser-swarm`)
-- **OpenAPI 3.1 (`81` paths) & `/apis.json` (`v0.19`):** [`/openapi.json`](https://chronovm.com/openapi.json) · [`/apis.json`](https://chronovm.com/apis.json)
+- **A2A v1.0 Agent Card:** [`/.well-known/agent-card.json`](https://chronovm.com/.well-known/agent-card.json) · LIVE on `a2a-registry.org`, `a2acards.com` & `a2apages.com`
+- **Agent Skills Discovery RFC v0.2.0 (2 Apache-2.0 skills, SHA-256 verified):** [`/.well-known/agent-skills/index.json`](https://chronovm.com/.well-known/agent-skills/index.json) (`chronovm-swarm`, `chronovm-browser-swarm`)
+- **OpenAPI 3.1 (`82` paths) & `/apis.json` (`v0.19`):** [`/openapi.json`](https://chronovm.com/openapi.json) · [`/apis.json`](https://chronovm.com/apis.json)
+- **Verified Ecosystem Directories:** UK AISI Inspect AI · [Awesome Rust Apps (`#153`)](https://github.com/jaywcjlove/awesome-rust-apps) · [PraisonAI Plugins (`#61`)](https://github.com/MervinPraison/PraisonAI-Plugins) · [HOL AI & Codex Plugins](https://github.com/hashgraph-online/awesome-codex-plugins) · [Awesome Agent Sandboxes](https://agent-sandboxes.ever.works/item/chronovm)
 
 ---
 
-## Quickstart SDKs (Python `v0.4.10` on PyPI · TypeScript `v0.4.11` on npm)
+## Quickstart SDKs (Python `v0.4.10` on PyPI · TypeScript `v0.4.11` on npm · Rust Edition 2024 in `sdk/rust`)
 
 ### Python (`9` Live on PyPI: `chronovm` v0.4.10 · `langchain-chronovm` · `llama-index-tools-chronovm` · `crewai-chronovm` · `smolagents-chronovm` · `praisonai-chronovm` · `pydantic-ai-backend-chronovm` · `opensandbox-chronovm` · `agent-framework-chronovm` — PEP 561 Typed · Official UK AISI Inspect AI `--sandbox chronovm`, Prime Intellect `verifiers` `22/22` Contract PASS, DSPy `CodeInterpreter`, OpenAI Agents, Google ADK, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
@@ -323,6 +324,7 @@ let vm = client.create_sandbox(&CreateSandboxRequest {
 let res = client.exec(&vm.vm_id, &ExecRequest { cmd: "echo ok:$(nproc)".into(), idempotency_key: None, timeout_secs: None }).await?;
 client.destroy(&vm.vm_id).await?;
 ```
+Runnable end-to-end CoW fork example (auto-mints a `$0.25` trial key if `CHRONOVM_API_KEY` is unset): `cargo run --manifest-path sdk/rust/Cargo.toml --example quickstart` ([`sdk/rust/examples/quickstart.rs`](sdk/rust/examples/quickstart.rs)).
 
 ### TypeScript (`20` Live on npm: `chronovm` v0.4.11 · `chronovm-mcp` v0.4.13 · `sandcastle-chronovm` · `n8n-nodes-chronovm` · `mastra-chronovm` · `ai-sdk-chronovm` · `openai-agents-chronovm` · `langchain-chronovm` · `claude-agent-chronovm` · `llamaindex-chronovm` · `agent-browser-chronovm-sandbox` · `browserless-chronovm-backend` · `langgraph-chronovm` · `openclaw-sandbox-chronovm` · `voltagent-sandbox-chronovm` · `genkitx-chronovm` · `pi-chronovm-sandbox` · `opencode-workspace-chronovm` · `sim-sandbox-chronovm` · `xmcp-chronovm-tools` — Zero-Dep Strict ESM)
 ```bash
