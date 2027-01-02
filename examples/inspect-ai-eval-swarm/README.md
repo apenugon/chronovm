@@ -1,5 +1,8 @@
 # ChronoVM Cookbook #18 — Inspect AI Parallel Eval Swarm on Zen 5 KVM microVMs
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=cookbook_inspect_ai) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=cookbook_inspect_ai) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=cookbook_inspect_ai) · [Cost Calculator](https://chronovm.com/?view=calculator)
+
 Zero-dependency, `mypy --strict`-clean Python cookbook: run 4 deterministic Inspect AI evaluation tasks in parallel across hardware-isolated ChronoVM bare-metal AMD Zen 5 KVM microVMs, using **only the Python 3.10+ stdlib** (`urllib.request`, `concurrent.futures`, `dataclasses`). Python is required here (Inspect AI is a Python framework) and every function, class, and method carries complete type annotations.
 
 ## Verified Zen 5 Benchmarks

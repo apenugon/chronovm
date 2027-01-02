@@ -1,5 +1,8 @@
 # Cookbook #20: Agno & AutoGen/AG2 Parallel Agent Swarm on ChronoVM Bare-Metal Zen 5 KVM microVMs
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=cookbook_agno_autogen) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=cookbook_agno_autogen) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=cookbook_agno_autogen) · [Cost Calculator](https://chronovm.com/?view=calculator)
+
 ## Overview
 
 This cookbook demonstrates how to orchestrate **parallel specialist agents** (researcher, verifier, synthesizer) using either **Agno Toolkit** or **AutoGen (AG2) CodeExecutor** framework, both backed by ChronoVM hardware-isolated KVM microVMs.

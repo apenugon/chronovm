@@ -1,5 +1,8 @@
 # Cookbook #9: PydanticAI & CrewAI Spend-Capped Multi-Agent Swarm
 
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=cookbook_pydantic_ai) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=cookbook_pydantic_ai) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=cookbook_pydantic_ai) · [Cost Calculator](https://chronovm.com/?view=calculator)
+
 Run typed **PydanticAI** or **CrewAI** specialist teams (e.g. `backend-agent`, `tests-agent`, `security-agent`) inside isolated **4-vCPU / 8 GiB Linux 6.12 microVMs** with hard per-worker LLM spend caps (`cvm_wrk_*`), sub-millisecond **Tier-0 ChronoWasm** pre-flight checks, **50 ms 3-way Merkle merges**, and **`$0/hr` ChronoGate HITL freezes**.
 
 ## Why Teams Switch from Uncapped Containers to ChronoVM Pro
