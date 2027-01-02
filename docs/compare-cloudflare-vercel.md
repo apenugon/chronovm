@@ -14,7 +14,7 @@
 
 ## 2. Side-by-Side Technical Comparison (2026)
 
-| Capability | ChronoVM (v0.4.7) | Vercel Sandbox | Cloudflare Sandboxes |
+| Capability | ChronoVM (v0.4.21) | Vercel Sandbox | Cloudflare Sandboxes |
 |---|---|---|---|
 | **Isolation Model** | Hardware Linux 6.12 KVM + `user/mount/pid` + Seccomp:2 + Split-TCB standard-Rust edge (`26` PG16 `FORCE RLS` tables) | Firecracker microVMs | Linux containers on Cloudflare edge / Durable Objects |
 | **Live Full-State Fork (RAM + Disk)** | **`1.54 ms`** (1 vCPU) / **`2.75 ms`** (4 vCPU / 8 GiB SMP, 95% shared Merkle RAM) | Snapshot/restart (stopping drops live RAM processes) | Container boot / restart (no live RAM fork) |
@@ -24,7 +24,7 @@
 | **Idle Billing During LLM / Human Waits** | **`$0.00/hr`** (ChronoGate Merkle RAM freeze + `~2 ms` wake) | Session timeout / stop loses RAM | Container sleep / cold wake |
 | **Per-Worker LLM Spend Caps** | **Yes — `cvm_wrk_*` revocable tokens with hard `HTTP 402` cap** | External proxy required | External proxy required |
 | **GPU Burst / RLVR Support** | **Yes — RTX PRO 6000 Blackwell GPU hot-teleport (Pro & Scale)** | No GPU tier | Separate Workers AI inference |
-| **Remote Streamable HTTP MCP Server** | **Yes — `https://chronovm.com/mcp` (`15` annotated tools, `5` prompts, `30` live resources)** | SDK / CLI | SDK / Workers MCP |
+| **Remote Streamable HTTP MCP Server** | **Yes — `https://chronovm.com/mcp` (`17` annotated tools, `7` prompts, `39` live resources)** | SDK / CLI | SDK / Workers MCP |
 | **Security Verification** | **Open-Proof Ledger** (AnTT syscall contracts + `159/159` adversarial fuzz report) | Proprietary | Proprietary |
 | **Pro / Swarm Pricing** | **`$149/mo` w/ `$150/mo` credit (`$0.015/hr` active 4-vCPU KVM)** | Usage-based on Vercel plan | Workers Paid + container usage |
 

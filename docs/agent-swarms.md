@@ -120,7 +120,7 @@ in `bench/security_fuzz_results.json` Category 3 (`8/8` checks, part of the
 
 ## 3. Quickstart: 16-Worker Swarm in 3 Flavors
 
-### 3.1 Python (`chronovm` v0.4.7 on PyPI)
+### 3.1 Python (`chronovm` v0.4.21 on PyPI)
 
 ```bash
 pip install chronovm
@@ -153,7 +153,7 @@ base.scale(vcpus=1, mem_mib=2048)
 base.sleep()
 ```
 
-### 3.2 TypeScript (`chronovm` v0.4.7 — Node 22+ zero-dep ESM)
+### 3.2 TypeScript (`chronovm` v0.4.21 — Node 22+ zero-dep ESM)
 
 ```bash
 npm install chronovm
@@ -207,7 +207,7 @@ Or OpenAI Codex CLI (1 command):
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **15 MCP 2025-03-26 annotated tools + 6 Agent Swarm prompts + 30 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
+Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy builders to up to 32 vCPU / 64 GiB, and 3-way merge via `chronofs_merge`."* The server exposes **17 MCP 2026-07-28 / 2025-06-18 annotated tools + 7 Agent Swarm prompts + 39 live `chronovm://` resources**, including 4 read-only zero-signup tools (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`).
 
 ---
 
@@ -222,13 +222,13 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 | Live zero-downtime scaling | — | **Yes** (up to 4 vCPU / 8 GiB) | **Yes** (up to 32 vCPU / 64 GiB) |
 | ChronoGate HITL freeze (`$0` idle) | — | **Yes** | **Yes** |
 | GPU | CPU-only (`HTTP 402` on GPU) | CPU-only (`HTTP 402` on GPU) | **Blackwell GPU teleport** |
-| MCP | 4 zero-signup tools + 2 VMs | Full 15-tool server + 8 VMs | Full 15-tool server + 32 VMs + GPU |
+| MCP | 4 zero-signup tools + 2 VMs | Full 17-tool server + 8 VMs | Full 17-tool server + 32 VMs + GPU |
 | Free start (1-click) | [GitHub OAuth — `https://chronovm.com/studio?tab=billing&mode=register`](https://chronovm.com/studio?tab=billing&mode=register) | — | — |
 
 **Upgrade CTA** (1-click browser checkout or REST — live Stripe Checkout):
 
 - **Free Starter — 1-click GitHub OAuth (`$0/mo`, no credit card, `$5` starter credit):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
-- **Python SDK:** `pip install chronovm` (v0.4.7 on PyPI)
+- **Python SDK:** `pip install chronovm` (v0.4.21 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)

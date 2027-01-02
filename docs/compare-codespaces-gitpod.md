@@ -15,7 +15,7 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 | **Live Merkle CoW Checkpoint + Fork (`7/7 PASS`)** | **`7.44 ms` checkpoint / `11.45 ms` live RAM+disk fork** |
 | **Elastic `32-vCPU` SMP Burst** | **`nproc=32` in `42.59 ms`** (zero reboot via live vCPU/RAM scaling) |
 | **Durable `/workspace` SQLite `fsync` (200 commits)** | **`1.23 ms` (`162,601` commits/s)** |
-| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.7`** (`15` tools, `7` prompts, `38` resources) · **ARD 1.0** (`Grade A`) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** |
+| **Open Discovery Stack (5/5 Live Standards)** | **MCP `v0.4.21`** (`17` tools, `7` prompts, `38` resources) · **ARD 1.0** (`Grade A`) · **A2A v1.0** · **Agent Skills RFC v0.2.0** · **OpenAPI 3.1** |
 
 ---
 
@@ -33,7 +33,7 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 | **Hardware Kernel Isolation** | **Dedicated Linux 6.12 KVM kernel per worker** | Docker container inside VM | Container / VM isolation | Firecracker microVM |
 | **Zero-Secret-in-VM Security** | **Split-TCB egress proxy** (0 raw keys in VM) + `cvm_wrk_*` spend caps | Env vars injected directly into container | Env vars injected into workspace | Env vars injected into sandbox |
 | **Elastic Live Burst** | **1 → 32 vCPU / 64 GiB RAM** live (no reboot) | Stop & rebuild machine type | Restart workspace to change class | Fixed tier per VM |
-| **Native Zero-Install MCP** | **`https://chronovm.com/mcp`** (`v0.4.7`) | CLI / REST wrapper required | CLI / API wrapper required | SDK / API-first |
+| **Native Zero-Install MCP** | **`https://chronovm.com/mcp`** (`v0.4.21`) | CLI / REST wrapper required | CLI / API wrapper required | SDK / API-first |
 
 ---
 
@@ -52,10 +52,10 @@ Verified over the public internet from Microsoft's GitHub-hosted `ubuntu-latest`
 # 1. Zero-install Remote Streamable HTTP MCP (Claude Code)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
 
-# 2. Zero-dependency Python SDK (PyPI v0.4.7, PEP 561 typed)
+# 2. Zero-dependency Python SDK (PyPI v0.4.21, PEP 561 typed)
 pip install chronovm
 
-# 3. Zero-dependency TypeScript / Node 22+ ESM SDK (v0.4.7)
+# 3. Zero-dependency TypeScript / Node 22+ ESM SDK (v0.4.21)
 npm install chronovm
 ```
 
