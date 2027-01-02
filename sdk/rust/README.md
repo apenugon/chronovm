@@ -132,10 +132,12 @@ CHRONOVM_API_KEY=cvm_your_key cargo test --test live_e2e -- --ignored
 
 ## Links
 
-- [ChronoVM Homepage](https://chronovm.com)
-- [MCP Server](https://chronovm.com/mcp)
-- [GitHub Repository](https://github.com/apenugon/chronovm)
-- [Agent Trial](https://chronovm.com/edge/v1/agent/trial)
+- [ChronoVM Homepage](https://chronovm.com) · [Cost Calculator](https://chronovm.com/?view=calculator)
+- [Free $5 Starter Key (GitHub OAuth, unlimited seats, hard spend caps)](https://chronovm.com/studio?tab=billing&mode=register&utm_source=rust_sdk)
+- [Builder ($29/mo · 8 VMs)](https://chronovm.com/builder?utm_source=rust_sdk) · [Pro ($149/mo · 32 VMs · 32-vCPU burst · GPU)](https://chronovm.com/pro?utm_source=rust_sdk)
+- [MCP Server (`v0.4.22`, 17 tools, 39 resources)](https://chronovm.com/docs/mcp)
+- [GitHub Repository & 23 Swarm Cookbooks](https://github.com/apenugon/chronovm)
+- [Agent Trial (`$0.25` zero-browser)](https://chronovm.com/edge/v1/agent/trial)
 
 ## License
 
