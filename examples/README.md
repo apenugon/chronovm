@@ -2,25 +2,26 @@
 
 Every cookbook below runs out of the box with **zero signup (`--dry-run` / `--dry-run --json`)** or live against `https://chronovm.com`, and is type-checked (`mypy --strict` / `tsc` / `cargo clippy`) and verified on every push to `main` via [GitHub Actions (`verify.yml`)](https://github.com/apenugon/chronovm/actions/workflows/verify.yml).
 
-> **Public Third-Party Proof ([Jan 2 Run #53283483023](https://github.com/apenugon/chronovm/actions/runs/53283483023) · [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715) · [#52926671722](https://github.com/apenugon/chronovm/actions/runs/52926671722)):** **`12.47 ms`** median (`11.33 ms` min; `9.76 ms` all-time min) Single TTI (`5/5 PASS`) · **`29.98 ms`** `10×` Concurrent Burst (`10/10 PASS`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `42.59 ms` · **`162,601` SQLite `fsync` commits/s**.
+> **Public Third-Party Proof ([Jan 2 Run #53314468030](https://github.com/apenugon/chronovm/actions/runs/53314468030) · [#53283483023](https://github.com/apenugon/chronovm/actions/runs/53283483023) · [#52926065715](https://github.com/apenugon/chronovm/actions/runs/52926065715)):** **`12.47 ms`** median (`11.33 ms` min; `9.76 ms` all-time min) Single TTI (`5/5 PASS`) · **`29.98 ms`** `10×` Concurrent Burst (`10/10 PASS`, `142.08 ms` wall) · `7.44 ms` Live Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork (`7/7` Conformance, Isolation & REST CRUD PASS) · `32-vCPU` SMP in `42.59 ms` · **`162,601` SQLite `fsync` commits/s**.
 
 ## 10-Second Setup
 
 ```bash
 # Python SDK (v0.4.10 on PyPI — zero external dependencies, PEP 561 typed)
-pip install chronovm
+pip install chronovm==0.4.10
 
 # TypeScript / Node 22+ SDK (v0.4.11 live on npm — zero-dep strict ESM)
-npm install chronovm
+npm install chronovm@0.4.11
 
 # Rust SDK (Edition 2024 — #![forbid(unsafe_code)], rustls-tls; auto-mints $0.25 trial key if unset)
 cargo run --manifest-path sdk/rust/Cargo.toml --example quickstart
 
 # Hosted Streamable HTTP MCP v0.4.22 (17 tools incl. 6 zero-signup · 7 prompts · 39 live resources)
 claude mcp add --transport http chronovm https://chronovm.com/mcp
+gemini extensions install https://github.com/apenugon/chronovm  # merged in Piebald-AI/awesome-gemini-cli
 ```
 
-- **Instant Free API Key (`$5` credit, no card, unlimited seats):** [1-Click GitHub OAuth](https://chronovm.com/studio?tab=billing&mode=register) · [Interactive Cost Calculator](https://chronovm.com/?view=calculator)
+- **Instant Free API Key (`$5` credit, no card, unlimited seats):** [1-Click GitHub OAuth](https://chronovm.com/edge/auth/github/start?utm_source=examples_readme) · [Open Studio](https://chronovm.com/studio?tab=billing&mode=register) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=examples_readme) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=examples_readme) · [Interactive Cost Calculator](https://chronovm.com/?view=calculator)
 - **Founding Swarm Partners (`$500` free Pro credits for builders & researchers):** [chronovm.com/partners](https://chronovm.com/partners)
 
 ---
