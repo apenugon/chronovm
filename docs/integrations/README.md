@@ -2,7 +2,7 @@
 
 Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 KVM microVMs via **`pip install chronovm`** (`v0.4.10`), **`npm install chronovm`** (`v0.4.11`), **Official Rust Edition 2024 SDK ([`sdk/rust`](../../sdk/rust/))**, **`nix run github:apenugon/chronovm`**, or zero-install Remote Streamable HTTP MCP (**`https://chronovm.com/mcp`**).
 
-> **Public Third-Party Proof ([Jan 2 Run #53283483023](https://github.com/apenugon/chronovm/actions/runs/53283483023) · [#53269095874](https://github.com/apenugon/chronovm/actions/runs/53269095874) · [#53262102813](https://github.com/apenugon/chronovm/actions/runs/53262102813)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`142.08 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `0.064 ms` pre-warmed Live Desktop (`desktop-agent`) · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `17` MCP tools & `39` live resources (`io.github.apenugon/chronovm@0.4.22`) · **137 CI-verified adapters (86 pure-Rust + DSH bundle · 20 npm · 9 PyPI) + Official Rust Edition 2024 SDK**.
+> **Public Third-Party Proof ([Jan 2 Run #53296736095](https://github.com/apenugon/chronovm/actions/runs/53296736095) · [#53283483023](https://github.com/apenugon/chronovm/actions/runs/53283483023) · [#53269095874](https://github.com/apenugon/chronovm/actions/runs/53269095874)):** `12.47 ms` median (`9.76 ms` min!) Single TTI (`5/5 PASS`) · `29.98 ms` `10×` Burst (`142.08 ms` wall) · `7.44 ms` Merkle CoW Checkpoint · `11.45 ms` Live CoW Fork · `0.064 ms` pre-warmed Live Desktop (`desktop-agent`) · `32-vCPU` SMP in `42.59 ms` · `7/7` Conformance & REST CRUD PASS · `17` MCP tools & `39` live resources (`io.github.apenugon/chronovm@0.4.22`) · **137 CI-verified adapters (86 pure-Rust + DSH bundle · 20 npm · 9 PyPI) + Official Rust Edition 2024 SDK**.
 
 | Framework | Guide | Live Web Route | Runnable Cookbook |
 |---|---|---|---|
@@ -14,8 +14,12 @@ Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 
 | **Pi Coding Agent (`earendil-works/pi`)** | [pi.md](./pi.md) | [/docs/pi](https://chronovm.com/docs/pi) | [packages/pi-chronovm-sandbox](../../packages/pi-chronovm-sandbox/) |
 | **Rig (`0xPlaygrounds/rig`, Pure Rust)** | [rig.md](./rig.md) | [/docs/rig](https://chronovm.com/docs/rig) | [packages/rig-remote-chronovm](../../packages/rig-remote-chronovm/) |
 | **ZeroClaw (`zeroclaw-labs/zeroclaw`, Pure Rust)** | [zeroclaw.md](./zeroclaw.md) | [/docs/zeroclaw](https://chronovm.com/docs/zeroclaw) | [packages/zeroclaw-chronovm](../../packages/zeroclaw-chronovm/) |
-| **Future AGI Omega (`future-agi/omega`)** | [omega.md](./omega.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/omega-sandbox-chronovm](../../packages/omega-sandbox-chronovm/) |
-| **OpenSandbox (`opensandbox-group/OpenSandbox`)** | [opensandbox.md](./opensandbox.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [RFC #4482](https://github.com/opensandbox-group/OpenSandbox/issues/4482) |
+| **Future AGI Omega (`future-agi/omega`)** | [omega.md](./omega.md) | [/docs/omega](https://chronovm.com/docs/omega) | [packages/omega-sandbox-chronovm](../../packages/omega-sandbox-chronovm/) |
+| **OpenSandbox (`opensandbox-group/OpenSandbox`)** | [opensandbox.md](./opensandbox.md) | [/docs/opensandbox](https://chronovm.com/docs/opensandbox) | [RFC #4482](https://github.com/opensandbox-group/OpenSandbox/issues/4482) |
+| **Sim Studio (`simstudioai/sim`)** | — | [/docs/sim-studio](https://chronovm.com/docs/sim-studio) | [packages/sim-sandbox-chronovm](../../packages/sim-sandbox-chronovm/) |
+| **Microsoft Agent Framework (`agent-framework-chronovm`)** | — | [/docs/microsoft-agent-framework](https://chronovm.com/docs/microsoft-agent-framework) | [packages/agent-framework-chronovm](../../packages/agent-framework-chronovm/) |
+| **DSPy (`ChronoVMDSPyInterpreter`)** | — | [/docs/dspy](https://chronovm.com/docs/dspy) | [Cookbook #15](../../examples/llamaindex-dspy-swarm/) |
+| **PraisonAI (`praisonai-chronovm` — Official Plugin)** | — | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/praisonai-chronovm](../../packages/praisonai-chronovm/) |
 | **OpenClaw (`registerSandboxBackend`)** | [openclaw.md](./openclaw.md) | [/docs/mcp](https://chronovm.com/docs/mcp) | [packages/openclaw-sandbox-chronovm](../../packages/openclaw-sandbox-chronovm/) |
 | **Sandcastle (`@ai-hero/sandcastle`)** | [sandcastle.md](./sandcastle.md) | [/docs/sandcastle](https://chronovm.com/docs/sandcastle) | [packages/sandcastle-chronovm](../../packages/sandcastle-chronovm/) |
 | **HuggingFace `smolagents`** | [smolagents.md](./smolagents.md) | [/docs/smolagents](https://chronovm.com/docs/smolagents) | [Cookbook #12](../../examples/huggingface-smolagents-swarm/) |
@@ -35,5 +39,6 @@ Connect any Python, TypeScript, or Rust agent framework to bare-metal AMD Zen 5 
 | **Agno** | [agno.md](./agno.md) | [/docs/agno](https://chronovm.com/docs/agno) | [MCP Quickstart](../mcp.md) |
 | **AWS Strands Agents** | [strands.md](./strands.md) | [/docs/strands](https://chronovm.com/docs/strands) | [MCP Quickstart](../mcp.md) |
 
-- **Start Free (`$5` credit, no card):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register)
+- **Start Free (`$5` credit, no card · unlimited team seats · hard HTTP 402 spend caps):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register) · [Interactive Cost Calculator](https://chronovm.com/#calculator)
+- **Builder (`$29/mo` · `$30` credit · 8 VMs):** [chronovm.com/builder](https://chronovm.com/builder) · **Pro (`$149/mo` · `$150` credit · 32 VMs · 32-vCPU burst · GPU):** [chronovm.com/pro](https://chronovm.com/pro)
 - **Founding Swarm Partners (`$500` free Pro credits):** [chronovm.com/partners](https://chronovm.com/partners)
