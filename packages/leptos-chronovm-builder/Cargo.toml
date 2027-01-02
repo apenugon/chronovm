@@ -1,0 +1,27 @@
+[package]
+name = "leptos-chronovm-builder"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust community adapter crate for leptos-rs/leptos (fine-grained reactive Rust web framework): warm the Cargo + wasm32-unknown-unknown + cargo-leptos build cache once inside a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, snapshot via Merkle CoW, fan out parallel `cargo leptos build` / `test` / `end-to-end` feature-matrix checks up to 32 vCPU, and freeze warm builder VMs at $0/hr"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["leptos", "wasm", "chronovm", "microvm", "sandbox"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "leptos_chronovm_builder"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
