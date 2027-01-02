@@ -170,11 +170,15 @@ Or run the verified zero-dependency stdio bridge via npm (`npx -y chronovm-mcp`)
 
 ### Python (`9` Live on PyPI: `chronovm` v0.4.10 · `langchain-chronovm` · `llama-index-tools-chronovm` · `crewai-chronovm` · `smolagents-chronovm` · `praisonai-chronovm` · `pydantic-ai-backend-chronovm` · `opensandbox-chronovm` · `agent-framework-chronovm` — PEP 561 Typed · Official UK AISI Inspect AI `--sandbox chronovm`, Prime Intellect `verifiers` `22/22` Contract PASS, DSPy `CodeInterpreter`, OpenAI Agents, Google ADK, Claude Agent SDK, Browser-Use, LangGraph, Temporal)
 ```bash
-pip install chronovm                    # Core Python SDK + Inspect AI, DSPy & Prime verifiers
-pip install langchain-chronovm          # LangChain Deep Agents BaseSandbox backend (live E2E verified)
-pip install llama-index-tools-chronovm  # LlamaIndex BaseToolSpec (6 microVM tools, 240 ms live E2E)
-pip install crewai-chronovm             # CrewAI BaseTool code interpreter & sandbox (220 ms live E2E)
-pip install smolagents-chronovm         # HF smolagents RemotePythonExecutor & Tool (live E2E verified)
+pip install chronovm                      # Core Python SDK + Inspect AI, DSPy & Prime verifiers
+pip install langchain-chronovm            # LangChain Deep Agents BaseSandbox backend (live E2E verified)
+pip install llama-index-tools-chronovm    # LlamaIndex BaseToolSpec (6 microVM tools, 240 ms live E2E)
+pip install crewai-chronovm               # CrewAI BaseTool code interpreter & sandbox (220 ms live E2E)
+pip install smolagents-chronovm           # HF smolagents RemotePythonExecutor & Tool (live E2E verified)
+pip install praisonai-chronovm            # PraisonAI praisonai.compute entry-point provider (live E2E verified)
+pip install pydantic-ai-backend-chronovm  # pydantic-ai-backend & pydantic-deepagents ChronoVMSandbox (166 ms boot E2E)
+pip install opensandbox-chronovm          # AAIF OpenSandbox zero-dep SandboxService (95 ms create / 72 ms fork E2E)
+pip install agent-framework-chronovm      # Microsoft Agent Framework CodeAct provider (71 ms reuse / 74 ms snap E2E)
 # Live-E2E-verified community plugins (mypy --strict, install directly from git):
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/pydantic-ai-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/omnigent-chronovm"
@@ -182,7 +186,6 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agentscope-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/hermes-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/rllm-chronovm"
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/praisonai-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/miles-openenv-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/shepherd-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/camel-chronovm"
@@ -197,12 +200,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/openhands-workspace-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/ag2-sandbox-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/msswift-sandbox-chronovm"
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/opensandbox-chronovm"
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/agent-framework-chronovm"
 pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/open-webui-chronovm"
 #   (plus 1-click Open WebUI paste-in Tool: packages/open-webui-chronovm/chronovm_openwebui_tool.py, 245 ms run_code / 66 ms create / 127 ms CoW fork live E2E)
-pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/pydantic-ai-backend-chronovm"
-#   (vstorm-co/pydantic-ai-backend & pydantic-deepagents ChronoVMSandbox, 52/52 tests, 165.9 ms boot / 115.1 ms ckpt live E2E)
 # Official Dify Marketplace tool plugin (langgenius/dify-plugins#4682, 76 ms create / 61 ms exec / 62 ms ckpt / 69 ms fork live E2E):
 #   packages/dify-plugin-chronovm              (4 tools: run_code, create_sandbox, exec_command, manage_sandbox)
 # Pure-Rust crates (reqwest + rustls-tls + tokio, zero OpenSSL, live E2E verified):
