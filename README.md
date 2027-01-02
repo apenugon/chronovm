@@ -232,6 +232,8 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/agent-desktop-chronovm-backend    (vercel-labs/agent-desktop desktop-agent Linux KVM pure-Rust crate, 36 tests + 2/2 live E2E in 3.05 s)
 #   packages/nasiko-chronovm-sandbox           (Nasiko-Labs/nasiko SANDBOX_MODE=remote Sandbox trait pure-Rust crate, 71 tests + 2/2 live E2E in 11.87 s)
 #   packages/smolvm-chronovm-backend           (smol-machines/smolvm PodBackend trait pure-Rust crate, 44 tests + 2/2 live E2E in 2.78 s)
+#   packages/microsandbox-chronovm-backend     (superradcompany/microsandbox SandboxOps trait pure-Rust crate, 52 tests + live E2E in 2.78 s)
+#   packages/agentos-chronovm-host             (rivet-dev/agentos HostExecution trait pure-Rust crate, 46 tests + live E2E in 1.74 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -310,6 +312,8 @@ npm install xmcp-chronovm-tools             # basementstudio/xmcp 7-tool MCP bun
 #   packages/agent-desktop-chronovm-backend    (vercel-labs/agent-desktop desktop-agent Linux KVM pure-Rust crate, 36 tests + 2/2 live E2E in 3.05 s)
 #   packages/nasiko-chronovm-sandbox           (Nasiko-Labs/nasiko SANDBOX_MODE=remote Sandbox trait pure-Rust crate, 71 tests + 2/2 live E2E in 11.87 s)
 #   packages/smolvm-chronovm-backend           (smol-machines/smolvm PodBackend trait pure-Rust crate, 44 tests + 2/2 live E2E in 2.78 s)
+#   packages/microsandbox-chronovm-backend     (superradcompany/microsandbox SandboxOps trait pure-Rust crate, 52 tests + live E2E in 2.78 s)
+#   packages/agentos-chronovm-host             (rivet-dev/agentos HostExecution trait pure-Rust crate, 46 tests + live E2E in 1.74 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';
