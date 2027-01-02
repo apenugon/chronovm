@@ -120,14 +120,14 @@ jobs:
           (cd packages/open-webui-chronovm && MYPYPATH=src mypy --strict src tests chronovm_openwebui_tool.py && PYTHONPATH=src python3 -m unittest discover -s tests -v)
           (cd packages/pydantic-ai-backend-chronovm && MYPYPATH=src mypy --strict src tests && PYTHONPATH=src python3 -m unittest discover -s tests -v)
           TSC="$PWD/sdk/typescript/node_modules/.bin/tsc"
-          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm opencowork-sandbox-chronovm openclaw-sandbox-chronovm voltagent-sandbox-chronovm pi-chronovm-sandbox genkit-chronovm omega-sandbox-chronovm langgraph-chronovm activepieces-piece-chronovm sim-sandbox-chronovm opencode-workspace-chronovm xmcp-chronovm-tools fastmcp-ts-chronovm browserless-chronovm-backend; do
+          for pkg in tanstack-ai-sandbox-chronovm rivet-sandbox-adapter-chronovm agentbox-provider-chronovm openma-sandbox-adapter-chronovm rakazo-sandbox-chronovm open-inspect-sandbox-chronovm roomote-provider-chronovm trigger-chronovm flue-sandbox-chronovm eve-sandbox-chronovm opencowork-sandbox-chronovm openclaw-sandbox-chronovm voltagent-sandbox-chronovm pi-chronovm-sandbox genkit-chronovm omega-sandbox-chronovm langgraph-chronovm activepieces-piece-chronovm sim-sandbox-chronovm opencode-workspace-chronovm xmcp-chronovm-tools fastmcp-ts-chronovm browserless-chronovm-backend agent-browser-chronovm-sandbox; do
             (cd "packages/$pkg" && "$TSC" -p tsconfig.json && node --test test/*.test.mjs)
           done
 
-      - name: Verify all 22 pure-Rust community adapters (cargo clippy & cargo test)
+      - name: Verify all 23 pure-Rust community adapters (cargo clippy & cargo test)
         run: |
           export CARGO_TARGET_DIR="$PWD/.cargo-adapters-target"
-          for pkg in reformed-agent-chronovm cua-contrib-chronovm rig-remote-chronovm zeroclaw-chronovm swiftide-chronovm-executor adk-rust-sandbox-chronovm autoagents-chronovm-tool moltis-sandbox-chronovm pinvou-sandbox-chronovm prime-agent-chronovm coral-chronovm-sandbox agentgateway-chronovm-transport nono-sandbox-chronovm codewhale-chronovm-sandbox astrid-chronovm-engine rmcp-chronovm-client claw-code-chronovm-executor codex-chronovm-exec-provider agent-of-empires-sandbox-chronovm mesh-llm-chronovm-plugin nemoclaw-chronovm-backend vibe-kanban-chronovm-executor; do
+          for pkg in reformed-agent-chronovm cua-contrib-chronovm rig-remote-chronovm zeroclaw-chronovm swiftide-chronovm-executor adk-rust-sandbox-chronovm autoagents-chronovm-tool moltis-sandbox-chronovm pinvou-sandbox-chronovm prime-agent-chronovm coral-chronovm-sandbox agentgateway-chronovm-transport nono-sandbox-chronovm codewhale-chronovm-sandbox astrid-chronovm-engine rmcp-chronovm-client claw-code-chronovm-executor codex-chronovm-exec-provider agent-of-empires-sandbox-chronovm mesh-llm-chronovm-plugin nemoclaw-chronovm-backend vibe-kanban-chronovm-executor openinterpreter-chronovm-sandbox; do
             (cd "packages/$pkg" && cargo clippy --all-targets -- -D warnings && cargo test)
           done
 

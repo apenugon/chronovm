@@ -227,6 +227,7 @@ pip install "git+https://github.com/apenugon/chronovm.git#subdirectory=packages/
 #   packages/mesh-llm-chronovm-plugin          (Mesh-LLM/mesh-llm 9-op declarative MCP/HTTP plugin pure-Rust crate + standalone native binary repo apenugon/mesh-chronovm-plugin, 36 tests + 0.46 s live E2E)
 #   packages/nemoclaw-chronovm-backend         (NVIDIA/NemoClaw Backend/Mutation/Row reconciliation pure-Rust crate, 36 tests + 2/2 live E2E in 2.80 s)
 #   packages/vibe-kanban-chronovm-executor     (BloopAI/vibe-kanban StandardCodingAgentExecutor + SessionFork CoW pure-Rust crate, 22 tests + 3/3 live E2E in 4.61 s)
+#   packages/openinterpreter-chronovm-sandbox  (openinterpreter/openinterpreter SandboxManager/SandboxPolicy pure-Rust crate, 42 tests + 2/2 live E2E in 2.77 s)
 ```
 *(1-click GitHub OAuth API key at **[chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=github_readme)** — Builder `$29/mo` w/ `$30` credit · Pro `$149/mo` w/ `$150` credit + RTX PRO 6000 Blackwell GPU teleportation.)*
 ```python
@@ -276,6 +277,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/xmcp-chronovm-tools               (basementstudio/xmcp 7-tool MCP bundle, 237.5 ms run_code / 22.8 ms ckpt / 30.1 ms fork / 84.8 ms sleep+wake live E2E)
 #   packages/fastmcp-ts-chronovm               (punkpeye/fastmcp 7-tool registerChronoVMTools bundle, 126.8 ms create / 27.8 ms read / 23.9 ms exec / 87.6 ms sleep+wake live E2E)
 #   packages/browserless-chronovm-backend      (browserless/browserless desktop-agent KVM browser pool w/ Merkle CoW auth-state fork & $0/hr hibernate, 302.5 ms boot / 26.9 ms ckpt / 24.0 ms fork / 71.1 ms sleep+wake live E2E)
+#   packages/agent-browser-chronovm-sandbox    (vercel-labs/agent-browser @agent-browser/sandbox desktop-agent KVM Chromium provider, 32 tests + 314 ms boot / 25 ms snap / 25 ms fork / 68 ms sleep+wake live E2E)
 # Pure-Rust crates (rustls-tls, zero OpenSSL):
 #   packages/reformed-agent-chronovm           (yungSNAT/reformed-agent TerminalBackend, 360 ms live E2E)
 #   packages/cua-contrib-chronovm              (trycua/cua cua_sandbox_core::Provider, 280 ms live E2E)
@@ -299,6 +301,7 @@ npm install llamaindex-chronovm     # Zero-dep LlamaIndex.TS 6-tool bundle (244 
 #   packages/mesh-llm-chronovm-plugin          (Mesh-LLM/mesh-llm 9-op declarative MCP/HTTP plugin pure-Rust crate + standalone native binary repo apenugon/mesh-chronovm-plugin, 36 tests + 0.46 s live E2E)
 #   packages/nemoclaw-chronovm-backend         (NVIDIA/NemoClaw Backend/Mutation/Row reconciliation pure-Rust crate, 36 tests + 2/2 live E2E in 2.80 s)
 #   packages/vibe-kanban-chronovm-executor     (BloopAI/vibe-kanban StandardCodingAgentExecutor + SessionFork CoW pure-Rust crate, 22 tests + 3/3 live E2E in 4.61 s)
+#   packages/openinterpreter-chronovm-sandbox  (openinterpreter/openinterpreter SandboxManager/SandboxPolicy pure-Rust crate, 42 tests + 2/2 live E2E in 2.77 s)
 ```
 ```ts
 import { ChronoVMClient } from 'chronovm';

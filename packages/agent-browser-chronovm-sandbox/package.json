@@ -1,0 +1,44 @@
+{
+  "name": "agent-browser-chronovm-sandbox",
+  "version": "0.1.0",
+  "description": "Zero-dependency strict TypeScript SandboxSession adapter for vercel-labs/agent-browser (@agent-browser/sandbox contract) backed by ChronoVM bare-metal AMD Zen 5 Linux 6.12 KVM microVMs (desktop-agent template, Merkle CoW snapshot/fork, $0/hr sleep/wake)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/index.test.mjs",
+    "test:live": "node test/live_e2e.mjs"
+  },
+  "keywords": [
+    "agent-browser",
+    "vercel-labs",
+    "chronovm",
+    "kvm",
+    "microvm",
+    "browser",
+    "chromium",
+    "sandbox",
+    "typescript",
+    "ai-agents"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm.git",
+    "directory": "packages/agent-browser-chronovm-sandbox"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
