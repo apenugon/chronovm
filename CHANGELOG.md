@@ -2,6 +2,14 @@
 
 All notable releases of **ChronoVM** SDKs, MCP server, cookbooks, and verified public proofs.
 
+## [0.4.22] — 2027-01-02
+
+### Highlights
+- **Official First-Party Rust Edition 2024 SDK ([`sdk/rust`](sdk/rust)):** New `chronovm` crate (`edition = "2024"`, `#![forbid(unsafe_code)]`, `rustls-tls` / zero OpenSSL, zero `.unwrap()`/`.expect()` in `src/`) covering `mint_trial_key`, `create_sandbox`, `exec`, `checkpoint`, `fork`, `scale`, `sleep`, `wake`, `destroy`, and `submit_feedback` — verified with `cargo clippy --all-targets -- -D warnings`, `40` unit + `4` doc tests, and `3/3` live E2E tests (`0.26–0.28 s` against `https://chronovm.com`).
+- **137 CI-Verified Framework Adapters (`86` Pure-Rust Crates + DeepSeek Harness Bundle + `20` Live on npm + `9` Live on PyPI):** Added 6 new pure-Rust adapters since `v0.4.21` (`leptos-chronovm-builder`, `foundry-chronovm-runner`, `datafusion-chronovm-worker`, `pixi-chronovm-runner`, `jj-chronovm-workspace`, `hyperfine-chronovm-bench`).
+- **Maintainer-Driven Quality & License Polish:** Upgraded `ratatui-chronovm-harness` to Rust Edition 2024 with a concise human README (explicitly noting when `TestBackend` is preferable), aligned `skills/chronovm-browser-swarm/SKILL.md` and `.claude-plugin/*` manifests to `Apache-2.0`, and reconciled all docs/OpenAPI metadata to `17` MCP tools (`6` zero-signup) & `82` OpenAPI paths.
+- **Official MCP Registry `io.github.apenugon/chronovm@0.4.22` & Fresh Proof ([Run #53283483023](https://github.com/apenugon/chronovm/actions/runs/53283483023)):** Synced all 7 plugin/registry manifests and verified live 5-protocol stack + Zen 5 benchmarks from Microsoft GitHub-hosted `ubuntu-latest` on `2027-01-02 10:16Z`.
+
 ## [0.4.21] — 2027-01-02
 
 ### Highlights
