@@ -17,5 +17,5 @@ PYTHONPATH=sdk/python python3 examples/rlvr-swe-bench-swarm/rlvr_rollout.py --ca
 ```
 
 - Full architecture guide: [chronovm.com/docs/rl-eval-swarms](https://chronovm.com/docs/rl-eval-swarms)
-- Interactive Swarm ROI Calculator: [chronovm.com/pricing](https://chronovm.com/pricing)
+- Interactive Swarm Cost Calculator: [chronovm.com/?view=calculator](https://chronovm.com/?view=calculator)
 - Start Pro (`$149/mo` w/ `$150` credit): [chronovm.com/studio?tab=billing&mode=register&plan=pro](https://chronovm.com/studio?tab=billing&mode=register&plan=pro)

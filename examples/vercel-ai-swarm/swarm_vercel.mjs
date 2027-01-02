@@ -16,7 +16,7 @@
  *     auto-sleeps at $0.00/hr between turns with a $0-fee ~2 ms wake
  *
  * ZERO external npm dependencies for `--dry-run` (native Node 22+ ESM only).
- * Live mode uses `chronovm` v0.4.7: `npm install https://github.com/apenugon/chronovm/releases/download/v0.4.7/chronovm-0.4.7.tgz`.
+ * Live mode uses `chronovm` v0.4.11: `npm install chronovm`.
  *
  * Usage:
  *
