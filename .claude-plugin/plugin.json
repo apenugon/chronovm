@@ -9,7 +9,7 @@
   },
   "homepage": "https://chronovm.com/docs/mcp",
   "repository": "https://github.com/apenugon/chronovm",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": [
     "chronovm",
     "microvm",

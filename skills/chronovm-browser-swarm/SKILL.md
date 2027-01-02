@@ -1,7 +1,7 @@
 ---
 name: chronovm-browser-swarm
 description: Run 10-32 parallel headless Playwright/Chromium browser automation, web scraping, and extraction agents inside hardware-isolated bare-metal Linux 6.12 KVM microVMs on ChronoVM with Merkle CoW forks, zero host secret exposure, and $0/hr idle freeze.
-license: MIT
+license: Apache-2.0
 metadata:
   author: apenugon
   version: "0.4.14"
