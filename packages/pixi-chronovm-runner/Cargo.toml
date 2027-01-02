@@ -1,0 +1,27 @@
+[package]
+name = "pixi-chronovm-runner"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust community adapter crate for prefix-dev/pixi (fast Rust cross-platform Conda/PyPI package & environment manager): solve and warm a `pixi.toml`/`pixi.lock` environment once inside a bare-metal AMD Zen 5 Linux 6.12 KVM microVM, snapshot the solved `.pixi/` environment via Merkle CoW, fan out parallel `pixi run` tasks across environment/feature matrices up to 32 vCPU, and freeze warm workspaces at $0/hr"
+repository = "https://github.com/apenugon/chronovm"
+homepage = "https://chronovm.com"
+keywords = ["pixi", "conda", "python", "chronovm", "microvm"]
+categories = ["development-tools", "api-bindings"]
+
+[lib]
+name = "pixi_chronovm_runner"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
