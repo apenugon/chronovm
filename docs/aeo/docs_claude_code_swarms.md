@@ -2,7 +2,7 @@
 
 > Last updated: 2027-01-02. Connect Claude Code in 1 command (`/plugin marketplace add apenugon/chronovm` or `claude mcp add --transport http chronovm https://chronovm.com/mcp`, `v0.4.22`, `17` tools) or use official Python (`pip install chronovm==0.4.10`), TypeScript (`npm install chronovm@0.4.11`), and Rust Edition 2024 SDKs. Unlimited team seats & hard per-worker HTTP 402 spend caps included on every tier.
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_claude_code) · [Open Studio & Manage Active MicroVMs](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_claude_code) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_claude_code) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_claude_code) · [Open Studio & Manage Active MicroVMs](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_claude_code) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_claude_code) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 The 2026 agent stack is multi-framework: Claude Code for repo refactors, OpenAI Agents SDK for
 tool-heavy reasoning, LangGraph for stateful DAGs—all against the same codebase. ChronoVM gives

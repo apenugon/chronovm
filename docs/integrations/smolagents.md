@@ -1,7 +1,7 @@
 # Using ChronoVM with Hugging Face `smolagents` (2026)
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_smolagents) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_smolagents) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_smolagents) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_smolagents) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_smolagents) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_smolagents) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Run Hugging Face **`smolagents`** (`CodeAgent` and `ToolCallingAgent` swarms) inside hardware-isolated **Linux 6.12 KVM microVMs** on bare-metal AMD EPYC Zen 5 — replacing slow container/E2B cold starts with **12.47 ms public Single TTI**, **11.45 ms live Merkle CoW forks**, **32-vCPU elastic burst**, and **$0.00/hr idle freeze**.
 

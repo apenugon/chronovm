@@ -4,7 +4,7 @@
 > `bench/security_fuzz_results.json`, `docs/SECURITY_WHITEPAPER.md`, and documented
 > live-measurement runs. Where Daytona wins, we say so.
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_daytona) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_daytona) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_daytona) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_daytona) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_daytona) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_daytona) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 ---
 

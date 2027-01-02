@@ -6,7 +6,7 @@
 > Boat.dev, and Solari numbers are from their published docs/pricing as of late 2026.
 > Where they publish no fork/merge latency at all, we put `—` instead of inventing one.
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_cubicle_boat) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_cubicle_boat) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_cubicle_boat) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_cubicle_boat) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_cubicle_boat) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_cubicle_boat) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Cubicle.sh gives you managed agent sandboxes and persistent workspaces. Boat.dev
 provides cloud-native agent execution environments. Solari offers browser and

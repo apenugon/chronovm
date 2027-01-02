@@ -1,7 +1,7 @@
 # Using ChronoVM with OpenAI Agents SDK
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_openai_agents) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_openai_agents) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_openai_agents) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_openai_agents) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_openai_agents) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_openai_agents) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — providing bare-metal AMD Zen 5 **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) with **2 ms live RAM+disk forks**, **50 ms host-side 3-way Merkle merge**, zero-reboot live CPU/RAM scaling up to **32 vCPU / 64 GiB**, hard per-worker spend caps (`HTTP 402`), and **`$0/hr`** frozen snapshots for human-in-the-loop approvals.
 

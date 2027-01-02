@@ -1,7 +1,7 @@
 # Using ChronoVM with Trigger.dev, Inngest & TypeScript Durable Swarms (2026)
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_trigger_dev) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_trigger_dev) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_trigger_dev) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_trigger_dev) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_trigger_dev) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_trigger_dev) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Pair **Trigger.dev**, **Inngest**, or **Cloudflare Workflows** with bare-metal AMD EPYC Zen 5 **Linux 6.12 KVM microVMs** — zero-dependency `fetch()` from Node 22+ / Edge workers, **12.47 ms public Single TTI**, **11.45 ms live Merkle CoW forks**, **idempotent `idempotency_key` execution** (safe across workflow retries!), and **$0.00/hr idle freeze** between durable steps.
 

@@ -1,7 +1,7 @@
 # Using ChronoVM with n8n & Dify AI Agent Workflows (2026)
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_n8n) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_n8n) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_n8n) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_n8n) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Give your **n8n AI Agent** and **Dify** workflow automations real hardware-isolated **bare-metal AMD Zen 5 Linux 6.12 KVM microVMs** — booting in **`12.47 ms` median (`9.76 ms` min!)** over the public internet, executing Python, Playwright, DuckDB, FFmpeg, PDF parsers, or SQLite inside a secure sandbox (`136,986` `fsync` commits/s), and costing **`$0.00/hr` while idle** between webhook or schedule triggers.
 

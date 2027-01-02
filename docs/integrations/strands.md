@@ -1,7 +1,7 @@
 # Using ChronoVM with Strands Agents
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_strands) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_strands) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_strands) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_strands) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_strands) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_strands) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 [ChronoVM](https://chronovm.com) is **the fastest Linux microVM cloud for parallel agent swarms** — giving [Strands Agents](https://strandsagents.com/) isolated **KVM microVM** and **Tier-0 WebAssembly** execution sandboxes with sub-10 ms snapshot fork/restore, live CPU/RAM scaling up to **32 vCPU / 64 GiB**, per-sandbox spend caps, and deterministic replay.
 

@@ -6,7 +6,7 @@
 > Sprites numbers are from Fly's published docs/pricing as of late 2026. Where
 > Fly wins, we say so.
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_fly_sprites) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_fly_sprites) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_fly_sprites) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_fly_sprites) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_fly_sprites) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_fly_sprites) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Fly.io Sprites is the newest entrant in the agent-sandbox race: Firecracker-based
 microVMs with checkpoint/restore, priced per vCPU-hour. It is a credible,

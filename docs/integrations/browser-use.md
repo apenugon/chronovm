@@ -1,7 +1,7 @@
 # Browser-Use, Stagehand & Playwright Parallel Browser Swarms on ChronoVM
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_browser_use) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_browser_use) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_browser_use) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_browser_use) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_browser_use) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_browser_use) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Run **10–32 isolated headless Chromium browser agents in parallel** inside hardware-isolated Linux 6.12 KVM microVMs on bare-metal AMD EPYC Zen 5 — with **12.47 ms live public Single TTI**, **11.45 ms live Merkle CoW memory forks** (fork a pre-warmed logged-in browser state 10× instantaneously!), **64×64 Merkle vision-tile diffs** (97.3% fewer VLM tokens), and **$0.00/hr idle HITL freeze**.
 

@@ -2,7 +2,7 @@
 
 > Choosing a sandbox cloud for **parallel agent swarms** (browser, research, evals, workflows, or code)? Compare **ChronoVM** against **Cloudflare Sandboxes** and **Vercel Sandbox** on live public TTI (`12.47 ms` on Microsoft GitHub-hosted [Run #52901973839](https://github.com/apenugon/chronovm/actions/runs/52901973839)), `11.45 ms` live RAM+disk CoW fork, 3-way parallel merge, zero-reboot CPU/RAM scaling up to 32 vCPU / 64 GiB, Tier-0 Wasm + Tier-1 KVM heterogeneity, Blackwell GPU access, and Pro (`$149/mo`) / [Founding Swarm Partner (`/partners`, $500 free)](/partners) economics.
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_cloudflare_vercel) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_cloudflare_vercel) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_cloudflare_vercel) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=compare_cloudflare_vercel) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=compare_cloudflare_vercel) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=compare_cloudflare_vercel) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 ---
 

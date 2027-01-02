@@ -2,7 +2,7 @@
 
 > Run parallel **PydanticAI** and **CrewAI** specialist teams (`backend-agent`, `tests-agent`, `security-agent`) inside hardware-isolated **4-vCPU / 8 GiB Linux 6.12 microVMs** with hard per-worker LLM spend caps (`cvm_wrk_*` -> `HTTP 402`), `<0.5 ms` Tier-0 ChronoWasm pre-flight validation, **2.75 ms live SMP forks**, **50 ms 3-way Merkle merges**, and **`$0/hr` ChronoGate HITL approval freezes**.
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_pydantic_ai_crewai_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_pydantic_ai_crewai_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_pydantic_ai_crewai_swarms) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_pydantic_ai_crewai_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_pydantic_ai_crewai_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_pydantic_ai_crewai_swarms) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 ---
 

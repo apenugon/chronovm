@@ -1,7 +1,7 @@
 # Running SWE-bench, RLVR & GRPO Best-of-N Rollout Swarms on ChronoVM (2026 Guide)
 
 
-**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_rl_eval_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_rl_eval_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_rl_eval_swarms) · [Cost Calculator](https://chronovm.com/calculator)
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=docs_rl_eval_swarms) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=docs_rl_eval_swarms) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=docs_rl_eval_swarms) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 Reinforcement Learning with Verifiable Rewards (**RLVR**), **GRPO Best-of-N rollouts**, and **SWE-bench / repository-scale agent evaluations** fail on traditional container clouds for three structural reasons:
 
