@@ -184,7 +184,7 @@ curl -sS -X POST https://chronovm.com/edge/v1/promo/redeem \
 | Pricing & Builder/Pro  | **Free Starter `$0/mo` (`$5` credit · 1-click GitHub OAuth) · Builder `$29/mo` (`$30` credit) · Pro `$149/mo` (`$150` credit + Blackwell GPU) · Zero-signup MCP** | Pro `$150/mo` + usage | **ChronoVM** |
 | Language SDKs          | Python `chronovm` v0.4.10, TS `chronovm` v0.4.11, `@computesdk/chronovm` PR `#1609` | Python, JS/TS, Go, Java (more mature)   | **E2B**         |
 | Community / track record | New (2026 production launch)            | Established (2024+), larger community        | **E2B**         |
-| MCP / agent wiring     | `https://chronovm.com/mcp`, 15 annotated tools + 5 prompts + 30 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
+| MCP / agent wiring     | `https://chronovm.com/mcp`, 17 annotated tools + 7 prompts + 39 live resources (Official MCP Registry & Glama Verified) | Community MCP servers, less standardized     | **ChronoVM**    |
 | GPU support            | **RTX PRO 6000 Blackwell Cross-WAN Merkle Teleport (`271 ms` E2E, Pro/Scale)** | GPU sandboxes (limited)                      | **ChronoVM**    |
 | SOC 2 / audit          | Type I in progress, Type II late 2027     | SOC 2 Type II (achieved)                     | **E2B**         |
 
@@ -1402,7 +1402,7 @@ Then ask your agent: *"Fork `smp-4vcpu` into parallel workers, scale heavy build
 - **Python SDK:** `pip install chronovm` (v0.4.10 on PyPI)
 - **Direct Builder Checkout (`$29/mo` w/ `$30/mo` credit):** [chronovm.com/builder](https://chronovm.com/builder)
 - **Direct Pro Checkout (`$149/mo` w/ `$150/mo` credit):** [chronovm.com/pro](https://chronovm.com/pro)
-- **Interactive Swarm ROI Calculator:** [chronovm.com/pricing](https://chronovm.com/pricing)
+- **Interactive Swarm Cost Calculator:** [chronovm.com/?view=calculator](https://chronovm.com/?view=calculator)
 
 ```bash
 curl -X POST https://chronovm.com/edge/v1/billing/checkout \
@@ -1996,7 +1996,7 @@ claude mcp add --transport http chronovm https://chronovm.com/mcp
 codex mcp add chronovm --url https://chronovm.com/mcp
 ```
 
-> **Zero-Signup Test:** Even without an `Authorization` header, `https://chronovm.com/mcp` immediately exposes **4 zero-signup tools** (`playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`), **6 Agent Swarm prompts**, and **30 live `chronovm://` resources**. Create a free org ($5 starter credit) or upgrade to **Pro ($149/mo w/ $150 included credit)** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
+> **Zero-Signup Test:** Even without an `Authorization` header, `https://chronovm.com/mcp` immediately exposes **6 zero-signup tools** (`mint_agent_trial_key`, `playground_swarm_merge`, `playground_wasm_erp`, `agent_swarm_cost_calculator`, `get_pricing_and_pro_upgrade`, `submit_feedback`), **7 Agent Swarm prompts**, and **39 live `chronovm://` resources**. Create a free org ($5 starter credit) or upgrade to **Pro ($149/mo w/ $150 included credit)** at [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register).
 
 ---
 
@@ -2358,7 +2358,7 @@ await cvm.edge.sleep(base.vmId); // $0/hr freeze
 ## 6. Side-by-Side Migration Checklist
 
 1. **Test in 30 seconds (zero signup):** Run the live playground at [chronovm.com/#playground](https://chronovm.com/#playground), call `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`), or connect `claude mcp add --transport http chronovm https://chronovm.com/mcp`.
-2. **Estimate your exact savings:** Use the interactive Swarm ROI Calculator at [chronovm.com/pricing](https://chronovm.com/pricing).
+2. **Estimate your exact savings:** Use the interactive Swarm Cost Calculator at [chronovm.com/?view=calculator](https://chronovm.com/?view=calculator).
 3. **Launch Builder (`$29/mo` — `$30/mo` included credit, 8 VMs):** [chronovm.com/builder?utm_source=docs_migrate](https://chronovm.com/builder?utm_source=docs_migrate) · **Launch Pro (`$149/mo` — `$150/mo` included credit, 32 VMs):** [chronovm.com/pro?utm_source=docs_migrate](https://chronovm.com/pro?utm_source=docs_migrate) · **Free Start (1-click GitHub OAuth):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=docs_migrate)
 4. **Verify our security posture before procurement:** [Security Whitepaper & 159/159 Fuzz Report](/docs/security) · [Open-Proof Ledger (AnTT)](/docs/proofs).
 
@@ -5596,7 +5596,7 @@ console.log(out);
 
 ## Option 3: LlamaIndex `BasicMCPClient` + `McpToolSpec` (Zero-Install Remote HTTP)
 
-Connect LlamaIndex directly to ChronoVM's hosted Streamable HTTP MCP server (`https://chronovm.com/mcp` — **16 annotated tools incl. `mint_agent_trial_key`, 7 prompts, 39 live resources**):
+Connect LlamaIndex directly to ChronoVM's hosted Streamable HTTP MCP server (`https://chronovm.com/mcp` — **17 annotated tools incl. `mint_agent_trial_key` & `submit_feedback`, 7 prompts, 39 live resources**):
 
 ```python
 from __future__ import annotations
