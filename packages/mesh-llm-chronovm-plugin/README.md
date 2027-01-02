@@ -1,6 +1,12 @@
 # mesh-llm-chronovm-plugin
 
-Pure-Rust **Mesh-LLM plugin adapter** (Crate #20) modeled directly on
+> **Installable `mesh-llm` Binary Plugin (`v0.1.1`):** For direct installation into `mesh-llm` (`mesh-llm 0.81+`), use the dedicated native `mesh-llm-plugin` binary repository **[`apenugon/mesh-chronovm-plugin`](https://github.com/apenugon/mesh-chronovm-plugin)**:
+> ```bash
+> mesh-llm plugins install apenugon/mesh-chronovm-plugin
+> ```
+> **Hosted Service Notice:** Commands, environment variables, and files passed to this adapter or plugin are transmitted over HTTPS (TLS 1.3) to the hosted ChronoVM cloud service (`https://chronovm.com`, configurable via `CHRONOVM_BASE_URL`) for execution inside isolated Linux KVM microVMs.
+
+Pure-Rust **Mesh-LLM plugin library adapter** (Crate #20) modeled on
 [Mesh-LLM/mesh-llm](https://github.com/Mesh-LLM/mesh-llm)'s `mesh-llm-plugin`
 architecture, backed by **ChronoVM** bare-metal AMD Zen 5 / Linux 6.12 KVM
 microVMs.
