@@ -1,6 +1,8 @@
 # ChronoVM Rust SDK
 
-Official Rust SDK for [ChronoVM](https://chronovm.com) — microVM cloud compute for parallel agent swarms, browser automation, and code execution.
+Official Rust SDK for [ChronoVM](https://chronovm.com) — microVM cloud compute for parallel agent swarms, browser automation, and code execution (`edition = "2024"`, `#![forbid(unsafe_code)]`, `rustls-tls` / zero OpenSSL).
+
+**Start in 10 seconds:** [Get Free $5 API Key (1-Click GitHub →)](https://chronovm.com/edge/auth/github/start?utm_source=sdk_rust) · [Open Studio](https://chronovm.com/studio) · [Builder $29/mo (8 VMs · $30 credit)](https://chronovm.com/builder?utm_source=sdk_rust) · [Pro $149/mo (32 VMs · $150 credit · GPU)](https://chronovm.com/pro?utm_source=sdk_rust) · [Cost Calculator](https://chronovm.com/?view=calculator)
 
 ## Installation
 

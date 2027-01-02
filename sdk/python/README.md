@@ -13,7 +13,7 @@ Requires Python 3.11+. Zero transitive dependencies — pure `urllib`, `json`, `
 - **Zero-Browser Autonomous Agent Trial (`$0.25` credit, no human click):** `POST https://chronovm.com/edge/v1/agent/trial` (or MCP tool `mint_agent_trial_key`) mints a 24h `cvm_trk_*` key for ~30+ real sandbox runs.
 - **Free Starter (`$5.00` credit · unlimited team seats per org · hard per-worker HTTP 402 spend caps):** [chronovm.com/studio](https://chronovm.com/studio?tab=billing&mode=register&utm_source=pypi_chronovm)
 - **Builder (`$29/mo` · `$30` credit · 8 concurrent VMs · unlimited seats):** [chronovm.com/builder](https://chronovm.com/builder?utm_source=pypi_chronovm)
-- **Pro (`$149/mo` · `$150` credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport · unlimited seats):** [chronovm.com/pro](https://chronovm.com/pro?utm_source=pypi_chronovm) · [Interactive Cost Calculator](https://chronovm.com/#calculator)
+- **Pro (`$149/mo` · `$150` credit · 32 VMs · 32-vCPU burst · Blackwell GPU teleport · unlimited seats):** [chronovm.com/pro](https://chronovm.com/pro?utm_source=pypi_chronovm) · [Interactive Cost Calculator](https://chronovm.com/?view=calculator)
 - **Founding Swarm Partners (Free Pro 6 mo + `$500` credits):** [chronovm.com/partners](https://chronovm.com/partners?utm_source=pypi_chronovm)
 - **Claude Code MCP (`v0.4.22` · `17` tools · `7` prompts · `39` live `chronovm://` resources · ARD 1.0 Grade `A` · `82` OpenAPI paths):** `claude mcp add --transport http chronovm https://chronovm.com/mcp`
 - **OpenAI Codex CLI MCP:** `codex mcp add chronovm --url https://chronovm.com/mcp`
